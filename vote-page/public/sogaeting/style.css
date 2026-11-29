@@ -76,6 +76,10 @@ a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box
 .text{font-size:18px;line-height:1.5;font-weight:700;min-height:54px;word-break:keep-all;white-space:pre-wrap}
 .next{position:absolute;right:20px;bottom:12px;color:#ff8fc8;font-size:14px;animation:blink 1s infinite;opacity:0}
 .next.on{opacity:1}
+.next.hint{background:#ff6fb5;color:#fff;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;bottom:10px;animation:nudge 1.1s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.dialog:has(.next.hint.on){padding-bottom:44px}
+.choose-hint{text-align:center;font-size:13px;font-weight:800;color:#ff6fb5;padding:2px 0 2px}
 @keyframes blink{50%{opacity:.2}}
 .choices{width:100%;background:#fff;padding:0 16px calc(16px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:8px}
 .choices:empty{display:none}

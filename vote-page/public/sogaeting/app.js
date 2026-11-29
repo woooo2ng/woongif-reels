@@ -139,10 +139,14 @@ function tryStart(file) {
 // ===== 게임 =====
 const stage = $('#stage'), charEl = $('#char'), textEl = $('#text'), whoEl = $('#who'), nextEl = $('#next'), choicesEl = $('#choices');
 let tapResolve = null, typing = null;
-$('#dialog').onclick = () => {
+// 대화 넘기기: 대화창뿐 아니라 화면 아무 데나 눌러도 넘어감
+function advance() {
   if (typing) { typing.skip = true; return; }
-  if (tapResolve) { const r = tapResolve; tapResolve = null; r(); }
-};
+  if (tapResolve) { const r = tapResolve; tapResolve = null; taps++; store.set('taps', taps); r(); }
+}
+let taps = store.get('taps', 0);
+$('#dialog').onclick = advance;
+stage.addEventListener('click', advance);
 function preload(d) { ['smile','excited','happy','blush','pout','teary','surprised'].forEach(e => { const i = new Image(); i.src = d.img + e + '.png'; }); }
 // {cb:s3} → 앞 장면에서 고른 선택에 맞는 말로 바꿈
 const tpl = t => String(t).replace(/\{cb:(\w+)\}/g, (_, id) => ((S.data.callbacks || {})[id] || {})[S.picks[id]] || '');
@@ -172,6 +176,8 @@ async function say(who, text) {
   if (run !== S.run) return new Promise(() => {}); // 그만두기로 나간 판
   typing = null;
   if (use3D()) Scene3D.talk(false);
+  // 처음 몇 번은 '눌러서 넘기기' 안내를 크게
+  nextEl.textContent = taps < 4 ? '화면을 눌러 넘기기 ▼' : '▼'; nextEl.classList.toggle('hint', taps < 4);
   nextEl.classList.add('on');
   await new Promise(r => { tapResolve = r; });
   if (run !== S.run) return new Promise(() => {});
@@ -240,12 +246,13 @@ function sceneCard(n, title, swap) {
 }
 function ask(choices) {
   if (use3D()) Scene3D.setFocus(false);
+  nextEl.classList.remove('on'); // 고르는 동안엔 '넘기기' 안내 숨김
   if (!fxEl.querySelector('.kchat')) clearFx(); // 카톡 화면은 선택하는 동안에도 유지
   // 선택지 순서는 매번 섞음 (제일 좋은 답이 늘 맨 위에 있어서 외우면 98%가 나오던 문제)
   const order = choices.map((_, i) => i).sort(() => Math.random() - 0.5);
   return new Promise(res => {
-    choicesEl.innerHTML = order.map(i => choices[i]).map((c, k) => `<button class="choice" data-i="${order[k]}">${tpl(c.text)}</button>`).join('');
-    choicesEl.querySelectorAll('.choice').forEach(b => b.onclick = () => { choicesEl.innerHTML = ''; Snd.play('pop'); res(choices[+b.dataset.i]); });
+    choicesEl.innerHTML = (store.get('picked', 0) < 2 ? '<div class="choose-hint">💬 나라면 뭐라고 할까? 하나 골라 주세요</div>' : '') + order.map(i => choices[i]).map((c, k) => `<button class="choice" data-i="${order[k]}">${tpl(c.text)}</button>`).join('');
+    choicesEl.querySelectorAll('.choice').forEach(b => b.onclick = () => { store.set('picked', store.get('picked', 0) + 1); choicesEl.innerHTML = ''; Snd.play('pop'); res(choices[+b.dataset.i]); });
   });
 }
 
