@@ -40,6 +40,17 @@ table.st th{text-align:left;color:#7a7290;font-weight:700;padding:4px 6px;white-
 table.st td{padding:6px;border-top:1px solid #efe9fb;white-space:nowrap}
 table.st tr.now td{background:#fffbe6}
 .sbar{height:8px;background:#f1ecfb;border-radius:99px;overflow:hidden}.sbar i{display:block;height:100%;background:#b9a6ff}
+.ovhd{display:flex;align-items:center;justify-content:space-between}
+.ovg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.ov{background:#fff;border-radius:16px;padding:12px 12px 10px;box-shadow:0 3px 0 #e3d9fb;min-width:0}
+.ov span{display:block;font-size:12px;color:#7a7290;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov b{display:block;font-size:24px;font-weight:900;margin-top:4px;letter-spacing:-.5px}
+.ov em{display:block;font-style:normal;font-size:12px;font-weight:800;color:#2f9e6e;margin-top:2px;min-height:15px}
+.ov.big{grid-column:span 3;display:flex;align-items:center;justify-content:space-between}.ov.big b{font-size:28px;margin:0}
+.ovsec{font-size:13px;font-weight:900;color:#5b4fa0;margin:14px 2px 6px}
+.tybars{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 14px}.tyb{display:grid;grid-template-columns:42px 1fr 30px;gap:6px;align-items:center;font-size:12px;font-weight:800}
+.tyb .tr{height:8px;background:#f1ecfb;border-radius:99px;overflow:hidden}.tyb .tr i{display:block;height:100%;background:#b9a6ff}.tyb em{font-style:normal;text-align:right;color:#7a7290}
+@media(max-width:380px){.ovg{grid-template-columns:repeat(2,1fr)}.ov.big{grid-column:span 2}}
 .blk{background:#2b2440;color:#fff;border-color:#2b2440}
 .badge{display:inline-block;background:#ff8fa3;color:#fff;border-radius:99px;padding:0 7px;font-size:12px;margin-left:4px}
 </style>
@@ -131,7 +142,10 @@ table.st tr.now td{background:#fffbe6}
   </section>
 
   <section id="s-stats">
-    <h2>오늘 <span class="sub" id="st-day"></span> <button id="st-reload" style="font-size:12px;padding:3px 8px;margin-left:6px">새로고침</button></h2>
+    <div class="ovhd"><h2 style="margin:6px 0 0">전체 현황</h2><button id="st-reload" style="font-size:12px;padding:4px 10px">새로고침</button></div>
+    <p class="sub" style="margin:2px 0 10px">누적 숫자 · 초록 글씨는 오늘 늘어난 수</p>
+    <div id="ov"><p class="sub">불러오는 중…</p></div>
+    <h2>오늘 <span class="sub" id="st-day"></span></h2>
     <div class="kpis" id="kpis"></div>
     <h2>🎬 주문 페이지(/order) 방문</h2>
     <div id="ostats2"><p class="sub">불러오는 중…</p></div>
@@ -333,7 +347,24 @@ $("#backup").onclick=async()=>{
   }catch(e){ toast(e.message); }
 };
 
+async function loadOverview(){
+  const d = await api("admin/overview"), f=(n)=>Number(n||0).toLocaleString();
+  const c=(label,o,unit="")=>`<div class="ov"><span>${label}</span><b>${f(o.total)}${unit}</b><em>${o.today?`+${f(o.today)} 오늘`:""}</em></div>`;
+  const maxT = Math.max(1, ...d.types.map(x=>x.n));
+  $("#ov").innerHTML = `
+    <div class="ovsec">👥 회원</div>
+    <div class="ovg">${c("주민 (MBTI 등록)",d.residents,"명")}${c("카카오 로그인",d.kakao,"명")}${c("누적 방문자",d.visitors,"명")}</div>
+    <div class="ovsec">💬 참여</div>
+    <div class="ovg">${c("게시판 글",d.posts)}${c("답글",d.replies)}${c("응원 하트",d.cheers)}${c("투표 하트",d.hearts)}${c("페이지 열람",d.views)}
+      <div class="ov"><span>숨겨진 글</span><b>${f(d.hiddenPosts)}</b><em></em></div></div>
+    ${d.sogaeting?`<div class="ovsec">💗 만약에 소개팅</div><div class="ovg">${c("플레이 판수",{total:d.sogaeting.total,today:d.sogaeting.today})}<div class="ov"><span>플레이한 사람</span><b>${f(d.sogaeting.people)}명</b><em></em></div></div>`:""}
+    <div class="ovsec">🎬 주문</div>
+    <div class="ovg"><div class="ov big"><div><span>결제 완료 ${f(d.orders.total)}건${d.orders.today?` · 오늘 +${d.orders.today}`:""}</span></div><b>${f(d.orders.won)}원</b></div></div>
+    <div class="ovsec">🏘️ 유형별 주민</div>
+    <div class="card">${d.types.length?`<div class="tybars">${d.types.map(x=>`<div class="tyb"><span>${x.type}</span><div class="tr"><i style="width:${(x.n/maxT*100).toFixed(1)}%"></i></div><em>${f(x.n)}</em></div>`).join("")}</div>`:'<p class="empty" style="padding:0">아직 주민이 없어요</p>'}</div>`;
+}
 async function loadStats(){
+  loadOverview().catch(e=>{ $("#ov").innerHTML=`<p class="sub">${esc(e.message)}</p>`; });
   loadOrderStats().catch(e=>{ const el=$("#ostats2"); if(el) el.innerHTML=`<p class="sub">${esc(e.message)}</p>`; });
   const d = await api("admin/stats");
   const t = d.days[d.days.length-1], y = d.days[d.days.length-2];
@@ -344,9 +375,9 @@ async function loadStats(){
   $("#kpis").innerHTML = kpi("방문자",t.visitors,y?.visitors)+kpi("페이지 열람",t.views,y?.views)+kpi("하트",t.hearts,y?.hearts)+kpi("새 글",posts(t),y&&posts(y))
     + `<p class="sub" style="grid-column:1/-1;margin:2px 0 0">새 글 = 궁합 ${t.newPair} · 상황 ${t.newSituation} · 아이디어 ${t.newIdea} · 장면 제보 ${t.newScene} · 게시판 ${t.newPost||0} &nbsp;|&nbsp; 하트 = 온 세상 ${t.mbti} · 궁합 ${t.pair} · 상황 ${t.situation} · 아이디어 ${t.idea} · 응원 ${t.cheer||0} &nbsp;|&nbsp; 새 주민 ${t.newResident||0} &nbsp;|&nbsp; 💗 소개팅 ${t.sgPlays||0}판 (${t.sgPeople||0}명)</p>`;
   const max = Math.max(1, ...d.days.map(x=>x.visitors));
-  $("#st-table").innerHTML = `<tr><th>날짜</th><th>방문자</th><th></th><th>열람</th><th>하트</th><th>새 글</th><th>소개팅</th></tr>` +
+  $("#st-table").innerHTML = `<tr><th>날짜</th><th>방문자</th><th></th><th>열람</th><th>하트</th><th>새 글</th><th>새 주민</th><th>소개팅</th></tr>` +
     [...d.days].reverse().map(x=>`<tr${x.day===d.today?' class="now"':""}><td>${x.day.slice(5).replace("-","/")}</td><td><b>${x.visitors}</b></td>
-      <td style="width:40%"><div class="sbar"><i style="width:${Math.round(x.visitors/max*100)}%"></i></div></td><td>${x.views}</td><td>${x.hearts}</td><td>${posts(x)}</td><td>${x.sgPlays||0}</td></tr>`).join("");
+      <td style="width:40%"><div class="sbar"><i style="width:${Math.round(x.visitors/max*100)}%"></i></div></td><td>${x.views}</td><td>${x.hearts}</td><td>${posts(x)}</td><td>${x.newResident||0}</td><td>${x.sgPlays||0}</td></tr>`).join("");
   const box=(title,list)=>`<div class="card"><div class="txt" style="margin-bottom:6px">${title}</div>${list.length?list.map((r,i)=>`<div class="row" style="margin:4px 0;justify-content:space-between"><span>${i+1}. ${esc(r.label)}</span><b>❤️ ${r.n}</b></div>`).join(""):'<p class="empty" style="padding:0">아직 없어요</p>'}</div>`;
   $("#st-top").innerHTML = box("🌍 온 세상", d.top.mbti) + box("💞 궁합", d.top.pair) + box("🎬 상황", d.top.situation);
 }
