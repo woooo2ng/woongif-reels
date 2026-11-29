@@ -465,13 +465,14 @@ function renderVote(){
     <div class="seg">${segs.map(([k,l])=>`<button data-v="${k}" class="${S.vtab===k?"on":""}">${l}</button>`).join("")}</div></header>
     <div id="series"></div>
     <div id="vbody"><div class="pad"><div class="skel"></div></div></div>`;
-  bindBrand(); renderNotice(); drawSeries();
+  bindBrand(); renderNotice(); if(SERIES_ON) drawSeries();
   $$(".seg button", v).forEach(b=>b.onclick=()=>{ S.vtab=b.dataset.v; setTab("vote",{keepScroll:true}); });
   if(S.vtab==="mbti") S.mbti ? drawMbti() : loadMbti();
   else if(S.vtab==="pair") S.pair ? drawPair() : loadPair();
   else S.sit ? drawSit() : loadSit();
 }
 
+const SERIES_ON = false;   // 시리즈 진행판(전쟁편·산타편) 끔 — 다시 보이려면 true
 // --- 시리즈 진행판 (전쟁편·산타편): 옆으로 넘겨 보기. 데이터는 /series.json
 async function drawSeries(){
   const box = $("#series"); if(!box) return;
