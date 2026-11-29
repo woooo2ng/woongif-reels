@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>맞춤 궁합 영상 주문 · @woong.if</title>
-<meta name="description" content="두 사람 MBTI랑 이름만 알려 주세요. 둘만을 위한 50초 3D 궁합 숏폼을 웅이프 스타일로 만들어 드려요.">
-<meta property="og:title" content="우리 둘 궁합을 웅이프 영상으로">
-<meta property="og:description" content="커플·부부·가족·친구 맞춤 50초 3D 궁합 숏폼 · 14,900원부터">
+<title>우리 이야기 영상 선물 · @woong.if</title>
+<meta name="description" content="우리 둘의 진짜 에피소드로 만드는 50초 3D 영상 선물. 이름·모습·마지막 한마디까지 웅이프 스타일로 만들어 드려요.">
+<meta property="og:title" content="우리 이야기로 만든 3D 영상 선물">
+<meta property="og:description" content="커플·부부·가족·친구 · 크리스마스·기념일·생일 선물 · 웅이프 맞춤 영상">
 <meta property="og:image" content="/og.png">
 <meta name="theme-color" content="#bfe0f4">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
@@ -36,6 +36,10 @@ a{color:inherit}
 .steps3 li{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px 10px 14px}
 .steps3 .n{display:flex;width:26px;height:26px;border-radius:13px;border:2px solid var(--ink);align-items:center;justify-content:center;font-size:13px;font-weight:900}
 .steps3 b{display:block;margin-top:10px;font-size:15px}.steps3 small{display:block;margin-top:4px;font-size:12px;line-height:1.45;color:var(--sub)}
+.prods.one{grid-template-columns:1fr}.prod.one{cursor:default;background:#fff6cc;box-shadow:0 4px 0 var(--ink);padding:14px 16px 8px}
+.xmas{margin:14px auto 0;max-width:340px;padding:9px 14px;border-radius:14px;background:#e8f6ec;border:2px solid #1f7a45;color:#145c33;font-size:13px;text-align:center}.xmas b{font-weight:900}
+.ins{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}.ins span{background:#fff;border:2px solid #1a1a1a;border-radius:99px;padding:4px 10px;font-size:12px;font-weight:800}
+.occs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.occ{height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border:2px solid #1a1a1a;border-radius:14px;background:#fff;font-size:13px;font-weight:800}.occ span{font-size:20px}.occ.on{background:#ffd84d;box-shadow:0 3px 0 #1a1a1a}
 .prods{margin-top:12px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
 .prod{display:flex;flex-direction:column;text-align:left;padding:14px 12px 6px;border-radius:20px;border:2px solid var(--ink);background:#fff;color:var(--ink);transition:background .15s}
 .prod.on{background:#fff6cc;box-shadow:0 4px 0 var(--ink)}
@@ -176,10 +180,10 @@ const TOPS=[["tee","티셔츠"],["hood","후드티"],["shirt","셔츠·넥타이
 const BOTS=[["skirt","치마"],["pants","바지"],["shorts","반바지"]];
 const BC=[["남색","#2c3040"],["검정","#1f1f24"],["베이지","#d9c3a0"],["청","#5b7fb8"],["노랑","#fff0a8"],["분홍","#ffd1e3"]];
 const SUGS={
-  "커플":["처음 만난 날","처음 반한 순간","고백한 날","고백한 말","첫 데이트","첫 손잡은 날","서로 부르는 애칭","자주 하는 말버릇","연락 스타일","데이트 단골 코스","기념일에 한 일","받은 선물 중 최고","같이 간 여행","서로 닮은 점","정반대인 점","둘만 아는 웃긴 순간","좋아하는 음식","요즘 빠진 것","마지막 한마디"],
-  "부부":["처음 만난 날","처음 반한 순간","프러포즈한 날","결혼식 날","신혼 때 에피소드","서로 부르는 호칭","자주 하는 말버릇","집안일 나누는 법","주말에 같이 하는 일","같이 간 여행","기념일에 한 일","서로 닮은 점","정반대인 점","둘만 아는 웃긴 순간","좋아하는 음식","마지막 한마디"],
-  "가족":["서로 부르는 호칭","자주 하는 말","단골 잔소리","서로 닮은 점","정반대인 점","가족 여행","명절 풍경","집에서 자주 하는 일","같이 보는 TV","둘만 아는 웃긴 순간","좋아하는 음식","고마웠던 순간","마지막 한마디"],
-  "친구":["처음 친해진 계기","서로 부르는 별명","자주 하는 말버릇","단골 아지트","같이 간 여행","잊지 못할 흑역사","단톡방 분위기","서로 닮은 점","정반대인 점","둘만 아는 웃긴 순간","좋아하는 음식","고마웠던 순간","마지막 한마디"]};
+  "커플":["처음 만난 날","처음 반한 순간","고백한 날","고백한 말","첫 데이트","첫 손잡은 날","서로 부르는 애칭","자주 하는 말버릇","연락 스타일","데이트 단골 코스","기념일에 한 일","받은 선물 중 최고","같이 간 여행","서로 닮은 점","정반대인 점","둘만 아는 웃긴 순간","좋아하는 음식","요즘 빠진 것"],
+  "부부":["처음 만난 날","처음 반한 순간","프러포즈한 날","결혼식 날","신혼 때 에피소드","서로 부르는 호칭","자주 하는 말버릇","집안일 나누는 법","주말에 같이 하는 일","같이 간 여행","기념일에 한 일","서로 닮은 점","정반대인 점","둘만 아는 웃긴 순간","좋아하는 음식"],
+  "가족":["서로 부르는 호칭","자주 하는 말","단골 잔소리","서로 닮은 점","정반대인 점","가족 여행","명절 풍경","집에서 자주 하는 일","같이 보는 TV","둘만 아는 웃긴 순간","좋아하는 음식","고마웠던 순간"],
+  "친구":["처음 친해진 계기","서로 부르는 별명","자주 하는 말버릇","단골 아지트","같이 간 여행","잊지 못할 흑역사","단톡방 분위기","서로 닮은 점","정반대인 점","둘만 아는 웃긴 순간","좋아하는 음식","고마웠던 순간"]};
 const STORY_MAX=800;
 const jo=(w,a,b)=>{const c=w.charCodeAt(w.length-1);return w+((c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?a:b);};
 const EXS={
@@ -187,18 +191,23 @@ const EXS={
   "부부":(a,b)=>`처음 만난 날: 회사 엘리베이터에서 매일 같은 층 버튼을 누르다 친해졌어요\n신혼 때 에피소드: 첫 김장한다고 배추 10포기 샀다가 둘 다 손목이 나갔어요\n서로 부르는 호칭: 평소엔 "여보", 싸우면 "${b} 씨"\n집안일 나누는 법: 설거지는 ${b} 담당인데 꼭 컵 하나를 남겨 둬요\n마지막 한마디: "결혼 5주년, 컵은 이제 내가 마저 씻을게"`,
   "가족":(a,b)=>`서로 부르는 호칭: ${jo(a,"은","는")} ${jo(b,"을","를")} "김여사"라고 불러요\n단골 잔소리: "밥은 먹었니?" 하루 세 번. 답장 안 하면 아빠 폰으로 또 와요\n가족 여행: 제주도에서 ${jo(b,"이","가")} 렌터카 키를 차 안에 두고 문을 잠가서 둘이 한 시간 동안 웃었어요\n서로 닮은 점: 드라마 보다 우는 타이밍이 똑같아요\n마지막 한마디: "환갑 축하해, 잔소리 평생 해 줘"`,
   "친구":(a,b)=>`처음 친해진 계기: 고1 때 둘 다 지각해서 교문 앞에서 같이 벌 서다 친해졌어요\n서로 부르는 별명: ${jo(a,"은","는")} "감자", ${jo(b,"은","는")} "멸치"\n잊지 못할 흑역사: 수학여행 장기자랑에서 춤추다 둘이 동시에 넘어졌어요\n단톡방 분위기: 하루 300개 중 280개가 "ㅋㅋㅋ"\n마지막 한마디: "10년 우정 기념, 다음 흑역사도 같이 쓰자"`};
+const msgEx=()=>{ const b=S.nameB.trim()||"준호"; return {"크리스마스":`${b}아 메리 크리스마스! 내년에도 같이 보내자`,"기념일":`${b}아 100일 축하해, 앞으로도 잘 부탁해`,"생일":`${b}아 생일 축하해! 태어나 줘서 고마워`,"그냥":`${b}아 늘 고마워, 사랑해`}[S.occasion]||""; };
 const storyEx=()=>{const a=S.nameA.trim()||"민지", b=S.nameB.trim()||"준호"; return (EXS[S.rel]||EXS["커플"])(a,b);};
 const HATS=[["none","없음"],["cap","캡모자"],["beanie","비니"]];
 const HSF=[["tied","만두머리"],["long","긴 생머리"],["short","단발"]];
 const HSM=[["short","옆가르마"],["spiky","삐죽머리"],["basic","짧은 머리"],["dandy","덮은 머리"],["long","장발"],["tied","포마드"]];
 const hsOf=(g)=> g==="남"?HSM:HSF;
 const RELS=[["커플","연애 중인 두 사람"],["부부","함께 사는 두 사람"],["가족","엄마와 딸, 형제·자매"],["친구","오래된 단짝"]];
-const FAQ=[["기본과 스페셜은 뭐가 달라요?","둘 다 50초가 넘는 풀버전이고 웅이프 릴스와 같은 퀄리티예요. 기본은 두 사람 MBTI·관계에 맞춘 웅이프식 궁합 상황에 이름을 넣어 만들고, 스페셜은 사연을 받아 실제 에피소드를 장면에 넣어 드려요."],["영상은 어떻게 받나요?","완성되면 주문서에 적은 이메일로 다운로드 링크를 보내 드려요. 신청소 › 내 정보 › 내 주문에서도 바로 받을 수 있어요."],["언제 받을 수 있나요?","결제한 날부터 7일 이내에 보내 드려요. 예상 전달일은 결제 완료 화면과 내 주문에 표시돼요."],["수정할 수 있나요?","맞춤 제작이라 대본 미리보기나 완성 후 수정은 하지 않아요. 주문서에 적어 주신 내용 그대로 만들어 드려요."],["실제 얼굴이 나오나요?","아니요. 두 사람은 웅이프 스타일 3D 캐릭터로 나와요. 사진은 받지 않아요."],["환불은 어떻게 되나요?","제작이 시작되기 전(접수 상태)에는 내 주문에서 바로 취소하고 전액 환불받을 수 있어요. 맞춤 제작이 시작된 뒤에는 단순 변심 환불이 어려워요. 자세한 내용은 환불·배송 정책을 확인해 주세요."],["다른 사람도 우리 영상을 보게 되나요?","아니요. 완성 영상은 주문한 분에게만 보내 드리고, 웅이프 계정이나 다른 곳에 올리지 않아요."]];
+const FAQ=[["릴스 궁합편이랑 뭐가 달라요?","릴스는 MBTI 조합 이야기라 누구나 비슷하게 공감하는 장면이에요. 주문 영상은 두 사람이 적어 준 실제 에피소드와 진짜 했던 말로 장면을 만들고, 두 사람 이름·모습·마지막 한마디까지 들어가서 세상에 하나뿐인 영상이 돼요."],["사연은 얼마나 써야 해요?","에피소드 3개 이상이면 충분해요. 언제·어디서·무슨 일이 있었는지, 실제로 한 말을 따옴표로 적어 주시면 그대로 장면과 대사가 돼요."],["영상은 어떻게 받나요?","완성되면 주문서에 적은 이메일로 다운로드 링크를 보내 드려요. 신청소 › 내 정보 › 내 주문에서도 바로 받을 수 있어요."],["언제 받을 수 있나요?","결제한 날부터 7일 이내에 보내 드려요. 예상 전달일은 결제 완료 화면과 내 주문에 표시돼요."],["수정할 수 있나요?","맞춤 제작이라 대본 미리보기나 완성 후 수정은 하지 않아요. 주문서에 적어 주신 내용 그대로 만들어 드려요."],["실제 얼굴이 나오나요?","아니요. 두 사람은 웅이프 스타일 3D 캐릭터로 나와요. 사진은 받지 않아요."],["환불은 어떻게 되나요?","제작이 시작되기 전(접수 상태)에는 내 주문에서 바로 취소하고 전액 환불받을 수 있어요. 맞춤 제작이 시작된 뒤에는 단순 변심 환불이 어려워요. 자세한 내용은 환불·배송 정책을 확인해 주세요."],["다른 사람도 우리 영상을 보게 되나요?","아니요. 완성 영상은 주문한 분에게만 보내 드리고, 웅이프 계정이나 다른 곳에 올리지 않아요."]];
 const CHECK = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10" fill="#c9f0dc" stroke="#1a1a1a" stroke-width="2"/><path d="M7.5 12.5l3 3 6-6.5" fill="none" stroke="#1a1a1a" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const NOPE = `<svg width="16" height="16" viewBox="0 0 24 24" role="img" aria-label="미포함" style="flex:none"><circle cx="12" cy="12" r="10" fill="#eef3f6" stroke="#b9c3ca" stroke-width="2"/><path d="M8 12h8" stroke="#66717a" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const LOCK = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" style="flex:none"><rect x="5" y="10" width="14" height="10" rx="3" fill="#1a1a1a"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10" fill="none" stroke="#1a1a1a" stroke-width="2.4"/></svg>`;
 const BACK = `<svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-const FEATS = ["50초+ 풀버전 · 장면 4개 이상","MBTI·관계 맞춤 궁합 상황","두 사람 이름을 대사·자막·말풍선에","캐릭터 대사 + 내레이션 목소리","사연 속 실제 에피소드를 장면으로"];
+const FEATS = ["사연 속 실제 에피소드·진짜 했던 말로 장면 4개 이상","두 사람 이름·모습 그대로 (3D 캐릭터 직접 꾸미기)","선물 목적에 맞춘 엔딩 + 마지막 한마디","캐릭터 대사 + 내레이션 목소리 · 50초+"];
+const OCCS=[["크리스마스","🎄"],["기념일","💍"],["생일","🎂"],["그냥","💌"]];
+const MSG_MAX=60;
+// 크리스마스 전에 받으려면: 결제 후 7일 → 12월 18일까지 주문
+const XMAS_LAST="2026-12-18";
 const FOOTER = `<footer class="biz"><nav aria-label="정책"><a href="/terms">이용약관</a><a href="/refund">환불·배송 정책</a><a href="/privacy">개인정보처리방침</a></nav>
 <div>상호 도파민펫 · 대표자 현지웅</div><div>사업자등록번호 404-15-02863 · 통신판매업 신고 진행 중</div>
 <div>주소 부산광역시 연제구 고분로 270, 103동 1004호 (수영강푸르지오아파트)</div><div>전화 010-9950-6291 · 이메일 ddd12340@naver.com</div>
@@ -207,15 +216,18 @@ const FOOTER = `<footer class="biz"><nav aria-label="정책"><a href="/terms">�
 // ---------- 상태 ----------
 const blankChar = (g)=>({g, hair:g==="여"?"tied":"short", hc:0, skin:0, cl:g==="여"?0:3, gl:false, feat:"", top:"tee", bottom:g==="여"?"skirt":"pants", bc:g==="여"?4:0, hat:"none", scarf:false});
 const fillChar = (c)=>({...blankChar(c.g||"여"), ...c});
-const init = ()=>({step:"home", pkg:"special", rel:"커플", a:"ENFP", b:"ISTJ", slot:"a", nameA:"", nameB:"", chars:{a:blankChar("여"), b:blankChar("남")}, story:"", email:"", insta:"", reels:false, terms:false, faq:0});
+const init = ()=>({step:"home", pkg:"special", occasion:"그냥", message:"", rel:"커플", a:"ENFP", b:"ISTJ", slot:"a", nameA:"", nameB:"", chars:{a:blankChar("여"), b:blankChar("남")}, story:"", email:"", insta:"", reels:false, terms:false, faq:0});
 let S = init();
 try { const saved = JSON.parse(sessionStorage.getItem("wf_order")||"null"); if(saved) S = {...S, ...saved}; } catch(e){}
 S.chars = {a: fillChar(S.chars.a||{}), b: fillChar(S.chars.b||{})};
+S.pkg = "special";   // 상품은 하나 (예전 '기본'을 고른 채 저장된 경우도 정리)
+if(!OCCS.some(o=>o[0]===S.occasion)) S.occasion="그냥"; if(typeof S.message!=="string") S.message="";
 const save = ()=>{ try{ sessionStorage.setItem("wf_order", JSON.stringify(S)); }catch(e){} };
-let CFG = {products:{basic:{price:14900,pay:14900,sale:null},special:{price:29900,pay:29900,sale:null}}, test:true, days:7};
+let CFG = {products:{special:{price:19900,pay:19900,sale:null}}, test:true, days:7};
 let DONE = null, PAYERR = null;
 const sp = ()=> S.pkg==="special";
-const flow = ()=> sp() ? ["s1","s2","s3","s4","s5"] : ["s1","s2","s4","s5"];
+const flow = ()=> ["s1","s2","s3","s4","s5"];
+const xmasOn = ()=> new Date(Date.now()+9*3600e3).toISOString().slice(0,10) <= XMAS_LAST;
 const pay = ()=> CFG.products[S.pkg].pay;
 const josa = (w, a, b)=>{ const c=w.charCodeAt(w.length-1)-0xac00; return c>=0&&c<=11171&&c%28 ? a : b; };
 const nm = (k)=> (k==="a"?S.nameA:S.nameB).trim() || k.toUpperCase();
@@ -269,43 +281,43 @@ function next(){ const f=flow(), i=f.indexOf(S.step); go(i<0 ? f[0] : f[i+1]); }
 
 function fhead(tag, title){
   const f=flow(), i=f.indexOf(S.step);
-  return `<div class="fhead"><div class="fbar"><button class="back" id="back" aria-label="뒤로">${BACK}</button><span class="t">궁합 영상 주문</span><span class="p">${i+1}/${f.length}</span></div>
+  return `<div class="fhead"><div class="fbar"><button class="back" id="back" aria-label="뒤로">${BACK}</button><span class="t">우리 이야기 영상 주문</span><span class="p">${i+1}/${f.length}</span></div>
   <div class="prog">${f.map((_,j)=>`<i class="${j<=i?"on":""}"></i>`).join("")}</div>
   <span class="tag">${tag}</span><h1 class="outline">${title}</h1></div>`;
 }
 function bar(html){ $("#bar").innerHTML = html ? `<div>${html}</div>` : ""; $("#app").style.paddingBottom = html ? "" : "24px"; }
-function pxBox(){ return `<div class="px"><small>${sp()?"스페셜 영상":"기본 영상"}</small><b>${won(pay())}</b></div>`; }
+function pxBox(){ return `<div class="px"><small>우리 이야기 영상</small><b>${won(pay())}</b></div>`; }
 
-function prodCard(k){
-  const p = CFG.products[k], on = S.pkg===k, inc = k==="special" ? [1,1,1,1,1] : [1,1,1,1,0];
-  return `<button type="button" class="prod${on?" on":""}" data-pkg="${k}" aria-pressed="${on}">
-    <span class="bd">${k==="special"?`<span class="rec">추천</span>`:""}${p.sale?`<span class="salebd">선착순 할인</span>`:""}</span>
-    <span class="nm"><span class="radio"><i></i></span>${k==="special"?"스페셜":"기본"}</span>
-    <span class="sb">${k==="special"?"우리 이야기편":"우리 조합 궁합편"}</span>
+function prodCard(){
+  const p = CFG.products.special;
+  return `<div class="prod one"><span class="bd">${p.sale?`<span class="salebd">선착순 할인</span>`:""}</span>
+    <span class="nm">우리 이야기 영상</span>
+    <span class="sb">두 사람만을 위한 50초+ 3D 숏폼</span>
     ${p.sale?`<span class="was">${won(p.price)}</span><span class="pr" style="margin-top:0">${won(p.sale)}</span>`:`<span class="pr">${won(p.price)}</span>`}
-    <ul>${FEATS.map((f,i)=>`<li class="${inc[i]?"":"no"}">${inc[i]?CHECK:NOPE}<span>${f}</span></li>`).join("")}</ul></button>`;
+    <ul>${FEATS.map(f=>`<li>${CHECK}<span>${f}</span></li>`).join("")}</ul></div>`;
 }
 
 function renderHome(){
   $("#app").innerHTML = `<div class="hero"><div class="top"><a class="brand" href="/"><b>웅이프</b><span>@woong.if</span></a><a class="pillbtn" href="/#me">내 주문</a></div>
-    <div style="margin-top:10px;text-align:center"><span class="tag">맞춤 궁합 영상</span></div>
+    <div style="margin-top:10px;text-align:center"><span class="tag">맞춤 영상 선물</span></div>
     <div class="video" id="sv"><video src="/samples/entj_isfp.mp4" poster="/samples/entj_isfp.jpg" playsinline preload="none" controls aria-label="샘플 영상: ENTJ × ISFP 커플"></video><span class="play" id="svp"><i></i></span></div>
     <p class="lead" style="margin-top:8px;font-size:12px">샘플 · ENTJ × ISFP 커플편 (1분 18초)</p>
-    <h1 class="outline" style="margin-top:20px;text-align:center;font-size:30px">우리 둘 궁합을<br>웅이프 영상으로</h1>
-    <p class="lead">두 사람 MBTI랑 이름만 알려 주세요.<br>둘만을 위한 50초 3D 궁합 숏폼을 만들어 드려요.</p></div>
+    <h1 class="outline" style="margin-top:20px;text-align:center;font-size:30px">우리 이야기로 만든<br>3D 영상 선물</h1>
+    <p class="lead">우리 둘의 진짜 에피소드를 적어 주세요.<br>웅이프가 세상에 하나뿐인 50초 영상으로 만들어 드려요.</p>
+    ${xmasOn()?`<div class="xmas">🎄 <b>12월 18일까지 주문하면 크리스마스 전에 받아요</b></div>`:""}
+    <div class="ins"><span>우리 이름</span><span>우리 모습</span><span>실제 에피소드</span><span>진짜 했던 말</span><span>마지막 한마디</span></div></div>
   <section class="sec"><h2>이렇게 진행돼요</h2><ol class="steps3">
-    <li><span class="n" style="background:#ffd84d">1</span><b>주문</b><small>MBTI·이름 쓰고<br>결제하기</small></li>
+    <li><span class="n" style="background:#ffd84d">1</span><b>주문</b><small>캐릭터 꾸미고<br>사연 쓰기</small></li>
     <li><span class="n" style="background:#c9f0dc">2</span><b>제작</b><small>두 사람만의<br>3D 영상 제작</small></li>
     <li><span class="n" style="background:#ddd2ff">3</span><b>전달</b><small>${CFG.days}일 이내<br>다운로드 링크</small></li></ol></section>
-  <section class="sec" style="padding-top:28px"><h2>상품 고르기</h2>
-    <p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:#3b4650;font-weight:600">둘 다 50초+ 풀버전, 웅이프 릴스와 같은 퀄리티예요.<br>차이는 얼마나 ‘우리 얘기’인지예요.</p>
+  <section class="sec" style="padding-top:28px"><h2>이런 영상을 받아요</h2>
+    <p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:#3b4650;font-weight:600">웅이프 릴스와 같은 퀄리티로, 주인공은 두 사람이에요.<br>크리스마스·기념일·생일 선물로 딱이에요.</p>
     ${CFG.sale&&CFG.sale.left>0?`<div class="salebar">🔥 <b>오픈 기념 선착순 ${CFG.sale.limit}명 할인</b><span>남은 자리 <em>${CFG.sale.left}</em>명</span></div>`:""}
-    <div class="prods">${prodCard("basic")}${prodCard("special")}</div>
-    <p class="note">${CHECK}두 상품 모두 결제 후 ${CFG.days}일 이내 링크로 전달 · 커플·부부·가족·친구 모두 가능</p></section>
+    <div class="prods one">${prodCard()}</div>
+    <p class="note">${CHECK}결제 후 ${CFG.days}일 이내 링크로 전달 · 커플·부부·가족·친구 모두 가능</p></section>
   <section class="sec" style="padding-top:28px"><h2>자주 묻는 질문</h2><div class="faq">${FAQ.map(([q,a],i)=>`<div><button type="button" data-faq="${i}" aria-expanded="${S.faq===i}"><span>${q}</span><span>${S.faq===i?"−":"+"}</span></button>${S.faq===i?`<p>${a}</p>`:""}</div>`).join("")}</div></section>
   ${FOOTER}`;
-  bar(`<button class="cta" id="start">${sp()?"스페셜":"기본"}으로 주문하기 · ${won(pay())}</button>`);
-  document.querySelectorAll("[data-pkg]").forEach(b=>b.onclick=()=>{ S.pkg=b.dataset.pkg; save(); renderHome(); });
+  bar(`<button class="cta" id="start">주문하기 · ${won(pay())}</button>`);
   document.querySelectorAll("[data-faq]").forEach(b=>b.onclick=()=>{ const i=+b.dataset.faq; S.faq = S.faq===i?-1:i; save(); renderHome(); });
   $("#start").onclick = ()=> go("s1");
   const v=$("#sv video"), pb=$("#svp"); if(v){ v.controls=false; pb.onclick=()=>{ v.controls=true; pb.remove(); v.play().catch(()=>{}); }; }
@@ -345,7 +357,7 @@ function renderS2(){
     </div>
     <p class="hint">이름은 대사·자막·말풍선에 나와요. 위 캐릭터를 눌러도 A·B가 바뀌어요.</p>
     <div id="s2err"></div></div>${FOOTER}`;
-  bar(pxBox()+`<button class="cta" id="nx">${sp()?"다음 · 사연 쓰기":"다음 · 연락처로"}</button>`);
+  bar(pxBox()+`<button class="cta" id="nx">다음 · 사연 쓰기</button>`);
   if(C3D){ $("#stage").prepend(C3D.canvas); C3D.view.set(S.chars.a, S.chars.b, S.slot); }
   const re = ()=>{ save(); const y=window.scrollY; render(); window.scrollTo(0,y); };
   document.querySelectorAll("[data-slot]").forEach(b=>b.onclick=()=>{ S.slot=b.dataset.slot; re(); });
@@ -370,10 +382,19 @@ function renderS3(){
     <div class="ta"><textarea id="stI" maxlength="${STORY_MAX}" rows="13" placeholder="${esc("예)\n"+storyEx())}">${esc(S.story)}</textarea><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#55606a"><span id="stQ"></span><span><span id="stN">${S.story.length}</span>&nbsp;/ ${STORY_MAX}</span></div></div>
     <div style="margin-top:14px;font-size:13px;font-weight:800">뭘 써야 할지 모르겠다면 <span style="font-weight:600;color:#55606a">눌러서 시작해 보세요</span></div>
     <div class="sug">${(SUGS[S.rel]||SUGS["커플"]).map(t=>`<button type="button" data-sug="${t}">+ ${t}</button>`).join("")}</div>
+    <div style="margin-top:22px;padding-top:18px;border-top:1.5px dashed rgba(26,26,26,.2)">
+      <div class="lbl">어떤 날 선물이에요?</div>
+      <div class="occs">${OCCS.map(([o,e])=>`<button type="button" class="occ${S.occasion===o?" on":""}" data-occ="${o}"><span>${e}</span>${o}</button>`).join("")}</div>
+      <p class="hint" style="margin-top:6px">엔딩 분위기를 맞춰 드려요 (크리스마스면 눈 내리는 엔딩처럼)</p>
+      <label class="lbl" for="msgI" style="margin-top:14px">마지막 한마디 <span style="color:#55606a">(선택)</span></label>
+      <input class="inp" id="msgI" maxlength="${MSG_MAX}" placeholder="${esc(msgEx())}" value="${esc(S.message)}">
+      <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#55606a;margin-top:4px"><span>영상 마지막 장면에 그대로 나와요</span><span><span id="msgN">${S.message.length}</span> / ${MSG_MAX}</span></div></div>
     <ul class="ylist"><li>${CHECK}적어 주신 에피소드를 골라 장면으로 넣어요</li><li>${CHECK}대본 미리보기·수정 없이 바로 만들어요</li></ul>
     <p class="hint">자세히 쓸수록 두 사람다운 장면이 나와요. 문장이 서툴러도 괜찮으니 생각나는 대로 많이 적어 주세요.</p></div>${FOOTER}`;
   const ok = ()=> S.story.trim().length>=10;
   bar(pxBox()+`<button class="cta" id="nx" ${ok()?"":"disabled"}>${ok()?"다음":"10자 이상 적어 주세요"}</button>`);
+  document.querySelectorAll("[data-occ]").forEach(b=>b.onclick=()=>{ S.occasion=b.dataset.occ; save(); document.querySelectorAll("[data-occ]").forEach(x=>x.classList.toggle("on",x===b)); $("#msgI").placeholder=msgEx(); });
+  $("#msgI").oninput = (e)=>{ S.message=e.target.value.slice(0,MSG_MAX); $("#msgN").textContent=S.message.length; save(); };
   document.querySelectorAll("[data-sug]").forEach(b=>b.onclick=()=>{ const ta=$("#stI"); const add=(ta.value.trim()?"\n":"")+b.dataset.sug+": "; ta.value=(ta.value.trimEnd()+add).slice(0,STORY_MAX); ta.focus(); ta.setSelectionRange(ta.value.length,ta.value.length); ta.dispatchEvent(new Event("input")); });
   const qual = ()=>{ const n=S.story.trim().length, q=$("#stQ"); if(!q) return; q.textContent = n<10?"":n<80?"✏️ 조금만 더 자세히 써 주세요":n<250?"👍 좋아요! 에피소드 하나만 더 써 볼까요?":"🎉 충분해요, 멋진 장면 나오겠어요"; q.style.color = n<80?"#d4163b":"#23855a"; };
   qual();
@@ -425,11 +446,9 @@ function renderS5(){
   const row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`;
   $("#app").innerHTML = fhead("주문 확인", "이대로<br>주문할까요?") + `<div class="body">
     <div class="sum">${row("관계",esc(S.rel))}${row("두 사람",`${esc(nA)} ${S.a} × ${esc(nB)} ${S.b}`)}${row("캐릭터 A",esc(csum("a")))}${row("캐릭터 B",esc(csum("b")))}
-      ${sp()?row("사연",`${S.story.trim().length}자 · 장면에 반영`):""}${row("받을 이메일",esc(S.email))}${row("인스타",esc("@"+S.insta.replace(/^@+/,"")))}
-      <div style="margin-top:14px;font-size:13px;font-weight:800">상품</div>
-      <div class="seg" role="group" aria-label="상품"><button type="button" class="${!sp()?"on":""}" data-pkg="basic">기본 · 우리 조합편</button><button type="button" class="${sp()?"on":""}" data-pkg="special">스페셜 · 우리 이야기편</button></div>
+      ${row("사연",`${S.story.trim().length}자 · 장면에 반영`)}${row("선물 목적",esc(S.occasion))}${row("마지막 한마디",S.message.trim()?esc(S.message.trim()):"없음")}${row("받을 이메일",esc(S.email))}${row("인스타",esc("@"+S.insta.replace(/^@+/,"")))}
       <div class="total"><b>결제 금액</b><strong>${won(pay())}</strong></div>
-      <div style="text-align:right;font-size:12px;color:#55606a;margin-top:2px">${sp()?"50초+ · 사연 반영 · 대사·내레이션":"50초+ · 장면 4개 이상 · 대사·내레이션"} · 부가세 포함</div></div>
+      <div style="text-align:right;font-size:12px;color:#55606a;margin-top:2px">50초+ · 사연 반영 · 대사·내레이션 · 부가세 포함</div></div>
     <ul class="wlist"><li>${LOCK}결제는 토스페이먼츠가 안전하게 처리해요</li><li>${CHECK}결제 후 ${CFG.days}일 이내 · ${dueGuess()}까지 링크로 전달</li>
       <li>${CHECK}제작 시작 전(접수 상태)에는 전액 환불돼요</li></ul>
     ${CFG.test?`<div class="testbar">지금은 <b>테스트 결제</b>예요. 결제해도 실제로 돈이 나가지 않아요.</div>`:""}
@@ -437,11 +456,6 @@ function renderS5(){
     <div class="widget"><div id="payment-method"></div><div id="agreement"></div></div>
     <div id="payerr">${PAYERR?`<div class="err">${esc(PAYERR)}</div>`:""}</div></div>${FOOTER}`;
   bar(pxBox()+`<button class="cta dark" id="nx" disabled>결제하기</button>`);
-  document.querySelectorAll(".seg [data-pkg]").forEach(b=>b.onclick=()=>{
-    if(S.pkg===b.dataset.pkg) return;
-    S.pkg=b.dataset.pkg; save();
-    if(sp() && S.story.trim().length<10){ toast("스페셜은 사연이 필요해요"); go("s3"); return; }
-    widgets=null; PAYERR=null; render(); });
   $("#nx").onclick = payNow;
   PAYERR = null;
   mountWidget();
@@ -450,7 +464,7 @@ async function payNow(){
   track("pay");
   const b=$("#nx"); b.disabled=true; b.innerHTML=`<span class="spin"></span> 결제창 여는 중`;
   try{
-    const o = await api("order/create", {pkg:S.pkg, rel:S.rel, a:S.a, b:S.b, nameA:S.nameA.trim()||"A", nameB:S.nameB.trim()||"B", chars:S.chars, story:S.story, email:S.email.trim(), insta:S.insta, terms:S.terms});
+    const o = await api("order/create", {pkg:S.pkg, rel:S.rel, a:S.a, b:S.b, nameA:S.nameA.trim()||"A", nameB:S.nameB.trim()||"B", chars:S.chars, story:S.story, occasion:S.occasion, message:S.message.trim(), email:S.email.trim(), insta:S.insta, terms:S.terms});
     if(o.amount !== pay()){ await widgets.setAmount({currency:"KRW", value:o.amount}); }
     await widgets.requestPayment({orderId:o.orderId, orderName:o.orderName, successUrl:location.origin+"/order?pay=success", failUrl:location.origin+"/order?pay=fail", customerEmail:o.email, customerName:(S.nameA.trim()||"주문자").slice(0,20)});
   }catch(e){
@@ -463,7 +477,7 @@ function renderDone(){
   const o = DONE;
   $("#app").innerHTML = `<div class="okhero"><div class="check"><svg width="40" height="40" viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
     <div style="margin-top:16px"><span class="tag">결제 완료</span></div><h1 class="outline" style="margin-top:8px;font-size:30px">주문이 접수됐어요!</h1>
-    <p class="lead">${esc(o.nameA)} ${o.a} × ${esc(o.nameB)} ${o.b} · ${esc(o.rel)}<br>두 사람만의 궁합 영상을 만들기 시작할게요.</p></div>
+    <p class="lead">${esc(o.nameA)} ${o.a} × ${esc(o.nameB)} ${o.b} · ${esc(o.rel)}<br>두 사람만의 이야기 영상을 만들기 시작할게요.</p></div>
   <div class="body"><div class="sum">
     <div class="row"><span>주문번호</span><span style="font-family:ui-monospace,Menlo,monospace">${esc(o.id)}</span></div>
     <div class="row"><span>상품</span><span>${esc(o.product)}</span></div>
@@ -517,7 +531,7 @@ window.addEventListener("popstate", ()=>{});
   if(rel&&RELS.some(r=>r[0]===rel)) S.rel=rel;
   if(q.get("pkg")&&CFG.products[q.get("pkg")]) S.pkg=q.get("pkg");
   if(a||b||rel){ S.step="home"; history.replaceState(null,"","/order"); }
-  if(!["home","s1","s2","s3","s4","s5"].includes(S.step) || (S.step==="s3"&&!sp())) S.step="home";
+  if(!["home","s1","s2","s3","s4","s5"].includes(S.step) || false) S.step="home";
   save(); render(); track("view"); if(S.step!=="home") track("start");
   load3D();
 })();
