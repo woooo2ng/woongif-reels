@@ -1318,6 +1318,30 @@ export async function onRequest({ request, env, params, waitUntil }) {
       return json({ ok: true });
     }
     // 통계: 오늘 요약 + 최근 14일 + 오늘 많이 눌린 것
+    // 전체 현황 (누적 + 오늘): 회원·주민·게시판·하트·방문·주문
+    if (path === "admin/overview" && method === "GET") {
+      const today = kstDay(), t0 = Date.parse(today + "T00:00:00+09:00");
+      const one = (sql, ...b) => db.prepare(sql).bind(...b).first().then((r) => r || {}).catch(() => ({}));
+      const [res, kakao, posts, replies, hidden, cheer, hearts, vis, views, ord, topTypes, sg] = await Promise.all([
+        one("SELECT COUNT(*) n, SUM(created_at>=?) t FROM residents", t0),
+        one("SELECT COUNT(*) n, SUM(created_at>=?) t FROM users WHERE uid LIKE 'k:%'", t0),
+        one("SELECT COUNT(*) n, SUM(created_at>=?) t FROM board_posts WHERE hidden=0", t0),
+        one("SELECT COUNT(*) n, SUM(created_at>=?) t FROM board_replies WHERE hidden=0", t0),
+        one("SELECT (SELECT COUNT(*) FROM board_posts WHERE hidden=1) + (SELECT COUNT(*) FROM board_replies WHERE hidden=1) n"),
+        one("SELECT COUNT(*) n, SUM(day=?) t FROM likes WHERE kind='cheer'", today),
+        one("SELECT COUNT(*) n, SUM(day=?) t FROM likes WHERE kind IN ('mbti','pair','situation')", today),
+        one("SELECT COUNT(DISTINCT voter) n, (SELECT COUNT(*) FROM visits WHERE day=?) t FROM visits", today),
+        one("SELECT SUM(n) n, (SELECT n FROM daily_views WHERE day=?) t FROM daily_views", today),
+        one("SELECT COUNT(*) n, COALESCE(SUM(amount),0) won, SUM(paid_at>=?) t FROM orders WHERE status IN ('paid','script','making','done')", t0),
+        db.prepare("SELECT type, COUNT(*) n FROM residents GROUP BY type ORDER BY n DESC").all().then((r) => r.results).catch(() => []),
+        one("SELECT COUNT(*) n, COUNT(DISTINCT uid) p, SUM(day=?) t FROM sg_plays", today),
+      ]);
+      const kv = (r) => ({ total: r.n || 0, today: r.t || 0 });
+      return json({ today, residents: kv(res), kakao: kv(kakao), posts: kv(posts), replies: kv(replies), hiddenPosts: hidden.n || 0,
+        cheers: kv(cheer), hearts: kv(hearts), visitors: kv(vis), views: kv(views),
+        orders: { total: ord.n || 0, today: ord.t || 0, won: ord.won || 0 }, types: topTypes,
+        sogaeting: sg.n != null ? { total: sg.n || 0, people: sg.p || 0, today: sg.t || 0 } : null });
+    }
     if (path === "admin/stats" && method === "GET") {
       const today = kstDay();
       const since = new Date(Date.now() + 9 * 3600e3 - 13 * 86400e3).toISOString().slice(0, 10);
