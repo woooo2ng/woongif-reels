@@ -45,7 +45,8 @@
         "INFJ": {
           "link": "https://www.instagram.com/reel/DgRyZDNzXYm/"
         }
-      }
+      },
+      "hidden": true
     },
     {
       "id": "santa",
@@ -59,7 +60,8 @@
         "ISTP": {
           "link": "https://www.instagram.com/reel/DgRLn8hTf2u/"
         }
-      }
+      },
+      "hidden": true
     }
   ]
 }
