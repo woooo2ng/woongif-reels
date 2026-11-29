@@ -268,6 +268,8 @@ textarea.inp{height:76px;padding:10px 12px 18px;line-height:1.4;resize:none}
 /* 하단 탭 */
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;height:calc(var(--nav) + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink);display:flex;gap:4px;padding:8px 10px env(safe-area-inset-bottom);z-index:10}
 .nav button{flex:1;height:42px;border:2px solid transparent;border-radius:14px;background:none;font-size:13px;font-weight:700;color:var(--sub)}
+.nav a.sg{flex:1;white-space:nowrap;height:42px;display:flex;align-items:center;justify-content:center;gap:3px;border:2px solid var(--ink);border-radius:14px;background:#ffd9ec;font-size:13px;font-weight:900;color:var(--ink);text-decoration:none;position:relative}
+.nav a.sg i{position:absolute;top:-7px;right:-3px;background:#ff6fb5;color:#fff;border:1.5px solid var(--ink);border-radius:6px;font-size:9px;font-style:normal;font-weight:900;padding:0 4px;line-height:14px}
 .nav button.on{border-color:var(--ink);background:var(--yellow);color:var(--ink);font-weight:900}
 
 /* 시트 */
@@ -416,6 +418,8 @@ function setTab(tab, opts={}){
   render();
 }
 $$("#nav button").forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
+// 하단 메뉴 '소개팅' (투표 다음 칸) — 게임 페이지로 이동
+if(SOGAETING_OPEN){ const a=document.createElement("a"); a.className="sg"; a.href="/sogaeting/"; a.innerHTML="소개팅<i>NEW</i>"; $('#nav button[data-tab="vote"]').after(a); }
 function render(){
   $("#composer").hidden = S.tab!=="board";
   $("#app").classList.toggle("with-composer", S.tab==="board");
