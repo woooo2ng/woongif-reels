@@ -17,6 +17,11 @@ h2{font-size:24px;font-weight:900;margin:8px 0 4px}
 .sub{text-align:center;color:#6b5d70;font-size:15px;line-height:1.5;margin:10px 0 18px}
 .sub.sm{margin:0 0 16px;font-size:14px}
 .tiny{font-size:12px;color:#a596a8;margin-top:14px;text-align:center}
+.who-in{margin-top:4px;font-size:14px;font-weight:800;color:#6b5d70;background:rgba(255,255,255,.85);padding:7px 14px;border-radius:99px}
+.who-in b{color:#ff6fb5}
+.btn:disabled{opacity:.6}
+a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box}
+.btn.vote{background:#fff3c4;box-shadow:0 4px 0 #e6cf7a}
 
 /* 시작 */
 #scr-start{background:linear-gradient(#ffd9ec,#fff6fb 70%);justify-content:center}

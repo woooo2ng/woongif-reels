@@ -17,6 +17,14 @@ const MBTI = ['ISTJ','ISFJ','INFJ','INTJ','ISTP','ISFP','INFP','INTP','ESTP','ES
 const PARTNERS = [{ mbti: 'ENFP', g: 'f', file: 'enfp-f' }, { mbti: 'ENFP', g: 'm', file: 'enfp-m' }, { mbti: 'INFP', g: 'f', file: 'infp-f' }, { mbti: 'INFP', g: 'm', file: 'infp-m' }, { mbti: 'ISFP', g: 'f', file: 'isfp-f' }, { mbti: 'ISFP', g: 'm', file: 'isfp-m' }, { mbti: 'ISTP', g: 'f', file: 'istp-f' }, { mbti: 'ISTP', g: 'm', file: 'istp-m' }, { mbti: 'INTJ', g: 'f', file: 'intj-f' }, { mbti: 'INTJ', g: 'm', file: 'intj-m' }, { mbti: 'INTP', g: 'f', file: 'intp-f' }, { mbti: 'INTP', g: 'm', file: 'intp-m' }, { mbti: 'ISTJ', g: 'f', file: 'istj-f' }, { mbti: 'ISTJ', g: 'm', file: 'istj-m' }, { mbti: 'ISFJ', g: 'f', file: 'isfj-f' }, { mbti: 'ISFJ', g: 'm', file: 'isfj-m' }, { mbti: 'INFJ', g: 'f', file: 'infj-f' }, { mbti: 'INFJ', g: 'm', file: 'infj-m' }, { mbti: 'ESTP', g: 'f', file: 'estp-f' }, { mbti: 'ESTP', g: 'm', file: 'estp-m' }, { mbti: 'ESFP', g: 'f', file: 'esfp-f' }, { mbti: 'ESFP', g: 'm', file: 'esfp-m' }, { mbti: 'ENTP', g: 'f', file: 'entp-f' }, { mbti: 'ENTP', g: 'm', file: 'entp-m' }, { mbti: 'ESTJ', g: 'f', file: 'estj-f' }, { mbti: 'ESTJ', g: 'm', file: 'estj-m' }, { mbti: 'ESFJ', g: 'f', file: 'esfj-f' }, { mbti: 'ESFJ', g: 'm', file: 'esfj-m' }, { mbti: 'ENFJ', g: 'f', file: 'enfj-f' }, { mbti: 'ENFJ', g: 'm', file: 'enfj-m' }, { mbti: 'ENTJ', g: 'f', file: 'entj-f' }, { mbti: 'ENTJ', g: 'm', file: 'entj-m' }];
 
 const $ = s => document.querySelector(s);
+// 신청소와 같은 기기 ID (주민 등록·결과 저장에 씀)
+let voter; try { voter = localStorage.getItem('wf_voter'); if (!voter) { voter = crypto.randomUUID(); localStorage.setItem('wf_voter', voter); } } catch { voter = ''; }
+async function api(path, body) {
+  const r = await fetch('/api/' + path, { method: body ? 'POST' : 'GET', credentials: 'same-origin', headers: { 'content-type': 'application/json' }, body: body ? JSON.stringify({ ...body, voter }) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(d.error || '잠시 후 다시 시도해 주세요'); e.status = r.status; throw e; }
+  return d;
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const store = {
   get(k, d) { try { const v = localStorage.getItem('sgt_' + k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -47,16 +55,46 @@ const S = { me: store.get('me', null), data: null, partner: null, score: 0, pick
 const params = new URLSearchParams(location.search);
 
 // ===== 시작 =====
-document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { Snd.init(); Snd.play('pop'); Snd.setMood('start'); show(b.dataset.go); });
+// ===== 입장: 신청소 주민만 (로그인 + 주민 등록) =====
+const startBtn = $('#btn-start');
+function goJoin() {
+  try { sessionStorage.setItem('wf_next', location.pathname + location.search); } catch {}
+  track('join_click'); location.href = '/#town?join=1';
+}
+async function checkResident() {
+  startBtn.disabled = true; startBtn.textContent = '잠깐만요…';
+  try { S.res = await api('sogaeting/me?voter=' + encodeURIComponent(voter)); }
+  catch (e) { startBtn.disabled = false; startBtn.textContent = '다시 시도하기'; startBtn.onclick = checkResident; toast(e.message); return; }
+  startBtn.disabled = false;
+  if (S.res.me) {
+    S.me = S.res.me.type; store.set('me', S.me);
+    // 서버 기록을 도감에 합침 (다른 기기에서 한 것도 보이게)
+    const dex = store.get('dex', {});
+    for (const d of S.res.dex) { const p = PARTNERS.find(x => x.file === d.partner); if (!p) continue;
+      const cur = dex[d.partner] || { ends: [], best: 0 };
+      dex[d.partner] = { mbti: p.mbti, g: p.g, ends: [...new Set([...(cur.ends || []), ...d.ends])], best: Math.max(cur.best || 0, d.best) }; }
+    store.set('dex', dex);
+    $('#who-in').hidden = false; $('#who-in').innerHTML = `<b>${S.me}</b> 주민 · ${S.res.me.nick}`;
+    startBtn.textContent = viaLink && PARTNERS.some(p => p.file === viaLink) ? '친구가 한 소개팅 나도 하기' : '소개팅 시작하기';
+    $('#start-tiny').textContent = '진짜 사람이 아니라 웅이프 캐릭터예요';
+    startBtn.onclick = () => { Snd.init(); Snd.play('pop'); Snd.setMood('start'); renderPartners();
+      if (viaLink && !viaUsed && PARTNERS.some(p => p.file === viaLink)) { viaUsed = true; tryStart(viaLink); return; }
+      show('partner'); };
+  } else {
+    startBtn.textContent = S.res.kakao && !S.res.loggedIn ? '로그인하고 주민 등록하기' : '주민 등록하고 시작하기';
+    $('#start-tiny').textContent = '만약에 신청소 주민만 할 수 있어요 · 3초면 끝나요';
+    startBtn.onclick = goJoin;
+  }
+}
 const sndBtn = $('#snd'); sndBtn.textContent = Snd.on ? '🔊' : '🔇';
 sndBtn.onclick = () => { Snd.init(); sndBtn.textContent = Snd.toggle() ? '🔊' : '🔇'; track('sound', { on: Snd.on }); };
 // 친구 결과 카드 링크로 들어오면(?with=enfp-f) 그 상대로 바로
 const viaLink = params.get('with');
+let viaUsed = false;
 track('open', { via: viaLink || '' });
 
 // 내 MBTI
 $('#grid-me').innerHTML = MBTI.map(m => `<button class="cell" data-m="${m}">${m}</button>`).join('');
-let viaUsed = false;
 const pickMe = m => { S.me = m; store.set('me', m); track('pick_me', { m }); renderPartners();
   if (viaLink && !viaUsed && PARTNERS.some(p => p.file === viaLink)) { viaUsed = true; tryStart(viaLink); return; }
   show('partner'); };
@@ -293,6 +331,7 @@ function pattern() {
 function finish() {
   const e = pickEnding(); S.ending = e;
   const p = played(); if (!p.includes(S.partner)) { p.push(S.partner); store.set('played', p); }
+  api('sogaeting/result', { partner: S.partner, pct: pct(), ending: e.id }).catch(err => { if (err.status === 403 || err.status === 401) toast('기록 저장이 안 됐어요. 주민 등록을 확인해 주세요'); });
   track('ending', { file: S.partner, end: e.id, score: S.score });
   Snd.setMood('end'); Snd.duck(3); Snd.play(e.id);
   const locked = e.id === 'hidden' && (CONFIG.hiddenLocked || e.locked);
@@ -353,6 +392,11 @@ $('#btn-result').onclick = () => {
   $('#dex').innerHTML = `<div class="dex-title">내 궁합 순위 <small>${dx.people}/32명 소개팅함</small></div><ol class="dex-rank">${dx.rank}</ol>` +
     `<div class="dex-grid">${dx.grid}</div><div class="dex-sub">${dx.people < 32 ? `아직 ${32 - dx.people}명이 남았어요. 진짜 찰떡은 아직 못 만났을 수도?` : '32명 전부 만나 봤어요!'}</div>`;
   $('#ad-slot').hidden = !CONFIG.adSlot;
+  // 궁합편 투표로: 커플 궁합편은 '남자 × 여자' 순서라 상대가 여자면 내가 앞
+  if (S.me && S.me !== '모름') { const [a, b] = d.gender === 'm' ? [d.mbti, S.me] : [S.me, d.mbti];
+    $('#btn-vote').href = `/#pair?a=${a}&b=${b}&rel=${encodeURIComponent('커플')}`; $('#btn-vote').hidden = false; }
+  else $('#btn-vote').hidden = true;
+  $('#btn-vote').onclick = () => track('vote_click', { file: S.partner });
   show('result');
   const el = $('#card-pct'); let k = 0; const t = setInterval(() => { k = Math.min(n, k + Math.ceil(n / 25)); el.textContent = k; if (k >= n) clearInterval(t); }, 30);
   track('result', { file: S.partner, pct: n, type: p.type });
@@ -410,8 +454,8 @@ $('#btn-share').onclick = async () => {
 };
 
 // ===== 첫 화면 =====
-if (viaLink && PARTNERS.some(p => p.file === viaLink)) {
-  $('#scr-start .btn.main').textContent = '친구가 한 소개팅 나도 하기';
-}
 show('start');
+checkResident();
+// 신청소 갔다가 뒤로 오면 다시 확인 (뒤로 가기 캐시)
+window.addEventListener('pageshow', e => { if (e.persisted) checkResident(); });
 })();

@@ -18,6 +18,10 @@ const BAD = ["시발","씨발","ㅅㅂ","병신","ㅂㅅ","좆","새끼","fuck",
 
 const RELS = ["커플", "친구", "직장 동료"];
 
+// 만약에 소개팅
+const SG_PARTNER = /^(istj|isfj|infj|intj|istp|isfp|infp|intp|estp|esfp|enfp|entp|estj|esfj|enfj|entj)-(f|m)$/;
+const SG_DAILY_MAX = 200;      // 한 사람 하루 저장 판 수
+
 // 주민 현황 + 유형별 한마디
 const TOWN_IP_MAX = 30;        // 같은 인터넷에서 새로 등록할 수 있는 기기 수
 const DAILY_IP_POSTS = 10;     // 게시판 글: 같은 인터넷 하루 10개
@@ -296,6 +300,17 @@ async function setup(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS orders_ip ON orders(ip, created_at)`),
   ]);
   try { await db.prepare("ALTER TABLE orders ADD COLUMN insta TEXT").run(); } catch (e) { /* 이미 있음 */ }
+  await db.batch([
+    // 만약에 소개팅: 판마다 기록 + 사람×상대별 최고 궁합 (me_type = 그때 내 주민 유형)
+    db.prepare(`CREATE TABLE IF NOT EXISTS sg_plays (
+      id INTEGER PRIMARY KEY AUTOINCREMENT, uid TEXT NOT NULL, partner TEXT NOT NULL, me_type TEXT NOT NULL,
+      pct INTEGER NOT NULL, ending TEXT, day TEXT NOT NULL, created_at INTEGER)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS sg_plays_uid_day ON sg_plays(uid, day)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS sg_best (
+      uid TEXT NOT NULL, partner TEXT NOT NULL, me_type TEXT NOT NULL, best INTEGER NOT NULL,
+      ends TEXT NOT NULL DEFAULT '[]', plays INTEGER NOT NULL DEFAULT 0, updated_at INTEGER, PRIMARY KEY(uid, partner))`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS sg_best_type ON sg_best(me_type, partner)`),
+  ]);
   // 닉네임 중복 막기용 비교 키 (소문자·띄어쓰기 제거)
   try { await db.prepare("ALTER TABLE users ADD COLUMN nick_key TEXT").run(); } catch (e) { /* 이미 있음 */ }
   await db.batch([
@@ -1051,6 +1066,53 @@ export async function onRequest({ request, env, params, waitUntil }) {
   }
 
   // ---------- 내 정보: 내가 하트 누른 것 + 내가 쓴 글 ----------
+  // ---------- 만약에 소개팅 (주민만 플레이) ----------
+  if (path === "sogaeting/me" && method === "GET") {
+    const voter = url.searchParams.get("voter") || "";
+    const session = await readSession(request, env);
+    const uid = session || (!kakaoOn(env) && validVoter(voter) ? voter : null);
+    const me = uid ? await db.prepare("SELECT r.type, u.nickname FROM residents r LEFT JOIN users u ON u.uid=r.voter WHERE r.voter=?").bind(uid).first() : null;
+    const dex = me ? (await db.prepare("SELECT partner, best, ends, plays FROM sg_best WHERE uid=? ORDER BY best DESC").bind(uid).all()).results : [];
+    return json({
+      kakao: kakaoOn(env), loggedIn: !!session,
+      me: me ? { type: me.type, nick: me.nickname || defaultNick(me.type, uid) } : null,
+      dex: dex.map((d) => ({ partner: d.partner, best: d.best, ends: JSON.parse(d.ends || "[]"), plays: d.plays })),
+    });
+  }
+  if (path === "sogaeting/result" && method === "POST") {
+    const uid = await whoAmI(request, env, body.voter);
+    if (!uid) return err(kakaoOn(env) ? "먼저 로그인해 주세요" : "다시 시도해 주세요", 401);
+    const me = await db.prepare("SELECT type FROM residents WHERE voter=?").bind(uid).first();
+    if (!me) return err("주민 등록을 먼저 해 주세요", 403);
+    const partner = String(body.partner || "").toLowerCase();
+    if (!SG_PARTNER.test(partner)) return err("상대가 이상해요");
+    const pct = Math.round(Number(body.pct));
+    if (!(pct >= 0 && pct <= 100)) return err("궁합 값이 이상해요");
+    const ending = /^[a-z_]{1,20}$/.test(String(body.ending || "")) ? body.ending : null;
+    const day = kstDay();
+    const n = await db.prepare("SELECT COUNT(*) n FROM sg_plays WHERE uid=? AND day=?").bind(uid, day).first();
+    if (n.n >= SG_DAILY_MAX) return err("오늘은 소개팅을 너무 많이 했어요. 내일 또 만나요!", 429);
+    const now = Date.now();
+    const had = await db.prepare("SELECT best, ends, plays FROM sg_best WHERE uid=? AND partner=?").bind(uid, partner).first();
+    const ends = [...new Set([...(had ? JSON.parse(had.ends || "[]") : []), ...(ending ? [ending] : [])])];
+    await db.batch([
+      db.prepare("INSERT INTO sg_plays (uid, partner, me_type, pct, ending, day, created_at) VALUES (?,?,?,?,?,?,?)").bind(uid, partner, me.type, pct, ending, day, now),
+      db.prepare(`INSERT INTO sg_best (uid, partner, me_type, best, ends, plays, updated_at) VALUES (?,?,?,?,?,1,?)
+        ON CONFLICT(uid, partner) DO UPDATE SET me_type=excluded.me_type, best=MAX(sg_best.best, excluded.best), ends=excluded.ends, plays=sg_best.plays+1, updated_at=excluded.updated_at`)
+        .bind(uid, partner, me.type, pct, JSON.stringify(ends), now),
+    ]);
+    return json({ ok: true, best: Math.max(had?.best || 0, pct), ends });
+  }
+  // 유형별 궁합 순위: 그 유형 주민들이 상대 MBTI별로 낸 최고 궁합의 평균 (남녀 합쳐서)
+  if (path === "sogaeting/rank" && method === "GET") {
+    const type = String(url.searchParams.get("type") || "").toUpperCase();
+    if (!MBTI.includes(type)) return err("MBTI를 골라 주세요");
+    const rows = (await db.prepare(`SELECT upper(substr(partner,1,4)) mbti, ROUND(AVG(best)) avg, COUNT(DISTINCT uid) people
+      FROM sg_best WHERE me_type=? GROUP BY mbti ORDER BY avg DESC, people DESC`).bind(type).all()).results;
+    const people = await db.prepare("SELECT COUNT(DISTINCT uid) n FROM sg_best WHERE me_type=?").bind(type).first();
+    return json({ type, people: people.n, rank: rows.map((r) => ({ mbti: r.mbti, avg: r.avg, people: r.people })) });
+  }
+
   if (path === "me" && method === "GET") {
     const voter = url.searchParams.get("voter") || "";
     const uid = await whoAmI(request, env, voter);
@@ -1315,7 +1377,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       const since = new Date(Date.now() + 9 * 3600e3 - 13 * 86400e3).toISOString().slice(0, 10);
       const sinceMs = Date.parse(since + "T00:00:00+09:00");
       const kday = (col) => `date((${col}/1000)+32400,'unixepoch')`;
-      const [vis, views, hearts, ihearts, posts, ideas, scenes, topToday, sits, bposts, newres] = await Promise.all([
+      const [vis, views, hearts, ihearts, posts, ideas, scenes, topToday, sits, bposts, newres, sg] = await Promise.all([
         db.prepare("SELECT day, COUNT(*) n FROM visits WHERE day>=? GROUP BY day").bind(since).all(),
         db.prepare("SELECT day, n FROM daily_views WHERE day>=?").bind(since).all(),
         db.prepare("SELECT day, kind, COUNT(*) n FROM likes WHERE day>=? GROUP BY day, kind").bind(since).all(),
@@ -1327,10 +1389,11 @@ export async function onRequest({ request, env, params, waitUntil }) {
         db.prepare("SELECT id, text FROM situations").all(),
         db.prepare(`SELECT ${kday("created_at")} day, COUNT(*) n FROM board_posts WHERE created_at>=? GROUP BY day`).bind(sinceMs).all(),
         db.prepare(`SELECT ${kday("created_at")} day, COUNT(*) n FROM residents WHERE created_at>=? GROUP BY day`).bind(sinceMs).all(),
+        db.prepare("SELECT day, COUNT(*) n, COUNT(DISTINCT uid) p FROM sg_plays WHERE day>=? GROUP BY day").bind(since).all(),
       ]);
       const days = [];
       for (let i = 13; i >= 0; i--) days.push(new Date(Date.now() + 9 * 3600e3 - i * 86400e3).toISOString().slice(0, 10));
-      const blank = () => ({ visitors: 0, views: 0, hearts: 0, mbti: 0, pair: 0, situation: 0, idea: 0, cheer: 0, newPair: 0, newSituation: 0, newIdea: 0, newScene: 0, newPost: 0, newResident: 0 });
+      const blank = () => ({ visitors: 0, views: 0, hearts: 0, mbti: 0, pair: 0, situation: 0, idea: 0, cheer: 0, newPair: 0, newSituation: 0, newIdea: 0, newScene: 0, newPost: 0, newResident: 0, sgPlays: 0, sgPeople: 0 });
       const byDay = Object.fromEntries(days.map((d) => [d, blank()]));
       const add = (d, k, n) => { if (byDay[d]) byDay[d][k] += n; };
       vis.results.forEach((r) => add(r.day, "visitors", r.n));
@@ -1342,6 +1405,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
       scenes.results.forEach((r) => add(r.day, "newScene", r.n));
       bposts.results.forEach((r) => add(r.day, "newPost", r.n));
       newres.results.forEach((r) => add(r.day, "newResident", r.n));
+      sg.results.forEach((r) => { add(r.day, "sgPlays", r.n); add(r.day, "sgPeople", r.p); });
       const sitText = Object.fromEntries(sits.results.map((x) => [x.id, x.text]));
       const label = (kind, key) => {
         const p = key.split("|");

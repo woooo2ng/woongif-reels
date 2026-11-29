@@ -341,11 +341,11 @@ async function loadStats(){
   const kpi=(label,v,pv)=>`<div class="kpi"><span>${label}</span><b>${v}</b>${diff(v,pv)}</div>`;
   const posts=(x)=>x.newPair+x.newSituation+x.newIdea+x.newScene+(x.newPost||0);
   $("#kpis").innerHTML = kpi("방문자",t.visitors,y?.visitors)+kpi("페이지 열람",t.views,y?.views)+kpi("하트",t.hearts,y?.hearts)+kpi("새 글",posts(t),y&&posts(y))
-    + `<p class="sub" style="grid-column:1/-1;margin:2px 0 0">새 글 = 궁합 ${t.newPair} · 상황 ${t.newSituation} · 아이디어 ${t.newIdea} · 장면 제보 ${t.newScene} · 게시판 ${t.newPost||0} &nbsp;|&nbsp; 하트 = 온 세상 ${t.mbti} · 궁합 ${t.pair} · 상황 ${t.situation} · 아이디어 ${t.idea} · 응원 ${t.cheer||0} &nbsp;|&nbsp; 새 주민 ${t.newResident||0}</p>`;
+    + `<p class="sub" style="grid-column:1/-1;margin:2px 0 0">새 글 = 궁합 ${t.newPair} · 상황 ${t.newSituation} · 아이디어 ${t.newIdea} · 장면 제보 ${t.newScene} · 게시판 ${t.newPost||0} &nbsp;|&nbsp; 하트 = 온 세상 ${t.mbti} · 궁합 ${t.pair} · 상황 ${t.situation} · 아이디어 ${t.idea} · 응원 ${t.cheer||0} &nbsp;|&nbsp; 새 주민 ${t.newResident||0} &nbsp;|&nbsp; 💗 소개팅 ${t.sgPlays||0}판 (${t.sgPeople||0}명)</p>`;
   const max = Math.max(1, ...d.days.map(x=>x.visitors));
-  $("#st-table").innerHTML = `<tr><th>날짜</th><th>방문자</th><th></th><th>열람</th><th>하트</th><th>새 글</th></tr>` +
+  $("#st-table").innerHTML = `<tr><th>날짜</th><th>방문자</th><th></th><th>열람</th><th>하트</th><th>새 글</th><th>소개팅</th></tr>` +
     [...d.days].reverse().map(x=>`<tr${x.day===d.today?' class="now"':""}><td>${x.day.slice(5).replace("-","/")}</td><td><b>${x.visitors}</b></td>
-      <td style="width:40%"><div class="sbar"><i style="width:${Math.round(x.visitors/max*100)}%"></i></div></td><td>${x.views}</td><td>${x.hearts}</td><td>${posts(x)}</td></tr>`).join("");
+      <td style="width:40%"><div class="sbar"><i style="width:${Math.round(x.visitors/max*100)}%"></i></div></td><td>${x.views}</td><td>${x.hearts}</td><td>${posts(x)}</td><td>${x.sgPlays||0}</td></tr>`).join("");
   const box=(title,list)=>`<div class="card"><div class="txt" style="margin-bottom:6px">${title}</div>${list.length?list.map((r,i)=>`<div class="row" style="margin:4px 0;justify-content:space-between"><span>${i+1}. ${esc(r.label)}</span><b>❤️ ${r.n}</b></div>`).join(""):'<p class="empty" style="padding:0">아직 없어요</p>'}</div>`;
   $("#st-top").innerHTML = box("🌍 온 세상", d.top.mbti) + box("💞 궁합", d.top.pair) + box("🎬 상황", d.top.situation);
 }

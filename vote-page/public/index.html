@@ -303,6 +303,10 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:32px;line-h
 footer.biz{text-align:left;margin-top:36px;padding:20px 20px 0;border-top:1.5px solid #dde7ee;font-size:11px;line-height:1.75;color:#66717a}
 footer.biz nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px}footer.biz nav a{color:#3b4650;font-weight:800;text-decoration:none}
 .ostrip{display:flex;align-items:center;gap:8px;margin-top:12px;padding:10px 14px;border-radius:16px;border:2px solid var(--ink);background:#fff6cc;box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink);font-size:14px}
+.sgr{display:flex;align-items:center;gap:10px;padding:4px 0}.sgr .md{width:30px;font-size:14px;font-weight:900;color:var(--sub);text-align:center}.sgr .tb2{flex:none;width:52px;text-align:center;border:2px solid var(--ink);border-radius:8px;font-size:12px;font-weight:900;padding:2px 0}
+.sgr .tr{flex:1;height:16px;border-radius:8px;background:var(--line);overflow:hidden}.sgr .tr i{display:block;height:100%;border-right:2px solid var(--ink);border-radius:8px}.sgr b{width:42px;text-align:right;font-size:14px;font-weight:900}
+.sgbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.sgbar i{display:block;height:100%;background:#ff6fb5;border-radius:6px}
+.sggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.sggrid span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;border-radius:10px;border:1.5px dashed #c9cfd4;font-size:12px;font-weight:900;color:#9aa3ab}.sggrid span.on{border:2px solid var(--ink);color:var(--ink)}.sggrid small{font-size:10px;font-weight:800}
 .gstrip{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;border-radius:16px;border:2px solid var(--ink);background:#ffd9ec;box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink);font-size:14px}
 .gstrip .nw{flex:none;background:#ff6fb5;color:#fff;border:2px solid var(--ink);border-radius:8px;padding:1px 6px;font-size:11px;font-weight:900}
 .gstrip b{flex:1;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gstrip i{font-style:normal;font-weight:900}
@@ -577,7 +581,7 @@ function drawPair(){
       <div class="bd"><div class="tt">${esc(pairTitle(x.a,x.b,x.rel))}</div><div class="mt"><span class="mini">${relLabel(x)}</span>${x.author?esc(x.author):""}${x.status!=="open"?` <span class="mini" style="background:var(--yellow);color:var(--ink)">${x.status==="today"?"오늘 공개":"제작 중"}</span>`:""}</div></div>
       ${smallHeart(x.key, x.votes, liked(x.key))}</div>`).join("") || `<div class="empty">${S.cf==="mine"&&!mt?"우리 유형 탭에서 내 MBTI를 등록하면 찾을 수 있어요":"조건에 맞는 궁합이 아직 없어요"}</div>`}
       ${rest.length>4 ? `<button class="more" id="pMore">${S.cMore?"접기":`더 보기 (${rest.length-4})`}</button>`:""}</div>` : ""}
-    <div class="card form" style="margin:24px 20px 0">
+    <div class="card form" id="pform" style="margin:24px 20px 0">
       <div class="t">새 궁합 신청</div>
       <div class="lbl">관계</div>
       <div class="wrapchips">${[["커플","커플"],["친구","친구"],["직장 동료","직장 동료"],["기타","직접 쓰기"]].map(([k,l])=>`<button class="chip${f.rel===k?" on":""}" data-r="${k}">${l}</button>`).join("")}</div>
@@ -609,6 +613,7 @@ function drawPair(){
   const pm=$("#pMore"); if(pm) pm.onclick=()=>{ S.cMore=!S.cMore; drawPair(); };
   $$("#vbody [data-r]").forEach(b=>b.onclick=()=>{ f.rel=b.dataset.r; drawPair(); if(f.rel==="기타") $("#pCustom").focus(); });
   const pc=$("#pCustom"); if(pc) pc.oninput=(e)=>{ f.custom=e.target.value; const pos=e.target.selectionStart; drawPair(); const n=$("#pCustom"); n.focus(); n.setSelectionRange(pos,pos); };
+  if(S.scrollForm){ S.scrollForm=false; setTimeout(()=>{ const el=$("#pform"); if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); },80); }
   $("#pa").onchange=(e)=>{ f.a=e.target.value; drawPair(); };
   $("#pb").onchange=(e)=>{ f.b=e.target.value; drawPair(); };
   const pa=$("#pAuthor"); if(pa) fillInsta("#pAuthor");
@@ -747,12 +752,41 @@ async function renderTown(){
       <div class="h2" style="align-items:center;margin-bottom:12px"><b style="font-size:18px">만약에 세상 주민 현황</b>
         <div class="mini-seg"><button data-s="res" class="${S.townSort==="res"?"on":""}">주민 수</button><button data-s="cheer" class="${S.townSort!=="res"?"on":""}">응원 수</button></div></div>
       <div class="card bars">${rank.map((t,i)=>barRow(t,i)).join("")}</div></div>
+    ${SOGAETING_OPEN?`<div class="pad" style="padding-top:22px;padding-bottom:0" id="sgRank"></div>`:""}
     <div class="pad" style="padding-bottom:8px"><button class="cta" id="toBoard"><div><b>유형별 게시판</b><small>한마디 · 질문 · 특징 남기기</small></div><span>›</span></button></div>`;
   bindBrand();
+  if(SOGAETING_OPEN) drawSgRank(me.type);
   $("#chgType").onclick = ()=>openSetup({changeOnly:true});
   $("#cheer").onclick = cheer;
   $$(".mini-seg button").forEach(b=>b.onclick=()=>{ S.townSort = b.dataset.s; renderTown(); });
   $("#toBoard").onclick = ()=>setTab("board");
+}
+// --- 만약에 소개팅 도감 (내 정보)
+async function drawSgDex(){
+  const box = $("#sgDex"); if(!box) return;
+  let d; try{ d = await api("sogaeting/me?voter="+V); }catch{ box.innerHTML=""; return; }
+  if(!$("#sgDex")) return;
+  const dex = d.dex, met = dex.length, top = dex.slice(0,3);
+  const best = {}; dex.forEach(x=>{ const t=x.partner.slice(0,4).toUpperCase(); best[t]=Math.max(best[t]||0, x.best); });
+  box.innerHTML = `<div class="h2"><b>만약에 소개팅 도감</b><span>${met}/32명 만남</span></div>
+    <div class="card" style="margin-top:12px;padding:14px 16px">
+      <div class="sgbar"><i style="width:${(met/32*100).toFixed(1)}%"></i></div>
+      ${top.length ? `<div style="margin-top:12px;display:flex;flex-direction:column;gap:6px">${top.map((x,i)=>`<div class="sgr"><span class="md">${i+1}위</span><span class="tb2" style="background:${gc(x.partner.slice(0,4).toUpperCase()).c}">${x.partner.slice(0,4).toUpperCase()}</span><span class="muted" style="flex:1">${x.partner.endsWith("-f")?"여자":"남자"} · 엔딩 ${x.ends.length}/4</span><b>${x.best}%</b></div>`).join("")}</div>` : `<p class="empty" style="padding:8px 0 0">아직 아무도 안 만났어요</p>`}
+      <div class="sggrid">${TYPES.map(t=>`<span class="${best[t]?"on":""}" style="${best[t]?`background:${gc(t).c}`:""}">${t}${best[t]?`<small>${best[t]}%</small>`:""}</span>`).join("")}</div>
+      <a class="btn sm" href="/sogaeting/" style="margin-top:12px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:#ffd9ec">${met<32?`아직 ${32-met}명 남았어요 · 소개팅하러 가기`:"32명 다 만났어요! 다시 하러 가기"}</a></div>`;
+}
+// --- 만약에 소개팅: 우리 유형 궁합 순위 TOP 3
+async function drawSgRank(type){
+  const box = $("#sgRank"); if(!box) return;
+  let d; try{ d = await api("sogaeting/rank?type="+type); }catch{ box.innerHTML=""; return; }
+  if(!$("#sgRank")) return;
+  const top = d.rank.slice(0,3), medal = ["🥇","🥈","🥉"];
+  box.innerHTML = `<div class="h2" style="margin-bottom:12px"><b style="font-size:18px">${type}들이 제일 잘 맞은 상대</b><span>${d.people?`주민 ${fmt(d.people)}명 소개팅`:""}</span></div>
+    <div class="card" style="padding:14px 16px">${top.length ? top.map((r,i)=>`<div class="sgr"><span class="md">${medal[i]}</span><span class="tb2" style="background:${gc(r.mbti).c}">${r.mbti}</span>
+      <div class="tr"><i style="width:${r.avg}%;background:${gc(r.mbti).c}"></i></div><b>${r.avg}%</b></div>`).join("")
+      : `<p class="empty" style="padding:6px 0">아직 ${type} 주민 기록이 없어요.<br>첫 번째로 소개팅하고 순위를 만들어 주세요!</p>`}
+      <a class="btn sm" href="/sogaeting/" style="margin-top:12px;display:flex;align-items:center;justify-content:center;text-decoration:none;background:#ffd9ec">💗 나도 소개팅하러 가기</a></div>
+    <p class="muted" style="margin:8px 2px 0">${type} 주민들이 만약에 소개팅에서 낸 최고 궁합 평균이에요</p>`;
 }
 async function drawRecent(){
   const box = $("#recent"); if(!box) return;
@@ -915,6 +949,7 @@ async function renderMe(){
       <p class="muted" style="margin:6px 0 14px;font-size:13px">내 MBTI로 등록하면 우리 유형 응원과 한마디를 할 수 있어요</p>
       <button class="btn" id="join">${S.town?.kakao && !S.town?.loggedIn ? "로그인하고 주민 등록하기" : "내 유형 주민 등록하기"}</button></div>`}</header>
     <div class="pad" style="padding-top:24px" id="myOrdersWrap" hidden><div class="h2"><b>내 주문</b><a href="/order" style="font-size:12px;font-weight:800">새로 주문하기</a></div><div id="myOrders" style="margin-top:12px"></div></div>
+    ${SOGAETING_OPEN && me ? `<div class="pad" style="padding-top:24px" id="sgDex"></div>` : ""}
     <div class="pad" style="padding-top:24px"><div class="h2"><b>내가 하트 누른 것</b><span style="font-weight:400">하루 1번 · 매일 누적</span></div><div id="myLikes" style="margin-top:12px"><div class="skel"></div></div></div>
     ${me ? `<div class="pad" style="padding-top:24px"><div class="h2"><b>내가 쓴 글</b><span id="myN"></span></div><div id="myPosts" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"></div></div>` : ""}
     ${S.town?.loggedIn ? `<div class="pad" style="padding-top:24px"><button class="logout" id="logout">로그아웃</button></div>` : ""}`;
@@ -922,6 +957,7 @@ async function renderMe(){
   else $("#join").onclick = startJoin;
   const lo=$("#logout"); if(lo) lo.onclick = logout;
   loadOrders();
+  if(SOGAETING_OPEN && me) drawSgDex();
   try{ if(!S.me) S.me = await api("me?voter="+V); }catch(e){ $("#myLikes").innerHTML = `<p class="empty">${esc(e.message)}</p>`; return; }
   if(S.tab!=="me") return;
   const L = S.me.likes;
@@ -1034,7 +1070,8 @@ function openSetup({changeOnly}){
         toast(changeOnly ? (res.changed?`${st.type}(으)로 바꿨어요`:"그대로예요") : `${st.type} 주민이 됐어요! 응원도 눌러 주세요`);
         closeSetup();
         S.town=null; S.me=null; recent=null; S.board.type = S.board.type || st.type;
-        await loadTown(); if(!changeOnly && S.tab!=="board") S.tab="town";
+        await loadTown(); if(!changeOnly && goNextIfReady()) return;
+        if(!changeOnly && S.tab!=="board") S.tab="town";
         setTab(S.tab);
       }catch(e){ toast(e.message); $("#suGo").disabled=false; if(e.status===401) { closeSetup(); S.town=null; await loadTown(); startJoin(); } }
     };
@@ -1070,8 +1107,26 @@ function openMenu(){
     if(m==="nick") editNick(); else if(m==="type") openSetup({changeOnly:true}); else if(m==="me") setTab("me"); else logout(); });
 }
 
+// 해시 뒤 ?a=ISFP&b=ENTJ&rel=커플 (소개팅 결과에서 궁합 신청으로) / ?join=1 (소개팅 입장 → 주민 등록)
+function hashQuery(){ const q = location.hash.split("?")[1]; return new URLSearchParams(q||""); }
+function applyPairPrefill(){
+  const q = hashQuery(), a=(q.get("a")||"").toUpperCase(), b=(q.get("b")||"").toUpperCase(), rel=q.get("rel");
+  if(!TYPES.includes(a) || !TYPES.includes(b)) return false;
+  S.form.a=a; S.form.b=b; if(rel && BASE_RELS.includes(rel)) S.form.rel=rel; S.scrollForm=true;
+  setTimeout(()=>toast(`${a} × ${b} 궁합을 채워 뒀어요. 하트나 신청으로 밀어 주세요!`), 400);
+  return true;
+}
+// 소개팅에서 주민 등록하러 왔으면 끝나고 소개팅으로 돌려보내기
+function goNextIfReady(){
+  let next=null; try{ next=sessionStorage.getItem("wf_next"); }catch{}
+  if(!next || !S.town?.me || (S.town.kakao && !S.town.loggedIn)) return false;
+  try{ sessionStorage.removeItem("wf_next"); }catch{}
+  if(!/^\/sogaeting\//.test(next)) return false;
+  toast("주민 등록 완료! 소개팅하러 가요"); setTimeout(()=>{ location.href = next; }, 700); return true;
+}
 window.addEventListener("hashchange", ()=>{
   const h = location.hash.replace("#","").split("?")[0];
+  if(h==="pair") applyPairPrefill();
   if(h==="pair"||h==="sit"){ if(S.tab!=="vote"||S.vtab!==h){ S.vtab=h; setTab("vote"); } }
   else if(["town","board","me"].includes(h)){ if(S.tab!==h) setTab(h); }
   else if(h===""||h==="vote"){ if(S.tab!=="vote"||S.vtab!=="mbti"){ S.vtab="mbti"; setTab("vote"); } }
@@ -1084,8 +1139,12 @@ api("visit", {}).catch(()=>{});
   if(location.hash.includes("login=fail")) setTimeout(()=>toast("로그인이 안 됐어요. 다시 시도해 주세요"), 300);
   if(h==="pair"||h==="sit"){ S.tab="vote"; S.vtab=h; }
   else if(["town","board","me"].includes(h)) S.tab=h;
+  if(h==="pair") applyPairPrefill();
+  const wantJoin = hashQuery().get("join")==="1";   // setTab이 주소를 정리하기 전에 읽어 둠
   await loadTown();
+  if(goNextIfReady()) return;
   setTab(S.tab);
+  if(wantJoin && !S.town?.me){ startJoin(); }
   loadPicked();
   // 카카오 로그인 직후 아직 주민이 아니면 바로 등록 화면
   if(S.town?.loggedIn && !S.town?.me && h==="town") openSetup({});
