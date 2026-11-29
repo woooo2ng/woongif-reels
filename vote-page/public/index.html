@@ -309,6 +309,14 @@ footer.biz nav{display:flex;flex-wrap:wrap;gap:4px 14px;margin-bottom:8px}footer
 .sgr .tr{flex:1;height:16px;border-radius:8px;background:var(--line);overflow:hidden}.sgr .tr i{display:block;height:100%;border-right:2px solid var(--ink);border-radius:8px}.sgr b{width:42px;text-align:right;font-size:14px;font-weight:900}
 .sgbar{height:12px;border-radius:6px;background:var(--line);overflow:hidden}.sgbar i{display:block;height:100%;background:#ff6fb5;border-radius:6px}
 .sggrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px}.sggrid span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:42px;border-radius:10px;border:1.5px dashed #c9cfd4;font-size:12px;font-weight:900;color:#9aa3ab}.sggrid span.on{border:2px solid var(--ink);color:var(--ink)}.sggrid small{font-size:10px;font-weight:800}
+.srow{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 20px 6px;scroll-padding:0 20px}
+.sbd{flex:none;width:calc(100% - 28px);max-width:420px;scroll-snap-align:start;background:#fff;border:2px solid var(--ink);border-radius:22px;box-shadow:0 4px 0 var(--ink);padding:14px 14px 12px;box-sizing:border-box}
+.sbt{display:flex;align-items:center;gap:10px}.sbt .em{font-size:28px}.sbt b{display:block;font-size:16px;font-weight:900;word-break:keep-all}.sbt small{display:block;font-size:12px;font-weight:700;color:var(--sub);margin-top:2px}
+.sbt .scnt{flex:none;text-align:right;font-size:13px;font-weight:800;color:var(--sub)}.sbt .scnt b{display:inline;font-size:22px;color:var(--ink)}.sbt .scnt span{display:block;margin-top:2px;background:#ff3b5c;color:#fff;border-radius:8px;padding:1px 6px;font-size:11px;font-weight:900;text-align:center}
+.sbar2{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:10px}.sbar2 i{display:block;height:100%;background:var(--bc);border-right:2px solid var(--ink);border-radius:5px}
+.sgrid2{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}.sgrid2>*{display:flex;flex-direction:column;align-items:center;justify-content:center;height:48px;border-radius:12px;font-size:12px;font-weight:900;text-decoration:none}
+.sgrid2 span{border:1.5px dashed #c9cfd4;color:#9aa3ab}.sgrid2 a.on{border:2px solid var(--ink);color:var(--ink)}.sgrid2 i{font-style:normal;font-size:10px;font-weight:800;margin-top:1px}
+.snote{margin:10px 2px 0;font-size:12px;font-weight:700;color:var(--sub)}.sdots{display:flex;justify-content:center;gap:6px;margin-top:6px}.sdots i{width:6px;height:6px;border-radius:3px;background:#c9cfd4;transition:.2s}.sdots i.on{width:16px;background:var(--ink)}
 .gstrip{display:flex;align-items:center;gap:8px;margin-top:10px;padding:10px 14px;border-radius:16px;border:2px solid var(--ink);background:#ffd9ec;box-shadow:0 3px 0 var(--ink);text-decoration:none;color:var(--ink);font-size:14px}
 .gstrip .nw{flex:none;background:#ff6fb5;color:#fff;border:2px solid var(--ink);border-radius:8px;padding:1px 6px;font-size:11px;font-weight:900}
 .gstrip b{flex:1;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gstrip i{font-style:normal;font-weight:900}
@@ -448,12 +456,35 @@ function renderVote(){
     ${ORDER_OPEN?`<a class="ostrip" href="/order${myType()?`?a=${myType()}`:""}"><span>🎬</span><b>우리 커플 궁합도 영상으로 받아 볼래?</b><i>→</i></a>`:""}
     ${SOGAETING_OPEN?`<a class="gstrip" href="/sogaeting/"><span class="nw">NEW</span><b>MBTI 소개팅하고 내 궁합 보기</b><i>→</i></a>`:""}
     <div class="seg">${segs.map(([k,l])=>`<button data-v="${k}" class="${S.vtab===k?"on":""}">${l}</button>`).join("")}</div></header>
+    <div id="series"></div>
     <div id="vbody"><div class="pad"><div class="skel"></div></div></div>`;
-  bindBrand(); renderNotice();
+  bindBrand(); renderNotice(); drawSeries();
   $$(".seg button", v).forEach(b=>b.onclick=()=>{ S.vtab=b.dataset.v; setTab("vote",{keepScroll:true}); });
   if(S.vtab==="mbti") S.mbti ? drawMbti() : loadMbti();
   else if(S.vtab==="pair") S.pair ? drawPair() : loadPair();
   else S.sit ? drawSit() : loadSit();
+}
+
+// --- 시리즈 진행판 (전쟁편·산타편): 옆으로 넘겨 보기. 데이터는 /series.json
+async function drawSeries(){
+  const box = $("#series"); if(!box) return;
+  if(!S.series){ try{ S.series = await (await fetch("/series.json", {cache:"no-cache"})).json(); }catch{ S.series = {boards:[]}; } }
+  if(!$("#series")) return;
+  const B = (S.series.boards||[]).filter(b=>!b.hidden);
+  if(!B.length){ box.innerHTML=""; return; }
+  const dday = (d)=>{ const n=Math.ceil((Date.parse(d+"T00:00:00+09:00")-Date.now())/86400e3); return n>0?`D-${n}`:n===0?"D-DAY":""; };
+  const card = (b)=>{ const items=b.items||{}, n=TYPES.filter(t=>items[t]).length;
+    return `<div class="sbd" style="--bc:${b.color||"#ffe08a"}"><div class="sbt"><span class="em">${b.emoji||""}</span><div style="flex:1;min-width:0"><b>${esc(b.title)}</b><small>${esc(b.sub||"")}</small></div>
+      <div class="scnt"><b>${n}</b>/16${b.until&&dday(b.until)?`<span>${dday(b.until)}</span>`:""}</div></div>
+      <div class="sbar2"><i style="width:${(n/16*100).toFixed(1)}%"></i></div>
+      <div class="sgrid2">${TYPES.map(t=>{ const it=items[t]; return it
+        ? `<a class="on" href="${esc(it.link||REELS)}" target="_blank" rel="noopener" style="background:${gc(t).c}">${t}<i>${it.label?esc(it.label):"▶"}</i></a>`
+        : `<span>${t}<i>${b.next===t?"다음 편":"?"}</i></span>`; }).join("")}</div>
+      ${b.note?`<p class="snote">${esc(b.note)}</p>`:""}</div>`; };
+  box.innerHTML = `<div class="pad" style="padding-bottom:0"><div class="h2" style="margin-bottom:10px"><b style="font-size:17px;font-weight:900">시리즈 진행판</b><span>${B.length>1?"옆으로 넘겨 보세요 →":""}</span></div></div>
+    <div class="srow hs">${B.map(card).join("")}</div>${B.length>1?`<div class="sdots">${B.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`:""}`;
+  const row = $(".srow", box), dots = $$(".sdots i", box);
+  if(row && dots.length) row.addEventListener("scroll", ()=>{ const i=Math.round(row.scrollLeft/(row.firstElementChild.offsetWidth+12)); dots.forEach((d,k)=>d.classList.toggle("on",k===i)); }, {passive:true});
 }
 
 // --- 알림: 내가 하트 누른 게 제작 중·오늘 공개·나옴

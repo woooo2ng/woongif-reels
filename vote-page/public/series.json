@@ -1,0 +1,65 @@
+{
+  "_help": "신청소 투표 탭 '시리즈 진행판'. 새 편을 올리면 items에 \"유형\": {\"link\": \"릴스 주소\"} 한 줄 추가. next = '다음 편' 표시할 유형, until = D-day 날짜, hidden: true = 숨김",
+  "boards": [
+    {
+      "id": "war",
+      "emoji": "⚔️",
+      "title": "전쟁편",
+      "sub": "온 세상이 OO인데 전쟁이 난다면?",
+      "color": "#ffb3a7",
+      "note": "16유형 전부 올릴 거예요 · 칸을 누르면 릴스로 가요",
+      "items": {
+        "INFP": {
+          "link": "https://www.instagram.com/reel/DfeG7qgznKF/"
+        },
+        "ENFP": {
+          "link": "https://www.instagram.com/reel/Dfg8A_Iz702/"
+        },
+        "ESFP": {
+          "link": "https://www.instagram.com/reel/Dfj_3IRTF-s/"
+        },
+        "ISTP": {
+          "link": "https://www.instagram.com/reel/Dfn355bzD1j/"
+        },
+        "ENTJ": {
+          "link": "https://www.instagram.com/reel/DfrBZpUzsRa/"
+        },
+        "ISFP": {
+          "link": "https://www.instagram.com/reel/DfthOTHTZqw/"
+        },
+        "ISFJ": {
+          "link": "https://www.instagram.com/reel/DfyI7ZaTyM8/"
+        },
+        "ESTJ": {
+          "link": "https://www.instagram.com/reel/Df1fqquT_DK/"
+        },
+        "ESFJ": {
+          "link": "https://www.instagram.com/reel/Df3dv5yItcw/"
+        },
+        "ENTP": {
+          "link": "https://www.instagram.com/reel/DgB4W45zpuI/"
+        },
+        "INTP": {
+          "link": "https://www.instagram.com/reel/DgOYFkyIgcx/"
+        },
+        "INFJ": {
+          "link": "https://www.instagram.com/reel/DgRyZDNzXYm/"
+        }
+      }
+    },
+    {
+      "id": "santa",
+      "emoji": "🎅",
+      "title": "산타편",
+      "sub": "크리스마스까지 16유형 전부 올려요",
+      "color": "#ff8f8f",
+      "until": "2026-12-25",
+      "note": "크리스마스 전까지 하나씩 채워져요 · 팔로우하고 기다려 주세요",
+      "items": {
+        "ISTP": {
+          "link": "https://www.instagram.com/reel/DgRLn8hTf2u/"
+        }
+      }
+    }
+  ]
+}
