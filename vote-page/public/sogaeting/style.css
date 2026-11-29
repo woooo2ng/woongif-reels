@@ -24,9 +24,10 @@ a.btn{display:block;text-align:center;text-decoration:none;box-sizing:border-box
 .btn.vote{background:#fff3c4;box-shadow:0 4px 0 #e6cf7a}
 
 /* 시작 */
-#scr-start{background:linear-gradient(#ffd9ec,#fff6fb 70%);justify-content:center}
+#scr-start{background:linear-gradient(#ffd9ec,#fff6fb 70%);justify-content:center;justify-content:safe center}
 .start-top{position:relative;width:100%;text-align:center}
 #scr-start h1{font-size:46px;line-height:1.15;letter-spacing:-2px;margin:14px 0 0}
+.start-char.lineup{width:auto;height:min(38vh,312px);max-width:100%;margin:4px auto 0;animation:none}
 .start-char{width:62%;max-width:260px;margin:-6px auto 0;display:block;filter:drop-shadow(0 10px 16px rgba(120,60,100,.18));animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 
