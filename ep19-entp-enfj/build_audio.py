@@ -14,13 +14,28 @@ assert sum(map(sum, PARTS)) == len(W), (sum(map(sum, PARTS)), len(W))
 def cutw(a, b):
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', 'raw/nar.mp3', '-af',
         f'atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,atempo={TN}', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
-    x = np.frombuffer(raw, np.float32).copy(); n = int(0.015 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
+    x = np.frombuffer(raw, np.float32).copy()
+    n = int(0.02 * SR); x[:n] *= np.linspace(0, 1, n)
+    n = int(0.12 * SR); x[-n:] *= np.linspace(1, 0, n) ** 2   # 끝은 길게 페이드 (씹힘 방지)
+    return x
+_sd = subprocess.run(['ffmpeg', '-i', 'raw/nar.mp3', '-af', 'silencedetect=n=-40dB:d=0.15', '-f', 'null', '-'], capture_output=True, text=True).stderr
+import re as _re
+SIL = [(float(a_), float(b_)) for a_, b_ in zip(_re.findall(r'silence_start: ([\d.]+)', _sd), _re.findall(r'silence_end: ([\d.]+)', _sd))]
+_dur_all = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', 'raw/nar.mp3']))
 
+# 장면 경계: 장면 마지막 단어와 다음 장면 첫 단어 사이(앞뒤 0.4초 여유)의 가장 긴 무음 → 무음 시작 +0.15초에서 자름
+BND = [0.0]; kk = 0
+for si_, p_ in enumerate(PARTS[:-1]):
+    kk += sum(p_); le, ns = W[kk - 1]['end'], W[kk]['start']
+    cand = [(b_ - a_, a_, b_) for a_, b_ in SIL if a_ < ns + 0.4 and b_ > le - 0.4]
+    if cand: _, sa, sb = max(cand); BND.append(round(min(sa + 0.15, (sa + sb) / 2), 3))
+    else: BND.append(round((le + ns) / 2, 3)); print('경계 무음 없음', si_)
+print('BND', BND)
 clips, capt, vend, dur, wordt = [], {}, [], [], []
 k = 0
 for si, parts in enumerate(PARTS):
     n = sum(parts); ws = W[k:k + n]
-    a = max(0, ws[0]['start'] - 0.06); b = ws[-1]['end'] + 0.12
+    a = BND[si]; b = BND[si + 1] if si + 1 < len(PARTS) else _dur_all   # 실제 무음 구간 기준 경계
     c = cutw(a, b); clips.append(c)
     L = LEADS[si]; st = []; j = 0
     for p in parts: st.append(round(L + (ws[j]['start'] - a) / TN, 3)); j += p
