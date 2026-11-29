@@ -18,3 +18,10 @@ en-war-esfp/trim/
 en-war-entp/lines/
 en-war-entp/raw/
 en-war-entp/trim/
+en-war-entj/lines/
+en-war-entj/raw/
+en-war-entj/frames/
+en-war-entj/*.log
+en-war-entj/tile.jpg
+en-war-entj/video.mp4
+en-war-entj/list.txt
