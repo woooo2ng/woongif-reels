@@ -99,7 +99,7 @@ S[1]=()=>{
   const bed=new THREE.Group();box(2.0,0.4,1.4,0xd8c0a8,0,0.2,0,bed);box(1.96,0.2,1.36,0xfff6fa,0,0.5,0,bed);box(1.4,0.14,1.38,0xffb8c8,0.3,0.65,0,bed);
   for(const z of[-0.35,0.35])box(0.4,0.16,0.5,0xffffff,-0.75,0.68,z,bed);box(0.12,0.9,1.4,0xc0a088,-1.0,0.65,0,bed);
   const plush=new THREE.Group();const pb=new THREE.Mesh(new THREE.SphereGeometry(0.16,16,12),smooth(0xe8c8a0));plush.add(pb);for(const s of[-1,1]){const e=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),smooth(0xe8c8a0));e.position.set(s*0.11,0.13,0);plush.add(e)}plush.position.set(-0.75,0.92,0.1);bed.add(plush);
-  bed.position.set(-1.0,0,-1.2);bed.rotation.y=Math.PI/2;bed.scale.y=0.72;scene.add(bed);   // 침대를 낮춰 앉은 높이에 맞춤
+  bed.position.set(-1.0,0,-1.2);bed.rotation.y=-Math.PI/2;bed.scale.y=0.72;scene.add(bed);   // 침대를 낮춰 앉은 높이에 맞춤
   // 책상 + 스탠드
   const dk=new THREE.Group();box(1.3,0.06,0.6,0xf4efe6,0,0.76,0,dk);for(const s of[-1,1])box(0.06,0.76,0.56,0xd8d0c4,s*0.6,0.38,0,dk);
   box(0.42,0.03,0.3,0x9aa0aa,0.25,0.8,0.05,dk);const scr=box(0.42,0.28,0.02,0x3a3f4a,0.25,0.95,-0.1,dk);scr.rotation.x=-0.2;
