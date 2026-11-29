@@ -1,0 +1,666 @@
+{
+ "id": "istp-f",
+ "version": 3,
+ "mbti": "ISTP",
+ "gender": "f",
+ "label": "ISTP 여자",
+ "color": "#4a4a58",
+ "img": "img/istp-f/",
+ "model": "istp-f",
+ "intro": {
+  "chip": "토요일 PM 6:00 · 숯불 고깃집",
+  "text": "소개팅 장소는 상대가 고른 고깃집. 숯불 냄새가 난다."
+ },
+ "callbacks": {
+  "s3": {
+   "A": "게임 얘기할 때 말 많아지던 거",
+   "B": "말 안 하면 충전된다던 거",
+   "C": "캐리해 준다던 거"
+  }
+ },
+ "kakao": {
+  "head": "오늘 만난 사람",
+  "drafts": [
+   "잘",
+   "오늘 재밌",
+   "잘 들어갔",
+   "오늘",
+   "잘 들어갔어"
+  ],
+  "msg": "잘 들어갔어요?",
+  "pics": []
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "첫 만남",
+   "bg": "bbq",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(고개를 까딱) …안녕하세요."
+    },
+    {
+     "expr": "smile",
+     "text": "먼저 와서 삼겹살 시켜 놨어요. 기다리실까 봐."
+    },
+    {
+     "expr": "smile",
+     "text": "…굽는 건 제가 할게요. 편하게 있어요."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "T",
+      "J"
+     ],
+     "text": "감사해요! 잘 먹을게요",
+     "score": 2,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "네."
+      },
+      {
+       "expr": "blush",
+       "text": "(다 익은 고기만 골라서 말없이 내 앞에 놓음)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "F",
+      "E"
+     ],
+     "text": "저도 같이 구울래요",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "아."
+      },
+      {
+       "expr": "smile",
+       "text": "(말없이 집게를 하나 더 받아 옴. 30초 컷)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "J"
+     ],
+     "text": "저도 일찍 온다고 왔는데, 더 일찍 오셨네요",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "…20분 전에 왔어요."
+      },
+      {
+       "expr": "blush",
+       "text": "늦는 거 싫어서요. 기다리는 건 괜찮아요."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "계산",
+   "bg": "bbq",
+   "chip": "계산 끝내는 데 걸린 시간 3초",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(카운터 앞) 계산은 아까 했어요."
+    },
+    {
+     "expr": "smile",
+     "text": "다음엔 그쪽이 사요. 그럼 공평하잖아요."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F",
+      "P"
+     ],
+     "text": "그럼 다음엔 제가 맛있는 거 살게요",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…'다음'."
+      },
+      {
+       "expr": "blush",
+       "text": "(다음 약속이 생긴 걸 확인함)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "T",
+      "J"
+     ],
+     "text": "아니에요, 반반 해요! 바로 보낼게요",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "아… 네."
+      },
+      {
+       "expr": "smile",
+       "text": "(1원 단위까지 정확히 받음. 4,750원)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "S"
+     ],
+     "text": "감사해요! 잘 마실게요",
+     "score": 2,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "네."
+      },
+      {
+       "expr": "smile",
+       "text": "(속으로: 다음엔 저 사람이 사겠지. 계산 끝)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "오락실",
+   "bg": "arcade",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(오락실. 농구 게임 신기록을 세우고 무표정으로) 주말엔 집에서 게임해요. 밥은 배달."
+    },
+    {
+     "expr": "smile",
+     "text": "토요일에 한 말이 '문 앞에 두고 가 주세요'밖에 없을 때도 있어요. 배달 요청사항."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "I",
+      "P"
+     ],
+     "text": "저도 집 좋아해요! 무슨 게임 해요?",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…!"
+      },
+      {
+       "expr": "happy",
+       "text": "(게임 얘기가 나오자 말이 세 배로 많아짐)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "E",
+      "F"
+     ],
+     "text": "하루 종일 말 안 하면 안 심심해요?",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "안 심심해요. 오히려 충전돼요."
+      },
+      {
+       "expr": "blush",
+       "text": "…근데 오늘은 말 많이 해도 괜찮네요."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "E",
+      "P"
+     ],
+     "text": "다음에 같이 해요. 저 엄청 못하는데 ㅋㅋ",
+     "score": 2,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "괜찮아요. 제가 캐리할게요."
+      },
+      {
+       "expr": "happy",
+       "text": "(이미 머릿속으로 듀오 조합 짜는 중)"
+      }
+     ]
+    }
+   ],
+   "chip": "농구 게임 최고 기록 갱신"
+  },
+  {
+   "id": "s4",
+   "title": "편의점 앞",
+   "bg": "store",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(편의점 앞에서 컵라면을 먹다가) …"
+    },
+    {
+     "expr": "happy",
+     "text": "아까 그 얘기요. 사실 계속 웃겼는데 참고 있었어요. …크흡."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F"
+     ],
+     "text": "웃는 거 처음 봐요. 웃으니까 좋다",
+     "score": 3,
+     "react": [
+      {
+       "expr": "blush",
+       "text": "…"
+      },
+      {
+       "expr": "blush",
+       "text": "(다시 무표정 하려다가 실패)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "E",
+      "N"
+     ],
+     "text": "뭐가 웃겼는데요? ㅋㅋ",
+     "score": 2,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "그냥… 다 웃겼어요."
+      },
+      {
+       "expr": "smile",
+       "text": "(설명은 끝까지 안 함)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "F"
+     ],
+     "text": "저 혼자 떠든 것 같아서 걱정했어요",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "아."
+      },
+      {
+       "expr": "smile",
+       "text": "아니에요. 재미없었으면 벌써 갔어요."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "우산",
+   "bg": "street",
+   "lines": [
+    {
+     "expr": "surprised",
+     "text": "(나오자마자 비가 쏟아진다. 말없이 편의점 쪽으로 뛰어간다)"
+    },
+    {
+     "expr": "smile",
+     "text": "(1분 뒤, 우산 하나 들고 돌아옴) …하나밖에 없었어요.",
+     "fx": "umbrella"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F"
+     ],
+     "text": "말도 없이 가서 놀랐잖아요 ㅋㅋ 고마워요",
+     "score": 3,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "…말하면 따라올 것 같아서."
+      },
+      {
+       "expr": "blush",
+       "text": "(우산을 내 쪽으로 조금 더 기울임)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "F",
+      "J"
+     ],
+     "text": "같이 쓰고 가요. 정류장까지 금방이에요",
+     "score": 2,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "…네."
+      },
+      {
+       "expr": "blush",
+       "text": "(정류장까지 걷는 속도가 평소의 반)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "T"
+     ],
+     "text": "얼마예요? 보내 드릴게요",
+     "score": 1,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "ㅋ 4,500원."
+      },
+      {
+       "expr": "smile",
+       "text": "…농담이에요. 그건 그냥 받아요."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "그날 밤",
+   "bg": "room",
+   "chip": "보낸 글자 7자 · 고민한 시간 40분",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(침대에 누워서 폰을 40분째 들고 있다)",
+     "act": "phone",
+     "fx": "ktyping"
+    },
+    {
+     "expr": "smile",
+     "text": "…",
+     "act": "phone"
+    },
+    {
+     "expr": "smile",
+     "text": "(보냄)",
+     "act": "phone",
+     "fx": "kmsg"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F",
+      "E"
+     ],
+     "text": "네! 덕분에 우산 쓰고 잘 왔어요 ㅎㅎ 오늘 즐거웠어요",
+     "score": 3,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "저도요.",
+       "fx": "kme"
+      },
+      {
+       "expr": "blush",
+       "text": "(그리고 내 답장을 다섯 번 다시 읽음)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "아까 {cb:s3} 생각나서 웃겼어요 ㅋㅋ",
+     "score": 2,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "ㅋ",
+       "fx": "kme"
+      },
+      {
+       "expr": "happy",
+       "text": "(1초 만에 답장함. 평소 답장 속도 3시간)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "T",
+      "J"
+     ],
+     "text": "넵 잘 들어왔어요! 푹 쉬세요",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "넵.",
+       "fx": "kme"
+      },
+      {
+       "expr": "smile",
+       "text": "(대화 끝. …인 줄 알았는데 10분 뒤 '오늘 재밌었어요'가 옴)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "두 번째 만남",
+   "bg": "car",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(오늘은 차를 끌고 데리러 왔다)"
+    },
+    {
+     "expr": "blush",
+     "text": "…다음 주에도 시간 돼요? 가 보고 싶은 데 있으면 말해요. 데려다줄게요."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F",
+      "P"
+     ],
+     "text": "좋아요. 어디든 좋아요",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…"
+      },
+      {
+       "expr": "happy",
+       "text": "(무표정이 1초 만에 무너짐)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "E",
+      "J"
+     ],
+     "text": "이번엔 제가 코스 짜 올게요!",
+     "score": 2,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "오."
+      },
+      {
+       "expr": "happy",
+       "text": "그럼 저는 운전만 할게요. 편하다."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "I",
+      "J"
+     ],
+     "text": "음… 일정 보고 연락드릴게요",
+     "score": 0,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "네. 편할 때."
+      },
+      {
+       "expr": "smile",
+       "text": "(그날 밤 폰을 평소보다 자주 확인함)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endings": [
+  {
+   "id": "hidden",
+   "emoji": "✨",
+   "name": "히든 · 2P",
+   "locked": false,
+   "when": {
+    "s3": "A",
+    "s5": "A",
+    "s7": "A"
+   },
+   "chip": "1년 뒤",
+   "expr": "smile",
+   "set": "room",
+   "act": "shy",
+   "lines": [
+    "1년 뒤, ISTP의 방.",
+    "혼자 하던 게임에 2P가 생겼다.",
+    "모니터 아래 게임 패드도 두 개."
+   ],
+   "stat": "같이 깬 게임 14개",
+   "punch": "혼자만의 주말에 한 사람을 넣었다",
+   "theme": [
+    "#3a3a48",
+    "#ececf2",
+    "#ffd6d6"
+   ],
+   "special": "duo"
+  },
+  {
+   "id": "after",
+   "emoji": "💗",
+   "name": "애프터 성공",
+   "minPct": 75,
+   "expr": "smile",
+   "set": "bus",
+   "act": "phone",
+   "lines": [
+    "집 가는 버스. 3시간 만에 카톡이 왔다.",
+    "\"오늘 재밌었어요.\"",
+    "\"다음 주 토요일 2시. 데리러 갈게요.\""
+   ],
+   "stat": "물음표 0개 · 약속 확정",
+   "punch": "물음표 없이 애프터 확정",
+   "theme": [
+    "#c24a4a",
+    "#f6e6e6",
+    "#e6ebf5"
+   ]
+  },
+  {
+   "id": "friend",
+   "emoji": "🎮",
+   "name": "게임 친구 엔딩",
+   "minPct": 50,
+   "expr": "smile",
+   "set": "room",
+   "act": "phone",
+   "lines": [
+    "며칠 뒤 ISTP한테 연락이 왔다.",
+    "\"지금 접속 가능?\"",
+    "…그 뒤로 매주 금요일 밤 11시. 대화는 '고고', '오키'뿐."
+   ],
+   "stat": "같이 한 판 120판 · 대화 '고고'",
+   "punch": "게임 친구가 생겼다",
+   "theme": [
+    "#5b6b8f",
+    "#e6ebf5",
+    "#f0f0f0"
+   ]
+  },
+  {
+   "id": "matchmaker",
+   "emoji": "✂️",
+   "name": "깔끔한 거절 엔딩",
+   "minPct": 0,
+   "expr": "smile",
+   "set": "bbq",
+   "lines": [
+    "ISTP는 거절도 깔끔하다.",
+    "\"오늘 감사했어요. 잘 맞는 분 만나세요.\"",
+    "…읽고 나니 오히려 후련하다."
+   ],
+   "stat": "거절 메시지 18자 · 고민 시간 0초",
+   "punch": "돌려 말하지 않는 사람",
+   "theme": [
+    "#4a4a58",
+    "#ececf2",
+    "#f3e9ee"
+   ]
+  }
+ ],
+ "result": {
+  "funStats": [
+   "오늘 말한 단어 87개",
+   "웃음 참은 횟수 6번",
+   "주말에 한 말: '문 앞에 두고 가 주세요'"
+  ]
+ }
+}

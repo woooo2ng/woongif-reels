@@ -7,6 +7,7 @@
 - 주민 등록·한마디 쓰기: `KAKAO_REST_KEY`가 없으면 기기 기준, 있으면 카카오 로그인 필요 (로그인 전 기기로 등록한 건 로그인할 때 계정으로 옮겨짐)
 - 카카오 설정: Kakao Developers 앱 → REST API 키를 Pages Secret `KAKAO_REST_KEY`로, (선택) Client Secret은 `KAKAO_CLIENT_SECRET`. Redirect URI = `https://woongif.pages.dev/api/auth/kakao/callback`
 - 바로가기: `/#pair` `/#sit` `/#town` `/#board` `/#me`
+- `/sogaeting/` 만약에 소개팅(MBTI 궁합 게임, 32명). 원본은 `sogaeting` 브랜치 `mbti-sogaeting/`(표정 PNG 도구 포함), 대본은 `public/sogaeting/data/*.json`. 신청소 입구 띠는 `index.html`의 `SOGAETING_OPEN` (false일 땐 `/?sg=1`로 미리 보기)
 
 ---
 
