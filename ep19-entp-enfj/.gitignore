@@ -1,0 +1,7 @@
+node_modules/
+out/
+shots/
+raw/
+video.mp4
+audio/full_raw.wav
+*.log
