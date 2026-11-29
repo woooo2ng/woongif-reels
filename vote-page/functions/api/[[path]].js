@@ -32,8 +32,9 @@ const DAILY_IP_REPLIES = 30;
 // ---------- 맞춤 궁합 영상 주문 ----------
 // 가격은 서버에서만 정함 (화면에서 보낸 금액은 믿지 않음). sale: 오픈 할인가(없으면 null)
 const PRODUCTS = {
-  basic:   { name: "기본 · 우리 조합 궁합편",   price: 14900, sale: 9900 },
-  special: { name: "스페셜 · 우리 이야기편", price: 29900, sale: 19900 },
+  // 2026-11-29: 상품을 하나로 합침 (기본은 무료 궁합편 릴스와 차이가 작아서 판매 종료, 예전 주문 표시용으로만 남김)
+  basic:   { name: "기본 · 우리 조합 궁합편",   price: 14900, sale: 9900, retired: true },
+  special: { name: "우리 이야기 영상", price: 19900, sale: 14900 },
 };
 // 선착순 할인: 결제 완료된 주문(취소 제외)이 SALE_LIMIT건이 될 때까지 할인가
 const SALE_LIMIT = 10;
@@ -45,6 +46,9 @@ const priceOf = (pkg, left) => (left > 0 && PRODUCTS[pkg].sale) ? PRODUCTS[pkg].
 const ORDER_RELS = ["커플", "부부", "가족", "친구"];
 const ORDER_STATUS = ["paid", "script", "making", "done", "canceled"];   // pending = 결제 전
 const DELIVERY_DAYS = 7;
+// 선물 목적(엔딩 분위기) · 마지막 한마디
+const OCCASIONS = ["크리스마스", "기념일", "생일", "그냥"];
+const MESSAGE_MAX = 60;
 const DAILY_IP_ORDERS = 20;
 // 토스페이먼츠 키: Cloudflare 환경 변수(TOSS_CLIENT_KEY, TOSS_SECRET_KEY). 없으면 토스 문서용 테스트 키(실제 돈 안 나감)
 const TOSS_DOC_CK = "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
@@ -109,6 +113,7 @@ async function notifyOrder(env, o, kind, origin) {
     ${row("두 사람", `${H(o.name_a)} ${o.a_type} × ${H(o.name_b)} ${o.b_type} · ${H(o.rel)}`)}
     ${row("캐릭터 A", H(charText(ch.a)))}${row("캐릭터 B", H(charText(ch.b)))}
     ${o.story ? row("사연", H(o.story).replace(/\n/g, "<br>")) : ""}
+    ${o.occasion ? row("선물 목적", H(o.occasion)) : ""}${o.message ? row("마지막 한마디", H(o.message)) : ""}
     ${row("인스타", o.insta ? `<a href="https://www.instagram.com/${H(o.insta)}/">@${H(o.insta)}</a>` : "-")}${row("이메일", H(o.email))}
     ${kind === "cancel" ? "" : row("전달 기한", `<b>${H(o.due_day)}</b>까지`)}</table>
     <p><a href="${origin}/admin">관리 페이지에서 보기 →</a></p></div>`;
@@ -126,7 +131,7 @@ function orderRow(o, full) {
     nameA: o.name_a, nameB: o.name_b, status: o.status, due: o.due_day, link: o.status === "done" ? o.link : null,
     script: o.script_link || null, at: o.created_at, paidAt: o.paid_at, email: o.email,
   };
-  if (full) Object.assign(r, { chars: JSON.parse(o.chars || "{}"), story: o.story, kakao: o.kakao, insta: o.insta, reels: !!o.reels, method: o.method, note: o.note, link: o.link, cancelReason: o.cancel_reason, canceledAt: o.canceled_at || null, owner: o.owner });
+  if (full) Object.assign(r, { chars: JSON.parse(o.chars || "{}"), story: o.story, occasion: o.occasion || null, message: o.message || null, kakao: o.kakao, insta: o.insta, reels: !!o.reels, method: o.method, note: o.note, link: o.link, cancelReason: o.cancel_reason, canceledAt: o.canceled_at || null, owner: o.owner });
   return r;
 }
 
@@ -296,6 +301,7 @@ async function setup(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS orders_ip ON orders(ip, created_at)`),
   ]);
   try { await db.prepare("ALTER TABLE orders ADD COLUMN insta TEXT").run(); } catch (e) { /* 이미 있음 */ }
+  for (const col of ["occasion", "message"]) { try { await db.prepare(`ALTER TABLE orders ADD COLUMN ${col} TEXT`).run(); } catch (e) { /* 이미 있음 */ } }
   // 닉네임 중복 막기용 비교 키 (소문자·띄어쓰기 제거)
   try { await db.prepare("ALTER TABLE users ADD COLUMN nick_key TEXT").run(); } catch (e) { /* 이미 있음 */ }
   await db.batch([
@@ -976,13 +982,15 @@ export async function onRequest({ request, env, params, waitUntil }) {
   }
   if (path === "order/config" && method === "GET") {
     const left = await saleLeft(db);
-    const products = Object.fromEntries(Object.entries(PRODUCTS).map(([k, p]) => [k, { name: p.name, price: p.price, sale: left > 0 ? p.sale : null, pay: priceOf(k, left) }]));
+    const products = Object.fromEntries(Object.entries(PRODUCTS).filter(([, p]) => !p.retired).map(([k, p]) => [k, { name: p.name, price: p.price, sale: left > 0 ? p.sale : null, pay: priceOf(k, left) }]));
     const ck = tossKeys(env).ck;
     return json({ products, clientKey: ck, test: ck.startsWith("test_"), days: DELIVERY_DAYS, sale: { left, limit: SALE_LIMIT } });
   }
   if (path === "order/create" && method === "POST") {
-    const pkg = PRODUCTS[body.pkg] ? body.pkg : null;
-    if (!pkg) return err("상품을 골라 주세요");
+    const pkg = PRODUCTS[body.pkg] && !PRODUCTS[body.pkg].retired ? body.pkg : null;
+    if (!pkg) return err("상품이 바뀌었어요. 새로고침해서 다시 주문해 주세요");
+    const occasion = OCCASIONS.includes(body.occasion) ? body.occasion : "그냥";
+    const message = clean(body.message, MESSAGE_MAX);
     if (!ORDER_RELS.includes(body.rel)) return err("관계를 골라 주세요");
     if (!MBTI.includes(body.a) || !MBTI.includes(body.b)) return err("두 사람 MBTI를 골라 주세요");
     const nameA = clean(body.nameA, 8), nameB = clean(body.nameB, 8);
@@ -1002,10 +1010,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const voter = validVoter(body.voter) ? body.voter : null;
     const owner = (await readSession(request, env)) || voter;
     const id = newOrderId(), amount = priceOf(pkg, await saleLeft(db));
-    await db.prepare(`INSERT INTO orders (id, pkg, amount, rel, a_type, b_type, name_a, name_b, chars, story, email, kakao, insta, reels, status, owner, voter, ip, created_at)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,0,'pending',?,?,?,?)`)
-      .bind(id, pkg, amount, body.rel, body.a, body.b, nameA, nameB, JSON.stringify(chars), story, email, clean(body.kakao, 30), insta, owner, voter, ip, Date.now()).run();
-    return json({ orderId: id, amount, orderName: `${body.a}×${body.b} 궁합 영상 (${PRODUCTS[pkg].name.split(" · ")[0]})`, email });
+    await db.prepare(`INSERT INTO orders (id, pkg, amount, rel, a_type, b_type, name_a, name_b, chars, story, email, kakao, insta, reels, status, owner, voter, ip, created_at, occasion, message)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,0,'pending',?,?,?,?,?,?)`)
+      .bind(id, pkg, amount, body.rel, body.a, body.b, nameA, nameB, JSON.stringify(chars), story, email, clean(body.kakao, 30), insta, owner, voter, ip, Date.now(), occasion, message).run();
+    return json({ orderId: id, amount, orderName: `${body.a}×${body.b} ${PRODUCTS[pkg].name.split(" · ").pop()}`, email });
   }
   if (path === "order/confirm" && method === "POST") {
     const o = await db.prepare("SELECT * FROM orders WHERE id=?").bind(String(body.orderId || "")).first();

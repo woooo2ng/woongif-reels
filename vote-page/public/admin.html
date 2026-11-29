@@ -239,6 +239,7 @@ function renderOrders(){
     <div class="sub">상태 <b>${OST[o.status]}</b> · ✉️ ${esc(o.email)}${o.insta?` · 📷 <a href="https://www.instagram.com/${esc(o.insta)}/" target="_blank">@${esc(o.insta)}</a>`:""}${o.kakao?` · 카톡 ${esc(o.kakao)}`:""}</div>
     <div class="sub">A ${esc(o.nameA)}: ${chs(o.chars.a)}<br>B ${esc(o.nameB)}: ${chs(o.chars.b)}</div>
     ${o.story?`<div class="txt" style="white-space:pre-wrap;background:#fff8dc;border-radius:8px;padding:8px;margin-top:6px">${esc(o.story)}</div>`:""}
+    ${o.occasion||o.message?`<div class="txt" style="background:#ffe8ec;border-radius:8px;padding:8px;margin-top:6px">🎁 ${esc(o.occasion||"그냥")}${o.message?` · 마지막 한마디: <b>${esc(o.message)}</b>`:""}</div>`:""}
     ${o.status==="pending"?`<div class="sub" style="color:#55606a">결제창에서 결제를 끝내지 않은 주문이에요. 만들 필요 없어요.</div>`:o.status==="canceled"?`<div class="sub" style="color:#b0172f">취소 사유: ${esc(o.cancelReason||"")} · 결제 금액은 환불됐어요</div>`:`
     <div class="row" style="margin-top:8px">${steps.map(k=>`<button data-ost="${k}" style="${o.status===k?"background:#fff0a8;font-weight:800":""}">${OST[k]}</button>`).join("")}</div>
     <input data-olink placeholder="완성 영상 다운로드 링크" value="${esc(o.link||"")}" style="width:100%;margin-top:6px">
