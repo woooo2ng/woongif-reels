@@ -204,7 +204,7 @@ SEG = {
  'e1': ('e', 0.00, 2.29), 'ec': ('e', 2.55, 4.60),
  'b1': ('b', 0.00, 3.84), 'bc': ('b', 3.92, 5.60),
 }
-L = {k: cutp(R[w], a, b, TN if k[0] == 'n' else 1.0) for k, (w, a, b) in SEG.items()}
+L = {k: cutp(R[w], a, b, (1.4 if k == 'n1' else TN) if k[0] == 'n' else 1.0) for k, (w, a, b) in SEG.items()}  # 첫 줄은 1.4배속(지웅 피드백)
 # 합창 '산타님 오셨어요~!!': 네 목소리를 살짝 어긋나게 겹침
 def chorus():
     parts = [(L['kc'], 0.0, 1.0), (L['mc'], 0.04, 0.9), (L['ec'], 0.09, 0.85), (L['bc'], 0.02, 0.8), (pitch(L['kc'], 3), 0.12, 0.5), (pitch(L['mc'], -2), 0.07, 0.5)]
