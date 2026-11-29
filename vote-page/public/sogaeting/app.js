@@ -76,7 +76,7 @@ async function checkResident() {
     store.set('dex', dex);
     $('#who-in').hidden = false; $('#who-in').innerHTML = `<b>${S.me}</b> 주민 · ${S.res.me.nick}`;
     startBtn.textContent = viaLink && PARTNERS.some(p => p.file === viaLink) ? '친구가 한 소개팅 나도 하기' : '소개팅 시작하기';
-    $('#start-tiny').textContent = '진짜 사람이 아니라 웅이프 캐릭터예요';
+    $('#start-tiny').textContent = '';
     startBtn.onclick = () => { Snd.init(); Snd.play('pop'); Snd.setMood('start'); renderPartners();
       if (viaLink && !viaUsed && PARTNERS.some(p => p.file === viaLink)) { viaUsed = true; tryStart(viaLink); return; }
       show('partner'); };
