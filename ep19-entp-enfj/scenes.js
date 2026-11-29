@@ -515,7 +515,7 @@ S[6]=()=>{
   holdObj(T,0,brd,-0.7,0.14);
   const hb=makeBubble('♥',{bg:'#ffe3ea',fg:'#e2557a',fs:80,size:0.003});hb.position.set(0.02,1.72,0.4);scene.add(hb);
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200);
-  ui.innerHTML=`<div class="end1 out" style="font-size:96px">여러분 주변의<br><span style="color:${C_T}">ENTP</span>×<span style="color:${C_F}">ENFJ</span> 커플은<br>어떤가요?</div><div class="end2 out" style="top:850px">댓글에 태그해 주세요!</div><div class="cta">너랑 그 사람 궁합은? <b>프로필 링크</b>에서 ▶</div>`;
+  ui.innerHTML=`<div class="end1 out" style="font-size:96px">여러분 주변의<br><span style="color:${C_T}">ENTP</span>×<span style="color:${C_F}">ENFJ</span> 커플은<br>어떤가요?</div><div class="end2 out" style="top:850px">댓글에 태그해 주세요!</div><div class="cta">다음 궁합편은? <b>프로필 링크</b>에서 투표 ▶</div>`;
   const e1=ui.querySelector('.end1'),e2=ui.querySelector('.end2'),cta=ui.querySelector('.cta');
   const m=TM.M[6],wt=TM.wt[6];const T2=wt[6]-0.05;
   return t=>{
