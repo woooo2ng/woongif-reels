@@ -10,7 +10,7 @@ SC = [
     [('g9', 2.9), ('n5', 2.6), ('g10', 1.3), ('k4', 1.5)],
 ]
 POST = {0: 0.35, 1: 0.4, 2: 0.3, 3: 0.3, 4: 0.5, 5: 2.3}
-SPEED = {'n1': 1.08, 'n2': 1.08, 'n3': 1.08, 'n4': 1.08, 'n5': 1.05, 'g2': 1.05, 'k1': 1.0, 'k4': 1.0,
+SPEED = {'n1': 1.0, 'n2': 1.08, 'n3': 1.0, 'n4': 1.08, 'n5': 1.0, 'g2': 1.05, 'k1': 1.0, 'k4': 1.0,
          'n6': 1.08, 'g11': 1.0, 'r1': 1.05, 'f1': 1.1, 'f3': 1.1, 'f4': 1.1, 'g8': 1.05, 'g9': 1.05}
 def loadv(name):
     sp = SPEED.get(name, 1.15)
@@ -197,7 +197,7 @@ def sfx(si, ev):
         ev['sleep'] = round(ev['lie'] + 1.0, 3); place(b, ping(0.1), ev['sleep'])
         ev['year'] = round(vt('n5', -0.35), 3); place(b, whoosh(0.5, 0.12), ev['year'] - 0.15)
         ev['stat'] = round(vt('n5', 0.1), 3); place(b, stamp(0.3), ev['stat'] + 0.1)
-        ev['sched'] = round(vt('n5', 5.0), 3); place(b, whoosh(0.4, 0.1), ev['sched'] - 0.1); place(b, ping(0.12), ev['sched'] + 0.25)
+        ev['sched'] = round(vt('n5', 5.85), 3); place(b, whoosh(0.4, 0.1), ev['sched'] - 0.1); place(b, ping(0.12), ev['sched'] + 0.25)
         ev['alarm'] = round(vt('g10', -1.2), 3); place(b, alarm(1.5, 0.15), ev['alarm'])
         # 알람 순간 오르골 뚝
         A = int(ev['alarm'] * SR); b[A:] -= 0  # (오르골은 아래에서 잘라 냄)

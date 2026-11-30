@@ -43,3 +43,6 @@ for nm in ['p1','g11','r1','n6']:
 # 2026-11-30 취조실 대사 수정: '너네 전쟁 작전 계획 말해…' + 새 대사 '아니, 전쟁 계획을 말하라고. 꽃 말고.'
 for f,nm in [('raw/g6b.mp3','g6'),('raw/g12.mp3','g12')]:
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-ar','48000','-ac','1',f'lines/{nm}.wav'],check=True);print(nm,'new')
+# 2026-11-30 ESTJ가 ISTJ처럼 들려서 내레이션 3줄을 '이, 에스티제이'로 다시 뽑음
+for f,nm in [('raw/n1b.mp3','n1'),('raw/n3b.mp3','n3'),('raw/n5b.mp3','n5')]:
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-ar','48000','-ac','1',f'lines/{nm}.wav'],check=True);print(nm,'new')
