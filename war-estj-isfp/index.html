@@ -654,17 +654,17 @@ S[2]=()=>{
   // 막사 외관(멀리) + 내부(원점 근처)
   const HXZ=[0,-14];const hut=new THREE.Group();const hw=new THREE.Mesh(new THREE.BoxGeometry(9,4,7),lamb(0xbfe9d6));hw.position.y=2;hut.add(hw);
   const hr=new THREE.Mesh(new THREE.ConeGeometry(6.4,2.2,4),lamb(0x86c9ad));hr.rotation.y=Math.PI/4;hr.position.y=5.1;hr.scale.z=0.78;hut.add(hr);
-  const door=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.4,0.1),lamb(0xffd6e0));door.position.set(0,1.2,3.52);hut.add(door);
+  const door=new THREE.Mesh(new THREE.BoxGeometry(1.6,2.4,0.1),lamb(0xffd6e0));door.position.set(0,1.2,3.58);hut.add(door);
   const sgn=labelSprite('ISFP 막사',{fs:60,bg:'#fff',fg:'#1f5a42',size:0.005});sgn.position.set(0,3.4,3.7);hut.add(sgn);
   hut.position.set(HXZ[0],0,HXZ[1]);scene.add(hut);
   const COL=[];for(let row=0;row<4;row++)for(let c=0;c<3;c++){const p=eS(r);scene.add(p);COL.push({p,x:(c-1)*1.1,row,ph:r()*6})}
   const G=eG(r);scene.add(G);
   // 내부 세트(별도 공간, x=40)
   const IX=40;const room=new THREE.Group();room.position.set(IX,0,0);scene.add(room);
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(10,9),lamb(0xe8d6bf));fl.rotation.x=-Math.PI/2;room.add(fl);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(10,9),lamb(0xe8d6bf));fl.rotation.x=-Math.PI/2;fl.position.y=0.02;room.add(fl);
   const bw=new THREE.Mesh(new THREE.BoxGeometry(10,4.5,0.2),lamb(0xd6f0e4));bw.position.set(0,2.25,-3.5);room.add(bw);
   for(const s of[-1,1]){const sw=new THREE.Mesh(new THREE.BoxGeometry(0.2,4.5,9),lamb(0xcbe9db));sw.position.set(s*5,2.25,1);room.add(sw)}
-  const rug=new THREE.Mesh(new THREE.CircleGeometry(1.9,24),lamb(0xf7c6d0));rug.rotation.x=-Math.PI/2;rug.position.set(0,0.01,0.2);room.add(rug);
+  const rug=new THREE.Mesh(new THREE.CircleGeometry(1.9,24),lamb(0xf7c6d0));rug.rotation.x=-Math.PI/2;rug.position.set(0,0.04,0.2);room.add(rug);
   const shelf=new THREE.Group();for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(3.6,0.08,0.5),lamb(0xc9a27a));b.position.set(0,0.8+i*0.75,0);shelf.add(b)}
   for(const s of[-1,1]){const sd=new THREE.Mesh(new THREE.BoxGeometry(0.08,2.4,0.5),lamb(0xb8916a));sd.position.set(s*1.8,1.6,0);shelf.add(sd)}
   shelf.position.set(-1.6,0,-3.1);room.add(shelf);
@@ -686,6 +686,7 @@ S[2]=()=>{
   const cups=[0xffffff,0xffd1dc,0xbde7ff];cups.forEach((c,i)=>{const m=cupMesh(c);room.add(m);ITEMS.push({m,f:[-2.5+r()*5,0.0,-0.5+r()*3],fr:[Math.PI/2,r()*3,0],to:[-2.1+i*0.35,1.55+0.04,-3.1],tr:[0,0,0]})});
   const cush=[0xf7c6d0,0xc9d8f5,0xf5e2a8,0xe0cff5];cush.forEach((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.18,0.5),lamb(c));room.add(m);ITEMS.push({m,f:[-3.5+r()*7,0.09,-1+r()*3],fr:[0,r()*3,0.2],to:[-2.9+i*0.55,2.3+0.13,-3.1],tr:[0,0,0]})});
   const socks=[0xffffff,0xffb3c8];socks.forEach((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.05,0.3),lamb(c));room.add(m);ITEMS.push({m,f:[-1+r()*3,0.03,1.2+r()],fr:[0,r()*3,0],to:[-0.6+i*0.2,2.3+0.06,-3.1],tr:[0,0,0]})});
+  ITEMS.forEach(it=>it.f[1]+=0.04);
   const special=cupMesh(0xffe0a0);room.add(special);special.position.set(2.05,0.54,0.6);special.rotation.z=0.35;
   // 진입한 ESTJ 병사들
   const IN=[];[[-1.4,3.4],[0,3.8],[1.4,3.4],[2.8,3.6]].forEach(([x,z])=>{const p=eS(r);aim(p);p.position.set(IX+x,0,z);p.rotation.y=Math.PI;scene.add(p);IN.push(p)});
