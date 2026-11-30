@@ -482,10 +482,11 @@ function kmsg(P,who,text,o={}){const row=document.createElement('div');row.class
 function showRow(row,t,t0,t1=1e9){const on=t>=t0&&t<t1;row.style.display=on?'flex':'none';if(on){const k=pop((t-t0)/0.25);row.style.transform=`scale(${0.7+0.3*k})`;row.style.transformOrigin=row.classList.contains('me')?'right bottom':'left bottom';row.style.opacity=clamp01((t-t0)/0.08)}}
 {const st=document.createElement('style');st.textContent=`
 .tag{white-space:nowrap}
+.clock{top:340px !important}
 .vsl{position:absolute;left:535px;top:830px;width:10px;height:1090px;background:#fff;box-shadow:0 0 18px rgba(0,0,0,.25)}
 .vsb{position:absolute;left:50%;top:1450px;transform:translateX(-50%);width:150px;height:150px;border-radius:50%;background:#2a2a2a;color:#ffd84d;font-size:72px;font-weight:900;display:flex;align-items:center;justify-content:center;border:8px solid #fff;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.bign{position:absolute;left:0;right:0;top:300px;text-align:center;font-size:330px;letter-spacing:-6px;color:#ffd84d}
-.tabl{position:absolute;left:50%;top:260px;transform:translateX(-50%);width:760px;background:#1d1f26;border-radius:44px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.bign{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:330px;letter-spacing:-6px;color:#ffd84d}
+.tabl{position:absolute;left:50%;top:460px;transform:translateX(-50%);width:760px;background:#1d1f26;border-radius:44px;padding:22px;box-shadow:0 30px 70px rgba(0,0,0,.4)}
 .tabl .sc{background:#fff;border-radius:28px;padding:34px 40px}
 .tabl .fn{font-size:46px;font-weight:900;color:#2a2a2a}
 .tabl .rw{font-size:38px;font-weight:700;color:#666;margin-top:14px}
@@ -493,7 +494,7 @@ function showRow(row,t,t0,t1=1e9){const on=t>=t0&&t<t1;row.style.display=on?'fle
 .typ{display:flex;gap:10px;padding:22px 26px;background:#fff;border-radius:28px}
 .typ span{width:18px;height:18px;border-radius:50%;background:#9a9aa8}
 .kphone .av{font-size:30px}
-.thk{position:absolute;left:50%;top:250px;transform:translateX(-50%);width:760px;height:430px;background:#fff;border-radius:200px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.thk{position:absolute;left:50%;top:330px;transform:translateX(-50%);width:760px;height:430px;background:#fff;border-radius:200px;box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .thk .it{position:absolute;top:110px;width:330px;text-align:center}
 .thk .it b{display:block;font-size:64px;font-weight:900;color:#333;margin-top:16px}
 .thk .fl{height:120px;position:relative}
@@ -501,23 +502,23 @@ function showRow(row,t,t0,t1=1e9){const on=t>=t0&&t<t1;row.style.display=on?'fle
 .thk .wv{font-size:110px;font-weight:900;color:#4dabf7;line-height:120px;letter-spacing:-10px}
 .thk:after{content:'';position:absolute;left:470px;bottom:-60px;width:60px;height:60px;border-radius:50%;background:#fff}
 .stamp3{position:absolute;left:50%;top:420px;transform:translateX(-50%) rotate(-10deg);border:12px solid #e23b3b;color:#e23b3b;font-size:96px;font-weight:900;padding:2px 36px;border-radius:26px;white-space:nowrap;background:rgba(255,255,255,.75)}
-.todo{position:absolute;left:150px;top:190px;width:780px;height:1010px;background:#fffdf6;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.3);padding:50px 56px;box-sizing:border-box}
-.todo h2{margin:0 0 30px;font-size:58px;font-weight:900;color:#2a2a2a}
-.todo .r{display:flex;align-items:center;gap:22px;font-size:46px;font-weight:700;color:#333;padding:20px 0;border-bottom:3px solid #eee}
+.todo{position:absolute;left:150px;top:450px;width:780px;height:780px;background:#fffdf6;border-radius:26px;box-shadow:0 30px 70px rgba(0,0,0,.3);padding:50px 56px;box-sizing:border-box}
+.todo h2{margin:0 0 14px;font-size:58px;font-weight:900;color:#2a2a2a}
+.todo .r{display:flex;align-items:center;gap:22px;font-size:44px;font-weight:700;color:#333;padding:13px 0;border-bottom:3px solid #eee}
 .todo .r i{font-style:normal;width:54px;height:54px;border:5px solid #444;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:42px;color:#1f8a3d;font-weight:900;flex:none}
 .todo .r small{font-size:40px;color:#888;width:130px;flex:none}
-.todo .pi{position:absolute;left:90px;bottom:70px;width:600px;height:250px;background:#ffe66b;box-shadow:0 14px 30px rgba(0,0,0,.25);transform:rotate(-4deg);padding:34px 40px;box-sizing:border-box;font-family:'Noto Sans CJK KR'}
+.todo .pi{position:absolute;left:90px;bottom:40px;width:600px;height:220px;background:#ffe66b;box-shadow:0 14px 30px rgba(0,0,0,.25);transform:rotate(-4deg);padding:34px 40px;box-sizing:border-box;font-family:'Noto Sans CJK KR'}
 .todo .pi .r{border:none;font-size:52px;color:#4a3a10;padding:0}
 .todo .pi .r i{border-color:#4a3a10}
 .todo .pi u{display:block;text-decoration:none;font-size:36px;color:#7a6020;margin:16px 0 0 76px;font-weight:700}
 .todo .pi .sun{position:absolute;right:36px;top:24px;width:80px;height:80px;border-radius:50%;border:8px solid #ff9f2e}
-.sch{position:absolute;left:150px;top:220px;width:780px;background:#fff;border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.3);overflow:hidden}
+.sch{position:absolute;left:150px;top:450px;width:780px;background:#fff;border-radius:30px;box-shadow:0 30px 70px rgba(0,0,0,.3);overflow:hidden}
 .sch h3{margin:0;background:#33436a;color:#fff;font-size:50px;font-weight:900;padding:26px 40px}
 .sch .r{display:flex;gap:26px;font-size:46px;font-weight:700;color:#444;padding:24px 40px;border-bottom:3px solid #eee}
 .sch .r b{width:270px;flex:none;color:#33436a}
 .sch .hl{background:#d6f7e8;color:#1f5a42;font-weight:900}
 .sch .hl b{color:#1f5a42}
-.statbox{position:absolute;left:50%;top:330px;transform:translateX(-50%);display:flex;gap:30px}
+.statbox{position:absolute;left:50%;top:460px;transform:translateX(-50%);display:flex;gap:30px}
 .statbox div{background:rgba(255,255,255,.95);border-radius:30px;padding:16px 46px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .statbox small{display:block;font-size:40px;font-weight:700;color:#666}
 .statbox b{display:block;white-space:nowrap;font-size:110px;font-weight:900;color:#e2552d;line-height:1.1}
@@ -582,7 +583,7 @@ S[0]=()=>{
     const W0=E.watch;const sec=t<W0?55:Math.min(60,55+Math.floor((t-W0)/((GO-W0)/5)));clk.textContent=sec>=60?'AM 09:00:00':`AM 08:59:${sec}`;
     clk.style.opacity=t>TT&&t<BD?1:0;clk.style.transform='translateX(-50%)';clk.style.background=sec>=60?'#ffd84d':'rgba(255,255,255,.92)';
     let ni=-1;E.cnt.forEach((c,i)=>{if(t>=c)ni=i});bign.textContent=['3','2','1'][ni]||'';bign.style.opacity=ni>=0&&t<GO?1:0;if(ni>=0)bign.style.transform=`scale(${pop((t-E.cnt[ni])/0.25)})`;
-    popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<g3-0.2?1:0;
+    popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<E.tab-0.1?1:0;
     popX(tb,t,E.tab);tb.style.opacity=t>E.tab?1:0;
     caption(0,t);
     const split=t<TT;vsl.style.display=split?'block':'none';vsb.style.display=split?'flex':'none';vsb.style.transform=`translateX(-50%) scale(${pop((t-0.2)/0.3)})`;
@@ -865,7 +866,7 @@ S[4]=()=>{
   const C=cam(48);const E=EV(4);
   const ch=chip('ISFP 나라 점령지 · 7일째');
   const card=div('sch','<h3>점령지 주민 일과표</h3><div class="r"><b>06:00</b>기상</div><div class="r"><b>06:10</b>점호</div><div class="r"><b>07:00</b>단체 체조</div><div class="r"><b>08:00</b>업무 시작</div>');
-  card.style.top='170px';
+  card.style.top='440px';
   const ch2=chip('배포 3,000장 · 남은 일과표 0장');
   const bG=sb(scene,'…?',0,0,0,{c:EB,size:0.0026});
   return t=>{
@@ -924,7 +925,7 @@ S[5]=()=>{
   const zAll=[];HM.forEach(h=>{if(!h.isE){const z=zzz(scene,2);zAll.push({z,h})}});
   const C=cam(48);const E=EV(5);
   const td=div('todo',`<h2>ESTJ 장군 · 오늘 할 일</h2>
-   <div class="r"><small>06:00</small><i class="c0"></i>기상</div><div class="r"><small>06:10</small><i></i>전군 점호</div><div class="r"><small>09:00</small><i></i>ISFP 나라 점령</div><div class="r"><small>12:00</small><i></i>점령 보고서 작성</div><div class="r"><small>18:00</small><i></i>내일 계획 수립</div>
+   <div class="r"><small>06:00</small><i class="c0"></i>기상</div><div class="r"><small>06:10</small><i></i>전군 점호</div><div class="r"><small>09:00</small><i></i>ISFP 나라 점령</div><div class="r"><small>12:00</small><i></i>점령 보고서 작성</div>
    <div class="pi"><div class="sun"></div><div class="r"><i></i>하루만 쉬기</div><u>(ISFP가)</u></div>`);
   const c0=td.querySelector('.c0'),piEl=td.querySelector('.pi');
   const tm=chip('AM 6:00');const ch=chip('첫 휴식 · 3분 만에 잠듦');const yr=chip('1년 뒤');
@@ -941,7 +942,7 @@ S[5]=()=>{
     const listOn=t<LIE-0.15;td.style.display=listOn?'block':'none';
     if(listOn){td.style.transform=`scale(${0.9+0.1*pop((t-0.05)/0.3)})`;c0.textContent=t>E.check?'✓':'';
       piEl.style.display=t>E.postit?'block':'none';piEl.style.transform=`rotate(-4deg) scale(${1+0.6*(1-pop((t-E.postit)/0.3))})`}
-    popX(tm,t,0.2);tm.style.opacity=listOn?1:0;tm.style.top='120px';
+    popX(tm,t,0.2);tm.style.opacity=listOn?1:0;
     // 해먹에 눕기
     const lieK=ease((t-LIE)/0.5);LG.position.y=(1-lieK)*0.3;G.userData.head.rotation.x=0;sleepy(G,clamp01((t-LIE-0.4)/0.4));
     updZ(zG,t,{x:0.1,y:1.25,z:-0.2},t>E.sleep-0.3&&t<YR?1:0);
@@ -965,7 +966,7 @@ S[5]=()=>{
     else if(t<END){setCam(C,[OFF+3.6,2.5,4.4],[OFF+1.4,1.45,3.95],42)}
     else{const kk=ease((t-END)/2);setCam(C,lerp3([OFF+0.3,6.0,11],[OFF+0.3,7.0,13],kk),[OFF,0.6,-1.5],50)}
     // UI
-    popX(yr,t,YR);yr.style.opacity=t>YR&&t<n5+2.6?1:0;yr.style.top='150px';
+    popX(yr,t,YR);yr.style.opacity=t>YR&&t<n5+2.6?1:0;
     popEl(stat,t,E.stat,'translateX(-50%)');stat.style.display=t>E.stat&&t<SC-0.2?'flex':'none';
     sch.style.display=t>SC&&t<AL?'block':'none';sch.style.transform=`scale(${0.9+0.1*pop((t-SC)/0.3)})`;
     const ring=t>AL&&t<JP;popX(al,t,AL);al.style.opacity=ring?1:0;if(ring)al.style.transform=`translateX(calc(-50% + ${Math.sin(t*60)*6}px))`;

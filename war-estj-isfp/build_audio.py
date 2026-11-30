@@ -156,7 +156,7 @@ def sfx(si, ev):
         place(b, steps(ev['border'] - ev['go'], 0.09, 0.12), ev['go'] + 0.1)
         place(b, scratchrec(0.3), ev['border'] - 0.05)
         place(b, wind(T - ev['border'], 0.05), ev['border'])
-        ev['chip'] = round(ev['border'] + 0.9, 3); place(b, ping(0.12), ev['chip'])
+        ev['chip'] = round(ev['border'] + 0.5, 3); place(b, ping(0.12), ev['chip'])
         ev['tab'] = round(vt('s1', -0.2), 3); place(b, ding(0.15), vt('s1', 1.4))
     elif si == 1:
         ev['call'] = 0.3; place(b, notif(0.12), 0.35)
