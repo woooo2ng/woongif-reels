@@ -38,6 +38,10 @@ def creak(vol=0.07):
     n = int(0.6 * SR); t = np.arange(n) / SR; f = 300 + 120 * np.sin(2*np.pi*3*t)
     return np.sin(2*np.pi*np.cumsum(f)/SR) * env(n, 0.02, 0.3) * vol
 def page(vol=0.06): return rustle(0.18, vol)
+def rise(d=0.7, vol=0.06):  # 게이지 차오르는 소리
+    n = int(d * SR); t = np.arange(n) / SR; f = 300 + 1100 * (t / d) ** 1.4
+    x = np.sin(2*np.pi*np.cumsum(f)/SR) * 0.7 + np.sign(np.sin(2*np.pi*np.cumsum(f)/SR)) * 0.08
+    return x * env(n, 0.02, 0.08) * vol
 
 # ---------- 음성 ----------
 def load(src):
@@ -67,21 +71,24 @@ def split(src, keys, approx, tps):
         n = min(len(seg), int(0.015 * SR)); seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n); out[k] = seg
     print(src, [round(c, 2) for c in cuts]); return out
 L = {}
-L.update(split('raw/nar.mp3', ['n1', 'n2', 'n3', 'n4', 'n5'], [3.86, 8.86, 15.2, 21.55], [1.0, 1.1, 1.0, 1.1, 1.05]))
+L.update(split('raw/nar.mp3', ['n1', 'n2old', 'n3', 'n4', 'n5old'], [3.86, 8.86, 15.2, 21.55], [1.0, 1.1, 1.0, 1.1, 1.05]))
+L.update(split('raw/n5b.mp3', ['n5'], [], [1.05]))
+L.update(split('raw/n2b.mp3', ['n2'], [], [1.1]))
 L.update(split('raw/santa.mp3', ['s1', 's2', 's3', 's4'], [1.8, 3.75, 7.45], [1.0] * 4))
-L.update(split('raw/kid.mp3', ['k1', 'k2', 'k3', 'k4', 'k5'], [4.3, 5.2, 8.45, 10.8], [1.0] * 5))
+L.update(split('raw/kid.mp3', ['k1old', 'k2', 'k3', 'k4', 'k5'], [4.3, 5.2, 8.45, 10.8], [1.0] * 5))
+L.update(split('raw/k1b.mp3', ['k1'], [], [1.0]))
 for k, v in L.items():  # 잘림 의심 검사
     a = 20 * np.log10(np.sqrt(np.mean(v[:int(0.03*SR)] ** 2)) + 1e-9); b = 20 * np.log10(np.sqrt(np.mean(v[-int(0.03*SR):] ** 2)) + 1e-9)
     if a > -38 or b > -38: print('잘림 의심', k, round(a, 1), round(b, 1))
 dur = {k: len(v) / SR for k, v in L.items()}
 TXT = {
  'n1': ['온 세상이 ENTP인데,', '산타가 온다면?'],
- 'n2': ['이 세상 아이들은', '산타를 기다리지 않았습니다.', '잡으려고 기다렸죠.'],
+ 'n2': ['이 세상 아이들은', '선물을 기다리지 않았습니다.', '산타를 잡으려고 기다렸죠.'],
  'n3': ['산타도 ENTP였습니다.', '선물 배달보다,', '깨라고 만든 걸 깨는 게', '더 급했죠.'],
  'n4': ['그날 산타는', '선물을 다 돌리지 못했습니다.', '대신 1년 동안,', '다른 걸 준비했죠.'],
- 'n5': ['이 세상 아이들은 그해 처음으로,', '산타를 믿기 시작했습니다.'],
+ 'n5': ['그해 아이들이 받은 선물은,', '상자 안에 있지 않았습니다.'],
  's1': ['"오? 이걸 피해 보라고?"'], 's2': ['"후… 쉽네."'], 's3': ['"…내가 나라는 걸,"', '"증명할 방법이 없네."'], 's4': ['"…내년에 보자."'],
- 'k1': ['"20억 집을 하룻밤에?"', '"말이 안 되지."', '"오늘 증명한다."'], 'k2': ['"잡았다."'],
+ 'k1': ['"80억 집을 하룻밤에?"', '"말이 안 되지."', '"오늘 증명한다."'], 'k2': ['"잡았다."'],
  'k3': ['"증명 끝."', '"산타는, 과학적으로 불가능해요."'], 'k4': ['"…그러니까 아저씨는 가짜예요."'], 'k5': ['"오? 이걸 피해 보라고?"'],
 }
 WHO = {k: k[0] for k in TXT}
@@ -136,10 +143,10 @@ D.append(M['d_chip'] + 2.3)
 jj = [x for x in X if x[0] == 2 and len(x[1]) == int(3.0 * SR)]
 
 # 3 밤샘 증명: 화이트보드 타임랩스 → '증명 끝' → 아이가 천천히 산타를 봄 → '가짜예요' → 정적 → 산타
-TL1 = 5.2; M['tl1'] = TL1
-X += [(3, musicbox(TL1 + 0.3, 0.03), 0.0)] + [(3, scribble(0.7, 0.05), 0.3 + i * 0.75) for i in range(7)]
-M['b2'] = 1.7; M['b3'] = 3.4; X += [(3, rustle(0.4, 0.08), M['b2']), (3, rustle(0.4, 0.08), M['b3'])]
-X += [(3, bird(0.03), TL1 - 0.8)]
+TL1 = 2.0; M['tl1'] = TL1
+X += [(3, musicbox(TL1 + 0.3, 0.03), 0.0)] + [(3, scribble(0.5, 0.05), 0.15 + i * 0.55) for i in range(3)]
+M['b2'] = 0.7; M['b3'] = 1.3; X += [(3, rustle(0.4, 0.08), M['b2']), (3, rustle(0.4, 0.08), M['b3'])]
+X += [(3, bird(0.03), TL1 - 0.5)]
 e = place(3, 'k3', TL1 + 0.2)
 M['under'] = ln_t = TL1 + 0.95; X += [(3, underline(0.09), M['under'])]
 M['tap'] = e + 0.1; X += [(3, click(0.3), M['tap'])]
@@ -161,16 +168,20 @@ M['cal'] = M['ws'] + 2.6; M['cale'] = e - 0.2; X += [(4, page(0.05), M['cal'] + 
 M['f_chip'] = e - 0.9; X += [(4, ping(0.07), M['f_chip'])]
 D.append(e + 1.0)
 
-# 5 다음 해 아침: 문 열면 함정 47개 + '깨 봐' 쪽지 → '오? 이걸 피해 보라고?' → 북극 망원경 산타 → 내레이션 → 엔딩 카드
+# 5 다음 해 아침: 함정 47개 → 도파민 게이지 → '오? 이걸 피해 보라고?' 100% → 망원경 시점 → 북극 산타도 100% → 내레이션 → 엔딩
 X += [(5, bird(0.035), 0.2), (5, musicbox(3.4, 0.025), 0.0), (5, laser_hum(6, 0.01), 0.5)]
 M['door'] = 0.35; X += [(5, creak(0.07), M['door'])]
-M['gasp'] = 1.35; X += [(5, zap(0.5, 0.03), M['gasp'] - 0.1)]
+M['gasp'] = 1.35; X += [(5, zap(0.5, 0.03), M['gasp'] - 0.1), (5, rise(0.55, 0.05), M['gasp'] + 0.05)]
 M['note'] = 1.9; X += [(5, rustle(0.4, 0.08), M['note'])]
 e = place(5, 'k5', 3.0)
-M['g_chip'] = e + 0.2; X += [(5, ping(0.07), M['g_chip'])]
-M['tele'] = M['g_chip'] + 1.4; X += [(5, swoosh(0.07, 0.35), M['tele'] - 0.15), (5, wind(8, 0.015), M['tele'])]
-e = place(5, 'n5', M['tele'] + 0.35)
-M['grin'] = e - 0.8; X += [(5, sparkle(0.05), M['grin'])]
+M['k5'] = 3.0; X += [(5, rise(e - 3.0, 0.05), 3.0)]
+M['g_chip'] = e + 0.05; X += [(5, tada(0.09), M['g_chip']), (5, sparkle(0.06), M['g_chip'])]
+M['pov'] = M['g_chip'] + 1.1; X += [(5, swoosh(0.07, 0.35), M['pov'] - 0.12), (5, click(0.25), M['pov'] + 0.05)]
+M['no'] = M['pov'] + 1.4; X += [(5, swoosh(0.07, 0.35), M['no'] - 0.12), (5, wind(8, 0.015), M['no'])]
+M['low'] = M['no'] + 0.55
+M['sfill'] = M['no'] + 0.75; X += [(5, rise(0.8, 0.05), M['sfill'])]
+M['sfull'] = M['sfill'] + 0.8; X += [(5, tada(0.08), M['sfull']), (5, sparkle(0.06), M['sfull'])]
+e = place(5, 'n5', M['sfull'] + 0.35)
 M['card'] = e + 0.45
 X += [(5, jingle_full(M['card'] - 3.0 + 3.0, 0.06), 3.0)]
 D.append(M['card'] + 2.8)
