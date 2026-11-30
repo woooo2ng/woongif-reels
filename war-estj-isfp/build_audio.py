@@ -1,0 +1,209 @@
+# ESTJ 나라 vs ISFP 나라 전쟁편 — 장면별 음성(v{i}.wav) + 효과음·BGM(x{i}.wav) + audio/timing.json
+from audiolib import *
+# (대사, 앞 간격)
+SC = [
+    [('n1', 1.0), ('g1', 0.35), ('g2', 0.25), ('g3', 2.7), ('s1', 0.3)],
+    [('g4', 2.7), ('k1', 0.5), ('n2', 1.4)],
+    [('g5', 0.3), ('s2', 2.3), ('f1', 2.2), ('s3', 0.25), ('n3', 0.7)],
+    [('g6', 0.9), ('f2', 0.35), ('g7', 0.4), ('f3', 0.35), ('f4', 0.45), ('n4', 1.3)],
+    [('k2', 2.3), ('g8', 0.35), ('k3', 0.35)],
+    [('g9', 2.9), ('n5', 2.6), ('g10', 1.3), ('k4', 1.5)],
+]
+POST = {0: 0.35, 1: 0.4, 2: 0.3, 3: 0.3, 4: 2.6, 5: 2.3}
+SPEED = {'n1': 1.08, 'n2': 1.08, 'n3': 1.08, 'n4': 1.08, 'n5': 1.05, 'g2': 1.05, 'k1': 1.0, 'k4': 1.0,
+         'k2': 1.08, 'k3': 1.08, 'f1': 1.1, 'f3': 1.1, 'f4': 1.1, 'g8': 1.05, 'g9': 1.05}
+def loadv(name):
+    sp = SPEED.get(name, 1.15)
+    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', f'lines/{name}.wav', '-af', f'atempo={sp}' if sp != 1 else 'anull', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
+    x = np.frombuffer(raw, np.float32).copy(); a = np.where(np.abs(x) > 0.01)[0]
+    x = x[max(0, a[0] - 600):a[-1] + 2400] if len(a) else x
+    fr = int(0.02 * SR); n = len(x) // fr; lv = np.array([np.abs(x[i*fr:(i+1)*fr]).max() for i in range(n)]); keep = []; i = 0
+    while i < n:
+        j = i
+        while j < n and lv[j] < 0.012: j += 1
+        if j - i > 18 and i > 0 and j < n: keep.append((i, i + 8)); keep.append((j - 8, j)); i = j
+        elif j > i: keep.append((i, j)); i = j
+        else: keep.append((i, i + 1)); i += 1
+    x = np.concatenate([x[a*fr:b*fr] for a, b in keep] + [x[n*fr:]])
+    if name == 'k1': x = filt(x, 'highpass', 160) * 1.1  # 속마음
+    return x
+info = []
+for si, lines in enumerate(SC):
+    t = 0; starts = {}; xs = []
+    for name, gap in lines:
+        x = loadv(name); t += gap; starts[name] = [round(t, 3), round(len(x) / SR, 3)]; xs.append((x, t)); t += len(x) / SR
+    T = t + POST.get(si, 0)
+    v = np.zeros(int(T * SR) + 1)
+    for x, st in xs: place(v, x, st)
+    save(v, f'audio/v{si + 1}.wav'); info.append({'len': round(T, 3), 'lines': starts})
+
+# ---------- 이 편 전용 소리 ----------
+def snare(vol=0.2):
+    n = filt(noise(0.16), 'bandpass', [1200, 6000], 2) * env(int(0.16 * SR), 0.0005, 0.04)
+    return (n + sine(220, 180, 0.16, 0.03, 0.001) * 0.4) * vol
+def kick(vol=0.3): return sine(110, 45, 0.3, 0.09, 0.001) * vol
+def brass(freqs, dur, vol=0.08):
+    x = sum(sum(sine(f * h, f * h, dur, None, 0.03) / h for h in (1, 2, 3, 4)) for f in freqs)
+    t = np.arange(len(x)) / SR; e = np.minimum(1, t / 0.03) * np.exp(-t / (dur * 0.8))
+    return filt(x * e, 'lowpass', 2600) / (np.abs(x).max() + 1e-9) * vol
+def march(dur, vol=1.0, bpm=118):  # ESTJ 행진곡: 스네어 + 금관 (직접 만든 짧은 팡파르)
+    out = np.zeros(int(dur * SR) + SR); b = 60 / bpm
+    pat = [1, 0, 0.5, 0.5, 1, 0, 0.7, 0]
+    chords = [(196, 246.9, 293.7), (196, 246.9, 293.7), (220, 277.2, 329.6), (246.9, 293.7, 392)]
+    i = 0; t = 0
+    while t < dur:
+        p = pat[i % 8]
+        if p: place(out, snare(0.13 * p), t)
+        if i % 4 == 0: place(out, kick(0.25), t)
+        if i % 8 == 0: place(out, brass(chords[(i // 8) % 4], b * 1.6, 0.11), t)
+        i += 1; t += b / 2
+    return out[:int(dur * SR)] * vol
+def tick(vol=0.12): return filt(noise(0.015), 'highpass', 3000) * env(int(0.015 * SR), 0.0002, 0.003) * vol + sine(3000, 3000, 0.015, 0.004) * vol * 0.5
+def beep(f=880, vol=0.12, d=0.12): return sine(f, f, d, 0.06, 0.002) * vol
+def notif(vol=0.14):  # 메시지 도착 2음
+    a = sine(1046, 1046, 0.1, 0.06); b = sine(1568, 1568, 0.16, 0.08)
+    x = np.zeros(int(0.3 * SR)); x[:len(a)] += a; o = int(0.09 * SR); x[o:o + len(b)] += b; return x * vol
+def scratchrec(vol=0.3):
+    x = sine(900, 150, 0.35, None, 0.002) * 0.5 + filt(noise(0.35), 'bandpass', [500, 3500], 2) * 0.6
+    return x * env(len(x), 0.003, 0.12) * vol
+def musicbox(dur, vol=0.07, notes=None, step=0.36):  # ISFP 오르골 (직접 만든 멜로디)
+    notes = notes or [72, 76, 79, 76, 74, 77, 81, 77, 72, 76, 79, 84, 83, 79, 76, 74]
+    out = np.zeros(int(dur * SR) + SR); t = 0; i = 0
+    while t < dur:
+        f = 440 * 2 ** ((notes[i % len(notes)] - 69) / 12)
+        s = sine(f, f, 1.2, 0.35, 0.002); s[:int(1.0*SR)] += sine(f * 2, f * 2, 1.0, 0.18) * 0.35; s[:int(0.6*SR)] += sine(f * 3.01, f * 3.01, 0.6, 0.08) * 0.15
+        place(out, s, t); i += 1; t += step
+    return filt(out[:int(dur * SR)], 'lowpass', 5000) * vol
+def labeler(vol=0.16):  # 라벨기 '탁-지익'
+    a = filt(noise(0.03), 'bandpass', [1500, 5000], 2) * env(int(0.03 * SR), 0.0003, 0.006)
+    b = filt(noise(0.18), 'bandpass', [3000, 8000], 2) * env(int(0.18 * SR), 0.01, 0.08) * 0.4
+    x = np.zeros(int(0.25 * SR)); x[:len(a)] += a; o = int(0.04 * SR); x[o:o + len(b)] += b; return x * vol
+def clink(vol=0.14):
+    x = sine(2600, 2580, 0.5, 0.14, 0.0005); x[:int(0.35*SR)] += sine(4100, 4080, 0.35, 0.09, 0.0005) * 0.5; return x * vol
+def hum(dur, vol=0.025): return filt(sine(120, 120, dur, None, 0.2) + sine(240, 240, dur, None, 0.2) * 0.4, 'lowpass', 600) * vol
+def alarm(dur, vol=0.16):  # 휴대폰 알람 '띠리링'
+    out = np.zeros(int(dur * SR) + SR); t = 0
+    while t < dur:
+        for k, f in enumerate([1318, 1568, 1318, 1568]): place(out, sine(f, f, 0.09, 0.05, 0.002), t + k * 0.1)
+        t += 0.7
+    return out[:int(dur * SR)] * vol
+def snore(dur, vol=0.05):
+    out = np.zeros(int(dur * SR) + SR); t = 0.2
+    while t < dur - 0.5:
+        s = filt(noise(1.0), 'bandpass', [150, 700], 2) * np.sin(np.linspace(0, np.pi, SR)) ** 2; place(out, s, t); t += 2.0
+    return out[:int(dur * SR)] * vol
+def typing(dur, vol=0.06):
+    out = np.zeros(int(dur * SR)); t = 0
+    while t < dur - 0.05: place(out, tap(1.0), t); t += 0.07 + rs.random() * 0.08
+    return out * vol
+def zzz_pad(dur, vol=0.04): return pad(dur, (196, 246.9, 293.7, 392), vol)
+def pad(dur, chord=(261.6, 329.6, 392.0, 523.3), vol=0.05):
+    x = sum(sine(f, f, dur, None, 0.6) + sine(f * 2.0, f * 2.0, dur, None, 0.6) * 0.25 for f in chord)
+    t = np.arange(len(x)) / SR; e = np.minimum(1, t / 1.0) * np.minimum(1, (dur - t) / 1.0).clip(0)
+    return filt(x * e, 'lowpass', 2500) / (np.abs(x).max() + 1e-9) * vol
+def crickets(dur, vol=0.04):
+    out = np.zeros(int(dur * SR)); tt = 0.1
+    while tt < dur - 0.5:
+        for k in range(3): place(out, sine(4300, 4500, 0.05, 0.02) * vol, tt + k * 0.07)
+        tt += 0.8 + rs.random() * 0.5
+    return out
+def rustle(dur=0.6, vol=0.1): return filt(noise(dur), 'bandpass', [1200, 6000], 2) * np.sin(np.linspace(0, np.pi, int(dur * SR))) * vol
+def crowd(vol=0.22):  # '돌격!!' 함성: 장군 목소리 끝부분을 피치 바꿔 겹침
+    x = rd('g2'); x = x[int(len(x) * 0.55):]; out = np.zeros(len(x) * 2)
+    for k, rate in enumerate([0.82, 0.9, 1.0, 1.1, 1.22, 0.95]):
+        y = rd('g2', rate); y = y[int(len(y) * 0.55):]; place(out, filt(y, 'lowpass', 3500) * (0.5 + 0.1 * k), 0.03 * k + rs.random() * 0.05)
+    return out / (np.abs(out).max() + 1e-9) * vol
+def duck(x, a, b, k=0.4):  # a~b 구간 음악을 k배로
+    y = x.copy(); A, B = int(a * SR), int(b * SR); n = int(0.15 * SR)
+    g = np.ones(len(y)); g[A:B] = k
+    if A > n: g[A - n:A] = np.linspace(1, k, n)
+    if B + n < len(g): g[B:B + n] = np.linspace(k, 1, n)
+    return y * g[:len(y)]
+
+LEAD = 0.25
+def sfx(si, ev):
+    T = info[si]['len'] + 0.7 + (0.3 if si == len(SC) - 1 else 0)
+    L = info[si]['lines']; vt = lambda n, k=0: LEAD + L[n][0] + k; end = lambda n, k=0: LEAD + L[n][0] + L[n][1] + k
+    b = np.zeros(int(T * SR))
+    if si == 0:
+        b += wind(T, 0.02)
+        ev['border'] = round(end('g2', 0.9), 3)
+        m = march(ev['border'] - 0.25, 1.0); m = duck(m, vt('n1'), end('g2'), 0.38); place(b, m, 0.0)
+        place(b, steps(ev['border'] - 0.2, 0.25, 0.07), 0.1)
+        ev['watch'] = round(vt('g1', -0.1), 3)
+        for k in range(int((end('g1') - ev['watch']) / 0.5) + 1): place(b, tick(0.12), ev['watch'] + k * 0.5)
+        W = [0, 0.61, 1.18]; ev['cnt'] = [round(vt('g2', w), 3) for w in W]
+        for k, c in enumerate(ev['cnt']): place(b, beep(880 if k < 2 else 880, 0.12), c)
+        ev['go'] = round(vt('g2', 1.83), 3); place(b, beep(1760, 0.14, 0.3), ev['go']); place(b, crowd(0.2), ev['go'] + 0.15)
+        place(b, steps(ev['border'] - ev['go'], 0.09, 0.12), ev['go'] + 0.1)
+        place(b, scratchrec(0.3), ev['border'] - 0.05)
+        place(b, wind(T - ev['border'], 0.05), ev['border'])
+        ev['chip'] = round(ev['border'] + 0.9, 3); place(b, ping(0.12), ev['chip'])
+        ev['tab'] = round(vt('s1', -0.2), 3); place(b, ding(0.15), vt('s1', 1.4))
+    elif si == 1:
+        place(b, beat(T, 80, 0.05), 0)
+        ev['call'] = 0.3; place(b, notif(0.12), 0.35)
+        ev['typing'] = 0.9; place(b, typing(1.0, 0.05), 0.9)
+        ev['chip'] = 1.3; place(b, ping(0.1), 1.3)
+        ev['reply'] = round(vt('g4', -0.65), 3); place(b, notif(0.15), ev['reply'])
+        ev['send'] = round(end('g4', 0.0), 3); place(b, notif(0.12), ev['send'])
+        ev['flip'] = round(end('k1', 0.15), 3); place(b, thud(0.15), ev['flip']); place(b, rustle(0.6, 0.1), ev['flip'] + 0.25)
+        ev['chip2'] = round(vt('n2', -0.4), 3); place(b, ping(0.1), ev['chip2'])
+    elif si == 2:
+        b += wind(T, 0.015)
+        ev['march'] = 0.0; m = march(end('s2', -0.5) if False else vt('s2', -0.6), 0.8); m = duck(m, vt('g5'), end('g5'), 0.5); place(b, m, 0)
+        place(b, steps(vt('s2', -0.6), 0.2, 0.09), 0.1)
+        ev['door'] = round(vt('s2', -1.1), 3); place(b, thud(0.35), ev['door']); place(b, whoosh(0.4, 0.1), ev['door'] - 0.1)
+        place(b, musicbox(T - ev['door'], 0.05), ev['door'] + 0.2)
+        ev['clean'] = round(end('s2', 0.2), 3)
+        for k in range(14): place(b, labeler(0.12), ev['clean'] + k * 0.27 + rs.random() * 0.05)
+        ev['chip'] = round(ev['clean'] + 0.8, 3); place(b, ping(0.12), ev['chip'])
+        ev['cup'] = round(end('s3', -0.1), 3); place(b, clink(0.14), ev['cup'])
+    elif si == 3:
+        place(b, hum(T, 0.03), 0)
+        ev['slam'] = 0.4; place(b, stamp(0.5), 0.4)
+        ev['think'] = round(vt('f3', 0.1), 3); place(b, sparkle(0.12), ev['think'])
+        ev['stamp'] = round(vt('f4', 0.05), 3); place(b, stamp(0.4), ev['stamp'])
+        ev['pen'] = round(end('f4', 0.3), 3); place(b, tap(0.35), ev['pen']); place(b, tap(0.2), ev['pen'] + 0.12)
+        ev['chip'] = round(ev['pen'] + 0.45, 3); place(b, ping(0.12), ev['chip'])
+    elif si == 4:
+        place(b, crickets(T, 0.035), 0)
+        ev['type'] = 0.2; place(b, typing(vt('k2', -0.3) - 0.2, 0.07), 0.2)
+        ev['enter'] = 1.0; place(b, steps(1.2, 0.35, 0.06), 1.0)
+        place(b, pad(end('k3', 0.0), (220, 277.2, 329.6, 440), 0.035), 0)
+        ev['freeze'] = round(end('k3', 0.1), 3)
+        ev['chip'] = round(ev['freeze'] + 0.5, 3); place(b, ping(0.1), ev['chip'])
+        ev['postit'] = round(ev['freeze'] + 1.5, 3); place(b, stick(0.25), ev['postit'])
+        ev['leave'] = round(ev['postit'] + 0.4, 3); place(b, steps(1.0, 0.35, 0.05), ev['leave'])
+    elif si == 5:
+        place(b, chirp(0.05), 0.3); place(b, chirp(0.04), 1.4); place(b, chirp(0.04), 3.2)
+        ev['list'] = 0.5; place(b, rustle(0.4, 0.08), 0.5)
+        ev['check'] = 1.0; place(b, tap(0.3), 1.05)
+        ev['postit'] = round(vt('g9', -1.1), 3); place(b, sparkle(0.12), ev['postit'])
+        ev['lie'] = round(end('g9', 0.35), 3); place(b, rustle(0.6, 0.12), ev['lie']); place(b, thud(0.1), ev['lie'] + 0.6)
+        ev['sleep'] = round(ev['lie'] + 1.0, 3); place(b, ping(0.1), ev['sleep'])
+        ev['year'] = round(vt('n5', -0.35), 3); place(b, whoosh(0.5, 0.12), ev['year'] - 0.15)
+        mb = musicbox(T - ev['lie'], 0.055); place(b, mb, ev['lie'])
+        ev['stat'] = round(vt('n5', 0.1), 3); place(b, stamp(0.3), ev['stat'] + 0.1)
+        ev['sched'] = round(vt('n5', 5.0), 3); place(b, whoosh(0.4, 0.1), ev['sched'] - 0.1); place(b, ping(0.12), ev['sched'] + 0.25)
+        ev['alarm'] = round(vt('g10', -1.2), 3); place(b, alarm(1.5, 0.15), ev['alarm'])
+        # 알람 순간 오르골 뚝
+        A = int(ev['alarm'] * SR); b[A:] -= 0  # (오르골은 아래에서 잘라 냄)
+        ev['jump'] = round(vt('g10', 1.05), 3); place(b, whoosh(0.3, 0.12), ev['jump']);
+        for k in range(5): place(b, thud(0.12), ev['jump'] + 0.08 + k * 0.05)
+        ev['fold'] = round(end('g10', 0.1), 3); place(b, rustle(0.5, 0.08), ev['fold'])
+        ev['snore'] = round(vt('k4', -0.6), 3); place(b, snore(T - ev['snore'], 0.05), ev['snore'])
+        ev['chip'] = round(end('k4', 0.2), 3); place(b, ping(0.1), ev['chip'])
+        ev['end'] = round(end('k4', 1.0), 3); place(b, ding(0.15), ev['end'])
+        # 오르골: 알람에서 끊고, 엔딩 뒤 다시 잔잔히
+        mb2 = np.zeros(len(b)); place(mb2, mb, ev['lie']); mb2[A:] = 0
+        b -= mb2 * 0  # 위에서 이미 넣었으니 구간만 제거
+        cut = np.zeros(len(b)); place(cut, mb, ev['lie']); cut[:A] = 0; b -= cut
+        place(b, musicbox(T - ev['snore'], 0.04, step=0.5), ev['snore'] + 0.3)
+    save(b, f'audio/x{si + 1}.wav')
+for si in range(len(SC)):
+    ev = {}; sfx(si, ev); info[si]['ev'] = ev
+json.dump(info, open('audio/timing.json', 'w'), ensure_ascii=False, indent=1)
+json.dump([x['len'] for x in info], open('voice.json', 'w'))
+for i, x in enumerate(info): print(i, x['len'], x['lines'], x['ev'])
+print('total', round(sum(x['len'] + 0.7 for x in info) + 0.3, 2))
