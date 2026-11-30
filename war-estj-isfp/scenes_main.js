@@ -306,50 +306,81 @@ S[2]=()=>{
 // ===== 3. 취조실 =====
 S[3]=()=>{
   setSky('#2a2733','#3b3747 70%');
-  const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xffffff,0x403850,0.75));const dl=new THREE.DirectionalLight(0xfff0c8,1.4);dl.position.set(0,8,2);scene.add(dl);
+  const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xffffff,0x403850,0.85));const dl=new THREE.DirectionalLight(0xfff0c8,1.4);dl.position.set(0,8,2);scene.add(dl);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(14,14),lamb(0x4a4658));fl.rotation.x=-Math.PI/2;scene.add(fl);
-  const wall=new THREE.Mesh(new THREE.BoxGeometry(14,6,0.2),lamb(0x55506a));wall.position.set(0,3,-3);scene.add(wall);
+  [[-7,-2.9,0,6],[-0.3,7,0,6],[-2.9,-0.3,0,1.25],[-2.9,-0.3,2.55,6]].forEach(([x0,x1,y0,y1])=>{const w=new THREE.Mesh(new THREE.BoxGeometry(x1-x0,y1-y0,0.2),lamb(0x55506a));w.position.set((x0+x1)/2,(y0+y1)/2,-3);scene.add(w)});
+  const obs=new THREE.Mesh(new THREE.PlaneGeometry(6,5),lamb(0x2e2b3c));obs.position.set(-1.6,2.5,-4.8);scene.add(obs);
+  const sw=new THREE.Mesh(new THREE.BoxGeometry(0.2,6,10),lamb(0x4d4862));sw.position.set(-3.4,3,1.5);scene.add(sw);
+  // 철문 + '취조실' 팻말
+  const door=new THREE.Mesh(new THREE.BoxGeometry(1.3,2.4,0.08),lamb(0x7d8290));door.position.set(1.0,1.2,-2.86);scene.add(door);
+  const knob=new THREE.Mesh(new THREE.SphereGeometry(0.06,10,8),smooth(0xd8d8e0));knob.position.set(0.5,1.15,-2.8);scene.add(knob);
+  const win2=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.3),basic(0x1a1a22));win2.position.set(1.0,1.85,-2.81);scene.add(win2);
+  const sgT=canvasTex(512,170,(x,w,h)=>{x.fillStyle='#e23b3b';rr(x,0,0,w,h,20);x.fill();x.fillStyle='#fff';x.font=`900 104px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('취조실',w/2,h/2+6)});
+  const sg=new THREE.Mesh(new THREE.PlaneGeometry(1.2,0.4),new THREE.MeshBasicMaterial({map:sgT}));sg.position.set(1.0,2.75,-2.88);scene.add(sg);
+  // 옆벽 유리창 + 지켜보는 ESTJ 병사 둘
+  const glass=new THREE.Mesh(new THREE.PlaneGeometry(2.6,1.3),new THREE.MeshBasicMaterial({color:0x2c3550,transparent:true,opacity:0.22}));glass.position.set(-1.6,1.9,-2.88);scene.add(glass);
+  const frame=new THREE.Mesh(new THREE.BoxGeometry(0.06,1.42,2.72),lamb(0x8a8f99));frame.rotation.y=Math.PI/2;frame.position.set(-1.6,1.9,-2.93);scene.add(frame);
+  // 유리 뒤 공간에 서 있는 병사(벽 일부를 비워 보이게)
+  sw.visible=false;
+  
+  
+  
+  
+  
+  const r=rng(33);const W1=eS(r),W2=eS(r);[[W1,-2.1],[W2,-1.1]].forEach(([p,x])=>{p.position.set(x,0,-3.7);p.rotation.y=0;scene.add(p);noRifle(p);p.userData.arms[0].rotation.x=-1.2;p.userData.arms[0].rotation.z=0.9;p.userData.arms[1].rotation.x=-1.2;p.userData.arms[1].rotation.z=-0.9});
+  // 테이블 + 전등
   const tb=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.1,1.3),lamb(0x8a8f99));tb.position.set(0,0.95,0);scene.add(tb);
   for(const sx of[-1,1])for(const sz of[-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.95,0.08),lamb(0x55555f));l.position.set(sx*1.1,0.47,sz*0.55);scene.add(l)}
   const shade=new THREE.Mesh(new THREE.ConeGeometry(0.42,0.45,16,1,true),new THREE.MeshLambertMaterial({color:0x2a2a30,side:THREE.DoubleSide}));shade.position.set(0,3.2,0);scene.add(shade);
   const bulb=new THREE.Mesh(new THREE.SphereGeometry(0.12,12,10),basic(0xfff2b0));bulb.position.set(0,3.0,0);scene.add(bulb);
   const beam=new THREE.Mesh(new THREE.ConeGeometry(1.5,2.1,24,1,true),new THREE.MeshBasicMaterial({color:0xfff2b0,transparent:true,opacity:0.13,depthWrite:false,side:THREE.DoubleSide}));beam.position.set(0,2.0,0);scene.add(beam);
   const cord=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,2.5,4),lamb(0x111111));cord.position.set(0,4.6,0);scene.add(cord);
-  const r=rng(33);
+  // ISFP 포로: 하트 이불을 망토처럼 + 수갑 + 무릎 베개
   const F=fS(r);helmOff(F);sitPose(F);F.position.set(0,0.05,-1.05);scene.add(F);
-  const bl=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.66,0.6),lamb(0xf7c6d0));bl.position.set(0,0.93,-1.05);scene.add(bl);
-  
+  const HT=canvasTex(256,256,(x,w,h)=>{x.fillStyle='#f7c6d0';x.fillRect(0,0,w,h);x.fillStyle='#ff8fab';x.font=`900 56px ${FONT}`;x.textAlign='center';x.textBaseline='middle';for(let i=0;i<4;i++)for(let j=0;j<4;j++)x.fillText('♥',32+i*64+(j%2)*32,32+j*64)});
+  HT.wrapS=HT.wrapT=THREE.RepeatWrapping;HT.repeat.set(2,1);
+  const capeM=new THREE.MeshLambertMaterial({map:HT,side:THREE.DoubleSide});
+  const cape=new THREE.Mesh(new THREE.SphereGeometry(0.5,32,16,0,Math.PI*2,Math.PI*0.32,Math.PI*0.42),capeM);cape.scale.set(1.0,1.05,0.85);cape.position.set(0,1.05,-1.08);scene.add(cape);
+  const hood=new THREE.Mesh(new THREE.TorusGeometry(0.33,0.09,10,24),capeM);hood.rotation.x=Math.PI/2;hood.position.set(0,1.37,-1.08);scene.add(hood);
+  for(const sx of[-1,1]){const grip=new THREE.Mesh(new THREE.SphereGeometry(0.1,12,10),capeM);grip.position.set(sx*0.1,1.1,-0.62);scene.add(grip)}
+  const cuffs=new THREE.Group();for(const sx of[-1,1]){const c=new THREE.Mesh(new THREE.TorusGeometry(0.07,0.018,6,14),lamb(0xd0d4dc));c.position.set(sx*0.14,0,0);c.rotation.y=Math.PI/2;cuffs.add(c)}
+  const chn=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.015,0.015),lamb(0xd0d4dc));cuffs.add(chn);cuffs.position.set(0,1.06,-0.55);scene.add(cuffs);
+  const pil=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.12,0.28),smooth(0xfff4f8));pil.position.set(0,0.78,-0.72);scene.add(pil);
+  const npT=canvasTex(512,150,(x,w,h)=>{x.fillStyle='#fff';rr(x,0,0,w,h,14);x.fill();x.fillStyle='#1f5a42';x.font=`900 84px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('ISFP 포로',w/2,h/2+5)});
+  const np2=new THREE.Mesh(new THREE.PlaneGeometry(0.75,0.22),new THREE.MeshBasicMaterial({map:npT}));np2.position.set(0,1.13,-0.38);np2.rotation.x=-0.2;scene.add(np2);
   const chairF=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.08,0.6),lamb(0x6b5a48));chairF.position.set(0,0.55,-1.1);scene.add(chairF);
   const G=eG(r);G.position.set(0.15,0,1.25);G.rotation.y=Math.PI;scene.add(G);
+  const obsL=new THREE.PointLight(0xc8d0ff,8,5);obsL.position.set(-1.6,2.2,-3.6);scene.add(obsL);
   const binder=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.16,0.9),lamb(0x33436a));scene.add(binder);
-  const bl2=labelSprite('작전 바인더 Vol.1~12',{fs:44,bg:'#fff',fg:'#33436a',size:0.0022,r:8});scene.add(bl2);
   const penM=new THREE.Mesh(new THREE.CylinderGeometry(0.018,0.018,0.22,8),lamb(0x222222));scene.add(penM);
   const C=cam(46);const E=EV(3);
   const thk=div('thk',`<div class="it" style="left:40px"><div class="fl">${[[150,10],[110,40],[190,40],[125,80],[175,80],[150,50]].map(([x,y],i)=>`<i style="left:${x-28}px;top:${y}px;background:${i==5?'#ffe08a':'#ffb3c8'}"></i>`).join('')}</div><b>봄 · 꽃구경</b></div><div class="it" style="left:390px"><div class="wv">∿∿∿</div><b>여름 · 바다</b></div>`);
   const stp=div('stamp3','…근데 안 갈 듯');
+  const ch0=chip('취조실 · ISFP 포로 1명');const chB=chip('이불 압수: 실패');
   const ch=chip('ISFP 나라 연간 계획표: 빈칸 365일');
+  const bG=sb(scene,'계획 말해.',0,0,0,{c:EB,size:0.0024});const bF=sb(scene,'기분 봐서요…',0,0,0,{c:FB2,size:0.0024});
   return t=>{
     const g6=at(3,'g6'),f2=at(3,'f2'),g7=at(3,'g7'),f3=at(3,'f3'),f4=at(3,'f4'),n4=at(3,'n4'),SL=E.slam,PEN=E.pen;
-    standPose(G);sitPose(F);
-    // 바인더 쾅
-    const bk=clamp01((t-SL+0.35)/0.35);binder.position.set(0.15,0.95+0.08+(1-bk)*1.2,0.2);binder.rotation.y=0.15;
+    standPose(G);sitPose(F);F.userData.arms.forEach(a=>{a.rotation.x=-1.05;a.rotation.z=0});
+    const bk=clamp01((t-SL+0.35)/0.35);binder.position.set(0.15,0.95+0.08+(1-bk)*1.2,0.35);binder.rotation.y=0.15;
     if(t<SL+0.2){G.userData.arms[1].rotation.x=-1.4*(1-clamp01((t-SL)/0.2))-0.3}
-    bl2.position.set(0.15,1.25,0.25);bl2.visible=t>SL&&t<g6-0.25;
     if(t>g6&&t<f2)point(G,0.8,1.2);
-    // 펜: 손에 들고 있다가 툭
     const pk=clamp01((t-PEN)/0.3);const hp=headPos(G,-0.95);
     if(t<PEN){penM.position.set(hp.x-0.3,hp.y+0.2,hp.z-0.25);penM.rotation.set(0.6,0,0.4);G.userData.arms[0].rotation.x=-1.0}
-    else{penM.position.set(-0.2,1.03+0.4*(1-pk)*(1-pk),0.55);penM.rotation.set(Math.PI/2,0,1.2*pk)}
+    else{penM.position.set(-0.2,1.03+0.4*(1-pk)*(1-pk),0.6);penM.rotation.set(Math.PI/2,0,1.2*pk)}
     F.userData.head.rotation.z=t>f3&&t<f4?0.15:0;F.userData.head.rotation.x=t>f2&&t<g7?-0.1:0;
-    // 카메라
-    if(t<g6-0.2)setCam(C,[2.2,2.3,2.6],[0,1.25,-0.3],46);
-    else if(t<f2-0.15){const kk=ease((t-g6)/2.5);setCam(C,lerp3([-1.0,2.2,-1.7],[-0.8,2.15,-1.4],kk),[0.15,2.05,1.25],40)}
-    else if(t<f3-0.2)setCam(C,[0.9,2.1,1.9],[0,1.75,-1.05],40);
-    else if(t<PEN-0.2){const kk=ease((t-f3)/2.5);setCam(C,lerp3([0.8,2.05,1.7],[0.6,2.0,1.4],kk),[0,1.8,-1.05],40)}
-    else if(t<n4-0.1)setCam(C,[-1.0,2.2,-1.5],[0.15,2.0,1.25],40);
-    else{const kk=ease((t-n4)/3);setCam(C,lerp3([2.4,2.6,3.0],[2.8,3.0,3.6],kk),[0,1.2,-0.4],46)}
+    // 카메라: 넓은 취조실 → 포로 어깨 너머 장군 → 장군 어깨 너머 포로
+    if(t<g6-0.15){const kk=ease(t/1.6);setCam(C,lerp3([-2.6,2.8,5.0],[-2.4,2.6,4.5],kk),[0.2,1.55,-1.6],52)}
+    else if(t<f2-0.15){const kk=ease((t-g6)/2.5);setCam(C,lerp3([-0.75,2.15,-2.5],[-0.65,2.1,-2.3],kk),[0.2,1.85,1.25],46)}
+    else if(t<PEN-0.2){const kk=ease((t-f2)/5);setCam(C,lerp3([1.5,2.3,2.7],[1.35,2.2,2.45],kk),[-0.15,1.55,-1.05],46)}
+    else if(t<n4-0.1)setCam(C,[-0.75,2.15,-2.4],[0.2,1.85,1.25],46);
+    else{const kk=ease((t-n4)/3);setCam(C,lerp3([-2.4,2.6,4.5],[-2.6,2.8,5.0],kk),[0.2,1.55,-1.6],52)}
+    bG.position.copy(headPos(G,0.85));show(bG,t,g6+0.1,f2-0.15);
+    bF.position.copy(headPos(F,0.62));show(bF,t,f2+0.05,g7-0.05);
     const tk=t>f3&&t<PEN-0.1;thk.style.display=tk?'block':'none';if(tk)thk.style.transform=`translateX(-50%) scale(${0.6+0.4*pop((t-f3)/0.35)})`;
     stp.style.display=t>E.stamp&&t<PEN-0.1?'block':'none';stp.style.transform=`translateX(-50%) rotate(-10deg) scale(${1+1.2*(1-clamp01((t-E.stamp)/0.15))})`;
+    popX(ch0,t,0.2);ch0.style.opacity=t>0.2&&t<g6-0.15?1:0;
+    popX(chB,t,f2);chB.style.opacity=t>f2&&t<f3-0.05?1:0;
     popX(ch,t,E.chip);ch.style.opacity=t>E.chip?1:0;
     caption(3,t);renderer.render(scene,C);
   };
