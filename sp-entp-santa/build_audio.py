@@ -42,6 +42,16 @@ def crunch(vol=0.12):
     for k in range(5):
         x = bp(rs.standard_normal(int(0.04 * SR)), 1500, 8000) * env(int(0.04 * SR), 0.002, 0.02) * vol * (1 - k * 0.12); i = int(k * 0.06 * SR); out[i:i+len(x)] += x
     return out
+def marble_roll(d, vol=0.05):
+    n = int(d * SR); out = bp(rs.standard_normal(n), 800, 5000) * vol * 0.6
+    for k in range(int(d * 25)):
+        c = click(vol * (0.6 + rs.random())); i = int(rs.random() * (n - len(c))); out[i:i+len(c)] += c
+    f = int(0.1 * SR); out[-f:] *= np.linspace(1, 0, f); return out
+def servo(d, vol=0.05):
+    n = int(d * SR); t = np.arange(n) / SR
+    return (np.sign(np.sin(2*np.pi*180*t)) * 0.3 + np.sin(2*np.pi*360*t)) * env(n, 0.03, 0.08) * vol
+def beep2(vol=0.06):
+    n = int(0.12 * SR); t = np.arange(n) / SR; return np.sin(2*np.pi*1900*t) * env(n, 0.005, 0.03) * vol
 def page(vol=0.06): return rustle(0.18, vol)
 def rise(d=0.7, vol=0.06):  # 게이지 차오르는 소리
     n = int(d * SR); t = np.arange(n) / SR; f = 300 + 1100 * (t / d) ** 1.4
@@ -127,12 +137,12 @@ X += [(1, jingle(14, 0.032), M['n3'] - 0.3)]
 cuts = [M['n3'] + i * 1.65 for i in range(4)]; M['cuts'] = cuts
 X += [(1, ting(0.08), cuts[0] + 0.35), (1, zap(0.5, 0.04), cuts[0] + 0.45)]
 X += [(1, swoosh(0.08, 0.6), cuts[1] + 0.2)]
-X += [(1, tiptoe(5, 0.05), cuts[2] + 0.15)]
-X += [(1, tok(0.08), cuts[3] + 0.4), (1, thud(0.3), cuts[3] + 0.45), (1, click(0.45), cuts[3] + 0.45), (1, crunch(0.12), cuts[3] + 1.12)]
+X += [(1, marble_roll(1.4, 0.05), cuts[2] + 0.05), (1, swoosh(0.07, 0.8), cuts[2] + 0.4), (1, thud(0.18), cuts[2] + 1.37)]
+X += [(1, servo(0.45, 0.05), cuts[3]), (1, beep2(0.06), cuts[3] + 0.6), (1, beep2(0.06), cuts[3] + 1.0), (1, ting(0.06), cuts[3] + 0.42), (1, servo(0.45, 0.05), cuts[3] + 1.45), (1, tiptoe(3, 0.04), cuts[3] + 1.6)]
 X += [(1, swoosh(0.05, 0.2), c - 0.05) for c in cuts]
 M['c_chip'] = M['n3'] + 0.2; X += [(1, ping(0.06), M['c_chip'])]
 e = place(1, 'n3', M['n3'])
-D.append(max(e, cuts[3] + 1.6) + 0.4)
+D.append(max(e, cuts[3] + 2.2) + 0.3)
 
 # 2 마지막 함정 통과 → '후… 쉽네.' → 고무 오리 '삑!!' → 정적 → 불 탁 → '잡았다.'
 X += [(2, jingle(3.0, 0.03), 0.0), (2, laser_hum(3.0, 0.01), 0.0)]
