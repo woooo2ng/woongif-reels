@@ -136,13 +136,13 @@ S[0]=()=>{
     ARMY.forEach(q=>{const z0=zs+q.row*1.3;const z=z0+(zEnd-zs)*k+(t<TT?Math.max(0,TT-t)*0.9:0);q.p.position.set(q.x,0,z);q.p.rotation.y=Math.PI;
       if(t<TT){walkPose(q.p,t*7+q.ph,0.45);aim(q.p)}else if(charge&&!arr){runPose(q.p,t*12+q.ph);aim(q.p)}else{standPose(q.p);q.p.userData.hip.rotation.x=0;aim(q.p)}
       if(arr){const s=clamp01((t-BD)/0.25);q.p.userData.hip.rotation.x=-0.25*Math.sin(s*Math.PI)}});
-    const gz=charge?3.4+(-0.4-3.4)*k:3.4;G.position.set(t>g3-0.5?-0.45:-0.55,0,gz-0.6);G.rotation.y=Math.PI;standPose(G);
+    const gz=charge?3.4+(-0.4-3.4)*k:3.4;G.position.set(t>g3-0.5?-0.45:-0.55,0,gz-0.6);G.rotation.y=Math.PI;standPose(G);G.userData.hip.rotation.x=0;
     if(t>g1-0.2&&t<g2+1.9)watchLook(G,clamp01((t-g1+0.2)/0.3));
     if(t>GO-0.3&&t<BD){armUp(G,1,clamp01((t-GO+0.3)/0.2))}
     if(charge&&!arr)runPose(G,t*12);
-    if(t>g3-0.2){G.rotation.y=Math.PI+0.9*clamp01((t-g3+0.2)/0.3)}
-    AI.position.set(0.45,0,gz-0.4);AI.rotation.y=Math.PI;standPose(AI);if(charge&&!arr)runPose(AI,t*12+1);
-    if(t>g3+0.6){AI.rotation.y=Math.PI-0.9*clamp01((t-g3-0.6)/0.3)}
+    if(t>g3-0.2){G.rotation.y=Math.PI-1.79*ease((t-g3+0.2)/0.35)}
+    AI.position.set(0.45,0,gz-0.4);AI.rotation.y=Math.PI;standPose(AI);AI.userData.hip.rotation.x=0;if(charge&&!arr)runPose(AI,t*12+1);
+    if(t>g3-0.05){AI.rotation.y=Math.PI+1.35*ease((t-g3+0.05)/0.35)}
     tab.visible=t>s1-0.4;if(tab.visible){const a=AI.userData.arms[1];a.rotation.x=-1.2;a.rotation.z=-0.2}
     talk(G,0,['g1','g2','g3'],t);talk(AI,0,['s1'],t);
     waveFlag(fl,t);waveFlag(fl2,t);
@@ -153,7 +153,7 @@ S[0]=()=>{
     else if(t<GO-0.1){const kk=ease((t-g1)/1.5);setCam(C,lerp3([-1.2,2.15,0.2],[-1.0,2.1,0.8],kk),[-0.55,2.25,3.2],46)}
     else if(t<BD){const kk=ease((t-GO)/(BD-GO));setCam(C,lerp3([10,4.6,10],[9,4.0,5],kk),[0,1.0,-1],52)}
     else if(t<g3-0.3){const kk=ease((t-BD)/1.8);setCam(C,lerp3([0,6.0,13],[0,6.8,15],kk),[0,0.4,-9],50)}
-    else{setCam(C,[2.3,2.05,gz-2.9],[-0.15,1.8,gz-0.5],46)}
+    else{setCam(C,[0.0,2.0,gz-4.6],[0.0,1.45,gz-0.5],46)}
     scaleBubble(bG,0);
     // UI
     T.forEach((e,i)=>{const T0=[0.05,0.1,0.15,0.2][i];e.style.transform=(i==0?'translateX(-50%) ':'')+`scale(${pop((t-T0)/0.35)})`;e.style.opacity=t<TT?clamp01((t-T0)/0.1):0});
@@ -274,7 +274,7 @@ S[2]=()=>{
   const ch=chip('점령 0% · 정리 0%');
   const bF=sb(scene,'…!',0,0,0,{c:FB2,size:0.0022});
   return t=>{
-    const g5=at(2,'g5'),DR=E.door,s2=at(2,'s2'),CL=E.clean,f1=at(2,'f1'),s3=at(2,'s3'),CUP=E.cup,n3=at(2,'n3');
+    const g5=at(2,'g5'),DR=E.door,s2=at(2,'s2'),CL=E.clean,f1=at(2,'f1'),s3=E.walk+0.4,CUP=E.cup,n3=at(2,'n3');
     setSky('#9fc4ec','#e8f1fb 70%');
     const out=t<DR;
     // 행군

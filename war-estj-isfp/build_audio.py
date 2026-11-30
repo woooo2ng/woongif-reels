@@ -4,7 +4,7 @@ from audiolib import *
 SC = [
     [('n1', 1.0), ('g1', 0.35), ('g2', 0.25), ('g3', 2.7), ('s1', 0.3)],
     [('g4', 2.7), ('k1', 0.5), ('n2', 1.4)],
-    [('g5', 0.3), ('s2', 2.3), ('f1', 2.2), ('s3', 0.25), ('n3', 0.7)],
+    [('g5', 0.3), ('s2', 2.3), ('f1', 2.2), ('n3', 1.9)],  # '컵은 컵꽂이에.'(s3)는 지웅 요청으로 뺌 — 말없이 컵꽂이에 꽂음
     [('g6', 1.7), ('f2', 0.35), ('g7', 0.4), ('f3', 0.35), ('f4', 0.45), ('n4', 1.3)],
     [('p1', 1.6), ('g11', 3.7), ('r1', 0.35), ('n6', 0.6)],
     [('g9', 2.9), ('n5', 2.6), ('g10', 1.3), ('k4', 1.5)],
@@ -164,7 +164,8 @@ def sfx(si, ev):
         ev['clean'] = round(end('s2', 0.2), 3)
         for k in range(14): place(b, labeler(0.12), ev['clean'] + k * 0.27 + rs.random() * 0.05)
         ev['chip'] = round(ev['clean'] + 0.8, 3); place(b, ping(0.12), ev['chip'])
-        ev['cup'] = round(end('s3', -0.1), 3); place(b, clink(0.14), ev['cup'])
+        ev['walk'] = round(end('f1', 0.15), 3); place(b, steps(0.8, 0.3, 0.06), ev['walk'])
+        ev['cup'] = round(end('f1', 1.3), 3); place(b, clink(0.14), ev['cup'])
     elif si == 3:
         place(b, hum(T, 0.03), 0)
         ev['slam'] = 0.4; place(b, stamp(0.5), 0.4)
