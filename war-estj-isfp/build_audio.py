@@ -1,24 +1,24 @@
 # ESTJ 나라 vs ISFP 나라 전쟁편 — 장면별 음성(v{i}.wav) + 효과음(x{i}.wav, BGM 없음 · 초반은 전쟁 효과음) + audio/timing.json
 from audiolib import *
 # (대사, 앞 간격)
-SC = [
-    [('n1', 1.0), ('g1', 0.35), ('g2', 0.25), ('g3', 2.7), ('s1', 0.3)],
-    [('g4', 2.7), ('k1', 0.5), ('n2', 1.4)],
-    [('g5', 0.3), ('s2', 2.3), ('f1', 2.2), ('n3', 1.9)],  # '컵은 컵꽂이에.'(s3)는 지웅 요청으로 뺌 — 말없이 컵꽂이에 꽂음
-    [('g6', 1.7), ('f2', 0.35), ('g7', 0.4), ('f3', 0.35), ('f4', 0.45), ('g12', 0.45), ('n4', 1.0)],
-    [('p1', 1.6), ('g11', 3.7), ('r1', 0.35), ('n6', 0.6)],
-    [('g9', 2.9), ('n5', 2.6), ('g10', 1.3), ('k4', 1.5)],
+SC = [  # 2026-11-30 템포 업: 대사 사이 쉼·빈 구간 줄임
+    [('n1', 1.0), ('g1', 0.25), ('g2', 0.2), ('g3', 2.3), ('s1', 0.2)],
+    [('g4', 1.9), ('k1', 0.35), ('n2', 1.0)],
+    [('g5', 0.3), ('s2', 1.6), ('f1', 1.8), ('n3', 1.3)],
+    [('g6', 1.3), ('f2', 0.2), ('g7', 0.25), ('f3', 0.25), ('f4', 0.3), ('g12', 0.3), ('n4', 0.7)],
+    [('p1', 1.2), ('g11', 2.9), ('r1', 0.2), ('n6', 0.4)],
+    [('g9', 2.0), ('n5', 2.1), ('g10', 0.8), ('k4', 1.1)],
 ]
 POST = {0: 0.35, 1: 0.4, 2: 0.3, 3: 0.3, 4: 0.5, 5: 2.3}
-SPEED = {'n1': 1.0, 'n2': 1.08, 'n3': 1.0, 'n4': 1.08, 'n5': 1.0, 'g2': 1.05, 'k1': 1.0, 'k4': 1.0,
-         'n6': 1.08, 'g11': 1.0, 'r1': 1.05, 'f1': 1.1, 'f3': 1.1, 'f4': 1.1, 'g8': 1.05, 'g9': 1.05}
+SPEED = {'n1': 1.0, 'n3': 1.0, 'n5': 1.0, 'n2': 1.12, 'n4': 1.12, 'n6': 1.12, 'g2': 1.1, 'k1': 1.0, 'k4': 1.0,
+         'g11': 1.08, 'r1': 1.12, 'f1': 1.17, 'f3': 1.17, 'f4': 1.17, 'g9': 1.12}
 # '이, 에스티제이'의 '이'와 쉼을 줄여 한 단어처럼 이어지게 (이 시작, 이 끝, 쉼 끝 — 원본 초)
 JOIN = {'n1': (0.0, 0.519, 0.647), 'n3': (0.0, 0.524, 0.616), 'n5': (3.068, 3.386, 3.719)}
 def tempo(x, r):
     out = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={r}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes())
     return np.frombuffer(out, np.float32).copy()
 def loadv(name):
-    sp = SPEED.get(name, 1.15)
+    sp = SPEED.get(name, 1.22)
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', f'lines/{name}.wav', '-af', f'atempo={sp}' if sp != 1 else 'anull', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
     x = np.frombuffer(raw, np.float32).copy()
     if name in JOIN:
@@ -150,9 +150,9 @@ def sfx(si, ev):
         place(b, steps(ev['border'] - 0.2, 0.25, 0.07), 0.1)
         ev['watch'] = round(vt('g1', -0.1), 3)
         for k in range(int((end('g1') - ev['watch']) / 0.5) + 1): place(b, tick(0.12), ev['watch'] + k * 0.5)
-        W = [0, 0.61, 1.18]; ev['cnt'] = [round(vt('g2', w), 3) for w in W]
+        W = [0, 0.58, 1.13]; ev['cnt'] = [round(vt('g2', w), 3) for w in W]
         for k, c in enumerate(ev['cnt']): place(b, beep(880 if k < 2 else 880, 0.12), c)
-        ev['go'] = round(vt('g2', 1.83), 3); place(b, beep(1760, 0.14, 0.3), ev['go']); place(b, crowd(0.2), ev['go'] + 0.15)
+        ev['go'] = round(vt('g2', 1.75), 3); place(b, beep(1760, 0.14, 0.3), ev['go']); place(b, crowd(0.2), ev['go'] + 0.15)
         place(b, steps(ev['border'] - ev['go'], 0.09, 0.12), ev['go'] + 0.1)
         place(b, scratchrec(0.3), ev['border'] - 0.05)
         place(b, wind(T - ev['border'], 0.05), ev['border'])
@@ -160,9 +160,9 @@ def sfx(si, ev):
         ev['tab'] = round(vt('s1', -0.2), 3); place(b, ding(0.15), vt('s1', 1.4))
     elif si == 1:
         ev['call'] = 0.3; place(b, notif(0.12), 0.35)
-        ev['typing'] = 0.9; place(b, typing(1.0, 0.05), 0.9)
-        ev['chip'] = 1.3; place(b, ping(0.1), 1.3)
-        ev['reply'] = round(vt('g4', -0.65), 3); place(b, notif(0.15), ev['reply'])
+        ev['typing'] = 0.5; place(b, typing(0.9, 0.05), 0.5)
+        ev['chip'] = 0.6; place(b, ping(0.1), 0.6)
+        ev['reply'] = round(vt('g4', -0.35), 3); place(b, notif(0.15), ev['reply'])
         ev['send'] = round(end('g4', 0.0), 3); place(b, notif(0.12), ev['send'])
         ev['flip'] = round(end('k1', 0.15), 3); place(b, thud(0.15), ev['flip']); place(b, rustle(0.6, 0.1), ev['flip'] + 0.25)
         ev['chip2'] = round(vt('n2', -0.4), 3); place(b, ping(0.1), ev['chip2'])
@@ -175,7 +175,7 @@ def sfx(si, ev):
         for k in range(14): place(b, labeler(0.12), ev['clean'] + k * 0.27 + rs.random() * 0.05)
         ev['chip'] = round(ev['clean'] + 0.8, 3); place(b, ping(0.12), ev['chip'])
         ev['walk'] = round(end('f1', 0.15), 3); place(b, steps(0.8, 0.3, 0.06), ev['walk'])
-        ev['cup'] = round(end('f1', 1.3), 3); place(b, clink(0.14), ev['cup'])
+        ev['cup'] = round(end('f1', 1.1), 3); place(b, clink(0.14), ev['cup'])
     elif si == 3:
         place(b, hum(T, 0.03), 0)
         ev['slam'] = 0.4; place(b, stamp(0.5), 0.4)
@@ -191,7 +191,7 @@ def sfx(si, ev):
         for k in range(6): place(b, rustle(0.25, 0.07), ev['hand'] + k * 0.38)
         ev['fold'] = round(end('p1', 0.25), 3)
         for k in range(8): place(b, rustle(0.18, 0.09), ev['fold'] + k * 0.19 + rs.random() * 0.05)
-        ev['river'] = round(ev['fold'] + 1.7, 3)
+        ev['river'] = round(ev['fold'] + 1.25, 3)
         place(b, filt(noise(T - ev['river']), 'bandpass', [300, 2000], 2) * 0.012, ev['river'])
         for k in range(4): place(b, whoosh(0.5, 0.06), ev['river'] + 0.2 + k * 0.45)
         ev['chip2'] = round(ev['river'] + 0.7, 3); place(b, ping(0.12), ev['chip2'])
@@ -208,7 +208,7 @@ def sfx(si, ev):
         ev['year'] = round(vt('n5', -0.35), 3); place(b, whoosh(0.5, 0.12), ev['year'] - 0.15)
         ev['stat'] = round(vt('n5', 0.1), 3); place(b, stamp(0.3), ev['stat'] + 0.1)
         ev['sched'] = round(vt('n5', 5.42), 3); place(b, whoosh(0.4, 0.1), ev['sched'] - 0.1); place(b, ping(0.12), ev['sched'] + 0.25)
-        ev['alarm'] = round(vt('g10', -1.2), 3); place(b, alarm(1.5, 0.15), ev['alarm'])
+        ev['alarm'] = round(vt('g10', -0.75), 3); place(b, alarm(1.5, 0.15), ev['alarm'])
         # 알람 순간 오르골 뚝
         A = int(ev['alarm'] * SR); b[A:] -= 0  # (오르골은 아래에서 잘라 냄)
         ev['jump'] = round(vt('g10', 1.05), 3); place(b, whoosh(0.3, 0.12), ev['jump']);

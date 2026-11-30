@@ -201,7 +201,7 @@ S[1]=()=>{
   const m4=kmsg(P2,'ISFP 장군','<div class="typ"><span></span><span></span><span></span></div>',{ini:'ISFP'});m4.querySelector('.b').style.padding='0';m4.querySelector('.b').style.background='transparent';
   const ch2=chip('전쟁 날짜: 미정');
   return t=>{
-    const RP=E.reply,SD=E.send,k1=at(1,'k1'),FL=E.flip,PH0=RP-0.5,PH1=k1-0.25;
+    const RP=E.reply,SD=E.send,k1=at(1,'k1'),FL=E.flip,PH0=RP-0.3,PH1=k1-0.25;
     const phonePhase=t>PH0&&t<PH1;P2.el.style.display=phonePhase?'block':'none';
     if(phonePhase){P2.el.style.transform=`scale(${0.9+0.1*pop((t-PH0)/0.3)})`;
       showRow(m0,t,PH0-0.01);showRow(m1,t,PH0+0.05,RP);showRow(m2,t,RP);showRow(m3,t,SD-0.05);showRow(m4,t,SD+0.35);
@@ -545,7 +545,7 @@ S[5]=()=>{
     // UI
     popX(yr,t,YR);yr.style.opacity=t>YR&&t<n5+2.6?1:0;yr.style.top='150px';
     popEl(stat,t,E.stat,'translateX(-50%)');stat.style.display=t>E.stat&&t<SC-0.2?'flex':'none';
-    sch.style.display=t>SC&&t<AL+0.1?'block':'none';sch.style.transform=`scale(${0.9+0.1*pop((t-SC)/0.3)})`;
+    sch.style.display=t>SC&&t<AL?'block':'none';sch.style.transform=`scale(${0.9+0.1*pop((t-SC)/0.3)})`;
     const ring=t>AL&&t<JP;popX(al,t,AL);al.style.opacity=ring?1:0;if(ring)al.style.transform=`translateX(calc(-50% + ${Math.sin(t*60)*6}px))`;
     popX(ch2,t,E.chip);ch2.style.opacity=t>E.chip&&t<END?1:0;
     const ke=t>END;endd.style.opacity=ke?clamp01((t-END)/0.3)*0.9:0;e1.style.opacity=e2.style.opacity=ke?1:0;popEl(e1,t,END+0.1);popEl(e2,t,END+0.3);
