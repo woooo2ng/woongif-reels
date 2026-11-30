@@ -1,0 +1,198 @@
+# 온 세상이 ENTP인데 산타가 온다면? — 음성 자르기 + 장면 배치 + 효과음·BGM → audio/full.wav, timing.json
+exec(open('fxlib.py').read())
+
+# ---------- ENTP편 추가 효과음 ----------
+def zap(d=0.6, vol=0.05):  # 레이저 웅~
+    n = int(d * SR); t = np.arange(n) / SR
+    x = (np.sin(2*np.pi*220*t) + 0.5*np.sin(2*np.pi*440*t + np.sin(2*np.pi*7*t))) * vol
+    f = int(0.05 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); return x
+def laser_hum(d, vol=0.012):
+    n = int(d * SR); t = np.arange(n) / SR
+    x = (np.sin(2*np.pi*110*t) + 0.4*np.sin(2*np.pi*331*t)) * (0.8 + 0.2*np.sin(2*np.pi*0.7*t)) * vol
+    f = int(0.4 * SR); x[:f] *= np.linspace(0, 1, f); x[-f:] *= np.linspace(1, 0, f); return x
+def squeak(vol=0.22):  # 고무 오리 '삑!!'
+    n = int(0.42 * SR); t = np.arange(n) / SR; f = 1500 + 700 * np.sin(np.pi * t / 0.42) - 300 * t
+    x = np.sign(np.sin(2*np.pi*np.cumsum(f)/SR)) * 0.35 + np.sin(2*np.pi*np.cumsum(f)/SR) * 0.65
+    return bp(x, 700, 6000) * env(n, 0.005, 0.25) * vol * 1.6
+def crack(vol=0.12):  # 관절 '뚝'
+    x = click(vol); y = np.pad(click(vol * 0.7), (int(0.07 * SR), 0)); out = np.zeros(len(y)); out[:len(x)] += x; out += y; return out
+def ting(vol=0.08): return bell(1760, 0.8, vol)
+def scribble(d=0.8, vol=0.06):  # 마커 슥슥
+    n = int(d * SR); t = np.arange(n) / SR
+    return bp(rs.standard_normal(n), 2000, 7000) * (0.4 + 0.6 * np.abs(np.sin(2*np.pi*5*t))) * vol * 2
+def underline(vol=0.08): return bp(rs.standard_normal(int(0.35 * SR)), 1500, 6000) * np.linspace(0.3, 1, int(0.35 * SR)) * vol * 2.5
+def tiptoe(nk=5, vol=0.06):
+    out = np.zeros(int((nk * 0.22 + 0.2) * SR))
+    for k in range(nk):
+        x = thud(vol); i = int(k * 0.22 * SR); out[i:i+len(x)] += x[:len(out)-i]
+    return out
+def conveyor(d, vol=0.04):
+    n = int(d * SR); t = np.arange(n) / SR
+    x = bp(rs.standard_normal(n), 100, 700) * vol * 2 + np.sin(2*np.pi*55*t) * vol * 0.6
+    out = x.copy(); k = 0.0
+    while k < d - 0.2:
+        c = click(vol * 2.5); i = int(k * SR); out[i:i+len(c)] += c[:n-i]; k += 0.45
+    f = int(0.3 * SR); out[:f] *= np.linspace(0, 1, f); out[-f:] *= np.linspace(1, 0, f); return out
+def stamp(vol=0.2): return thud(vol)
+def creak(vol=0.07):
+    n = int(0.6 * SR); t = np.arange(n) / SR; f = 300 + 120 * np.sin(2*np.pi*3*t)
+    return np.sin(2*np.pi*np.cumsum(f)/SR) * env(n, 0.02, 0.3) * vol
+def page(vol=0.06): return rustle(0.18, vol)
+
+# ---------- 음성 ----------
+def load(src):
+    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', src, '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
+    return np.frombuffer(raw, np.float32).copy()
+def quiet(x, t, w=0.3):  # t±w 안에서 10ms 음량이 가장 작은 지점
+    a, b = max(0, int((t - w) * SR)), min(len(x), int((t + w) * SR)); hop = int(0.01 * SR)
+    best, bi = 1e9, a
+    for i in range(a, b - hop, hop // 2):
+        e = float(np.sqrt(np.mean(x[i:i+hop] ** 2)))
+        if e < best: best, bi = e, i
+    return (bi + hop // 2) / SR
+def trim(x, th=0.004):
+    hop = int(0.01 * SR); e = np.array([np.sqrt(np.mean(x[i:i+hop] ** 2)) for i in range(0, len(x) - hop, hop)])
+    on = np.where(e > th)[0]
+    if len(on) == 0: return x
+    a = max(0, on[0] * hop - int(0.025 * SR)); b = min(len(x), on[-1] * hop + hop + int(0.15 * SR)); return x[a:b]
+def tempo(x, tp):
+    if abs(tp - 1) < 0.001: return x
+    out = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={tp:.4f}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes())
+    return np.frombuffer(out, np.float32).copy()
+def split(src, keys, approx, tps):
+    x = load(src); cuts = [0.0] + [quiet(x, a) for a in approx] + [len(x) / SR]
+    out = {}
+    for i, k in enumerate(keys):
+        seg = x[int(cuts[i] * SR):int(cuts[i+1] * SR)]; seg = trim(seg); seg = tempo(seg, tps[i])
+        n = min(len(seg), int(0.015 * SR)); seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n); out[k] = seg
+    print(src, [round(c, 2) for c in cuts]); return out
+L = {}
+L.update(split('raw/nar.mp3', ['n1', 'n2', 'n3', 'n4', 'n5'], [3.86, 8.86, 15.2, 21.55], [1.0, 1.1, 1.0, 1.1, 1.05]))
+L.update(split('raw/santa.mp3', ['s1', 's2', 's3', 's4'], [1.8, 3.75, 7.45], [1.0] * 4))
+L.update(split('raw/kid.mp3', ['k1', 'k2', 'k3', 'k4', 'k5'], [4.3, 5.2, 8.45, 10.8], [1.0] * 5))
+for k, v in L.items():  # 잘림 의심 검사
+    a = 20 * np.log10(np.sqrt(np.mean(v[:int(0.03*SR)] ** 2)) + 1e-9); b = 20 * np.log10(np.sqrt(np.mean(v[-int(0.03*SR):] ** 2)) + 1e-9)
+    if a > -38 or b > -38: print('잘림 의심', k, round(a, 1), round(b, 1))
+dur = {k: len(v) / SR for k, v in L.items()}
+TXT = {
+ 'n1': ['온 세상이 ENTP인데,', '산타가 온다면?'],
+ 'n2': ['이 세상 아이들은', '산타를 기다리지 않았습니다.', '잡으려고 기다렸죠.'],
+ 'n3': ['산타도 ENTP였습니다.', '선물 배달보다,', '깨라고 만든 걸 깨는 게', '더 급했죠.'],
+ 'n4': ['그날 산타는', '선물을 다 돌리지 못했습니다.', '대신 1년 동안,', '다른 걸 준비했죠.'],
+ 'n5': ['이 세상 아이들은 그해 처음으로,', '산타를 믿기 시작했습니다.'],
+ 's1': ['"오? 이걸 피해 보라고?"'], 's2': ['"후… 쉽네."'], 's3': ['"…내가 나라는 걸,"', '"증명할 방법이 없네."'], 's4': ['"…내년에 보자."'],
+ 'k1': ['"20억 집을 하룻밤에?"', '"말이 안 되지."', '"오늘 증명한다."'], 'k2': ['"잡았다."'],
+ 'k3': ['"증명 끝."', '"산타는, 과학적으로 불가능해요."'], 'k4': ['"…그러니까 아저씨는 가짜예요."'], 'k5': ['"오? 이걸 피해 보라고?"'],
+}
+WHO = {k: k[0] for k in TXT}
+
+P = []; X = []; D = []; M = {}
+def place(si, key, t): P.append((si, key, t)); return t + dur[key]
+
+# 0 타이틀: 레이저 거실 + 징글벨 → 소파 뒤 아이 속삭임(음악 뚝) → 내레이션
+X += [(0, laser_hum(12, 0.01), 0.0)]
+e = place(0, 'n1', 0.6)
+M['scr'] = e + 0.1; X += [(0, scratchrec(0.15), M['scr'] - 0.08)]
+jd = M['scr']; jb = jingle_full(jd + 0.1, 0.11)
+tt = np.arange(len(jb)) / SR; g = np.clip(1 - 0.6 * np.clip((tt - 0.45) / 0.25, 0, 1), 0.4, 1)
+cut_ = int(jd * SR); jb = jb[:cut_] * g[:cut_]; f_ = int(0.06 * SR); jb[-f_:] *= np.linspace(1, 0, f_); X += [(0, jb, 0.0)]
+e = place(0, 'k1', M['scr'] + 0.25)
+M['n2'] = e + 0.25; X += [(0, musicbox(7, 0.022), M['n2'] - 0.1)]
+M['t_chip'] = M['n2'] + 0.4; X += [(0, ping(0.07), M['t_chip'])]
+e = place(0, 'n2', M['n2'])
+D.append(e + 0.6)
+
+# 1 함정 깨기: 굴뚝 착지 → '오? 이걸 피해 보라고?' → 자루 내려놓고 스트레칭 → 몽타주(오너먼트 반사·림보·밀가루 판·당근 바꿔치기)
+X += [(1, laser_hum(16, 0.01), 0.0), (1, scrape(0.6, 0.06), 0.0)]
+M['land'] = 0.55; X += [(1, thud(0.35), M['land'])]
+M['see'] = 0.95; X += [(1, zap(0.4, 0.03), M['see'])]
+e = place(1, 's1', 1.2)
+M['drop'] = e + 0.1; X += [(1, thud(0.2), M['drop'] + 0.25)]
+M['str'] = M['drop'] + 0.45; X += [(1, crack(0.12), M['str'] + 0.2), (1, crack(0.1), M['str'] + 0.7)]
+M['n3'] = M['str'] + 1.1
+X += [(1, jingle(14, 0.032), M['n3'] - 0.3)]
+cuts = [M['n3'] + i * 1.65 for i in range(4)]; M['cuts'] = cuts
+X += [(1, ting(0.08), cuts[0] + 0.35), (1, zap(0.5, 0.04), cuts[0] + 0.45)]
+X += [(1, swoosh(0.08, 0.6), cuts[1] + 0.2)]
+X += [(1, tiptoe(5, 0.05), cuts[2] + 0.15)]
+X += [(1, tok(0.12), cuts[3] + 0.45), (1, tok(0.1), cuts[3] + 0.9)]
+X += [(1, swoosh(0.05, 0.2), c - 0.05) for c in cuts]
+M['c_chip'] = M['n3'] + 0.2; X += [(1, ping(0.06), M['c_chip'])]
+e = place(1, 'n3', M['n3'])
+D.append(max(e, cuts[3] + 1.6) + 0.4)
+
+# 2 마지막 함정 통과 → '후… 쉽네.' → 고무 오리 '삑!!' → 정적 → 불 탁 → '잡았다.'
+X += [(2, jingle(3.0, 0.03), 0.0), (2, laser_hum(3.0, 0.01), 0.0)]
+M['win'] = 0.25; X += [(2, thud(0.2), M['win']), (2, sparkle(0.05), M['win'] + 0.05)]
+e = place(2, 's2', 0.55)
+M['back'] = e + 0.15; X += [(2, steps(2, 0.25, 0.06), M['back'])]
+M['sq'] = M['back'] + 0.55; X += [(2, squeak(0.25), M['sq'])]
+M['lit'] = M['sq'] + 1.0; X += [(2, lightsw(0.25), M['lit'])]
+M['kids'] = M['lit'] + 0.12; X += [(2, swoosh(0.08, 0.3), M['kids'])]
+e = place(2, 'k2', M['lit'] + 0.4)
+M['d_chip'] = e + 0.25; X += [(2, ping(0.07), M['d_chip'])]
+D.append(M['d_chip'] + 2.3)
+# 2번 장면 징글벨은 '삑'에서 끊김
+jj = [x for x in X if x[0] == 2 and len(x[1]) == int(3.0 * SR)]
+
+# 3 밤샘 증명: 화이트보드 타임랩스 → '증명 끝' → 아이가 천천히 산타를 봄 → '가짜예요' → 정적 → 산타
+TL1 = 5.2; M['tl1'] = TL1
+X += [(3, musicbox(TL1 + 0.3, 0.03), 0.0)] + [(3, scribble(0.7, 0.05), 0.3 + i * 0.75) for i in range(7)]
+M['b2'] = 1.7; M['b3'] = 3.4; X += [(3, rustle(0.4, 0.08), M['b2']), (3, rustle(0.4, 0.08), M['b3'])]
+X += [(3, bird(0.03), TL1 - 0.8)]
+e = place(3, 'k3', TL1 + 0.2)
+M['under'] = ln_t = TL1 + 0.95; X += [(3, underline(0.09), M['under'])]
+M['tap'] = e + 0.1; X += [(3, click(0.3), M['tap'])]
+M['look'] = e + 0.35
+e = place(3, 'k4', M['look'] + 0.75)
+M['dots'] = e + 0.25
+e = place(3, 's3', e + 1.15)
+M['e_chip'] = e + 0.25; X += [(3, ping(0.07), M['e_chip'])]
+D.append(M['e_chip'] + 2.2)
+
+# 4 새벽 지붕 '…내년에 보자.' → 북극 작업장 함정 생산 + 달력 1년
+X += [(4, wind(4, 0.02), 0.0), (4, bird(0.03), 0.4), (4, sleighbells(3.2, 0.02), 0.0)]
+e = place(4, 's4', 0.8)
+M['ws'] = e + 0.45; X += [(4, swoosh(0.07, 0.35), M['ws'] - 0.15)]
+X += [(4, conveyor(9, 0.035), M['ws']), (4, jingle(9, 0.028), M['ws'])]
+M['stamps'] = [M['ws'] + 0.6 + i * 0.9 for i in range(8)]; X += [(4, stamp(0.12), s) for s in M['stamps']]
+e = place(4, 'n4', M['ws'] + 0.3)
+M['cal'] = M['ws'] + 2.6; M['cale'] = e - 0.2; X += [(4, page(0.05), M['cal'] + i * 0.25) for i in range(int((M['cale'] - M['cal']) / 0.25))]
+M['f_chip'] = e - 0.9; X += [(4, ping(0.07), M['f_chip'])]
+D.append(e + 1.0)
+
+# 5 다음 해 아침: 문 열면 함정 47개 + '깨 봐' 쪽지 → '오? 이걸 피해 보라고?' → 북극 망원경 산타 → 내레이션 → 엔딩 카드
+X += [(5, bird(0.035), 0.2), (5, musicbox(3.4, 0.025), 0.0), (5, laser_hum(6, 0.01), 0.5)]
+M['door'] = 0.35; X += [(5, creak(0.07), M['door'])]
+M['gasp'] = 1.35; X += [(5, zap(0.5, 0.03), M['gasp'] - 0.1)]
+M['note'] = 1.9; X += [(5, rustle(0.4, 0.08), M['note'])]
+e = place(5, 'k5', 3.0)
+M['g_chip'] = e + 0.2; X += [(5, ping(0.07), M['g_chip'])]
+M['tele'] = M['g_chip'] + 1.4; X += [(5, swoosh(0.07, 0.35), M['tele'] - 0.15), (5, wind(8, 0.015), M['tele'])]
+e = place(5, 'n5', M['tele'] + 0.35)
+M['grin'] = e - 0.8; X += [(5, sparkle(0.05), M['grin'])]
+M['card'] = e + 0.45
+X += [(5, jingle_full(M['card'] - 3.0 + 3.0, 0.06), 3.0)]
+D.append(M['card'] + 2.8)
+
+nf = [round(d * 30) for d in D]
+starts = [sum(nf[:i]) / 30 for i in range(len(nf))]; T = sum(nf) / 30
+full = np.zeros(int((T + 1) * SR), np.float32)
+def put(x, t, end=None):
+    i = int(t * SR); j = min(len(full), i + len(x))
+    if end is not None: j = min(j, int(end * SR))
+    y = np.asarray(x[:j - i], np.float32)
+    if end is not None and len(y) > 200: y[-200:] *= np.linspace(1, 0, 200)
+    full[i:j] += y
+for si, k, t in P: put(L[k], starts[si] + t)
+for si, x, t in X:
+    end = None
+    if si == 2 and len(x) == int(3.0 * SR): end = starts[2] + M['sq']  # 징글벨·레이저음 '삑'에서 뚝
+    if si == 3 and t == 0.0: end = starts[3] + TL1 + 0.3
+    put(x, starts[si] + t, end)
+full = full[:int(T * SR)]
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', 'audio/full.wav'], input=np.clip(full, -1, 1).astype(np.float32).tobytes(), check=True)
+lines = [{'s': si, 'k': k, 't0': round(t, 3), 't1': round(t + dur[k], 3), 'who': WHO[k], 'parts': TXT[k]} for si, k, t in P]
+Mo = {k: (round(v, 3) if not isinstance(v, list) else [round(x, 3) for x in v]) for k, v in M.items()}
+json.dump({'durs': [n / 30 for n in nf], 'lines': lines, 'm': Mo}, open('timing.json', 'w'), ensure_ascii=False, indent=1)
+print('scenes', [round(n / 30, 2) for n in nf], 'total', round(T, 2))
