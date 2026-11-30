@@ -6,12 +6,12 @@ SC = [
     [('g4', 2.7), ('k1', 0.5), ('n2', 1.4)],
     [('g5', 0.3), ('s2', 2.3), ('f1', 2.2), ('s3', 0.25), ('n3', 0.7)],
     [('g6', 1.7), ('f2', 0.35), ('g7', 0.4), ('f3', 0.35), ('f4', 0.45), ('n4', 1.3)],
-    [('k2', 2.3), ('g8', 0.35), ('k3', 0.35)],
+    [('p1', 1.6), ('g11', 3.7), ('r1', 0.35), ('n6', 0.6)],
     [('g9', 2.9), ('n5', 2.6), ('g10', 1.3), ('k4', 1.5)],
 ]
-POST = {0: 0.35, 1: 0.4, 2: 0.3, 3: 0.3, 4: 2.6, 5: 2.3}
+POST = {0: 0.35, 1: 0.4, 2: 0.3, 3: 0.3, 4: 0.5, 5: 2.3}
 SPEED = {'n1': 1.08, 'n2': 1.08, 'n3': 1.08, 'n4': 1.08, 'n5': 1.05, 'g2': 1.05, 'k1': 1.0, 'k4': 1.0,
-         'k2': 1.08, 'k3': 1.08, 'f1': 1.1, 'f3': 1.1, 'f4': 1.1, 'g8': 1.05, 'g9': 1.05}
+         'n6': 1.08, 'g11': 1.0, 'r1': 1.05, 'f1': 1.1, 'f3': 1.1, 'f4': 1.1, 'g8': 1.05, 'g9': 1.05}
 def loadv(name):
     sp = SPEED.get(name, 1.15)
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', f'lines/{name}.wav', '-af', f'atempo={sp}' if sp != 1 else 'anull', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
@@ -29,13 +29,16 @@ def loadv(name):
     return x
 info = []
 for si, lines in enumerate(SC):
-    t = 0; starts = {}; xs = []
+    t = 0; starts = {}; xs = []; envs = {}
     for name, gap in lines:
         x = loadv(name); t += gap; starts[name] = [round(t, 3), round(len(x) / SR, 3)]; xs.append((x, t)); t += len(x) / SR
+        fr = SR // 30; n = len(x) // fr; r = np.array([np.sqrt(np.mean(x[i*fr:(i+1)*fr] ** 2)) for i in range(n)])
+        ref = np.percentile(r, 90) + 1e-6; e = np.clip((r / ref - 0.12) / 0.88, 0, 1); e = np.convolve(e, [0.25, 0.5, 0.25], 'same')
+        envs[name] = [round(float(v), 2) for v in e]
     T = t + POST.get(si, 0)
     v = np.zeros(int(T * SR) + 1)
     for x, st in xs: place(v, x, st)
-    save(v, f'audio/v{si + 1}.wav'); info.append({'len': round(T, 3), 'lines': starts})
+    save(v, f'audio/v{si + 1}.wav'); info.append({'len': round(T, 3), 'lines': starts, 'env': envs})
 
 # ---------- 이 편 전용 소리 ----------
 def snare(vol=0.2):
@@ -170,13 +173,20 @@ def sfx(si, ev):
         ev['pen'] = round(end('f4', 0.3), 3); place(b, tap(0.35), ev['pen']); place(b, tap(0.2), ev['pen'] + 0.12)
         ev['chip'] = round(ev['pen'] + 0.45, 3); place(b, ping(0.12), ev['chip'])
     elif si == 4:
-        place(b, crickets(T, 0.035), 0)
-        ev['type'] = 0.2; place(b, typing(vt('k2', -0.3) - 0.2, 0.07), 0.2)
-        ev['enter'] = 1.0; place(b, steps(1.2, 0.35, 0.06), 1.0)
-        ev['freeze'] = round(end('k3', 0.1), 3)
-        ev['chip'] = round(ev['freeze'] + 0.5, 3); place(b, ping(0.1), ev['chip'])
-        ev['postit'] = round(ev['freeze'] + 1.5, 3); place(b, stick(0.25), ev['postit'])
-        ev['leave'] = round(ev['postit'] + 0.4, 3); place(b, steps(1.0, 0.35, 0.05), ev['leave'])
+        place(b, chirp(0.05), 0.4); place(b, chirp(0.04), 2.2); place(b, wind(T, 0.012), 0)
+        ev['chip'] = 0.3; place(b, ping(0.1), 0.3)
+        ev['card'] = round(vt('p1', -0.4), 3); place(b, ping(0.12, 1320), ev['card'])
+        ev['hand'] = round(vt('p1', 0.2), 3)
+        for k in range(6): place(b, rustle(0.25, 0.07), ev['hand'] + k * 0.38)
+        ev['fold'] = round(end('p1', 0.25), 3)
+        for k in range(8): place(b, rustle(0.18, 0.09), ev['fold'] + k * 0.19 + rs.random() * 0.05)
+        ev['river'] = round(ev['fold'] + 1.7, 3)
+        place(b, filt(noise(T - ev['river']), 'bandpass', [300, 2000], 2) * 0.012, ev['river'])
+        for k in range(4): place(b, whoosh(0.5, 0.06), ev['river'] + 0.2 + k * 0.45)
+        ev['chip2'] = round(ev['river'] + 0.7, 3); place(b, ping(0.12), ev['chip2'])
+        ev['board'] = round(vt('g11', -0.45), 3); place(b, whoosh(0.3, 0.08), ev['board'])
+        ev['crane'] = round(vt('r1', -0.2), 3); place(b, sparkle(0.1), ev['crane'])
+        ev['wide'] = round(vt('n6', -0.3), 3)
     elif si == 5:
         place(b, chirp(0.05), 0.3); place(b, chirp(0.04), 1.4); place(b, chirp(0.04), 3.2)
         ev['list'] = 0.5; place(b, rustle(0.4, 0.08), 0.5)

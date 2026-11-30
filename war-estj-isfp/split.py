@@ -37,3 +37,6 @@ for f,L in R.items():
 # 2026-11-30 '무드' 대사로 바꿨다가 지웅 요청으로 원래 컵 대사로 되돌림
 import shutil
 shutil.copy('lines/f1_old.wav','lines/f1.wav');shutil.copy('lines/s3_old.wav','lines/s3.wav')
+# 2026-11-30 5번 장면 교체(일과표 종이접기): 새 대사 4줄
+for nm in ['p1','g11','r1','n6']:
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'raw/{nm}.mp3','-ar','48000','-ac','1',f'lines/{nm}.wav'],check=True);print(nm,'new')

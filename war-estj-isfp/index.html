@@ -144,7 +144,7 @@ const TXT={
  n3:['ESTJ 군대는 적진을 점령하는 대신,','수납했습니다.'],
  g6:['작전 계획 말해.','주간 계획, 월간 계획.'],f2:['…그날 기분 봐서요.'],g7:['연간 계획은.'],f3:['봄엔… 꽃 보러 가고 싶어요.'],f4:['…안 갈 것 같지만.'],
  n4:['계획이 없는 적은,','예측할 수가 없었습니다.'],
- k2:['…와, 표 색깔 예쁘다.'],g8:['…내용은요?'],k3:['내용은 잘 모르겠고…','색이 예뻐요.'],
+ p1:['점령지 일과표입니다.','꼭 지키세요.'],g11:['…일과표는요?'],r1:['예뻐서 접었어요.'],n6:['ISFP 나라에서 일과표는,','종이접기 재료였습니다.'],
  g9:['…리스트에 있으면, 해야지.'],
  n5:[['전쟁 1년째, 사상자 0명.',0],['ESTJ 나라 일정표엔 요즘,',2.85],['이런 칸이 생겼습니다.',5.0]],
  g10:['14시 30분. 기상!'],k4:['(잠꼬대) …다음에요.'],
@@ -566,6 +566,7 @@ S[0]=()=>{
     AI.position.set(0.45,0,gz-0.4);AI.rotation.y=Math.PI;standPose(AI);if(charge&&!arr)runPose(AI,t*12+1);
     if(t>g3+0.6){AI.rotation.y=Math.PI-0.9*clamp01((t-g3-0.6)/0.3)}
     tab.visible=t>s1-0.4;if(tab.visible){const a=AI.userData.arms[1];a.rotation.x=-1.2;a.rotation.z=-0.2}
+    talk(G,0,['g1','g2','g3'],t);talk(AI,0,['s1'],t);
     waveFlag(fl,t);waveFlag(fl2,t);
     updZ(zA,t,{x:HX+0.1,y:1.05,z:HZ+0.75},1);sleepy(gp,1);
     tw.visible=arr;if(arr){const u=(t-BD)*1.6;tw.position.set(-6+u,0.35,-9);tw.rotation.z=-u*2.5}
@@ -719,6 +720,7 @@ S[2]=()=>{
     else if(t<s3-0.3){const kk=ease((t-f1)/3);setCam(C,lerp3([IX+3.2,2.4,4.2],[IX+3.0,2.3,3.8],kk),[IX+1.1,1.0,1.0],44)}
     else if(t<n3-0.2){setCam(C,[IX-0.9,2.3,0.9],[IX-0.4,1.55,-3.0],46)}
     else{const kk=ease((t-n3)/3);setCam(C,lerp3([IX+3.8,3.6,3.8],[IX+4.2,4.0,4.4],kk),[IX-0.8,0.9,-1.2],54)}
+    talk(G,2,['g5'],t);talk(IN[1],2,['s2'],t);talk(IN[2],2,['s3'],t);talk(SL[1].p,2,['f1'],t);
     const SLp=SL[1];const hp=headPos(SLp.p,0.55);bF.position.copy(hp);show(bF,t,f1+0.2,s3-0.3);
     const pc=Math.round(100*clamp01((t-E.chip)/2.4));ch.textContent=`점령 0% · 정리 ${pc}%`;popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<f1-0.2||t>n3?1:0;
     caption(2,t);renderer.render(scene,C);
@@ -797,6 +799,7 @@ S[3]=()=>{
     else if(t<PEN-0.2){const kk=ease((t-f2)/5);setCam(C,lerp3([1.5,2.3,2.7],[1.35,2.2,2.45],kk),[-0.15,1.55,-1.05],46)}
     else if(t<n4-0.1)setCam(C,[-0.75,2.15,-2.4],[0.2,1.85,1.25],46);
     else{const kk=ease((t-n4)/3);setCam(C,lerp3([-2.4,2.6,4.5],[-2.6,2.8,5.0],kk),[0.2,1.55,-1.6],52)}
+    talk(G,3,['g6','g7'],t);talk(F,3,['f2','f3','f4'],t);
     bG.position.copy(headPos(G,0.85));show(bG,t,g6+0.1,f2-0.15);
     bF.position.copy(headPos(F,0.62));show(bF,t,f2+0.05,g7-0.05);
     const tk=t>f3&&t<PEN-0.1;thk.style.display=tk?'block':'none';if(tk)thk.style.transform=`translateX(-50%) scale(${0.6+0.4*pop((t-f3)/0.35)})`;
@@ -808,51 +811,94 @@ S[3]=()=>{
   };
 };
 
-// ===== 4. 처음 들은 칭찬 =====
+// ===== 4. 점령지 일과표 → 종이접기 =====
+function boatMesh(col=0xffffff){const g=new THREE.Group();const h=new THREE.Mesh(new THREE.BoxGeometry(0.34,0.06,0.13),lamb(col));h.position.y=0.03;g.add(h);
+  const sl=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.2,3),lamb(col));sl.position.y=0.15;sl.scale.z=0.25;g.add(sl);return g}
+function planeMesh(col=0xffffff){const m=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.38,3),lamb(col));m.rotation.x=Math.PI/2;m.scale.set(1,1,0.22);const g=new THREE.Group();g.add(m);return g}
+function craneMesh(col=0xffffff){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.TetrahedronGeometry(0.12),lamb(col));g.add(b);
+  for(const s of[-1,1]){const w=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.24,3),lamb(col));w.rotation.z=s*1.2;w.position.set(s*0.13,0.04,0);g.add(w)}
+  const nk=new THREE.Mesh(new THREE.ConeGeometry(0.025,0.2,3),lamb(col));nk.position.set(0,0.12,0.08);nk.rotation.x=0.6;g.add(nk);return g}
+function paperSheet(){const t=canvasTex(120,160,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#33436a';x.fillRect(0,0,w,24);x.fillStyle='#999';for(let i=0;i<6;i++)x.fillRect(10,36+i*20,w-20,6)});
+  return new THREE.Mesh(new THREE.PlaneGeometry(0.21,0.28),new THREE.MeshBasicMaterial({map:t,side:THREE.DoubleSide}))}
+function talker(p){if(p.userData.mouth)return p.userData.mouth;const m=new THREE.Mesh(new THREE.SphereGeometry(0.055,16,10),basic(0x5a2a2a));m.position.set(0,0.155,0.236);m.scale.set(1,0.5,0.35);m.visible=false;p.userData.head.add(m);p.userData.mouth=m;return m}
+function talk(p,si,names,t){const m=talker(p);let k=0;for(const nm of names){const L=LN(si,nm),e=TM[si].env&&TM[si].env[nm];if(!L||!e)continue;const lt=t-(LEAD+L[0]);if(lt>=0&&lt<L[1]){k=e[Math.min(e.length-1,Math.floor(lt*30))]||0;k=Math.max(k,0.08)}}
+  const u=p.userData;if(k>0.05){if(!u._sm)u._sm=[u.smile.visible,u.flat.visible];u.smile.visible=false;u.flat.visible=false;m.visible=true;m.scale.y=0.25+0.95*k}
+  else{m.visible=false;if(u._sm){u.smile.visible=u._sm[0];u.flat.visible=u._sm[1];u._sm=null}}}
+function pHouse(scene,x,z,col,roof,ry=0){const g=new THREE.Group();const w=new THREE.Mesh(new THREE.BoxGeometry(2.4,2.2,2.2),lamb(col));w.position.y=1.1;g.add(w);
+  const r=new THREE.Mesh(new THREE.ConeGeometry(2.0,1.2,4),lamb(roof));r.rotation.y=Math.PI/4;r.position.y=2.8;g.add(r);
+  const d=new THREE.Mesh(new THREE.PlaneGeometry(0.6,1.0),basic(0xffffff));d.position.set(0,0.5,1.11);g.add(d);
+  for(const s of[-1,1]){const wn=new THREE.Mesh(new THREE.PlaneGeometry(0.45,0.45),basic(0xfff3c8));wn.position.set(s*0.75,1.35,1.11);g.add(wn)}
+  g.position.set(x,0,z);g.rotation.y=ry;scene.add(g);return g}
 S[4]=()=>{
-  setSky('#141a2e','#23304d 70%');
-  const scene=new THREE.Scene();scene.add(new THREE.HemisphereLight(0xc8d0ff,0x504858,1.25));const dl=new THREE.DirectionalLight(0xffe2b8,1.0);dl.position.set(-3,7,5);scene.add(dl);const pl=new THREE.PointLight(0xbfe0ff,6,6);pl.position.set(0,1.6,0.6);scene.add(pl);
-  const fl=new THREE.Mesh(new THREE.PlaneGeometry(14,14),lamb(0x5a5040));fl.rotation.x=-Math.PI/2;scene.add(fl);
-  const tentM=new THREE.Mesh(new THREE.ConeGeometry(5,5,4,1,true),new THREE.MeshLambertMaterial({color:0x4a5f8f,side:THREE.BackSide,flatShading:true}));tentM.rotation.y=Math.PI/4;tentM.position.y=2.5;scene.add(tentM);
-  const desk=new THREE.Mesh(new THREE.BoxGeometry(2.0,0.08,1.0),lamb(0x9a7652));desk.position.set(0,0.9,0);scene.add(desk);
-  for(const sx of[-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.9,0.9),lamb(0x7a5a3c));l.position.set(sx*0.95,0.45,0);scene.add(l)}
-  const lp=laptop(drawSheet);lp.position.set(0,0.95,-0.1);scene.add(lp);drawSheet(lp.userData.ctx,768,480);lp.userData.tex.needsUpdate=true;
-  const scrG=glowSprite('rgba(170,220,255,1)',1.6);scrG.position.set(0,1.3,0.1);scene.add(scrG);scrG.material.opacity=0.5;
-  const lampG=glowSprite('rgba(255,210,140,1)',1.4);lampG.position.set(-0.8,1.5,-0.2);scene.add(lampG);
-  const mugs=[];for(let i=0;i<4;i++){const m=cupMesh(0xffffff);m.position.set(0.55+i*0.12,0.95,0.15-(i%2)*0.15);scene.add(m);mugs.push(m)}
-  const r=rng(19);const G=eG(r);sitPose(G);G.position.set(0,0.05,0.85);G.rotation.y=Math.PI;scene.add(G);
-  const chair2=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.08,0.6),lamb(0x6b5a48));chair2.position.set(0,0.5,0.9);scene.add(chair2);
-  for(const s of[-1,1]){const dc=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.03,0.01),basic(0x8a6a9a));dc.position.set(s*0.09,0.2,0.25);G.userData.head.add(dc)}
-  const F=fG(r);F.position.set(-1.9,0,2.6);scene.add(F);
-  const cape=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.95,0.42),lamb(0xf7c6d0));cape.position.set(0,0.42,-0.02);F.userData.hip.add(cape);
-  const pi=postit('',{s:0.18});scene.add(pi);
-  const C=cam(46);const E=EV(4);
-  const ch=chip('태어나서 처음 들은 칭찬: 표 색깔');const tm=chip('AM 3:12 · 야근 중');
-  const bG=sb(scene,'…',0,0,0,{c:EB,size:0.0022});
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe6f0ea,26,80);addLights(scene,{hemi:1.5,sun:0xfff4e0});
+  const r=rng(404);ground(scene,0xb4d69a,300);
+  const plaza=new THREE.Mesh(new THREE.CircleGeometry(6,32),lamb(0xe8dcc6));plaza.rotation.x=-Math.PI/2;plaza.position.y=0.02;scene.add(plaza);
+  const HC=[[0xd6f0e4,0x86c9ad],[0xf7dbe2,0xe49ab0],[0xfff1c8,0xe0bd6a],[0xdfe2fb,0x9ea8e6]];
+  [[-5.2,-3.2,0.6],[-1.8,-5.6,0.1],[1.9,-5.6,-0.1],[5.2,-3.2,-0.6],[-6.6,1.2,1.2],[6.6,1.2,-1.2]].forEach(([x,z,ry],i)=>{pHouse(scene,x,z,HC[i%4][0],HC[i%4][1],ry);const f=flag(scene,x+0.2,z,0x33436a,4.6,1.0)});
+  // '점령 본부' 현수막
+  const bnT=canvasTex(1024,220,(x,w,h)=>{x.fillStyle='#33436a';rr(x,0,0,w,h,24);x.fill();x.fillStyle='#ffd84d';x.font=`900 120px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('ESTJ 점령 본부',w/2,h/2+6)});
+  for(const sx of[-1,1]){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.06,0.06,3.6,6),lamb(0xdddddd));p.position.set(sx*2.2,1.8,-3.2);scene.add(p)}
+  const bn=new THREE.Mesh(new THREE.PlaneGeometry(4.2,0.9),new THREE.MeshBasicMaterial({map:bnT,side:THREE.DoubleSide}));bn.position.set(0,3.1,-3.2);scene.add(bn);
+  // 게시판
+  const board=new THREE.Group();const bb=new THREE.Mesh(new THREE.BoxGeometry(1.8,1.2,0.08),lamb(0x9a7652));bb.position.y=1.6;board.add(bb);
+  for(const sx of[-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.2,0.08),lamb(0x7a5a3c));l.position.set(sx*0.8,0.6,0);board.add(l)}
+  const bpT=canvasTex(512,330,(x,w,h)=>{x.fillStyle='#c9a77a';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.fillRect(150,40,210,260);x.fillStyle='#33436a';x.fillRect(150,40,210,40);x.font=`900 34px ${FONT}`;x.fillStyle='#fff';x.textAlign='center';x.fillText('일과표',255,72);x.fillStyle='#888';for(let i=0;i<6;i++)x.fillRect(170,100+i*30,170,10)});
+  const bpE=canvasTex(512,330,(x,w,h)=>{x.fillStyle='#c9a77a';x.fillRect(0,0,w,h);x.fillStyle='#555';x.beginPath();x.arc(255,60,8,0,7);x.fill()});
+  const bpM=new THREE.MeshBasicMaterial({map:bpT});const bp=new THREE.Mesh(new THREE.PlaneGeometry(1.72,1.12),bpM);bp.position.set(0,1.6,0.045);board.add(bp);
+  board.position.set(-1.6,0,-1.2);board.rotation.y=0.35;scene.add(board);
+  // ESTJ 병사(배포) + 장군
+  const SO=eS(r);noRifle(SO);SO.position.set(-0.9,0,-0.6);SO.rotation.y=0.5;scene.add(SO);
+  const stack=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.12,0.3),lamb(0xffffff));holdIn(SO,stack,0,0,-0.64,0.08);
+  const G=eG(r);noRifle(G);G.position.set(-1.3,0,0.2);G.rotation.y=0.9;scene.add(G);
+  const clip=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.34,0.03),lamb(0x8a6a44));holdIn(G,clip,0,0,-0.62,0.1);
+  // ISFP 주민 줄
+  const RES=[];const OR=[boatMesh,planeMesh,craneMesh];const OC=[0xffffff,0xffd1dc,0xbde7ff,0xfff0a8,0xc8f0d8,0xffffff];
+  for(let i=0;i<6;i++){const p=tourist(r);sleepy(p,0.45);setFace(p,true);const x=0.2+i*0.75,z=0.2+i*0.55;p.position.set(x,0,z);p.rotation.y=-2.3+i*0.05;scene.add(p);
+    const ps=paperSheet();p.userData.hip.add(ps);ps.position.set(0,0.5,0.42);ps.rotation.x=-0.5;const o=OR[i%3](OC[i]);o.scale.setScalar(1.8);p.userData.hip.add(o);o.position.set(0,0.48,0.42);o.visible=false;RES.push({p,ps,o,i})}
+  const HERO=RES[0].p;const heroCrane=craneMesh(0xffd1dc);heroCrane.scale.setScalar(1.8);holdIn(HERO,heroCrane,1,0,-0.72,0.12);heroCrane.visible=false;
+  // 강 + 종이배 + 종이비행기
+  const RZ=-10;const river=new THREE.Mesh(new THREE.PlaneGeometry(80,4),lamb(0x8fc8ef));river.rotation.x=-Math.PI/2;river.position.set(0,0.03,RZ);scene.add(river);
+  for(const s of[-1,1]){const bk=new THREE.Mesh(new THREE.BoxGeometry(80,0.2,0.5),lamb(0xd8c8a0));bk.position.set(0,0.1,RZ+s*2.2);scene.add(bk)}
+  const BOATS=[];for(let i=0;i<120;i++){const m=boatMesh(OC[i%6]);m.scale.setScalar(1.2);scene.add(m);BOATS.push({m,x0:-30+r()*60,z:RZ+(r()-0.5)*3.2,sp:0.6+r()*0.6,ph:r()*6})}
+  const PLANES=[];for(let i=0;i<14;i++){const m=planeMesh(OC[i%6]);m.scale.setScalar(1.6);scene.add(m);PLANES.push({m,x0:-12+r()*24,y:2.5+r()*3,z:-2-r()*9,sp:1.2+r()*1.2,ph:r()*6})}
+  const C=cam(48);const E=EV(4);
+  const ch=chip('ISFP 나라 점령지 · 7일째');
+  const card=div('sch','<h3>점령지 주민 일과표</h3><div class="r"><b>06:00</b>기상</div><div class="r"><b>06:10</b>점호</div><div class="r"><b>07:00</b>단체 체조</div><div class="r"><b>08:00</b>업무 시작</div>');
+  card.style.top='170px';
+  const ch2=chip('배포 3,000장 · 남은 일과표 0장');
+  const bG=sb(scene,'…?',0,0,0,{c:EB,size:0.0026});
   return t=>{
-    const k2=at(4,'k2'),g8=at(4,'g8'),k3=at(4,'k3'),FR=E.freeze,PI=E.postit,LV=E.leave;
-    sitPose(G);
-    // 타자
-    if(t<k2-0.3){const s=Math.sin(t*22);G.userData.arms[0].rotation.x=-1.25+0.12*s;G.userData.arms[1].rotation.x=-1.25-0.12*s}else{G.userData.arms.forEach(a=>a.rotation.x=-1.2)}
-    if(t>g8-0.2&&t<FR+2)G.userData.head.rotation.y=0.5*clamp01((t-g8+0.2)/0.3);
-    // ISFP 장군 입장 → 어깨 너머 → 포스트잇 → 퇴장
-    const en=ease((t-E.enter)/1.3);let fx=-1.9+(-0.8+1.9)*en,fz=2.6+(1.0-2.6)*en;
-    if(t>LV){const kk=ease((t-LV)/1.0);fx=-0.8-1.5*kk;fz=1.0+1.6*kk}
-    F.position.set(fx,0,fz);F.rotation.y=t>LV?-0.3:Math.PI-0.35;standPose(F);if((t>E.enter&&t<E.enter+1.3)||t>LV)walkPose(F,t*6,0.4);
-    F.userData.hip.rotation.x=t>k2-0.4&&t<PI-0.3?0.25:0;
-    // 포스트잇: 모니터에 붙음
-    const pk=clamp01((t-PI+0.3)/0.3);pi.visible=t>PI-0.3;pi.position.set(0.17+0.4*(1-pk),1.3+0.15*(1-pk),-0.3+0.5*(1-pk));pi.rotation.set(-0.18,0,0.08);
-    if(t>PI-0.6&&t<PI+0.1){const a=F.userData.arms[0];a.rotation.x=-1.6;}
+    const p1=at(4,'p1'),g11=at(4,'g11'),r1=at(4,'r1'),n6=at(4,'n6'),FO=E.fold,RV=E.river,BD=E.board,WD=E.wide;
+    setSky('#a9d0f0','#f2f7fb 70%');
+    // 배포
+    standPose(SO);standPose(G);
+    const handing=t>E.hand&&t<FO;
+    if(handing){const s=Math.sin((t-E.hand)*8);SO.userData.arms[1].rotation.x=-1.2+0.3*s;SO.userData.arms[0].rotation.x=-1.0}
+    G.userData.arms[0].rotation.x=-1.0;
+    const empty=t>BD;bpM.map=empty?bpE:bpT;
+    RES.forEach(q=>{const p=q.p;standPose(p);const got=t>E.hand+q.i*0.32;const f=clamp01((t-FO-q.i*0.15)/0.5);
+      q.ps.visible=got&&f<0.5;q.o.visible=f>=0.5&&!(q.i===0&&t>r1-0.3);
+      if(got){const w=f>0&&f<1?0.25*Math.sin(t*20+q.i):0;p.userData.arms[1].rotation.x=-1.05+w;p.userData.arms[0].rotation.x=-1.05-w;p.userData.arms[1].rotation.z=0.35;p.userData.arms[0].rotation.z=-0.35}
+      q.ps.scale.setScalar(1-f*0.8);
+      if(t>RV&&q.i>0){q.o.visible=false}});
+    heroCrane.visible=t>r1-0.3;if(t>r1-0.3){HERO.userData.arms[1].rotation.x=-1.9}
+    BOATS.forEach(q=>{const on=t>RV-0.2;q.m.visible=on;q.m.position.set(((q.x0+(t-RV)*q.sp+30)%60)-30,0.06+Math.sin(t*2+q.ph)*0.03,q.z);q.m.rotation.y=Math.sin(t+q.ph)*0.3})
+    PLANES.forEach(q=>{const on=t>RV;q.m.visible=on;const lt=t-RV;q.m.position.set(q.x0+lt*q.sp,q.y+Math.sin(lt*2+q.ph)*0.3,q.z);q.m.rotation.set(0,Math.PI/2,Math.sin(lt*2+q.ph)*0.2)});
+    SO.visible=!(t>BD&&t<WD);
+    if(t>BD){HERO.position.set(-0.1,0,0.2);HERO.rotation.y=-Math.PI/2;G.rotation.y=Math.PI/2;G.position.set(-1.2,0,0.2)}else{HERO.position.set(0.2,0,0.2);HERO.rotation.y=-2.3;G.rotation.y=0.9;G.position.set(-1.3,0,0.2)}
+    talk(SO,4,['p1'],t);talk(G,4,['g11'],t);talk(HERO,4,['r1'],t);
     // 카메라
-    if(t<k2-0.3){const kk=ease(t/2.3);setCam(C,lerp3([1.6,2.4,-2.8],[1.3,2.3,-2.4],kk),[0.1,1.6,0.9],46)}
-    else if(t<g8-0.15){const kk=ease((t-k2)/2);setCam(C,lerp3([1.7,2.6,2.5],[1.5,2.5,2.2],kk),[-0.3,1.3,-0.2],46)}
-    else if(t<FR){setCam(C,[1.2,2.3,-2.6],[0.35,1.65,0.9],44)}
-    else if(t<PI-0.4){const kk=ease((t-FR)/1.2);setCam(C,lerp3([0.2,2.0,-1.6],[0.15,1.95,-1.4],kk),[0,1.9,0.85],40)}
-    else{setCam(C,[1.5,2.5,2.2],[-0.3,1.3,-0.2],46)}
-    scrG.material.opacity=0.4+0.1*Math.sin(t*3);
-    bG.position.copy(headPos(G,0.62));show(bG,t,FR+0.2,PI-0.4);
-    popX(tm,t,0.25);tm.style.opacity=t>0.25&&t<k2?1:0;
-    popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<PI-0.4?1:0;
+    if(t<E.card-0.1){const kk=ease(t/1.5);setCam(C,lerp3([6.5,5.8,9.5],[5.6,5.0,8.2],kk),[-0.5,1.2,-2.4],50)}
+    else if(t<FO-0.1){const kk=ease((t-E.card)/2.8);setCam(C,lerp3([2.6,2.6,4.6],[2.3,2.4,4.1],kk),[-0.2,1.3,-0.2],46)}
+    else if(t<RV-0.1){const kk=ease((t-FO)/1.6);setCam(C,lerp3([-0.6,2.5,-1.7],[-0.45,2.4,-1.45],kk),[1.3,0.95,1.2],50)}
+    else if(t<BD-0.05){const kk=ease((t-RV)/1.4);setCam(C,lerp3([0,7.8,-3.6],[0,7.2,-4.6],kk),[0,0.3,RZ-0.5],52)}
+    else if(t<r1-0.3){setCam(C,[0.6,2.1,1.6],[-1.3,1.85,0.2],42)}
+    else if(t<WD){setCam(C,[-0.8,2.0,3.5],[-0.8,1.55,0.2],46)}
+    else{const kk=ease((t-WD)/4);setCam(C,lerp3([4.5,6.5,9.0],[5.2,8.0,11.0],kk),[0,0.8,-5.5],52)}
+    bG.position.copy(headPos(G,0.85));show(bG,t,BD+0.1,g11-0.05);
+    popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<E.card?1:0;
+    card.style.display=t>E.card&&t<FO-0.1?'block':'none';card.style.transform=`scale(${0.85+0.15*pop((t-E.card)/0.3)})`;
+    popX(ch2,t,E.chip2);ch2.style.opacity=t>E.chip2&&t<BD||t>WD?1:0;
     caption(4,t);renderer.render(scene,C);
   };
 };
@@ -907,6 +953,7 @@ S[5]=()=>{
     if(t>AL&&!jump){GE.userData.head.rotation.x=-0.3*clamp01((t-AL)/0.3)}
     sleepy(GE,t>AL?0:1);
     zAll.forEach(q=>updZ(q.z,t,{x:q.h.x+0.1,y:1.25,z:q.h.z+0.6},t>YR?1:0));updZ(zF,t,{x:OFF+1.5,y:1.3,z:4.8},t>YR?1:0);
+    talk(GE,5,['g10'],t);talk(GEs,5,['g10'],t);talk(GF,5,['k4'],t);
     bGE.position.copy(headPos(GEs,0.75));show(bGE,t,JP,k4-0.3);
     bGF.position.copy(headPos(GF,0.45));show(bGF,t,k4,END);
     // 카메라
