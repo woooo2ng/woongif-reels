@@ -40,3 +40,6 @@ shutil.copy('lines/f1_old.wav','lines/f1.wav');shutil.copy('lines/s3_old.wav','l
 # 2026-11-30 5번 장면 교체(일과표 종이접기): 새 대사 4줄
 for nm in ['p1','g11','r1','n6']:
     subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f'raw/{nm}.mp3','-ar','48000','-ac','1',f'lines/{nm}.wav'],check=True);print(nm,'new')
+# 2026-11-30 취조실 대사 수정: '너네 전쟁 작전 계획 말해…' + 새 대사 '아니, 전쟁 계획을 말하라고. 꽃 말고.'
+for f,nm in [('raw/g6b.mp3','g6'),('raw/g12.mp3','g12')]:
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i',f,'-ar','48000','-ac','1',f'lines/{nm}.wav'],check=True);print(nm,'new')

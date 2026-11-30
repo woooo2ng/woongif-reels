@@ -142,7 +142,7 @@ const TXT={
  g4:['다음 언제요?','날짜랑 시간 주세요.'],k1:['(속마음) …날짜…?'],n2:["ISFP의 '다음에'에는,",'날짜가 없었습니다.'],
  g5:['안 오면, 우리가 간다.'],s2:['…점령 전에','정리부터 해야겠는데요.'],f1:['저기… 그 컵, 거기 비스듬히','있어야 예쁜 건데…'],s3:['컵은 컵꽂이에.'],
  n3:['ESTJ 군대는 적진을 점령하는 대신,','수납했습니다.'],
- g6:['작전 계획 말해.','주간 계획, 월간 계획.'],f2:['…그날 기분 봐서요.'],g7:['연간 계획은.'],f3:['봄엔… 꽃 보러 가고 싶어요.'],f4:['…안 갈 것 같지만.'],
+ g6:['너네 전쟁 작전 계획 말해.','주간 계획, 월간 계획.'],g12:['아니, 전쟁 계획을 말하라고.','꽃 말고.'],f2:['…그날 기분 봐서요.'],g7:['연간 계획은.'],f3:['봄엔… 꽃 보러 가고 싶어요.'],f4:['…안 갈 것 같지만.'],
  n4:['계획이 없는 적은,','예측할 수가 없었습니다.'],
  p1:['점령지 일과표입니다.','꼭 지키세요.'],g11:['…일과표는요?'],r1:['예뻐서 접었어요.'],n6:['ISFP 나라에서 일과표는,','종이접기 재료였습니다.'],
  g9:['…리스트에 있으면, 해야지.'],
@@ -784,7 +784,7 @@ S[3]=()=>{
   const ch=chip('ISFP 나라 연간 계획표: 빈칸 365일');
   const bG=sb(scene,'계획 말해.',0,0,0,{c:EB,size:0.0024});const bF=sb(scene,'기분 봐서요…',0,0,0,{c:FB2,size:0.0024});
   return t=>{
-    const g6=at(3,'g6'),f2=at(3,'f2'),g7=at(3,'g7'),f3=at(3,'f3'),f4=at(3,'f4'),n4=at(3,'n4'),SL=E.slam,PEN=E.pen;
+    const g6=at(3,'g6'),f2=at(3,'f2'),g7=at(3,'g7'),f3=at(3,'f3'),f4=at(3,'f4'),g12=at(3,'g12'),n4=at(3,'n4'),SL=E.slam,PEN=E.pen;
     standPose(G);sitPose(F);F.userData.arms.forEach(a=>{a.rotation.x=-1.05;a.rotation.z=0});
     const bk=clamp01((t-SL+0.35)/0.35);binder.position.set(0.15,0.95+0.08+(1-bk)*1.2,0.35);binder.rotation.y=0.15;
     if(t<SL+0.2){G.userData.arms[1].rotation.x=-1.4*(1-clamp01((t-SL)/0.2))-0.3}
@@ -796,14 +796,15 @@ S[3]=()=>{
     // 카메라: 넓은 취조실 → 포로 어깨 너머 장군 → 장군 어깨 너머 포로
     if(t<g6-0.15){const kk=ease(t/1.6);setCam(C,lerp3([-2.6,2.8,5.0],[-2.4,2.6,4.5],kk),[0.2,1.55,-1.6],52)}
     else if(t<f2-0.15){const kk=ease((t-g6)/2.5);setCam(C,lerp3([-0.75,2.15,-2.5],[-0.65,2.1,-2.3],kk),[0.2,1.85,1.25],46)}
-    else if(t<PEN-0.2){const kk=ease((t-f2)/5);setCam(C,lerp3([1.5,2.3,2.7],[1.35,2.2,2.45],kk),[-0.15,1.55,-1.05],46)}
+    else if(t<g12-0.15){const kk=ease((t-f2)/5);setCam(C,lerp3([1.5,2.3,2.7],[1.35,2.2,2.45],kk),[-0.15,1.55,-1.05],46)}
     else if(t<n4-0.1)setCam(C,[-0.75,2.15,-2.4],[0.2,1.85,1.25],46);
     else{const kk=ease((t-n4)/3);setCam(C,lerp3([-2.4,2.6,4.5],[-2.6,2.8,5.0],kk),[0.2,1.55,-1.6],52)}
-    talk(G,3,['g6','g7'],t);talk(F,3,['f2','f3','f4'],t);
+    if(t>g12-0.1&&t<PEN+0.3){const a=G.userData.arms[1];const k=clamp01((t-g12+0.1)/0.25);a.rotation.x=-2.75*k;a.rotation.z=-0.62*k;G.userData.head.rotation.x=0.3*k}else{G.userData.head.rotation.x=0}
+    talk(G,3,['g6','g7','g12'],t);talk(F,3,['f2','f3','f4'],t);
     bG.position.copy(headPos(G,0.85));show(bG,t,g6+0.1,f2-0.15);
     bF.position.copy(headPos(F,0.62));show(bF,t,f2+0.05,g7-0.05);
-    const tk=t>f3&&t<PEN-0.1;thk.style.display=tk?'block':'none';if(tk)thk.style.transform=`translateX(-50%) scale(${0.6+0.4*pop((t-f3)/0.35)})`;
-    stp.style.display=t>E.stamp&&t<PEN-0.1?'block':'none';stp.style.transform=`translateX(-50%) rotate(-10deg) scale(${1+1.2*(1-clamp01((t-E.stamp)/0.15))})`;
+    const tk=t>f3&&t<g12-0.15;thk.style.display=tk?'block':'none';if(tk)thk.style.transform=`translateX(-50%) scale(${0.6+0.4*pop((t-f3)/0.35)})`;
+    stp.style.display=t>E.stamp&&t<g12-0.15?'block':'none';stp.style.transform=`translateX(-50%) rotate(-10deg) scale(${1+1.2*(1-clamp01((t-E.stamp)/0.15))})`;
     popX(ch0,t,0.2);ch0.style.opacity=t>0.2&&t<g6-0.15?1:0;
     popX(chB,t,f2);chB.style.opacity=t>f2&&t<f3-0.05?1:0;
     popX(ch,t,E.chip);ch.style.opacity=t>E.chip?1:0;
