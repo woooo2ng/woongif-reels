@@ -685,7 +685,7 @@ S[1]=()=>{
   const rbA=beam([-4.3,1.45,-1.0],[-1.6,1.45,-1.0]);const rbB=beam([-1.6,1.45,-1.0],[-0.6,4.6,-1.6]);scene.add(rbA,rbB);rbA.visible=rbB.visible=false;
   const low=beam([-4.3,1.0,0.9],[1.8,1.0,0.9]);scene.add(low);const lowE=[emitter([-4.3,1.0,0.9]),emitter([1.8,1.0,0.9])];lowE.forEach(e=>scene.add(e));
   const ck=chip('');
-  const LD=MK('land'),SE=MK('see'),DR=MK('drop'),STR=MK('str'),N3=MK('n3'),C=MK('cuts'),CC=MK('c_chip');const S1=ln(1,'s1');
+  const LD=MK('land'),SE=MK('see'),DR=MK('drop'),STR=MK('str'),N3=MK('n3'),C=MK('cuts'),CC=MK('c_chip');const S1=ln(1,'s1');const G1=gaugeEl(660,760),GF1=MK('g1full');
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);
   const FX=-2.4,FZ=-2.75;
   return t=>{updRoom(R,t);dimLights(Ls,0.42);web.forEach((b,i)=>{b.children[1].material.opacity=0.18+0.08*Math.sin(t*6+i)});
@@ -701,7 +701,9 @@ S[1]=()=>{
         else{const k=clamp01((t-DR)/0.25);sack.position.set(sa.position.x+0.55,0.95-0.62*k*k,sa.position.z+0.2)}
         if(t>STR){const k=Math.sin((t-STR)*7);armUp(sa,0,1);armUp(sa,1,1);u.arms[0].rotation.z=-0.2-0.3*k;u.arms[1].rotation.z=0.2+0.3*k;u.hip.rotation.z=0.12*k}}
       talkBeard(sa,t,speaking(1,'s1',t));showB(sb,t,SE,S1.t0+0.1);
+      {let gv=0;if(t>SE)gv=0.45*ease((t-SE)/0.25);if(t>S1.t0)gv=0.45+0.55*ease((t-S1.t0)/(GF1-S1.t0));setGauge(G1,gv,t>SE&&t<STR+0.3,GF1,t)}
       cam.position.set(-1.3,1.75,1.6);cam.lookAt(-2.3,1.45,-2.4);
+      if(t>=STR+0.3)G1.el.style.opacity=0;
     } else if(cut===0){ // 오너먼트로 레이저 반사
       const d=t-C[0];sa.position.set(-1.0,0,-1.0);sa.rotation.y=-Math.PI/2;eyesW(sa,1.2);
       armUp(sa,1,0);u.arms[1].rotation.x=-1.55;u.arms[1].rotation.z=0;const hand=new THREE.Vector3(0,-0.6,0);u.arms[1].localToWorld(hand);
@@ -727,6 +729,7 @@ S[1]=()=>{
       ON.forEach(o=>o.visible=d>0.38);
       cam.position.set(1.2,2.0,3.7);cam.lookAt(1.4,1.95,-2.0);
     }
+    if(cut>=0)G1.el.style.opacity=0;
     const n=t<CC?0:cut<=0?(t<C[0]+0.5?1:3):cut===1?6:cut===2?9:11;
     chipSet(ck,`함정 <b>${n} / 12</b> 통과 · 배송 <b>0집</b>`+(cut===3?' · <b>1시간</b> 경과':''));chipPop(ck,t,CC);
     caption(1,t);renderer.render(scene,cam);
