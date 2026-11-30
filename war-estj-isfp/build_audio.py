@@ -12,10 +12,20 @@ SC = [
 POST = {0: 0.35, 1: 0.4, 2: 0.3, 3: 0.3, 4: 0.5, 5: 2.3}
 SPEED = {'n1': 1.0, 'n2': 1.08, 'n3': 1.0, 'n4': 1.08, 'n5': 1.0, 'g2': 1.05, 'k1': 1.0, 'k4': 1.0,
          'n6': 1.08, 'g11': 1.0, 'r1': 1.05, 'f1': 1.1, 'f3': 1.1, 'f4': 1.1, 'g8': 1.05, 'g9': 1.05}
+# '이, 에스티제이'의 '이'와 쉼을 줄여 한 단어처럼 이어지게 (이 시작, 이 끝, 쉼 끝 — 원본 초)
+JOIN = {'n1': (0.0, 0.519, 0.647), 'n3': (0.0, 0.524, 0.616), 'n5': (3.068, 3.386, 3.719)}
+def tempo(x, r):
+    out = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-f', 'f32le', '-ar', str(SR), '-ac', '1', '-i', '-', '-af', f'atempo={r}', '-f', 'f32le', '-'], input=x.astype(np.float32).tobytes())
+    return np.frombuffer(out, np.float32).copy()
 def loadv(name):
     sp = SPEED.get(name, 1.15)
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', f'lines/{name}.wav', '-af', f'atempo={sp}' if sp != 1 else 'anull', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
-    x = np.frombuffer(raw, np.float32).copy(); a = np.where(np.abs(x) > 0.01)[0]
+    x = np.frombuffer(raw, np.float32).copy()
+    if name in JOIN:
+        s0, ie, pe = [int(v * SR) for v in JOIN[name]]
+        i_part = tempo(x[s0:ie], 1.7); fade = np.linspace(1, 0, min(480, len(i_part))); i_part[-len(fade):] *= fade
+        x = np.concatenate([x[:s0], i_part, np.zeros(int(0.02 * SR)), x[pe:]])
+    a = np.where(np.abs(x) > 0.01)[0]
     x = x[max(0, a[0] - 600):a[-1] + 2400] if len(a) else x
     fr = int(0.02 * SR); n = len(x) // fr; lv = np.array([np.abs(x[i*fr:(i+1)*fr]).max() for i in range(n)]); keep = []; i = 0
     while i < n:
@@ -197,7 +207,7 @@ def sfx(si, ev):
         ev['sleep'] = round(ev['lie'] + 1.0, 3); place(b, ping(0.1), ev['sleep'])
         ev['year'] = round(vt('n5', -0.35), 3); place(b, whoosh(0.5, 0.12), ev['year'] - 0.15)
         ev['stat'] = round(vt('n5', 0.1), 3); place(b, stamp(0.3), ev['stat'] + 0.1)
-        ev['sched'] = round(vt('n5', 5.85), 3); place(b, whoosh(0.4, 0.1), ev['sched'] - 0.1); place(b, ping(0.12), ev['sched'] + 0.25)
+        ev['sched'] = round(vt('n5', 5.42), 3); place(b, whoosh(0.4, 0.1), ev['sched'] - 0.1); place(b, ping(0.12), ev['sched'] + 0.25)
         ev['alarm'] = round(vt('g10', -1.2), 3); place(b, alarm(1.5, 0.15), ev['alarm'])
         # 알람 순간 오르골 뚝
         A = int(ev['alarm'] * SR); b[A:] -= 0  # (오르골은 아래에서 잘라 냄)
