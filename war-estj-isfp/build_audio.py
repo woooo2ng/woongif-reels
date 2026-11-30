@@ -1,4 +1,4 @@
-# ESTJ 나라 vs ISFP 나라 전쟁편 — 장면별 음성(v{i}.wav) + 효과음·BGM(x{i}.wav) + audio/timing.json
+# ESTJ 나라 vs ISFP 나라 전쟁편 — 장면별 음성(v{i}.wav) + 효과음(x{i}.wav, BGM 없음 · 초반은 전쟁 효과음) + audio/timing.json
 from audiolib import *
 # (대사, 앞 간격)
 SC = [
@@ -128,7 +128,12 @@ def sfx(si, ev):
     if si == 0:
         b += wind(T, 0.02)
         ev['border'] = round(end('g2', 0.9), 3)
-        m = march(ev['border'] - 0.25, 1.0); m = duck(m, vt('n1'), end('g2'), 0.38); place(b, m, 0.0)
+        war = np.zeros(int((ev['border'] + 0.2) * SR))
+        for tb, v in [(0.05, 0.42), (1.7, 0.3), (3.9, 0.26), (6.3, 0.24), (8.4, 0.22)]: place(war, filt(boom(v), 'lowpass', 700), tb)
+        tg = 0.35
+        while tg < ev['border'] - 0.3:
+            place(war, filt(gunshot(0.16 + 0.08 * rs.random()), 'lowpass', 2500), tg); tg += 0.5 + rs.random() * 1.1
+        war = duck(war, vt('n1'), end('g2'), 0.45); place(b, war, 0.0)
         place(b, steps(ev['border'] - 0.2, 0.25, 0.07), 0.1)
         ev['watch'] = round(vt('g1', -0.1), 3)
         for k in range(int((end('g1') - ev['watch']) / 0.5) + 1): place(b, tick(0.12), ev['watch'] + k * 0.5)
@@ -141,7 +146,6 @@ def sfx(si, ev):
         ev['chip'] = round(ev['border'] + 0.9, 3); place(b, ping(0.12), ev['chip'])
         ev['tab'] = round(vt('s1', -0.2), 3); place(b, ding(0.15), vt('s1', 1.4))
     elif si == 1:
-        place(b, beat(T, 80, 0.05), 0)
         ev['call'] = 0.3; place(b, notif(0.12), 0.35)
         ev['typing'] = 0.9; place(b, typing(1.0, 0.05), 0.9)
         ev['chip'] = 1.3; place(b, ping(0.1), 1.3)
@@ -151,10 +155,9 @@ def sfx(si, ev):
         ev['chip2'] = round(vt('n2', -0.4), 3); place(b, ping(0.1), ev['chip2'])
     elif si == 2:
         b += wind(T, 0.015)
-        ev['march'] = 0.0; m = march(end('s2', -0.5) if False else vt('s2', -0.6), 0.8); m = duck(m, vt('g5'), end('g5'), 0.5); place(b, m, 0)
+        ev['march'] = 0.0
         place(b, steps(vt('s2', -0.6), 0.2, 0.09), 0.1)
         ev['door'] = round(vt('s2', -1.1), 3); place(b, thud(0.35), ev['door']); place(b, whoosh(0.4, 0.1), ev['door'] - 0.1)
-        place(b, musicbox(T - ev['door'], 0.05), ev['door'] + 0.2)
         ev['clean'] = round(end('s2', 0.2), 3)
         for k in range(14): place(b, labeler(0.12), ev['clean'] + k * 0.27 + rs.random() * 0.05)
         ev['chip'] = round(ev['clean'] + 0.8, 3); place(b, ping(0.12), ev['chip'])
@@ -170,7 +173,6 @@ def sfx(si, ev):
         place(b, crickets(T, 0.035), 0)
         ev['type'] = 0.2; place(b, typing(vt('k2', -0.3) - 0.2, 0.07), 0.2)
         ev['enter'] = 1.0; place(b, steps(1.2, 0.35, 0.06), 1.0)
-        place(b, pad(end('k3', 0.0), (220, 277.2, 329.6, 440), 0.035), 0)
         ev['freeze'] = round(end('k3', 0.1), 3)
         ev['chip'] = round(ev['freeze'] + 0.5, 3); place(b, ping(0.1), ev['chip'])
         ev['postit'] = round(ev['freeze'] + 1.5, 3); place(b, stick(0.25), ev['postit'])
@@ -183,7 +185,6 @@ def sfx(si, ev):
         ev['lie'] = round(end('g9', 0.35), 3); place(b, rustle(0.6, 0.12), ev['lie']); place(b, thud(0.1), ev['lie'] + 0.6)
         ev['sleep'] = round(ev['lie'] + 1.0, 3); place(b, ping(0.1), ev['sleep'])
         ev['year'] = round(vt('n5', -0.35), 3); place(b, whoosh(0.5, 0.12), ev['year'] - 0.15)
-        mb = musicbox(T - ev['lie'], 0.055); place(b, mb, ev['lie'])
         ev['stat'] = round(vt('n5', 0.1), 3); place(b, stamp(0.3), ev['stat'] + 0.1)
         ev['sched'] = round(vt('n5', 5.0), 3); place(b, whoosh(0.4, 0.1), ev['sched'] - 0.1); place(b, ping(0.12), ev['sched'] + 0.25)
         ev['alarm'] = round(vt('g10', -1.2), 3); place(b, alarm(1.5, 0.15), ev['alarm'])
@@ -195,11 +196,6 @@ def sfx(si, ev):
         ev['snore'] = round(vt('k4', -0.6), 3); place(b, snore(T - ev['snore'], 0.05), ev['snore'])
         ev['chip'] = round(end('k4', 0.2), 3); place(b, ping(0.1), ev['chip'])
         ev['end'] = round(end('k4', 1.0), 3); place(b, ding(0.15), ev['end'])
-        # 오르골: 알람에서 끊고, 엔딩 뒤 다시 잔잔히
-        mb2 = np.zeros(len(b)); place(mb2, mb, ev['lie']); mb2[A:] = 0
-        b -= mb2 * 0  # 위에서 이미 넣었으니 구간만 제거
-        cut = np.zeros(len(b)); place(cut, mb, ev['lie']); cut[:A] = 0; b -= cut
-        place(b, musicbox(T - ev['snore'], 0.04, step=0.5), ev['snore'] + 0.3)
     save(b, f'audio/x{si + 1}.wav')
 for si in range(len(SC)):
     ev = {}; sfx(si, ev); info[si]['ev'] = ev
