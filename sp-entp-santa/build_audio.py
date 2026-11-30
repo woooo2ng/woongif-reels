@@ -71,9 +71,10 @@ def split(src, keys, approx, tps):
         n = min(len(seg), int(0.015 * SR)); seg[:n] *= np.linspace(0, 1, n); seg[-n:] *= np.linspace(1, 0, n); out[k] = seg
     print(src, [round(c, 2) for c in cuts]); return out
 L = {}
-L.update(split('raw/nar.mp3', ['n1', 'n2old', 'n3', 'n4', 'n5old'], [3.86, 8.86, 15.2, 21.55], [1.0, 1.1, 1.0, 1.1, 1.05]))
+L.update(split('raw/nar.mp3', ['n1old', 'n2old', 'n3old', 'n4', 'n5old'], [3.86, 8.86, 15.2, 21.55], [1.0, 1.1, 1.0, 1.1, 1.05]))
 L.update(split('raw/n5b.mp3', ['n5'], [], [1.05]))
 L.update(split('raw/n2b.mp3', ['n2'], [], [1.1]))
+L.update(split('raw/n13b.mp3', ['n1', 'n3'], [3.34], [1.0, 1.0]))
 L.update(split('raw/santa.mp3', ['s1', 's2', 's3', 's4'], [1.8, 3.75, 7.45], [1.0] * 4))
 L.update(split('raw/kid.mp3', ['k1old', 'k2', 'k3', 'k4', 'k5'], [4.3, 5.2, 8.45, 10.8], [1.0] * 5))
 L.update(split('raw/k1b.mp3', ['k1'], [], [1.0]))
