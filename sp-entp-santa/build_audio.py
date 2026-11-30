@@ -37,6 +37,11 @@ def stamp(vol=0.2): return thud(vol)
 def creak(vol=0.07):
     n = int(0.6 * SR); t = np.arange(n) / SR; f = 300 + 120 * np.sin(2*np.pi*3*t)
     return np.sin(2*np.pi*np.cumsum(f)/SR) * env(n, 0.02, 0.3) * vol
+def crunch(vol=0.12):
+    out = np.zeros(int(0.35 * SR))
+    for k in range(5):
+        x = bp(rs.standard_normal(int(0.04 * SR)), 1500, 8000) * env(int(0.04 * SR), 0.002, 0.02) * vol * (1 - k * 0.12); i = int(k * 0.06 * SR); out[i:i+len(x)] += x
+    return out
 def page(vol=0.06): return rustle(0.18, vol)
 def rise(d=0.7, vol=0.06):  # 게이지 차오르는 소리
     n = int(d * SR); t = np.arange(n) / SR; f = 300 + 1100 * (t / d) ** 1.4
@@ -123,7 +128,7 @@ cuts = [M['n3'] + i * 1.65 for i in range(4)]; M['cuts'] = cuts
 X += [(1, ting(0.08), cuts[0] + 0.35), (1, zap(0.5, 0.04), cuts[0] + 0.45)]
 X += [(1, swoosh(0.08, 0.6), cuts[1] + 0.2)]
 X += [(1, tiptoe(5, 0.05), cuts[2] + 0.15)]
-X += [(1, tok(0.12), cuts[3] + 0.45), (1, tok(0.1), cuts[3] + 0.9)]
+X += [(1, tok(0.08), cuts[3] + 0.4), (1, thud(0.3), cuts[3] + 0.45), (1, click(0.45), cuts[3] + 0.45), (1, crunch(0.12), cuts[3] + 1.12)]
 X += [(1, swoosh(0.05, 0.2), c - 0.05) for c in cuts]
 M['c_chip'] = M['n3'] + 0.2; X += [(1, ping(0.06), M['c_chip'])]
 e = place(1, 'n3', M['n3'])

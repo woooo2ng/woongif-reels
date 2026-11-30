@@ -586,13 +586,25 @@ function carrot(){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.Con
   for(let i=0;i<3;i++){const l=new THREE.Mesh(new THREE.ConeGeometry(0.02,0.12,6),lamb(0x4caf50));l.position.set(-0.19,0.0,0);l.rotation.z=Math.PI/2+(i-1)*0.5;g.add(l)}return g}
 function ornament(){const g=new THREE.Group();const s=new THREE.Mesh(new THREE.SphereGeometry(0.1,24,18),new THREE.MeshLambertMaterial({color:0xdfe6f2,emissive:0x555c66}));g.add(s);
   const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.04,8),lamb(GOLD));cap.position.y=0.11;g.add(cap);const gl=glowSprite('rgba(255,255,255,1)',0.4);g.add(gl);return g}
-function sensorTable(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.06,20),lamb(0xf2ebe0));top.position.y=0.7;g.add(top);
+function sensorTable(o={}){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.06,20),lamb(0xf2ebe0));top.position.y=0.7;g.add(top);
   const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.08,0.7,8),lamb(0x8a6a4a));leg.position.y=0.35;g.add(leg);
   const pad=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.05,0.42),lamb(0x3a3a44));pad.position.y=0.755;g.add(pad);
   const led=new THREE.Mesh(new THREE.SphereGeometry(0.025,8,6),basic(0x5fd38a));led.position.set(0.17,0.79,0.2);g.add(led);
   const pl=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.16,0.04,20),lamb(0xffffff));pl.position.y=0.8;g.add(pl);
-  const lab=textPlane('무게 센서 ON',0.5,0.13,{bg:'#2b2b33',fg:'#ff5a5f',r:8});lab.position.set(0,0.68,0.43);g.add(lab);
+  const lab=textPlane('무게 센서 ON',0.5,0.13,{bg:'#2b2b33',fg:'#ff5a5f',r:8});lab.position.set(0,0.68,0.43);if(o.label!==false)g.add(lab);
   g.userData={led,pl};return g}
+function trapTable(){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.CylinderGeometry(0.42,0.42,0.06,20),lamb(0xf2ebe0));top.position.y=0.7;g.add(top);
+  const leg=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.08,0.7,8),lamb(0x8a6a4a));leg.position.y=0.35;g.add(leg);
+  const tr=new THREE.Group();tr.position.y=0.73;tr.rotation.y=Math.PI;g.add(tr);
+  const base=new THREE.Mesh(new THREE.BoxGeometry(0.56,0.04,0.3),lamb(0xd9a865));base.position.y=0.02;tr.add(base);
+  const lab=textPlane('쥐덫',0.2,0.08,{bg:'#d9a865',fg:'#7a4a1a',r:4,tr:true});lab.rotation.x=-Math.PI/2;lab.position.set(0.17,0.042,0.06);tr.add(lab);
+  const bait=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.015,0.1),lamb(0xf2c84a));bait.position.set(-0.13,0.048,0);tr.add(bait);
+  const spr=new THREE.Mesh(new THREE.TorusGeometry(0.035,0.012,8,16),lamb(0x9aa3ad));spr.rotation.y=Math.PI/2;spr.position.set(0,0.06,0);tr.add(spr);
+  const ham=new THREE.Group();ham.position.set(0,0.045,0);tr.add(ham);const wm=lamb(0xb8c0c8);
+  [[-0.125,0,0.11,0.25,0.016,0.016],[-0.125,0,-0.11,0.25,0.016,0.016],[-0.245,0,0,0.016,0.016,0.236]].forEach(([x,y,z,w,h,d])=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),wm);m.position.set(x,y,z);ham.add(m)});
+  ham.rotation.z=-Math.PI;
+  const ck=cookie();ck.position.set(-0.13,0.07,0);tr.add(ck);
+  g.userData={tr,ham,ck,bait};return g}
 function boardTex(lines,o={}){return canvasTex(o.w||640,o.h||420,(x,w,h)=>{x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.strokeStyle='#b8c0cc';x.lineWidth=12;x.strokeRect(0,0,w,h);
   let y=o.y0||62;lines.forEach(L=>{x.fillStyle=L.c||'#2b4a9a';x.font=`900 ${L.fs||40}px "Noto Sans CJK KR"`;x.textAlign=L.al||'left';x.fillText(L.t,L.al==='center'?w/2:(L.x||32),y);y+=L.dy||56})})}
 function whiteboard(lines,w=2.1,h=1.4,o={}){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:boardTex(lines,o)}));g.add(m);
@@ -616,7 +628,7 @@ S[0]=()=>{
   R.sofa.position.set(2.4,0,0.6);R.sofa.rotation.y=-Math.PI/2;R.sofa.scale.set(1,0.72,1);
   const web=laserWeb(scene);
   const fb=flourBoard();fb.position.set(-2.4,0,-1.6);scene.add(fb);
-  const st=sensorTable();st.position.set(-0.6,0,-2.3);scene.add(st);for(let i=0;i<5;i++){const c=cookie();c.position.set(-0.6+Math.cos(i*1.3)*0.08,0.84+i*0.03,-2.3+Math.sin(i*1.3)*0.08);scene.add(c)}
+  const st=trapTable();st.position.set(-0.6,0,-2.3);scene.add(st);
   const wb=whiteboard([{t:'산타 실존 검증 실험 v3',fs:46,c:'#4b2a9a'},{t:'80억 집 ÷ 하룻밤 = ?',fs:40},{t:'함정 12개 설치 완료 ✔',fs:38,c:'#2f8a4f'},{t:'결론(예정): 과학적으로 불가능',fs:34,c:'#c93a3a'}],2.3,1.5);wb.position.set(0.45,2.3,-2.98);scene.add(wb);
   const kids=kidsCrew();const KP=[[3.35,0.15],[3.35,0.85],[3.35,1.4]];
   const kb=kids.map((p,i)=>{scene.add(p);p.position.set(KP[i][0],0,KP[i][1]);p.rotation.y=-Math.PI/2;return bubE(p,{y:i===0?2.45:2.5,size:0.0019})});
@@ -645,9 +657,9 @@ S[1]=()=>{
   const R=livingRoom(scene,{wall:0xe6dcf0});R.tv.visible=false;R.tvg.visible=false;R.fireOff=true;R.sofa.position.set(2.4,0,0.6);R.sofa.rotation.y=-Math.PI/2;R.sofa.scale.set(1,0.72,1);
   const web=laserWeb(scene);
   const fb=flourBoard();fb.position.set(-2.4,0,-1.6);scene.add(fb);
-  const st=sensorTable();st.position.set(-0.6,0,-2.3);scene.add(st);
-  const CKS=[];for(let i=0;i<5;i++){const c=cookie();c.position.set(-0.6+Math.cos(i*1.3)*0.08,0.84+i*0.03,-2.3+Math.sin(i*1.3)*0.08);scene.add(c);CKS.push(c)}
-  const car=carrot();scene.add(car);car.visible=false;const top=CKS[4];
+  const st=trapTable();st.position.set(-0.6,0,-2.3);st.scale.setScalar(1.35);scene.add(st);const TU=st.userData;const wc=cookie();wc.scale.setScalar(1.35);scene.add(wc);wc.visible=false;
+  const car=carrot();scene.add(car);car.visible=false;const tip=new THREE.Mesh(new THREE.ConeGeometry(0.045,0.1,12),lamb(0xff8a2a));tip.rotation.z=Math.PI/2;scene.add(tip);tip.visible=false;
+  const crumbs=[];for(let i=0;i<6;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(0.025,0.025,0.025),lamb(0x8a5a2a));scene.add(c);c.visible=false;crumbs.push(c)}
   const sa=makeSanta();scene.add(sa);const sb=bubT(sa,'!',{y:2.55,size:0.0022,bg:'#fff3b0',fg:'#a35a00'});
   const sack=new THREE.Mesh(new THREE.SphereGeometry(0.36,24,18),smooth(0x8a5a3a));scene.add(sack);
   const orn=ornament();scene.add(orn);orn.visible=false;
@@ -663,7 +675,7 @@ S[1]=()=>{
     resetP(sa);const u=sa.userData;eyesK(sa,0.75);mood(sa,'smile');u.hip.rotation.set(0,0,0);
     const cut=t<N3?-1:t<C[1]?0:t<C[2]?1:t<C[3]?2:3;
     web.forEach(b=>b.visible=cut<1);rb1.visible=cut===0&&t<C[0]+0.45;rbA.visible=rbB.visible=cut===0&&t>=C[0]+0.45;low.visible=cut===1;
-    sack.visible=cut<0;orn.visible=cut===0;car.visible=cut===3;
+    sack.visible=cut<0;orn.visible=cut===0;car.visible=cut===3;if(cut!==3){tip.visible=false;wc.visible=false;crumbs.forEach(c=>c.visible=false)}
     if(cut<0){
       if(t<LD){const k=clamp01(t/LD);sa.position.set(FX,1.4*(1-k),FZ);u.arms.forEach(a=>a.rotation.x=-2.9);sack.position.set(FX+0.35,1.3*(1-k)+0.9,FZ)}
       else{sa.position.set(FX,0,FZ+0.35*ease((t-LD)/0.4));if(t<LD+0.25)u.hip.position.y=0.8-0.15*Math.sin((t-LD)/0.25*Math.PI);
@@ -686,15 +698,22 @@ S[1]=()=>{
       const d=t-C[2];const k=clamp01(d/1.4);sa.position.set(-2.4,Math.abs(Math.sin(d*Math.PI/0.22))*0.25,-2.3+1.6*k);sa.rotation.y=0;
       u.legs.forEach((l,i)=>l.rotation.x=(i?1:-1)*0.3);armUp(sa,0,0.6);armUp(sa,1,0.6);u.arms[0].rotation.z=-1.1;u.arms[1].rotation.z=1.1;eyesW(sa,1.1);
       cam.position.set(0.9,1.9,0.9);cam.lookAt(-2.4,0.8,-1.6);
-    } else { // 쿠키 → 당근 바꿔치기
-      const d=t-C[3];sa.position.set(0.3,0,-2.25);sa.rotation.y=-Math.PI/2;eyesW(sa,1.0);
-      u.arms.forEach(a=>{a.rotation.x=-1.2});
-      const k1=ease((d-0.3)/0.4),k2=ease((d-0.7)/0.4);top.position.y=0.96+k1*0.5;top.position.x=-0.6-k1*0.25;
-      car.position.set(-0.6+0.3*(1-k2),1.4-0.45*k2,-2.3);car.rotation.y=0.3;
-      st.userData.led.material.color.setHex(0x5fd38a);
-      cam.position.set(0.1,1.95,1.6);cam.lookAt(-0.15,1.3,-2.3);
+    } else { // 쥐덫: 당근으로 콕 → '탁!' → 쿠키 빼서 한입 (산타가 테이블 뒤에서 카메라 쪽을 봄)
+      const d=t-C[3];st.position.set(-0.6,0,-1.6);TU.tr.rotation.y=-Math.PI/2;sa.position.set(-0.6,0,-2.55);sa.rotation.y=0;
+      const BX=-0.6,BY=1.06,BZ=-1.6-0.1755;car.rotation.set(0,0,-Math.PI/2);tip.rotation.set(0,0,0);tip.rotation.x=Math.PI;
+      const ka=ease(d/0.4);const snapK=clamp01((d-0.44)/0.07);
+      TU.ham.rotation.z=-Math.PI+Math.PI*snapK;
+      if(d<0.44){car.scale.setScalar(1.35);car.position.set(BX+0.05,BY+0.24+0.35*(1-ka),BZ-0.02);tip.visible=false}
+      else{const kb=ease((d-0.5)/0.25);car.scale.set(0.84,1.35,1.35);car.position.set(BX+0.05+0.45*kb,BY+0.27+0.05*kb,BZ-0.02-0.25*kb);car.rotation.z=-Math.PI/2+0.9*kb;tip.visible=true;tip.scale.setScalar(1.35);tip.position.set(BX+0.05,BY+0.08,BZ-0.02)}
+      u.arms[1].rotation.x=-1.0+0.15*(1-ka);u.arms[1].rotation.z=-0.25;
+      const kc=ease((d-0.72)/0.35);TU.ck.visible=d<0.72;wc.visible=d>=0.72;const MY=1.66,MZ=-2.2;wc.position.set(BX,BY+0.08+(MY-BY-0.08)*kc,BZ+(MZ-BZ)*kc);
+      u.arms[0].rotation.x=-0.4-1.3*ease((d-0.62)/0.3);
+      const bite=d>1.12;wc.scale.setScalar(bite?0.85:1.35);
+      crumbs.forEach((c,i)=>{const kd=d-1.12;c.visible=kd>0&&kd<0.5;c.position.set(-0.6+Math.cos(i*1.7)*kd*0.5,1.62-kd*kd*3,-2.1+Math.sin(i*1.3)*kd*0.3+kd*0.3)});
+      if(d<0.44){eyesK(sa,0.6);mood(sa,'smile')}else if(d<0.72){eyesW(sa,1.5);mood(sa,'open')}else{grin(sa);eyesK(sa,0.55)}
+      cam.position.set(-0.25,2.05,0.75);cam.lookAt(-0.6,1.3,-2.0);
     }
-    if(cut!==3){top.position.set(-0.6+Math.cos(4*1.3)*0.08,0.96,-2.3+Math.sin(4*1.3)*0.08)}
+    if(cut!==3){st.position.set(-0.6,0,-2.3);TU.tr.rotation.y=Math.PI}
     const n=t<CC?0:cut<=0?(t<C[0]+0.5?1:3):cut===1?6:cut===2?9:11;
     chipSet(ck,`함정 <b>${n} / 12</b> 통과 · 배송 <b>0집</b>`+(cut===3?' · <b>1시간</b> 경과':''));chipPop(ck,t,CC);
     caption(1,t);renderer.render(scene,cam);
@@ -744,7 +763,7 @@ S[3]=()=>{
   const concl=textPlane('∴ 산타 = 불가능',1.6,0.28,{fg:'#c93a3a',bg:'#ffffff',r:6});concl.position.set(0,-0.9,0.01);wb.add(concl);
   const ul=new THREE.Mesh(new THREE.PlaneGeometry(1.4,0.05),basic(0xc93a3a));ul.position.set(0,-1.07,0.012);wb.add(ul);
   const extra=[0,1].map(i=>{const b=whiteboard(DEBATE.map(d=>({...d,t:d.t.replace(/\d/g,c=>String((+c+i+3)%10))})),1.6,1.2,{easel:true});b.position.set(-2.1-i*1.4,1.35,-0.6-i*0.4);b.rotation.y=0.45;scene.add(b);return b});
-  const st=sensorTable();st.position.set(2.2,0,-0.6);scene.add(st);const CKS=[];for(let i=0;i<6;i++){const c=cookie();c.position.set(2.2+Math.cos(i*1.1)*0.09,0.84+i*0.025,-0.6+Math.sin(i*1.1)*0.09);scene.add(c);CKS.push(c)}
+  const st=sensorTable({label:false});st.position.set(2.2,0,-0.6);scene.add(st);const CKS=[];for(let i=0;i<6;i++){const c=cookie();c.position.set(2.2+Math.cos(i*1.1)*0.09,0.84+i*0.025,-0.6+Math.sin(i*1.1)*0.09);scene.add(c);CKS.push(c)}
   const kids=kidsCrew();const KP=[[0.55,0.95],[-0.1,1.5],[-0.9,0.85]];kids.forEach((p,i)=>{scene.add(p);p.position.set(KP[i][0],0,KP[i][1])});
   const pen=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.18,8),lamb(0x2b4a9a));kids[0].userData.arms[1].add(pen);pen.position.set(0,-0.7,0);
   const clk=chip('AM 1:00');const ck=chip('산타 존재 확률 <b>0%</b> · 산타 현재 위치: <b>거실</b>');ck.style.fontSize='52px';
