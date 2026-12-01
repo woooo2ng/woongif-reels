@@ -108,7 +108,7 @@ S[0]=()=>{
   const c1=div('chip2','비명: <b>0회</b>');c1.style.top='300px';const c1b=div('chip2','각자 계산한 탈출 경로: <b>312개</b>');c1b.style.top='400px';
   const c2=div('chip2','지시 따른 사람: <b>0명</b>');c2.style.top='300px';
   return t=>{
-    const TA=E.roar,TT=E.top,TG=E.chime,TK=E.think,TE=E.gate;
+    const TA=E.roar,TT=E.top,TG=E.chime,TK=E.think,TE=E.gate,TS=E.scatter;
     // 좀비 이동
     horde.forEach((h,i)=>{const z=h.z;zPose(z,t,1);
       if(h.esc){let s=clamp01((h.s0+t*0.085));if(t>TA)s=clamp01(s+(t-TA)*0.15);const p=M.top.clone().addScaledVector(M.d,s);z.position.set(h.x+((i%2)?0.3:-0.3),p.y+0.06,p.z);z.rotation.y=0;
@@ -122,18 +122,17 @@ S[0]=()=>{
       scaleBubble(q.b,t<TT?pop((t-0.35-q.i*0.04)/0.3):0);
       if(q.think)scaleBubble(q.think,(t>=TK&&t<TE)?pop((t-TK-(q.i%3)*0.08)/0.25):0)});
     dash.forEach((g,i)=>growDash(g,t>=TT?clamp01((t-TT-0.1-i*0.03)/0.7):0));
-    title(t,TA-0.15);
+    title(t,TG+0.7);
     const shk=(t>TA&&t<TA+0.6)?Math.sin(t*60)*0.06*(1-(t-TA)/0.6):0;
-    vig.style.opacity=(t>0.25&&t<TK)?(0.2+0.6*beatPulse(0,t)):0;
-    let C,S2=sc;M.glows.forEach(g=>g.visible=!(t>=TT&&t<TG));
-    TH3.forEach(q=>{q.p.visible=t>=TK&&t<TE;standPose(q.p);q.p.rotation.y=Math.PI+(q.i-1)*0.25;q.p.userData.head.rotation.x=0.05;scaleBubble(q.b,(t>=TK&&t<TE)?pop((t-TK-q.i*0.07)/0.25):0)});
-    if(t<TT){C=cam1;const k=ease(t/TT);C.position.set(0+shk,3.6-k*0.4,16-k*2.5);C.lookAt(0,2.2,-2)}
-    else if(t<TG){C=cam1;const k=ease((t-TT)/2.2);C.position.set(0,20+k*2,8.5);C.lookAt(0,0,3.4)}
-    else if(t<TK){S2=sc2;C=cam2;const k=(t-TG)/4;C.position.set(0,2.0,8-k*0.8);C.lookAt(0,2.6,-3)}
-    else if(t<TE){C=cam1;const k=(t-TK)/3;C.position.set(0,2.4,18-k*0.5);C.lookAt(0,2.5,10)}
-    else{S2=sc2;C=cam2;const k=(t-TE)/4;C.position.set(0,1.9,7.2-k*0.6);C.lookAt(0,2.4,-3)}
-    cut(fl,t,[TT,TG,TK,TE].filter(x=>t>=x).pop()??-9);
-    chipPop(c1,t,E.chip1);chipPop(c1b,t,E.chip1+0.35);if(t>=TG){c1.style.opacity=0;c1b.style.opacity=0}
+    vig.style.opacity=(t>0.25&&t<TK&&!(t>=TG&&t<TA))?(0.2+0.6*beatPulse(0,t)):0;
+    let C,S2=sc;M.glows.forEach(g=>g.visible=!(t>=TT&&t<TE));
+    TH3.forEach(q=>{q.p.visible=t>=TK&&t<TS;standPose(q.p);q.p.rotation.y=Math.PI+(q.i-1)*0.25;q.p.userData.head.rotation.x=0.05;scaleBubble(q.b,(t>=TK&&t<TS)?pop((t-TK-q.i*0.07)/0.25):0)});
+    if(t<TK){C=cam1;const k=ease(t/TK);C.position.set(0+shk,3.6-k*0.5,16-k*3.0);C.lookAt(0,2.2,-2)}
+    else if(t<TS){C=cam1;const k=(t-TK)/3;C.position.set(0,2.4,18-k*0.5);C.lookAt(0,2.5,10)}
+    else if(t<TE){C=cam1;const k=ease((t-TS)/2.2);C.position.set(0,20+k*2,8.5);C.lookAt(0,0,3.4)}
+    else{S2=sc2;C=cam2;const k=(t-TE)/2;C.position.set(0,1.9,7.2-k*0.6);C.lookAt(0,2.4,-3)}
+    cut(fl,t,[TK,TS,TE].filter(x=>t>=x).pop()??-9);
+    chipPop(c1,t,E.chip1);chipPop(c1b,t,E.chip1+0.3);if(t<E.chip1||t>=TE){c1.style.opacity=0;c1b.style.opacity=0}
     chipPop(c2,t,E.chip2);if(t<E.chip2)c2.style.opacity=0;
     caption(0,t);renderer.render(S2,C);
   };
@@ -163,7 +162,7 @@ S[1]=()=>{
   const Z=zm(r,{shirt:0x9a8a78});sc.add(Z);
   // 지그재그 경로: 마네킹에 부딪히고, 같은 길로 다시 돌아감
   const zig=[[-3.4,-2.2],[-2.0,2.05],[-1.7,1.7],[-2.7,-0.6],[-1.0,-1.7],[-2.9,0.1],[-1.2,1.0],[-2.6,-0.9]];
-  const ZV=0.1245;const p0=pathAt(zig,((E.lean-0.3)*ZV)%1);const shortcut=[[p0[0],p0[1]],[-1.7,2.3],[-0.15,1.5]];
+  const ZV=0.222;const p0=pathAt(zig,Math.min(0.98,(E.lean-0.3)*ZV));const shortcut=[[p0[0],p0[1]],[-1.7,2.3],[-0.15,1.5]];
   const dsh=polyDash(sc,shortcut,0x7d8cff,0.16);growPoly(dsh,0);
   const cam1=cam(50);
   const vig=div('vig');const flash=div('flash');
@@ -174,7 +173,7 @@ S[1]=()=>{
     const TL=E.lean,TT=E.turnL,TA=E.arrive,TR=E.run,Tc=E.cnt;
     // 좀비
     zPose(Z,t,1);
-    if(t<TT){const k=(t/ (TL-0.3));const lp=t<TL-0.3?(t*ZV)%1:((TL-0.3)*ZV)%1;const [x,z,dx,dz]=pathAt(zig,lp);Z.position.set(x,0,z);Z.rotation.y=Math.atan2(dx,dz);
+    if(t<TT){const k=(t/ (TL-0.3));const lp=Math.min(0.98,Math.min(t,TL-0.3)*ZV);const [x,z,dx,dz]=pathAt(zig,lp);Z.position.set(x,0,z);Z.rotation.y=Math.atan2(dx,dz);
       if(t>TL-0.3){face(Z,H.position.x,H.position.z)}
       if(t>E.tilt){} }
     else{const k=clamp01((t-TT)/(TA-TT));const [x,z,dx,dz]=pathAt(shortcut,ease(k));Z.position.set(x,0,z);Z.rotation.y=Math.atan2(dx,dz);if(k>=1)face(Z,H.position.x,H.position.z)}
@@ -195,7 +194,7 @@ S[1]=()=>{
     if(t>=TA&&t<TA+0.25){cam1.position.x+=Math.sin(t*80)*0.03}
     cut(flash,t,t>=TA?TA:-9);
     vig.style.opacity=t<TL?(0.2+0.6*beatPulse(1,t)):(t>=TA&&t<TR+0.5?0.55:0);
-    if(t>=Tc&&t<TL){const n=1+Math.min(2,Math.floor((t-Tc)/0.75));cnt.innerHTML=`무능함 참는 중: <b>${n}초…</b>`;cnt.style.opacity=1;cnt.style.transform=`translateX(-50%) scale(${0.9+0.1*pop(((t-Tc)%0.75)/0.2)})`}else cnt.style.opacity=0;
+    if(t>=Tc&&t<TL){const n=1+Math.min(2,Math.floor((t-Tc)/0.5));cnt.innerHTML=`무능함 참는 중: <b>${n}초…</b>`;cnt.style.opacity=1;cnt.style.transform=`translateX(-50%) scale(${0.9+0.1*pop(((t-Tc)%0.5)/0.15)})`}else cnt.style.opacity=0;
     chipPop(ch,t,E.chip);if(t<E.chip)ch.style.opacity=0;
     caption(1,t);renderer.render(sc,cam1);
   };
@@ -230,7 +229,7 @@ S[2]=()=>{
   const ch=div('chip2','좀비 효율 <b>+12%</b>');ch.style.top='260px';
   return t=>{
     const TM2=E.march,TD=E.door;
-    yr.style.opacity=t<0.75?1:clamp01(1-(t-0.75)/0.15);
+    yr.style.opacity=t<0.45?1:clamp01(1-(t-0.45)/0.1);
     let S2,C;
     if(t<TM2){S2=scA;C=cA;bgEl.style.background='linear-gradient(#1c1a33,#3a3458)';
       const k=t/TM2;C.position.set(0,1.6,9-k*0.8);C.lookAt(0,5.2,-4);
@@ -274,7 +273,7 @@ S[3]=()=>{
   const docEl=div('doc','<h2>2027 ~ 2036</h2><h1>좀비<br>10개년 계획표</h1><ul><li>1년차 · 동선 최적화</li><li>3년차 · 대형 완성</li><li>10년차 · 인생 목표 달성</li></ul><div class="thick"></div>');
   return t=>{
     const TC=E.cut,TDoc=E.doc,TH=E.hand,TRd=E.read,TLk=E.look,TSp=E.spark;
-    Z.forEach((q,i)=>{const z=q.z;const adv=ease(clamp01(t/1.6));z.position.x=-0.9+q.row*1.15+(1-adv)*1.8;z.visible=!(i==2&&t>=TC&&t<TDoc);zPose(z,t,t<1.6?1:0);
+    Z.forEach((q,i)=>{const z=q.z;const adv=ease(clamp01(t/1.0));z.position.x=-0.9+q.row*1.15+(1-adv)*1.8;z.visible=!(i==2&&t>=TC&&t<TDoc);zPose(z,t,t<1.0?1:0);
       if(t>=E.tilt&&t<TDoc){const k=ease((t-E.tilt)/0.3);z.userData.head.rotation.z=(i%2?-0.45:0.45)*k+0.28*(1-k);z.userData.head.rotation.y=(q.col-1)*0.5*k}
       if(t>=TH){const k=ease((t-TH-q.row*0.12)/0.3);q.docM.visible=k>0.05;const u=z.userData;u.arms[0].rotation.x=-1.0*k-1.45*(1-k);u.arms[1].rotation.x=-1.0*k-1.45*(1-k);u.arms[0].rotation.z=0.3*k;u.arms[1].rotation.z=-0.3*k;u.head.rotation.z=0.28*(1-k);u.head.rotation.y=0;u.head.rotation.x=0.12+0.35*ease((t-TRd)/0.3)*(t<TLk?1:0.4)}
       q.sp.visible=t>=TSp;if(t>=TSp){const s=0.35+0.12*Math.sin(t*12+i);q.sp.scale.set(s,s,1)}
@@ -346,7 +345,7 @@ S[4]=()=>{
   const e1=div('endt1 out','다음 좀비편은?'),e2=div('endt2 out','팔로우하고 기다려 주세요');
   return t=>{
     const T6=E.six,TLv=E.leave,TO=E.out,TN=E.night,TF=E.folder,TP=E.pull;
-    yr.style.opacity=t<0.75?1:clamp01(1-(t-0.75)/0.15);
+    yr.style.opacity=t<0.45?1:clamp01(1-(t-0.45)/0.1);
     const night=t>=TN;
     bgEl.style.background=night?'#16142a':'#cfe6ff';
     hemi.intensity=night?1.0:1.7;dl.intensity=night?0.25:0.9;
@@ -364,11 +363,11 @@ S[4]=()=>{
     if(night&&front){const k=ease(clamp01((t-TF+0.6)/0.6));folder.visible=t>=TF-0.6;const fz=front.z;
       if(t<TF){folder.position.set(fz.position.x+(hx-fz.position.x)*k,0.95+Math.sin(k*Math.PI)*0.2,fz.position.z-0.3+(hz-(fz.position.z-0.3))*k)}else folder.position.set(hx,0.84,hz+0.05)}
     let S2=sc,C=c1;
-    if(t<TN){const k=ease(clamp01((t-0.8)/(TN-0.8)));c1.position.set(4.6-k*0.4,3.9,-3.9+k*0.3);c1.lookAt(-1.2,0.9,1.6)}
+    if(t<TN){const k=ease(clamp01((t-0.5)/(TN-0.5)));c1.position.set(4.6-k*0.4,3.9,-3.9+k*0.3);c1.lookAt(-1.2,0.9,1.6)}
     else if(t<TF+0.5){const k=ease(clamp01((t-TN)/(TF+0.5-TN)));c1.position.set(-1.5,3.0-k*0.2,8.6-k*0.4);c1.lookAt(-1.5,1.0,2.2)}
     else if(t<TP){const k=ease(clamp01((t-TF-0.5)/0.8));c1.position.set(-1.5-k*0.8,2.8-k*0.9,8.2-k*3.9);c1.lookAt(-1.5-k*1.0,1.0+k*0.25,2.2-k*0.2)}
     else{S2=scB;C=cB;bgEl.style.background='linear-gradient(#0e0d1e,#2a2550)';const k=ease((t-TP)/2.4);cB.position.set(0,8+k*4,18+k*18);cB.lookAt(0,11,-2)}
-    clk.textContent=t<T6?'PM 5:59':(night?'PM 11:00 · 야근 중':'PM 6:00');clk.style.opacity=(t>0.8&&t<TP)?1:0;clk.style.transform=`translateX(-50%) scale(${(t>=T6&&t<T6+0.3)||(t>=TN&&t<TN+0.3)?1.12:1})`;
+    clk.textContent=t<T6?'PM 5:59':(night?'PM 11:00 · 야근 중':'PM 6:00');clk.style.opacity=(t>0.5&&t<TP)?1:0;clk.style.transform=`translateX(-50%) scale(${(t>=T6&&t<T6+0.3)||(t>=TN&&t<TN+0.3)?1.12:1})`;
     cut(flash,t,[TN,TP].filter(x=>t>=x).pop()??-9);
     chipPop(fin,t,E.chip);chipPop(fin2,t,E.chip+0.3);if(t<E.chip){fin.style.opacity=0;fin2.style.opacity=0}
     const eo=t>=E.end;[fin,fin2].forEach(x=>{if(eo)x.style.opacity=0});

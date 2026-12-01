@@ -275,18 +275,18 @@ def pa(x):  # 쇼핑몰 천장 스피커
     d = int(0.11 * SR); z = np.zeros(len(y) + d * 4); z[:len(y)] += y
     for k in (1, 2, 3): z[d * k:d * k + len(y)] += y * (0.28 ** k)
     return z / (np.abs(z).max() + 1e-9) * 0.7
-TEMPO = {'n': 1.12, 'h': 1.05, 'a': 1.08, 'z': 1.0, 'k': 1.05}
+TEMPO = {'n': 1.25, 'h': 1.15, 'a': 1.15, 'z': 1.0, 'k': 1.12}
 def load(name):
     if name == 'k1':  # 속마음 합창: 세 목소리 + 피치 변형 겹치기
         parts = []
         for k, rate, off, vol in (('k2', 48000, 0.0, 0.8), ('k3', 48000, 0.04, 0.8), ('k4', 48000, 0.07, 0.7), ('k3', 43000, 0.11, 0.35), ('k2', 52000, 0.09, 0.3)):
-            parts.append((trim(rd(f'lines/{k}.wav', f'asetrate={rate},aresample=48000,atempo={1.05 * 48000 / rate:.4f}')), off, vol))
+            parts.append((trim(rd(f'lines/{k}.wav', f'asetrate={rate},aresample=48000,atempo={1.12 * 48000 / rate:.4f}')), off, vol))
         L = max(len(p) + int(o * SR) for p, o, v in parts); out = np.zeros(L)
         for p, o, v in parts: out[int(o * SR):int(o * SR) + len(p)] += p * v
         return out / (np.abs(out).max() + 1e-9) * 0.75
     t = 1.0 if name == 'n1' else TEMPO[name[0]]
     if name[0] == 'z':
-        x = rd(f'lines/{name}.wav', 'asetrate=39000,aresample=48000,aecho=0.6:0.5:35:0.25')
+        x = rd(f'lines/{name}.wav', 'atempo=1.15,asetrate=39000,aresample=48000,aecho=0.6:0.5:35:0.25')
         x = np.tanh(x * 2.2) * 0.55; return trim(x, 0.01)
     x = trim(rd(f'lines/{name}.wav', f'atempo={t}'))
     if name == 'a1': return pa(x)
@@ -324,13 +324,13 @@ def shuffle(dur, vol=0.1, dens=10):  # 흩어지는 발소리 여러 개
 
 # ---------- 장면 구성: (이름, 직전 줄 끝에서 띄우는 간격) ----------
 SC = [
-    [('n1', 0.3), ('z1', 0.2), ('a1', 3.5), ('k1', 0.45), ('n2', 1.0)],
-    [('z2', 1.7), ('h1', 0.45), ('h2', 2.7), ('z3', 0.35), ('h3', 1.5), ('n3', 1.0)],
-    [('n4', 0.9), ('h4', 4.0), ('n5', 0.4)],
-    [('h5', 2.0), ('h6', 0.35), ('z3', 0.3), ('h7', 1.3), ('h8', 2.5), ('z4', 0.35)],
-    [('n6', 2.6), ('n7', 2.6)],
+    [('n1', 0.2), ('a1', 0.55), ('z1', 0.15), ('k1', 0.75), ('n2', 0.5)],
+    [('z2', 1.2), ('h1', 0.3), ('h2', 1.75), ('z3', 0.25), ('h3', 1.0), ('n3', 0.5)],
+    [('n4', 0.55), ('h4', 2.6), ('n5', 0.25)],
+    [('h5', 1.2), ('h6', 0.25), ('z3', 0.2), ('h7', 0.7), ('h8', 1.5), ('z4', 0.25)],
+    [('n6', 1.6), ('n7', 1.5)],
 ]
-POST = {0: 0.3, 1: 0.3, 2: 0.4, 3: 1.4, 4: 2.4}
+POST = {0: 1.4, 1: 0.2, 2: 0.25, 3: 0.9, 4: 1.7}
 info = []
 for si, lines in enumerate(SC):
     t = 0; starts = {}; xs = []
@@ -350,14 +350,14 @@ def sfx(si, ev):
     ve = lambda name, k=0: LEAD + L[name][0] + L[name][1] + k
     b = np.zeros(int(T * SR)); N = len(b); tt = np.arange(N) / SR
     if si == 0:
-        D = {'roar': vt('z1'), 'turn': ve('z1', 0.05), 'scatter': ve('z1', 0.4), 'top': ve('z1', 0.9), 'chip1': ve('z1', 1.35),
-             'chime': vt('a1', -0.65), 'think': vt('k1', -0.1), 'gate': ve('k1', 0.15), 'chip2': ve('k1', 0.45)}
+        D = {'chime': vt('a1', -0.5), 'roar': vt('z1'), 'turn': vt('z1', 0.35), 'think': vt('k1', -0.1), 'scatter': ve('k1', 0.05), 'top': ve('k1', 0.05),
+             'chip1': ve('k1', 0.45), 'gate': ve('n2', 0.2), 'chip2': ve('n2', 0.4)}
         ev.update({k: round(x, 3) for k, x in D.items()})
         cut = np.clip((D['think'] - tt) / 0.08, 0, 1)
         b += (drone(T, 0.12, 49) + scrape(T, 0.045) + siren(T, 0.05)) * cut
-        h2, times = hb_track(T, 0.25, D['scatter'], 85, 140, 0.42); b += h2; ev['beats'] = times
+        h2, times = hb_track(T, 0.25, D['think'], 95, 150, 0.42); b += h2; ev['beats'] = times
         for i in range(10): place(b, step(0.09), 0.4 + i * 0.42)  # 에스컬레이터 좀비 발소리
-        place(b, shuffle(1.8, 0.14, 14), D['scatter'])
+        place(b, shuffle(1.6, 0.14, 14), D['scatter'])
         place(b, ding(0.2), D['chip1']); place(b, chime2(0.24), D['chime'])
         b += hum(T, 0.015) * (1 - cut)
         place(b, ding(0.2), D['chip2'])
@@ -370,17 +370,17 @@ def sfx(si, ev):
         t = 0.2
         while t < D['cnt']: place(b, step(0.1), t); t += 0.55
         place(b, thud(0.55), D['bump'])
-        for i in range(3): place(b, tick(0.14), D['cnt'] + i * 0.75)
+        for i in range(3): place(b, tick(0.14), D['cnt'] + i * 0.5)
         for i in range(6): place(b, step(0.14), D['turnL'] + 0.1 + i * 0.2)
         place(b, heartbeat(0.6), D['arrive']); place(b, ricochet(0.08), D['arrive'])
         for i in range(7): place(b, step(0.13), D['run'] + i * 0.16)
         place(b, whoosh(0.4, 0.2), D['run'])
         place(b, ding(0.2), D['chip'])
     elif si == 2:
-        n0 = vt('n4', 0.1)
-        D = {'n1': n0, 'n2': n0 + 1.1, 'n3': n0 + 2.2, 'march': ve('n4', 0.2)}
-        D.update({'c1': D['march'] + 0.4, 'c2': D['march'] + 1.3, 'c3': D['march'] + 2.2, 'door': vt('h4', -1.25)})
-        D['open'] = D['door'] + 0.3
+        n0 = vt('n4', 0.05)
+        D = {'n1': n0, 'n2': n0 + 0.7, 'n3': n0 + 1.4, 'march': ve('n4', 0.1)}
+        D.update({'c1': D['march'] + 0.25, 'c2': D['march'] + 0.65, 'c3': D['march'] + 1.05, 'door': vt('h4', -0.9)})
+        D['open'] = D['door'] + 0.25
         ev.update({k: round(x, 3) for k, x in D.items()})
         b += wind(T, 0.03)
         for k in ('n1', 'n2', 'n3'): place(b, tape(0.3), D[k])
@@ -393,21 +393,21 @@ def sfx(si, ev):
         t = vt('n5')
         while t < T - 0.3: place(b, stomp(0.22), t); t += 0.5
     elif si == 3:
-        D = {'mouth': vt('h5', -1.0), 'cut': vt('h5', -0.35), 'tilt': ve('z3', 0.05), 'goal': ve('z3', 0.3), 'doc': ve('h7', 0.15), 'hand': ve('h7', 0.8), 'read': ve('h7', 1.6),
-             'look': vt('h8', -0.4), 'spark': ve('h8', 0.15), 'praise': ve('z4', 0.15)}
+        D = {'mouth': vt('h5', -0.8), 'cut': vt('h5', -0.25), 'tilt': ve('z3', 0.05), 'goal': ve('z3', 0.2), 'doc': ve('h7', 0.1), 'hand': ve('h7', 0.55), 'read': ve('h7', 1.0),
+             'look': vt('h8', -0.3), 'spark': ve('h8', 0.1), 'praise': ve('z4', 0.1)}
         ev.update({k: round(x, 3) for k, x in D.items()})
         cut = np.clip((D['cut'] - tt) / 0.06, 0, 1)
         b += (drone(T, 0.13, 46) + scrape(T, 0.05)) * cut
         h2, times = hb_track(T, 0.1, D['cut'], 120, 170, 0.45); b += h2; ev['beats'] = times
-        for i in range(4): place(b, stomp(0.2), 0.1 + i * 0.45)
+        for i in range(3): place(b, stomp(0.2), 0.1 + i * 0.35)
         place(b, ding(0.15), D['goal'])
         place(b, thud(0.4), D['doc'])
-        for i in range(6): place(b, page(0.14), D['hand'] + i * 0.12)
+        for i in range(5): place(b, page(0.14), D['hand'] + i * 0.08)
         place(b, sparkle(0.16), D['spark'])
         place(b, ding(0.26), D['praise']); place(b, sparkle(0.12), D['praise'] + 0.1)
     elif si == 4:
-        D = {'card': 0.0, 'office': 0.8, 'six': vt('n6', -1.3), 'leave': vt('n6', -1.0), 'out': vt('n6', 0.2), 'night': ve('n6', 0.35), 'folder': ve('n6', 1.6),
-             'pull': vt('n7', 1.6), 'chip': ve('n7', 0.25), 'end': ve('n7', 1.0)}
+        D = {'card': 0.0, 'office': 0.5, 'six': vt('n6', -0.9), 'leave': vt('n6', -0.7), 'out': vt('n6', 0.4), 'night': ve('n6', 0.25), 'folder': ve('n6', 1.0),
+             'pull': vt('n7', 1.3), 'chip': ve('n7', 0.15), 'end': ve('n7', 0.6)}
         ev.update({k: round(x, 3) for k, x in D.items()})
         b += typing(T, 0.05) * np.clip((tt - D['office']) / 0.2, 0, 1) * np.clip((D['pull'] - tt) / 0.5, 0, 1)
         b += hum(T, 0.012)
