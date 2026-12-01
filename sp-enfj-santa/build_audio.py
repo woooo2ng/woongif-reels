@@ -226,7 +226,7 @@ SEG = {
  'k1': ('k', 0.00, 5.10), 'k2': ('k', 5.47, 6.55), 'k3': ('k', 6.70, 9.72),
 }
 TEMPO = {'n': TN, 's': 1.08, 'k': 1.08}
-TEMPO_K = {'s5': 1.0, 'k3': 1.0, 's7': 1.0, 'n1': 1.4}
+TEMPO_K = {'s5': 1.0, 'k3': 1.0, 's7': 1.0, 'n1': 1.2}
 L = {k: cutp(R[w], a, b, TEMPO_K.get(k, TEMPO[w])) for k, (w, a, b) in SEG.items()}
 dur = {k: len(v) / SR for k, v in L.items()}
 TXT = {
