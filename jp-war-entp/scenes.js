@@ -26,6 +26,13 @@ function entpS(r,side){const p=brows(soldier(r,side),0.12);setFace(p,true);retur
 function entpG(r,side){const p=brows(general(r,side),0.12);setFace(p,true);return p}
 function mouthO(p){const m=new THREE.Mesh(new THREE.CircleGeometry(0.055,16),basic(0x4a1a1a));m.position.set(0,0.15,0.249);m.visible=false;p.userData.head.add(m);p.userData.mo=m;return m}
 function faceO(p,on){if(!p.userData.mo)mouthO(p);p.userData.mo.visible=on;if(on){p.userData.smile.visible=false;p.userData.flat.visible=false}}
+function megaHead(p){// 확성기: 입에 대고 앞을 향하게(머리에 붙임) + 손잡이
+  const g=new THREE.Group();const wm=new THREE.MeshLambertMaterial({color:0xf4f4f4,side:THREE.DoubleSide,flatShading:true});
+  const bell=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.05,0.4,14,1,true),wm);bell.rotation.x=Math.PI/2;bell.position.z=0.2;g.add(bell);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.17,0.022,6,16),lamb(0xd9372c));rim.position.z=0.4;g.add(rim);
+  const mp=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.045,0.06,10),lamb(0x333338));mp.rotation.x=Math.PI/2;mp.position.z=-0.01;g.add(mp);
+  const hd=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.2,0.06),lamb(0x333338));hd.position.set(0,-0.14,0.13);g.add(hd);
+  g.position.set(0,0.13,0.26);p.userData.head.add(g);return g}
 function eyesBig(p,k){p.userData.head.children.forEach(c=>{if(c.geometry&&c.geometry.parameters&&c.geometry.parameters.height===0.07)c.scale.y=k})}
 function lineMark(scene,z){const l=new THREE.Mesh(new THREE.PlaneGeometry(60,0.22),basic(0xfafafa));l.rotation.x=-Math.PI/2;l.position.set(0,0.02,z);scene.add(l);return l}
 function signBoard(scene,text,x,z,ry=0,o={}){const g=new THREE.Group();const post=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.4,0.08),lamb(0x6b5238));post.position.y=0.7;g.add(post);
@@ -81,7 +88,7 @@ S[0]=()=>{
   const r=rng(31);borderField(scene,r);
   const al=[];for(let i=0;i<12;i++){const p=entpS(r,ALLY);p.position.set((i-5.5)*1.35,0,0.2+(i%2)*0.25);p.rotation.y=Math.PI;setFace(p,false);scene.add(p);aim(p);noRifle(p);al.push({p,ph:r()*6})}
   const fo=[];for(let i=0;i<12;i++){const p=entpS(r,FOE);p.position.set((i-5.5)*1.35,0,-10.2-(i%2)*0.25);setFace(p,false);scene.add(p);fo.push({p,ph:r()*6})}
-  const G=entpG(r,GEN);G.position.set(0.3,0,-1.9);scene.add(G);setFace(G,false);const MG=holdIn(G,megaphone(),1,0,-0.62,0.12);MG.rotation.x=Math.PI/2;MG.visible=false;
+  const G=entpG(r,GEN);G.position.set(0.3,0,-1.9);scene.add(G);setFace(G,false);const MG=megaHead(G);MG.visible=false;
   const EG=entpG(r,ENEMYG);EG.position.set(0,0,-8.6);scene.add(EG);setFace(EG,false);
   const S1=al[6].p;
   const E=EV(0),g1=at(0,'g1'),SKIP=E.skip,s1=at(0,'s1'),g2=at(0,'g2'),g3=at(0,'g3'),MEGA=E.mega;
@@ -100,7 +107,7 @@ S[0]=()=>{
     else if(t<MEGA-0.4){const yk=clamp01((t-SKIP-0.2)/0.3)*(1-clamp01((t-s1+0.1)/0.3));G.userData.head.rotation.x=-0.45*yk;const a=G.userData.arms[0];a.rotation.x=-2.3*yk;a.rotation.z=-0.6*yk;
       faceO(G,yk>0.3);if(t>g2-0.1){faceO(G,false);setFace(G,false);const sh=clamp01((t-g2)/0.2)*(1-clamp01((t-g2-0.7)/0.2));G.userData.arms.forEach((a,i)=>{a.rotation.z=(i?0.7:-0.7)*sh;a.rotation.x=-0.3*sh})}}
     if(t>=MEGA-0.4){const k=ease((t-MEGA+0.4)/0.4);gy=Math.PI*k;faceO(G,false);setFace(G,true);
-      const a=G.userData.arms[1];a.rotation.x=-1.6*k;a.rotation.z=-0.35*k;MG.visible=k>0.5;}
+      const a=G.userData.arms[1];a.rotation.x=-1.45*k;a.rotation.z=-0.75*k;MG.visible=k>0.5;}
     G.rotation.y=gy;
     show(b1,t,g1+0.1,SKIP);show(b2,t,s1,g2);show(b3,t,g2,g2+0.9);show(b4,t,g3,99);
     S1.userData.head.rotation.x=t>s1&&t<g2+0.4?-0.15:S1.userData.head.rotation.x;
@@ -128,7 +135,7 @@ S[1]=()=>{
   const al=[];for(let i=0;i<12;i++){const p=entpS(r,ALLY);const x=(i-5.5)*1.35;p.position.set(x,0,0.2);p.rotation.y=Math.PI;scene.add(p);al.push({p,x,ph:r()*6,d:Math.abs(i-6)*0.04})}
   const fo=[];for(let i=0;i<12;i++){const p=entpS(r,FOE);p.position.set((i-5.5)*1.35+0.3,0,-10.2);setFace(p,false);scene.add(p);fo.push({p,ph:r()*6,d:r()*0.25})}
   const S1=al[6].p;const SX=al[6].x;
-  const EG=entpG(r,ENEMYG);EG.position.set(-1.2,0,-8.4);scene.add(EG);setFace(EG,false);const MG=holdIn(EG,megaphone(),1,0,-0.62,0.12);MG.rotation.x=Math.PI/2;
+  const EG=entpG(r,ENEMYG);EG.position.set(-1.2,0,-8.4);scene.add(EG);setFace(EG,false);const MG=megaHead(EG);
   const F1=fo[6].p;  // 부들부들 적 병사
   const sweat=[];for(let i=0;i<2;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.035,8,6),basic(0x9fd8ff));F1.userData.head.add(d);d.position.set(i?0.2:-0.2,0.38,0.12);sweat.push(d)}
   const E=EV(1),e1=at(1,'e1'),s2=at(1,'s2'),s3=at(1,'s3'),e2=at(1,'e2'),n2=at(1,'n2'),cr=at(1,'crowd'),LOOK=E.look,STEP=E.step,LAND=E.land,ALL=E.all,SHAKE=E.shake;
@@ -137,7 +144,7 @@ S[1]=()=>{
   const C=cam(50);
   return t=>{
     standPose(EG);
-    const ek=t<s2-0.3?1:0;if(ek){const a=EG.userData.arms[1];a.rotation.x=-1.6;a.rotation.z=-0.35;MG.visible=true;point(EG,0);EG.userData.arms[0].rotation.x=-1.0;EG.userData.arms[0].rotation.z=0.5;setFace(EG,true)}
+    const ek=t<s2-0.3?1:0;if(ek){const a=EG.userData.arms[1];a.rotation.x=-1.45;a.rotation.z=-0.75;MG.visible=true;EG.userData.arms[0].rotation.x=-1.0;EG.userData.arms[0].rotation.z=0.5;setFace(EG,true)}
     else{MG.visible=false;setFace(EG,false)}
     if(t>e2-0.6&&t<e2+0.2){const k=clamp01((t-e2+0.6)/0.25);handUp(EG,k*0.8);}
     if(t>e2-0.2){EG.userData.head.rotation.y=0.9*clamp01((t-e2+0.2)/0.3)}else EG.userData.head.rotation.y=0;
@@ -177,12 +184,12 @@ S[2]=()=>{
   // 쓰러지는 아군 병사 (발 기준 피벗)
   const PV=new THREE.Group();PV.position.set(0.3,0,-4.85);PV.rotation.y=Math.PI;scene.add(PV);
   const A=entpS(r,ALLY);PV.add(A);const ST=stain(A);
-  const KB=ketchup();holdIn(A,KB,1,0,-0.66,0.05);KB.visible=false;
+  const KB=ketchup();KB.scale.setScalar(2.2);holdIn(A,KB,1,0,-0.72,0.06);KB.visible=false;
   const sign=labelSprite('ドッキリ！',{bg:'#ffe066',fg:'#c8231b',fs:80,size:0.0014});sign.center.set(0.5,0);A.userData.arms[0].add(sign);sign.position.set(0,-0.75,0.15);sign.visible=false;
   const F=entpS(r,FOE);F.position.set(0.3,0,-10.0);scene.add(F);setFace(F,false);const M=mag();scene.add(M);
   const E=EV(2),f1=at(2,'f1'),s4=at(2,'s4'),f2=at(2,'f2'),s5=at(2,'s5'),n3=at(2,'n3'),LOAD=E.load,SHOT=E.shot,RUN=E.run,UP=E.up,WIDE=E.wide;
   const flash=glowSprite('rgba(255,230,140,1)',1.2);scene.add(flash);
-  const drops=[];for(let i=0;i<14;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.04,8,6),basic(0xd4241c));scene.add(d);d.visible=false;drops.push(d)}
+  const drops=[];for(let i=0;i<14;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.055,8,6),basic(0xd4241c));scene.add(d);d.visible=false;drops.push(d)}
   const T=tears(scene,8);
   const b1=bubF(F,'威嚇射撃！',{size:0.0022}),b2=bubS(A,'俺の分まで…生きて…',{size:0.0014,y:1.0}),b3=bubF(F,'空砲だったよね！？',{size:0.0017,y:1.6}),b4=bubF(F,'ごめん！！',{size:0.0018,y:1.6}),b5=bubS(A,'ドッキリでした〜',{size:0.0015,y:2.3}),b6=bubF(F,'……',{size:0.0018,y:1.6});
   // 전장 곳곳 몰카
@@ -203,14 +210,14 @@ S[2]=()=>{
     standPose(A);let fall=0;
     if(t>SHOT+0.1&&t<UP){fall=ease((t-SHOT-0.1)/1.6);A.userData.arms.forEach((a,i)=>{a.rotation.x=-1.4;a.rotation.z=i?0.9:-0.9});setFace(A,false);A.userData.head.rotation.x=-0.3*fall}
     if(t>=UP){fall=Math.max(0,1-ease((t-UP)/0.25));setFace(A,true);
-      const a=A.userData.arms[1];a.rotation.x=-1.4;a.rotation.z=-0.2;KB.visible=true;KB.rotation.x=1.4;
+      const a=A.userData.arms[1];a.rotation.x=-2.5;a.rotation.z=-0.15;KB.visible=true;KB.rotation.x=-0.8;KB.rotation.z=0;
       const sa=A.userData.arms[0];sa.rotation.x=-2.5;sa.rotation.z=-0.4;sign.visible=true;}
     else{KB.visible=false;sign.visible=false}
     PV.rotation.x=0;A.rotation.x=-fall*1.45;
     ST.scale.setScalar(t>SHOT+0.4?Math.min(1.2,0.2+(t-SHOT-0.4)*0.5):0.01);
     // 케첩 줄기
     const sq=t>UP+0.25&&t<UP+1.4;KB.updateMatrixWorld(true);KB.getWorldPosition(_h);
-    drops.forEach((d,i)=>{d.visible=sq;if(!sq)return;const lt=((t-UP)*2.2+i/drops.length)%1;d.position.set(_h.x+lt*0.05,_h.y+0.1-lt*1.1+Math.sin(lt*Math.PI)*0.25,_h.z+0.25+lt*0.45)});
+    drops.forEach((d,i)=>{d.visible=sq;if(!sq)return;const lt=((t-UP)*2.2+i/drops.length)%1;d.position.set(_h.x+lt*0.05,_h.y-0.32-lt*1.0+Math.sin(lt*Math.PI)*0.15,_h.z-0.08-lt*0.35)});
     F.updateMatrixWorld(true);F.userData.head.getWorldPosition(_h);updTears(T,t,t>f2-0.1&&t<UP+0.2,{x:_h.x,y:_h.y+0.27,z:_h.z+0.2});
     // 주변 병사
     al.forEach(q=>{standPose(q.p);setFace(q.p,true);q.p.userData.hip.rotation.x=0});fo.forEach(q=>{standPose(q.p);if(t<WIDE)aim(q.p);else noRifle(q.p)});
@@ -228,7 +235,7 @@ S[2]=()=>{
     else if(t<s4-0.2){const k=ease((t-SHOT-0.1)/1.7);setCam(C,lerp3([2.6,2.3,-8.8],[2.3,2.0,-8.2],k),lerp3([0.3,1.2,-4.6],[0.3,0.6,-4.0],k),46)}
     else if(t<RUN){setCam(C,[2.3,2.0,-8.2],[0.3,0.6,-4.0],46)}
     else if(t<UP-0.1){setCam(C,[2.4,2.1,-2.4],[0.7,1.0,-5.2],50)}
-    else if(t<DT){setCam(C,[3.4,2.0,-6.6],[0.3,1.4,-5.0],46)}
+    else if(t<DT){setCam(C,[3.3,2.3,-7.6],[0.3,1.7,-5.0],46)}
     else if(t<WIDE){const k=ease((t-DT)/0.6);setCam(C,lerp3([0.35,1.95,-6.6],[0.35,1.9,-6.0],k),[0.3,1.75,-4.85],40)}
     else{const k=ease((t-WIDE)/5);setCam(C,lerp3([10,6,-1],[9,7,-2],k),[0,0.8,-7],52)}
     // 도파민 클로즈업 반짝이
@@ -247,7 +254,7 @@ S[3]=()=>{
   const EG=entpG(r,ENEMYG);EG.position.set(6,0,-14.35);scene.add(EG);
   // 아군 망원경 병사 + 장군
   const B=entpS(r,ALLY);B.position.set(2.0,0,0.4);B.rotation.y=Math.PI-0.35;scene.add(B);const BN=binoc();B.userData.head.add(BN);BN.position.set(0,0.25,0.32);
-  const G=entpG(r,GEN);G.position.set(0.8,0,0.9);G.rotation.y=Math.PI-0.2;scene.add(G);const MG=holdIn(G,megaphone(),1,0,-0.62,0.12);MG.rotation.x=Math.PI/2;MG.visible=false;
+  const G=entpG(r,GEN);G.position.set(0.8,0,0.9);G.rotation.y=Math.PI-0.2;scene.add(G);const MG=megaHead(G);MG.visible=false;
   // 토론 테이블 (국경선 위)
   table(scene,0,-5,2.6,1.1,0x9a7652);const TS2=tangsu(scene,0,0.93,-5,1.05);TS2.userData.sauce.scale.setScalar(1);
   micStand(scene,-0.7,-4.7);micStand(scene,0.7,-5.3);
@@ -274,7 +281,7 @@ S[3]=()=>{
     TS1.userData.sauce.scale.setScalar(Math.max(0.01,ease((pour-0.3)/0.7)));
     // 망원경 병사 · 장군
     standPose(B);B.userData.arms.forEach((a,i)=>{a.rotation.x=-2.3;a.rotation.z=i?0.5:-0.5});faceO(B,t>s6-0.2);BN.visible=true;
-    standPose(G);setFace(G,true);if(t>g4-0.35){const a=G.userData.arms[1];a.rotation.x=-1.6;a.rotation.z=-0.35;MG.visible=true}else MG.visible=false;
+    standPose(G);setFace(G,true);if(t>g4-0.35){const a=G.userData.arms[1];a.rotation.x=-1.45;a.rotation.z=-0.75;MG.visible=true}else MG.visible=false;
     show(bS,t,s6,g4);show(bG,t,g4,TBL);
     // 토론 테이블
     const swk=clamp01((t-SW)/1.6);
@@ -317,7 +324,7 @@ S[4]=()=>{
   const pod=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.6,1.6),lamb(0x7c74b8));pod.position.set(0,0.3,-7.6);scene.add(pod);
   const ban=new THREE.Mesh(new THREE.PlaneGeometry(4.2,0.8),new THREE.MeshBasicMaterial({map:canvasTex(1050,200,(x,w,h)=>{x.fillStyle='#5b5199';x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font=`900 116px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('最後通告',w/2,h/2+4)})}));
   ban.position.set(0,3.6,-8.6);scene.add(ban);for(const s of[-1,1]){const p=new THREE.Mesh(new THREE.BoxGeometry(0.08,4,0.08),lamb(0x6b5238));p.position.set(s*2.1,2,-8.6);scene.add(p)}
-  const EG=entpG(r,ENEMYG);EG.position.set(0,0.6,-7.6);scene.add(EG);setFace(EG,false);const MG=holdIn(EG,megaphone(),1,0,-0.62,0.12);MG.rotation.x=Math.PI/2;mouthO(EG);
+  const EG=entpG(r,ENEMYG);EG.position.set(0,0.6,-7.6);scene.add(EG);setFace(EG,false);const MG=megaHead(EG);mouthO(EG);
   const al=[];for(let i=0;i<10;i++){const p=entpS(r,ALLY);p.position.set((i-4.5)*1.3,0,-3.2-Math.abs(i-4.5)*0.2);p.rotation.y=Math.PI;scene.add(p);al.push(p)}
   const fo=[];for(let i=0;i<8;i++){const p=entpS(r,FOE);const s=i<4?-1:1;p.position.set(s*(2.2+(i%4)*1.1),0,-6.6-(i%2)*0.6);p.rotation.y=-s*0.6;scene.add(p);fo.push(p)}
   const PF=al[5];

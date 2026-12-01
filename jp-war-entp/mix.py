@@ -39,5 +39,5 @@ filt.append(f'[vo][fx][{2*N}:a]amix=inputs=3:normalize=0,apad,atrim=0:{T:.3f},lo
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', ';'.join(filt), '-map', '[out]', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', 'voice.m4a'], check=True)
 open('list.txt', 'w').write(''.join(f"file 'out/scene_{i}.mp4'\n" for i in IDX))
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'list.txt', '-c', 'copy', 'video.mp4'], check=True)
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'video.mp4', '-i', 'voice.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', 'woongif_JP_008_ENTP_war_v2.mp4'], check=True)
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'video.mp4', '-i', 'voice.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', 'woongif_JP_008_ENTP_war_v3.mp4'], check=True)
 print('T', T, 'starts', starts)
