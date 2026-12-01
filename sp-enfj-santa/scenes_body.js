@@ -212,53 +212,69 @@ S[3]=()=>{
   };
 };
 
-// ===== S4 동시에 튀어나옴 → 정적 → 쿠키·포장 → '이걸… 어떻게 기억했어요…?' '이걸… 나 주려고…?' → 둘 다 오열 =====
+// ===== S4 동시에 튀어나와 서로 내밀기 → 정적 → 서로 받아서 쿠키·곰인형 → 아이/산타 오열 =====
+function holdAt(p,obj,x,y,z){p.updateMatrixWorld(true);obj.position.copy(new THREE.Vector3(x,y,z).applyMatrix4(p.matrixWorld))}
 S[4]=()=>{
   sky('#ffb48a','#ffd6b0','#fff0d8');
-  const scene=roomScene();const R=enfjRoom(scene);
-  const gift=giftBox(0xe2335a,GOLD,0.8);scene.add(gift);const bear=makeBear(1.0);scene.add(bear);
-  const off=makeOffer();scene.add(off);off.scale.setScalar(1.2);
+  const scene=roomScene();const R=enfjRoom(scene);R.sofa.visible=false;
+  const gift=giftBox(0xe2335a,GOLD,0.6);scene.add(gift);const bear=makeBear(1.0);scene.add(bear);
+  const off=makeOffer();scene.add(off);off.scale.setScalar(1.1);
+  const ck1=cookie();ck1.scale.setScalar(1.3);scene.add(ck1);
   const sa=makeSanta();scene.add(sa);const kid=makeKidN();scene.add(kid);
-  const st=makeTears(sa,{z:0.3}),kt=makeTears(kid);R.sofa.visible=false;
+  const st=makeTears(sa,{z:0.3}),kt=makeTears(kid);
   const sx=bubT(sa,'!!',{y:2.4,size:0.0022,bg:'#fff3b0',fg:'#a35a00'}),kx=bubT(kid,'!!',{y:2.3,size:0.0032,bg:'#fff3b0',fg:'#a35a00'});
-  const letters=off.userData.letters,knee=off.userData.knee;
   const JP=MK('jump'),FZ=MK('freeze'),OP=MK('open'),BR=MK('bear'),K3=MK('k3'),S5=MK('s5'),CR=MK('cry'),CK=MK('chip');
   const ck=chip('감동 <b>2개</b> 동시 발생 · 휴지 <b>1통</b>');
-  const SA=new THREE.Vector3(-0.75,0,0.2),KD=new THREE.Vector3(0.65,0,0.55);
+  const SA=new THREE.Vector3(-0.7,0,0.25),KD=new THREE.Vector3(0.55,0,0.3);
+  const S0=new THREE.Vector3(-3.6,0,-1.6),K0=new THREE.Vector3(3.0,0,1.6);
+  const SROT=0.95,KROT=-0.95;
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);
   return t=>{updRoom(R,t);setCurtain(R.cur,0,0);
     resetP(sa);resetP(kid);const u=sa.userData,k=kid.userData;
-    // 튀어나오기
-    const jk=ease((t-JP)/0.35);sa.position.lerpVectors(HIDE,SA,jk);kid.position.lerpVectors(new THREE.Vector3(2.6,0,2.6),KD,jk);
-    if(jk<1){walkPose(sa,t*14,0.6);walkPose(kid,t*14,0.6)}
-    sa.rotation.y=Math.atan2(KD.x-SA.x,KD.z-SA.z);kid.rotation.y=Math.atan2(SA.x-KD.x,SA.z-KD.z);
+    // 달려 나오기
+    const jk=clamp01((t-JP)/0.6);sa.position.lerpVectors(S0,SA,ease(jk));kid.position.lerpVectors(K0,KD,ease(jk));
+    if(jk<1){walkPose(sa,t*15,0.6);walkPose(kid,t*15,0.6);sa.rotation.y=Math.atan2(SA.x-S0.x,SA.z-S0.z);kid.rotation.y=Math.atan2(KD.x-K0.x,KD.z-K0.z)}
+    else{sa.rotation.y=SROT;kid.rotation.y=KROT}
     eyesK(sa,0.9);eyesK(kid,0.9);mood(sa,'smile');mood(kid,'smile');
-    // 서로 건네기(말하는 동안)
-    if(t>JP+0.3&&t<FZ){u.arms[1].rotation.x=-1.5;k.arms[1].rotation.x=-1.5;eyesW(sa,1.1);eyesW(kid,1.1);mood(sa,'open');mood(kid,'open')}
-    if(t>FZ&&t<OP){eyesW(sa,1.4);eyesW(kid,1.4);mood(sa,'flat');mood(kid,'flat')}
+    const swap=ease(clamp01((t-OP)/0.35));
+    // 내밀기(달리는 동안부터 두 손으로)
+    if(t<OP+0.35){const ext=t<FZ?0.55:0.62;
+      u.arms.forEach((a,i)=>{a.rotation.x=-1.35;a.rotation.z=i?-0.25:0.25});k.arms.forEach((a,i)=>{a.rotation.x=-1.3;a.rotation.z=i?-0.3:0.3})}
+    if(t>JP+0.2&&t<FZ){mood(sa,'open');mood(kid,'open');eyesW(sa,1.1);eyesW(kid,1.1)}
+    if(t>=FZ&&t<OP){eyesW(sa,1.45);eyesW(kid,1.45);mood(sa,'flat');mood(kid,'flat')}
     showB(sx,t,FZ,OP);showB(kx,t,FZ,OP);
-    // 선물·쿠키 위치
-    gift.visible=t<OP+0.5;off.visible=true;
-    if(t<OP){gift.position.set(SA.x+0.45,0,SA.z+0.35);gift.rotation.y=0.3;off.position.set(KD.x-0.4,0.03,KD.z-0.3)}
-    else{gift.position.set(KD.x-0.35,0,KD.z-0.15);gift.userData.lid.position.y=0.5+ease((t-OP)/0.3)*0.6;gift.userData.lid.rotation.z=ease((t-OP)/0.3)*0.8;off.position.set(SA.x+0.3,0.03,SA.z+0.3)}
-    // 곰인형
+    // 들고 있는 위치(손 앞)
+    const gS=new THREE.Vector3(),gK=new THREE.Vector3(),pS=new THREE.Vector3(),pK=new THREE.Vector3();
+    sa.updateMatrixWorld(true);kid.updateMatrixWorld(true);
+    gS.copy(new THREE.Vector3(0,1.02,0.62).applyMatrix4(sa.matrixWorld));pS.copy(new THREE.Vector3(0,1.25,0.6).applyMatrix4(sa.matrixWorld));
+    gK.copy(new THREE.Vector3(0,0.78,0.62).applyMatrix4(kid.matrixWorld));pK.copy(new THREE.Vector3(0,1.0,0.6).applyMatrix4(kid.matrixWorld));
+    // 선물: 산타 손 → 아이 손 → (곰인형 나오면) 아이 뒤 바닥
+    gift.visible=true;gift.rotation.y=kid.rotation.y;
+    if(t<BR+0.15){gift.position.lerpVectors(gS,gK,swap);gift.rotation.y=(1-swap)*sa.rotation.y+swap*kid.rotation.y}
+    else{const fl=new THREE.Vector3(0.25,0,-0.55).applyMatrix4(kid.matrixWorld);fl.y=0;gift.position.copy(fl)}
+    const lid=gift.userData.lid;const lk=ease(clamp01((t-OP-0.4)/0.35));lid.position.set(0.75*lk,0.5-0.5*lk+0.25*Math.sin(lk*Math.PI),0);lid.rotation.z=-1.2*lk;
+    // 쿠키 접시: 아이 손 → 산타 손
+    off.position.lerpVectors(pK,pS,swap);off.rotation.y=(1-swap)*kid.rotation.y+swap*sa.rotation.y;off.rotation.x=0;
+    // 쿠키 한 입
+    ck1.visible=t>OP+0.35&&t<BR+1.2;if(ck1.visible){const ck=ease(clamp01((t-OP-0.35)/0.3));const mouth=new THREE.Vector3(0,0.15,0.34).applyMatrix4(u.head.matrixWorld);ck1.position.lerpVectors(pS,mouth,ck);ck1.rotation.x=1.2*ck;ck1.scale.setScalar(1.3*(t>OP+0.75?Math.max(0.3,1-(t-OP-0.75)*0.8):1));
+      u.arms[1].rotation.x=-1.35-1.0*ck;mood(sa,'open')}
+    // 곰인형: 상자에서 튀어나와 아이 품으로
     const bk=t>BR?pop((t-BR)/0.3):0;bear.visible=bk>0.01;
-    if(bear.visible){kid.updateMatrixWorld(true);const hp=new THREE.Vector3(0,0.95,0.32).applyMatrix4(kid.matrixWorld);bear.position.copy(hp);bear.position.y-=0.35;bear.rotation.y=kid.rotation.y+Math.PI;bear.scale.setScalar(0.8*bk);k.arms.forEach(a=>{a.rotation.x=-1.3;a.rotation.z=0})}
-    // 산타: 쿠키 한 입 + 무릎 보호대 → 편지
-    if(t>OP){u.arms[1].rotation.x=-2.4+0.3*Math.sin(t*10);mood(sa,'open');knee.position.set(-0.3,0.05,-0.18)}
-    if(t>BR){const sp=sa;sp.updateMatrixWorld(true);u.arms.forEach(a=>{a.rotation.x=-1.25;a.rotation.z=0});
-      off.position.copy(new THREE.Vector3(0,0.92,0.42).applyMatrix4(sa.matrixWorld));off.rotation.y=sa.rotation.y;off.rotation.x=0.5}
-    const scry=t>S5-0.1||t>CR,kcry=t>K3;
+    if(bear.visible){const hug=new THREE.Vector3(0,0.82,0.34).applyMatrix4(kid.matrixWorld);bear.position.copy(hug);bear.position.y-=0.32;bear.rotation.y=kid.rotation.y;bear.scale.setScalar(0.75*bk);
+      k.arms.forEach((a,i)=>{a.rotation.x=-1.15;a.rotation.z=i?-0.55:0.55})}
+    if(t>OP+0.35&&t<BR){k.arms.forEach((a,i)=>{a.rotation.x=-1.3;a.rotation.z=i?-0.3:0.3});eyesW(kid,1.2)}
+    if(t>OP+0.35){u.arms[0].rotation.x=-1.3;u.arms[0].rotation.z=0.25}
+    const scry=t>S5-0.1,kcry=t>K3;
     if(kcry)cryFace(kid,t);if(scry)cryFace(sa,t);
-    if(speaking(4,'s5',t)||speaking(4,'s4',t))talkBeard(sa,t,true);else talkBeard(sa,t,false);
+    talkBeard(sa,t,speaking(4,'s5',t)||speaking(4,'s4',t));
     updTears(st,t,scry);updTears(kt,t,kcry);
     chipPop(ck,t,CK);
     // 카메라
-    if(t<FZ+0.6){cam.position.set(0.0,2.6,5.6);cam.lookAt(0.0,1.25,0.3)}
-    else if(t<K3){const d=t-FZ;cam.position.set(0.0,2.2,4.2-d*0.2);cam.lookAt(0.1,1.15,0.4)}
-    else if(t<S5){const d=t-K3;cam.position.set(KD.x-1.5-d*0.03,1.75,KD.z-1.7+d*0.02);cam.lookAt(KD.x,1.05,KD.z)}
-    else if(t<CR){const d=t-S5;cam.position.set(SA.x+1.6,2.3,SA.z+1.8-d*0.05);cam.lookAt(SA.x,1.75,SA.z)}
-    else{const d=t-CR;cam.position.set(0.0,2.3+d*0.08,4.0+d*0.35);cam.lookAt(0.0,1.3,0.35)}
+    if(t<FZ){cam.position.set(-0.1,2.5,6.6);cam.lookAt(-0.1,1.3,0.0)}
+    else if(t<K3){const d=t-FZ;cam.position.set(-0.05,2.1,4.4-d*0.15);cam.lookAt(-0.05,1.25,0.3)}
+    else if(t<S5){const d=t-K3;const f=new THREE.Vector3(Math.sin(-0.25),0,Math.cos(-0.25));cam.position.set(KD.x+f.x*1.95-d*0.02,1.35,KD.z+f.z*1.95);cam.lookAt(KD.x-0.1,0.9,KD.z)}
+    else if(t<CR){const d=t-S5;const f=new THREE.Vector3(Math.sin(SROT),0,Math.cos(SROT));cam.position.set(SA.x+f.x*2.0,2.15,SA.z+f.z*2.0-d*0.04);cam.lookAt(SA.x,1.75,SA.z)}
+    else{const d=t-CR;cam.position.set(-0.05,2.3+d*0.08,4.0+d*0.35);cam.lookAt(-0.05,1.25,0.3)}
     caption(4,t);renderer.render(scene,cam);
   };
 };
@@ -308,7 +324,7 @@ S[5]=()=>{
     else{const k=ease((t-TU-0.9)/1.6);sl.position.set(6.0-7.2*k,14*(1-k)*(1-k)+0.0,-2.0+4.8*k);sl.rotation.set(0,-2.2+0.8*k,0)}
     if(t>DG[0]-0.2&&t<TY){u.arms[1].rotation.x=-1.4;u.head.rotation.x=0.35;eyesK(sa,0.9)}
     if(t>TY&&t<TU+0.9){eyesK(sa,0.35);updTears(st,t,true);mood(sa,'flat');u.head.rotation.x=0.1}else updTears(st,t,false);
-    if(back){mood(sa,'smile');wave(sa,t,1)}
+    if(back){const lk=ease((t-TU-0.9-1.2)/0.5);mood(sa,'smile');eyesK(sa,0.4);u.legs.forEach(l=>l.rotation.x=-1.35*(1-lk));u.hip.position.y=0.56+0.24*lk;sa.position.set(0,0.32+0.45*lk,-0.15);sa.rotation.y=1.55*lk;wave(sa,t,1);wave(sa,t,0,1);phone.visible=false}else{sa.position.set(0,0.32,-0.15);sa.rotation.y=0}
     talkBeard(sa,t,speaking(5,'s6',t)||speaking(5,'s7',t));
     // 아이(마지막에 현관 앞)
     resetP(kid);kid.visible=back;if(back){wave(kid,t,1);wave(kid,t,0,1);mood(kid,'smile');eyesK(kid,0.4)}showB(kb,t,TU+1.2,CD);
