@@ -57,6 +57,8 @@ const DAILY_IP_ORDERS = 20;
 // 토스페이먼츠 키: Cloudflare 환경 변수(TOSS_CLIENT_KEY, TOSS_SECRET_KEY). 없으면 토스 문서용 테스트 키(실제 돈 안 나감)
 const TOSS_DOC_CK = "test_gck_docs_Ovk5rk1EwkEbP0W43n07xlzm";
 const TOSS_DOC_SK = "test_gsk_docs_OaPz8L5KdmQXkzRz3y47BMw6";
+// 맞춤 영상 주문 잠시 닫음 (2026-12-01). 다시 열 땐 false + public/index.html ORDER_OPEN = true
+const ORDER_CLOSED = true;
 const tossKeys = (env) => (env.TOSS_CLIENT_KEY && env.TOSS_SECRET_KEY
   ? { ck: String(env.TOSS_CLIENT_KEY).trim(), sk: String(env.TOSS_SECRET_KEY).trim() }
   : { ck: TOSS_DOC_CK, sk: TOSS_DOC_SK });
@@ -1002,6 +1004,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
     return json({ products, clientKey: ck, test: ck.startsWith("test_"), days: DELIVERY_DAYS, sale: { left, limit: SALE_LIMIT } });
   }
   if (path === "order/create" && method === "POST") {
+    if (ORDER_CLOSED) return err("지금은 맞춤 영상 주문을 잠시 쉬고 있어요");
     const pkg = PRODUCTS[body.pkg] && !PRODUCTS[body.pkg].retired ? body.pkg : null;
     if (!pkg) return err("상품이 바뀌었어요. 새로고침해서 다시 주문해 주세요");
     const occasion = OCCASIONS.includes(body.occasion) ? body.occasion : "그냥";

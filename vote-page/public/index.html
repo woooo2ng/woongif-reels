@@ -409,7 +409,7 @@ const S = { tab:"vote", vtab:"mbti", town:null, mbti:null, pair:null, sit:null, 
   cf:"all", sf:"all", cMore:false, form:{rel:"커플", a:"ISFJ", b:"ENTP", custom:""}, sform:{type:"INFP", text:""}, sc:{type:"INFP", text:""}, townSort:"res" };
 // 만약에 소개팅(궁합 게임) 입구. 오픈할 때 true로 (그 전엔 주소 뒤에 ?sg=1 붙이면 미리 보임)
 const SOGAETING_OPEN = true;   // 만약에 소개팅 입구 (2026-11-29 오픈)
-const ORDER_OPEN = true;   // 맞춤 영상 주문 입구(배너·우리 버전 주문·푸터 링크). 다 다듬으면 true로
+const ORDER_OPEN = false;  // 맞춤 영상 주문 입구(배너·우리 버전 주문·푸터 링크). 2026-12-01 주문 잠시 닫음 — 다시 열 땐 true로 (functions/api의 ORDER_CLOSED도 false로)
 const myType = () => S.town?.me?.type || null;
 
 // ---------- 헤더 조각 ----------
@@ -990,7 +990,7 @@ async function renderMe(){
     : `<div class="card big" style="margin-top:8px"><b style="font-size:17px;font-weight:900">아직 주민이 아니에요</b>
       <p class="muted" style="margin:6px 0 14px;font-size:13px">내 MBTI로 등록하면 우리 유형 응원과 한마디를 할 수 있어요</p>
       <button class="btn" id="join">${S.town?.kakao && !S.town?.loggedIn ? "로그인하고 주민 등록하기" : "내 유형 주민 등록하기"}</button></div>`}</header>
-    <div class="pad" style="padding-top:24px" id="myOrdersWrap" hidden><div class="h2"><b>내 주문</b><a href="/order" style="font-size:12px;font-weight:800">새로 주문하기</a></div><div id="myOrders" style="margin-top:12px"></div></div>
+    <div class="pad" style="padding-top:24px" id="myOrdersWrap" hidden><div class="h2"><b>내 주문</b>${ORDER_OPEN?`<a href="/order" style="font-size:12px;font-weight:800">새로 주문하기</a>`:""}</div><div id="myOrders" style="margin-top:12px"></div></div>
     ${SOGAETING_OPEN && me ? `<div class="pad" style="padding-top:24px" id="sgDex"></div>` : ""}
     <div class="pad" style="padding-top:24px"><div class="h2"><b>내가 하트 누른 것</b><span style="font-weight:400">하루 1번 · 매일 누적</span></div><div id="myLikes" style="margin-top:12px"><div class="skel"></div></div></div>
     ${me ? `<div class="pad" style="padding-top:24px"><div class="h2"><b>내가 쓴 글</b><span id="myN"></span></div><div id="myPosts" style="display:flex;flex-direction:column;gap:8px;margin-top:12px"></div></div>` : ""}
