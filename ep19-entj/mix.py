@@ -1,6 +1,6 @@
 import subprocess,json
 V0=json.load(open('voice.json'))
-ORD=list(range(9))
+ORD=[0,1,3,4,5,6,7,8]  # 2번 지하철 '왜요?' 장면은 지웅 결정으로 뺌
 V=[V0[i] for i in ORD]
 n=[round((v+0.4+(0.3 if i==len(V)-1 else 0))*30) for i,v in enumerate(V)]
 starts=[];acc=0
