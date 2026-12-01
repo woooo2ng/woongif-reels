@@ -69,7 +69,7 @@ function gate(sc,r){// 1층 정문
   const gl=new THREE.Mesh(new THREE.PlaneGeometry(6,3.4),new THREE.MeshBasicMaterial({color:0x1b2240}));gl.position.set(0,1.7,-3.98);sc.add(gl);
   const doors=[];for(const s of[-1,1]){const dd=new THREE.Mesh(new THREE.PlaneGeometry(1.45,3.1),new THREE.MeshBasicMaterial({color:0xa8d8ff,transparent:true,opacity:0.35}));dd.position.set(s*0.75,1.6,-3.9);sc.add(dd);doors.push(dd)}
   for(const x of[-3.1,3.1,0]){const pl=new THREE.Mesh(new THREE.BoxGeometry(0.14,3.5,0.2),lamb(0x8a8f9a));pl.position.set(x,1.75,-3.9);sc.add(pl)}
-  const s=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.0),new THREE.MeshBasicMaterial({map:signTex('정문 · EXIT','#1f8a4c','#ffffff',1024,220,140)}));s.position.set(0,4.1,-3.95);sc.add(s);
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.0),new THREE.MeshBasicMaterial({map:signTex('1층 정문 · EXIT','#1f8a4c','#ffffff',1024,220,124)}));s.position.set(0,4.1,-3.95);sc.add(s);
   const arrowM=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:signTex('▲','#00000000','#7fe0a0',256,256,220),transparent:true}));arrowM.rotation.x=-Math.PI/2;arrowM.position.set(0,0.02,-1.4);sc.add(arrowM);
   // 바깥 밤거리 불빛
   for(let i=0;i<6;i++){const g=glowSprite('rgba(255,214,150,1)',0.5);g.position.set(-2.4+i*1,1.2+(i%2)*0.6,-4.5);sc.add(g)}
@@ -78,65 +78,124 @@ function gate(sc,r){// 1층 정문
 }
 
 // ===== 0. 쇼핑몰: 에스컬레이터 좀비 떼(타이틀) → 비명 없이 각자 흩어짐 → 대피 방송 → 속마음 합창 → 텅 빈 정문 =====
+function aptRoom(r){// 주인공 방 + 창밖 단지 마당
+  const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xc8ceff,0x3a3450,1.25));
+  const wm=lamb(0x6a6390),fm=lamb(0x8a7a66);
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(6,6),fm);fl.rotation.x=-Math.PI/2;fl.position.set(1,0.01,0);sc.add(fl);
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),lamb(0x3a3850));ground.rotation.x=-Math.PI/2;ground.position.y=-0.5;sc.add(ground);
+  // 뒷벽(창문 구멍)
+  const P=(w,h,x,y)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,0.12),wm);m.position.set(x,y,-3);sc.add(m)};
+  P(1.4,3.4,-0.5,1.7);P(2.0,3.4,3.4,1.7);P(2.2,1.0,1.3,0.5);P(2.2,0.8,1.3,3.0);
+  const frm=lamb(0xe8e4f0);for(const [w,h,x,y] of [[2.3,0.08,1.3,1.0],[2.3,0.08,1.3,2.6],[0.08,1.68,0.2,1.8],[0.08,1.68,2.4,1.8],[0.06,1.6,1.3,1.8]]){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,0.16),frm);m.position.set(x,y,-2.98);sc.add(m)}
+  const lw=new THREE.Mesh(new THREE.BoxGeometry(0.12,3.4,6),wm);lw.position.set(-1.25,1.7,0);sc.add(lw);
+  const dr=door3(sc,-1.17,-0.9,Math.PI/2);
+  // 창밖: 단지 마당 + 맞은편 동 + 좀비 떼
+  const opp=makeBuilding(r,16,12,4,{wall:'#4a4766',win:'#1c2036',lit:0.35});opp.position.set(1,opp.position.y-0.5,-22);sc.add(opp);
+  for(let i=0;i<5;i++){const g=glowSprite('rgba(255,214,150,1)',1.2);g.position.set(-4+i*2.6,2.2,-10);sc.add(g)}
+  const out=[];for(let i=0;i<14;i++){const z=zm(r);z.position.set(-3+r()*8,-0.5,-8-r()*8);sc.add(z);out.push({z,x0:z.position.x,z0:z.position.z,sp:0.4+r()*0.5})}
+  const red=new THREE.PointLight(0xff4040,0,30,1.2);red.position.set(1,4,-12);sc.add(red);
+  // 책상·스탠드·책
+  const desk=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.08,0.8),lamb(0x8a6a4e));desk.position.set(1.2,0.78,-1.4);sc.add(desk);
+  for(const x of[-0.72,0.72])for(const z of[-0.32,0.32]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.78,0.06),lamb(0x5a4636));l.position.set(1.2+x,0.39,-1.4+z);sc.add(l)}
+  const lampG=glowSprite('rgba(255,226,170,1)',1.6);lampG.position.set(0.6,1.35,-1.55);sc.add(lampG);const lp=new THREE.PointLight(0xffd9a0,3,4,1.5);lp.position.set(0.6,1.4,-1.4);sc.add(lp);
+  const lb=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.5,8),lamb(0x333333));lb.position.set(0.6,1.05,-1.6);sc.add(lb);const ls=new THREE.Mesh(new THREE.ConeGeometry(0.16,0.18,12,1,true),lamb(0xf2e2c2));ls.position.set(0.6,1.32,-1.58);sc.add(ls);
+  for(let i=0;i<4;i++){const bk=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.32,0.24),lamb(pick(r,[0x4a55a8,0x8a3a3a,0x2f6f4f,0xd8b878])));bk.position.set(1.8+i*0.09,0.98,-1.62);sc.add(bk)}
+  const H=hero();sitPose(H);H.position.set(1.2,-0.3,-2.15);H.rotation.y=0;sc.add(H);
+  const ch=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.08,0.5),lamb(0x3a3f55));ch.position.set(1.2,0.46,-2.15);sc.add(ch);
+  const bookO=new THREE.Group();for(const s of[-1,1]){const pg=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.02,0.3),lamb(0xf6f3ea));pg.position.set(s*0.11,0,0);pg.rotation.z=-s*0.18;bookO.add(pg);const cv=new THREE.Mesh(new THREE.BoxGeometry(0.23,0.012,0.31),lamb(0x4a55a8));cv.position.set(s*0.11,-0.016,0);cv.rotation.z=-s*0.18;bookO.add(cv)}
+  bookO.position.set(1.2,1.0,-1.45);bookO.rotation.x=-0.6;sc.add(bookO);
+  const bookC=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.05,0.31),lamb(0x4a55a8));bookC.position.set(1.2,0.84,-1.35);sc.add(bookC);bookC.visible=false;
+  // 벽 스피커
+  const spk=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.32,0.1),lamb(0xe8e4f0));spk.position.set(-0.5,2.85,-2.9);sc.add(spk);
+  const gr=new THREE.Mesh(new THREE.CircleGeometry(0.11,16),basic(0x55556a));gr.position.set(-0.5,2.85,-2.84);sc.add(gr);
+  const rings=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.TorusGeometry(0.2,0.012,6,24),new THREE.MeshBasicMaterial({color:0xffe066,transparent:true}));m.position.set(-0.5,2.85,-2.82);sc.add(m);return m});
+  return {sc,H,dr,out,red,bookO,bookC,rings,lampG}
+}
+function aptSection(r){// 아파트 단면: 집집마다 책상 앞 INTJ
+  const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xd8dcff,0x3a3450,1.3));const dl=new THREE.DirectionalLight(0xffffff,0.4);dl.position.set(2,6,8);sc.add(dl);
+  const cols=3,rows=5,cw=2.4,chh=2.1,gx=0.35,gy=0.4,D=2.0;const Wt=cols*cw+(cols+1)*gx,Ht=rows*chh+(rows+1)*gy;
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(200,200),lamb(0x34324a));ground.rotation.x=-Math.PI/2;sc.add(ground);
+  const sl=lamb(0xb8aec8);
+  for(let rr=0;rr<=rows;rr++){const m=new THREE.Mesh(new THREE.BoxGeometry(Wt,gy,D+0.3),sl);m.position.set(0,rr*(chh+gy)+gy/2,-D/2);sc.add(m)}
+  for(let c=0;c<=cols;c++){const m=new THREE.Mesh(new THREE.BoxGeometry(gx,Ht,D+0.3),sl);m.position.set(-Wt/2+gx/2+c*(cw+gx),Ht/2,-D/2);sc.add(m)}
+  const roof=new THREE.Mesh(new THREE.BoxGeometry(Wt+0.4,0.3,D+0.6),lamb(0x8a80a6));roof.position.set(0,Ht+0.15,-D/2);sc.add(roof);
+  const WC=[0xf4e6d2,0xdfe8f0,0xf0e2e8,0xe6eedd,0xf6ecd8];const rooms=[];
+  const routes=['rope','roof','left','right','rope','stairs','roof','right','left','rope'];
+  for(let c=0;c<cols;c++)for(let rr=0;rr<rows;rr++){
+    const x=-Wt/2+gx+c*(cw+gx)+cw/2,y=gy+rr*(chh+gy);const wc=pick(r,WC);
+    const box=new THREE.Mesh(new THREE.BoxGeometry(cw,chh,D),new THREE.MeshLambertMaterial({color:wc,side:THREE.BackSide,emissive:new THREE.Color(wc).multiplyScalar(0.25)}));box.position.set(x,y+chh/2,-D/2-0.15);sc.add(box);
+    const dk=new THREE.Mesh(new THREE.BoxGeometry(1.1,0.06,0.5),lamb(0x8a6a4e));dk.position.set(x,y+0.75,-0.7);sc.add(dk);
+    const g=glowSprite('rgba(255,226,170,1)',0.7);g.position.set(x-0.4,y+1.05,-0.8);sc.add(g);
+    const p=intj(r,{glasses:(c+rr)%2==0});sitPose(p);p.position.set(x,y-0.3,-1.2);p.rotation.y=0;sc.add(p);
+    const bkk=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.05,0.31),lamb(pick(r,[0x4a55a8,0x8a3a3a,0x2f6f4f])));bkk.position.set(x,y+0.8,-0.65);sc.add(bkk);
+    const b=topB(makeBubble('…막히는데',{bg:'#ffffff',fg:'#2a3570',fs:60,size:0.0046}));b.position.set(x,y+1.55,-0.4);sc.add(b);scaleBubble(b,0);
+    const route=routes[(c*5+rr*3)%routes.length];
+    rooms.push({p,b,x,y,route,c,rr,k:(c*7+rr*3)%5})}
+  // 경로 점선(정면 xy 평면)
+  rooms.forEach(q=>{const pts=[];const x=q.x,y=q.y+0.9,z=0.35;
+    if(q.route=='rope')pts.push([x,y],[x+0.6,y],[x+0.6,0.1]);
+    else if(q.route=='roof')pts.push([x,y],[x,Ht+0.4]);
+    else if(q.route=='left')pts.push([x,y],[-Wt/2-1.2,y],[-Wt/2-1.2,0.1]);
+    else if(q.route=='right')pts.push([x,y],[Wt/2+1.2,y],[Wt/2+1.2,0.1]);
+    else pts.push([x,y],[x-0.7,y],[x-0.7,y-1.2],[x+0.5,y-1.2]);
+    const col=pick(rng(q.c*13+q.rr),[0x8fa0ff,0x9fe0ff,0xc0a8ff,0xffd84d,0x7fe0a0]);const segs=[];
+    for(let i=0;i<pts.length-1;i++){const [x0,y0]=pts[i],[x1,y1]=pts[i+1];const L=Math.hypot(x1-x0,y1-y0),n=Math.max(2,Math.floor(L/0.35));const g=new THREE.Group();const ss=[];
+      for(let j=0;j<n;j++){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.2,0.09),basic(col));const k=(j+0.5)/n;m.position.set(x0+(x1-x0)*k,y0+(y1-y0)*k,z);m.rotation.z=Math.atan2(y1-y0,x1-x0);g.add(m);ss.push(m)}
+      sc.add(g);g.userData.segs=ss;segs.push(g)}
+    q.dash=segs;q.pts=pts;growPoly(segs,0)});
+  return {sc,rooms,Wt,Ht}
+}
+function gateJam(r){const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xfff6ee,0x6a6080,1.6));const G=gate(sc,r);
+  sc.children.forEach(m=>{const g=m.geometry&&m.geometry.parameters;if(m.isMesh&&g&&((g.width===6&&g.height===3.4)||(g.width===40&&g.height===10)))m.visible=false});
+  {const wm=lamb(0xe9e4f0);const L=new THREE.Mesh(new THREE.BoxGeometry(17,10,0.1),wm);L.position.set(-3-8.5,5,-4);sc.add(L);const R2=L.clone();R2.position.x=3+8.5;sc.add(R2);const T=new THREE.Mesh(new THREE.BoxGeometry(6,6.6,0.1),wm);T.position.set(0,3.4+3.3,-4);sc.add(T)}
+  const zs=[];for(let i=0;i<16;i++){const z=zm(r);z.position.set(-2.4+(i%6)*0.95+(r()-0.5)*0.3,0,-4.3-Math.floor(i/6)*0.55);z.rotation.y=0;sc.add(z);zs.push(z)}
+  const lit=new THREE.PointLight(0x9fe0a0,6,8,1.4);lit.position.set(0,2.5,-5.5);sc.add(lit);return {sc,G,zs}}
+
+// ===== 0. 밤 아파트: 책 읽는 INTJ(타이틀) → 아파트 방송 '1층 정문으로 대피' → 현관문 쾅쾅 '으어어어!!' → 책 탁 → 단면 '…막히는데' → 집집마다 다른 탈출 경로 → 좀비만 낀 1층 정문 =====
 S[0]=()=>{
   const E=EV(0);const r=rng(901);
-  setSky('#2a2440','#433a5c');
-  const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xfff6ee,0x6a6080,1.7));const dl=new THREE.DirectionalLight(0xffffff,0.7);dl.position.set(3,9,6);sc.add(dl);
-  const M=mall(sc,r);
-  // 좀비 떼: 에스컬레이터 + 2층
-  const horde=[];
-  for(let i=0;i<7;i++){const z=zm(r);sc.add(z);horde.push({z,s0:i*0.13,x:(r()-0.5)*0.5,esc:true})}
-  for(let i=0;i<10;i++){const z=zm(r);z.position.set(-4+(i%5)*1.9+(r()-0.5)*0.6,4.37,-7.2-Math.floor(i/5)*1.2);sc.add(z);horde.push({z,esc:false,x0:z.position.x})}
-  // INTJ 손님들
-  const P=[];const spots=[[-4.4,2.0],[-2.4,3.8],[0.0,3.0],[2.4,4.0],[4.4,2.2],[-3.4,5.4],[1.4,5.4],[3.6,5.8],[-1.4,1.6],[5.6,4.4],[-5.8,4.0],[0.2,6.2]];
-  const PAL=[0x3a3f55,0x4a4f6a,0x5a5f78,0x3d4a5c,0x55506a,0x2c3e50,0x4b5563,0x6b6f8a];
-  spots.forEach(([x,z],i)=>{const p=intj(r,{shirt:PAL[i%PAL.length],glasses:i%3==0});p.position.set(x,0,z);const a0=(r()-0.5)*2.2+Math.PI;p.rotation.y=a0;sc.add(p);
-    const b=bubI(p,'INTJ',{fs:64,size:0.0024,y:2.25});
-    const away=Math.atan2(x-0,z-(-1))+(r()-0.5)*0.9;// 에스컬레이터 반대쪽으로 제각각
-    const sp=1.3+r()*0.5;const think=null;const stopD=3.0+(i%3)*0.7;
-    P.push({p,b,a0,away,sp,x0:x,z0:z,think,i,stopD})});
-  const TH3=[[-1.3,0],[0,0],[1.3,0]].map(([x,y],i)=>{const p=intj(r,{shirt:PAL[i+2],glasses:i==1});p.position.set(x,0,10.5+(i==1?-0.4:0));p.rotation.y=Math.PI*0.95+i*0.05;sc.add(p);p.visible=false;
-    const b=topB(makeBubble('…다 거기로 가면 막히는데',{bg:'#ffffff',fg:'#2a3570',fs:56,size:0.0028}));b.position.set((i-1)*0.25,2.45+(2-i)*0.62,10.2);sc.add(b);scaleBubble(b,0);return {p,b,i}});
-  // 바닥 점선(탈출 경로)
-  const dash=P.map(q=>{const L2=9;return dashLine(sc,q.x0,q.z0,q.x0+Math.sin(q.away)*L2,q.z0+Math.cos(q.away)*L2,pick(r,[0x8fa0ff,0x9fe0ff,0xc0a8ff,0xffd84d]),0.12)});
-  dash.forEach(g=>growDash(g,0));
-  // 정문 장면
-  const sc2=new THREE.Scene();sc2.add(new THREE.HemisphereLight(0xfff6ee,0x6a6080,1.8));const G=gate(sc2,r);
-  const cam1=cam(52),cam2=cam(50);
+  const R=aptRoom(r),X=aptSection(r),J=gateJam(r);
+  const c1=cam(50),c2=cam(50),c3=cam(50);
   const title=titleEls();
   const vig=div('vig');const fl=div('flash');
-  const c1=div('chip2','비명: <b>0회</b>');c1.style.top='300px';const c1b=div('chip2','각자 계산한 탈출 경로: <b>312개</b>');c1b.style.top='400px';
-  const c2=div('chip2','지시 따른 사람: <b>0명</b>');c2.style.top='300px';
+  const c1a=div('chip2','비명: <b>0회</b>');c1a.style.top='300px';const c1b=div('chip2','각자 계산한 탈출 경로: <b>312개</b>');c1b.style.top='400px';
+  const c2c=div('chip2','지시 따른 사람: <b>0명</b>');c2c.style.top='300px';
   return t=>{
-    const TA=E.roar,TT=E.top,TG=E.chime,TK=E.think,TE=E.gate,TS=E.scatter;
-    // 좀비 이동
-    horde.forEach((h,i)=>{const z=h.z;zPose(z,t,1);
-      if(h.esc){let s=clamp01((h.s0+t*0.085));if(t>TA)s=clamp01(s+(t-TA)*0.15);const p=M.top.clone().addScaledVector(M.d,s);z.position.set(h.x+((i%2)?0.3:-0.3),p.y+0.06,p.z);z.rotation.y=0;
-        if(s>=1){z.position.z=M.bot.z+(t-TA)*0.6*(i%3==0?1:0);}}
-      else{z.position.x=h.x0+Math.sin(t*0.8+i)*0.2;z.rotation.y=0}});
-    // 손님들
-    P.forEach(q=>{const p=q.p;
-      if(t<E.turn){standPose(p);p.rotation.y=q.a0;p.position.set(q.x0,0,q.z0);if(q.i%4==1){p.userData.head.rotation.x=0.3}}
-      else if(t<E.scatter){standPose(p);const k=ease((t-E.turn)/0.3);p.rotation.y=lerpAng(q.a0,Math.PI+Math.atan2(q.x0,q.z0+1)*0+Math.atan2(0-q.x0,-1-q.z0),k);p.userData.head.rotation.x=0}
-      else{const lt=t-E.scatter;const k=ease(lt/0.25);p.rotation.y=lerpAng(Math.atan2(0-q.x0,-1-q.z0),q.away,k);const dd=Math.min(q.stopD,Math.max(0,lt-0.15)*q.sp);if(dd<q.stopD)walkPose(p,lt*7,0.5);else{standPose(p);p.rotation.y=q.away+Math.PI*0.85}p.position.set(q.x0+Math.sin(q.away)*dd,0,q.z0+Math.cos(q.away)*dd)}
-      scaleBubble(q.b,t<TT?pop((t-0.35-q.i*0.04)/0.3):0);
-      if(q.think)scaleBubble(q.think,(t>=TK&&t<TE)?pop((t-TK-(q.i%3)*0.08)/0.25):0)});
-    dash.forEach((g,i)=>growDash(g,t>=TT?clamp01((t-TT-0.1-i*0.03)/0.7):0));
-    title(t,TG+0.7);
-    const shk=(t>TA&&t<TA+0.6)?Math.sin(t*60)*0.06*(1-(t-TA)/0.6):0;
-    vig.style.opacity=(t>0.25&&t<TK&&!(t>=TG&&t<TA))?(0.2+0.6*beatPulse(0,t)):0;
-    let C,S2=sc;M.glows.forEach(g=>g.visible=!(t>=TT&&t<TE));
-    TH3.forEach(q=>{q.p.visible=t>=TK&&t<TS;standPose(q.p);q.p.rotation.y=Math.PI+(q.i-1)*0.25;q.p.userData.head.rotation.x=0.05;scaleBubble(q.b,(t>=TK&&t<TS)?pop((t-TK-q.i*0.07)/0.25):0)});
-    if(t<TK){C=cam1;const k=ease(t/TK);C.position.set(0+shk,3.6-k*0.5,16-k*3.0);C.lookAt(0,2.2,-2)}
-    else if(t<TS){C=cam1;const k=(t-TK)/3;C.position.set(0,2.4,18-k*0.5);C.lookAt(0,2.5,10)}
-    else if(t<TE){C=cam1;const k=ease((t-TS)/2.2);C.position.set(0,20+k*2,8.5);C.lookAt(0,0,3.4)}
-    else{S2=sc2;C=cam2;const k=(t-TE)/2;C.position.set(0,1.9,7.2-k*0.6);C.lookAt(0,2.4,-3)}
-    cut(fl,t,[TK,TS,TE].filter(x=>t>=x).pop()??-9);
-    chipPop(c1,t,E.chip1);chipPop(c1b,t,E.chip1+0.3);if(t<E.chip1||t>=TE){c1.style.opacity=0;c1b.style.opacity=0}
-    chipPop(c2,t,E.chip2);if(t<E.chip2)c2.style.opacity=0;
+    const TB=E.bang,TC=E.close,TK=E.think,TS=E.esc,TG=E.gate,TA=at(0,'a2');
+    bgEl.style.background='linear-gradient(#141228,#2c2648)';
+    // 방
+    R.out.forEach((q,i)=>{zPose(q.z,t,1);q.z.position.z=q.z0+t*q.sp;q.z.position.x=q.x0+Math.sin(t*0.7+i)*0.3});
+    R.red.intensity=2+2*Math.sin(t*6);
+    const H=R.H;sitPose(H);H.position.set(1.2,-0.3,-2.15);
+    const u=H.userData;u.arms[0].rotation.x=-1.25;u.arms[1].rotation.x=-1.25;u.arms[0].rotation.z=0.25;u.arms[1].rotation.z=-0.25;u.head.rotation.x=0.35;u.head.rotation.y=0;
+    if(t>=TC-0.25){const k=ease((t-TC+0.25)/0.25);u.head.rotation.x=0.35*(1-k);u.head.rotation.y=-0.5*k;}
+    R.bookO.visible=t<TC;R.bookC.visible=t>=TC;
+    const bangs=[...(E.early||[]),TB,TB+0.28,TB+0.62,TB+0.9,TB+1.35,TB+1.6];let bk=0;bangs.forEach(b=>{const d=t-b;if(d>=0&&d<0.2)bk=Math.max(bk,1-d/0.2)});
+    R.dr.userData.d.rotation.y=0.05*bk*Math.sin(t*90);R.dr.position.x=-1.17+0.03*bk;
+    const pa=t>=TA-0.4&&t<endOf(0,'a2',0.2);R.rings.forEach((m,i)=>{const ph=((t*1.6+i/3)%1);m.visible=pa;m.scale.setScalar(1+ph*2.2);m.material.opacity=1-ph});
+    // 단면
+    X.rooms.forEach((q,i)=>{const p=q.p;scaleBubble(q.b,(t>=TK+q.k*0.06&&t<TS)?pop((t-TK-q.k*0.06)/0.25):0);
+      if(t<TS){sitPose(p);p.position.set(q.x,q.y-0.3,-1.2);p.rotation.y=0}
+      else{const k=clamp01((t-TS-q.k*0.08)/1.4);standPose(p);walkPose(p,t*10,0.6);const [x,y]=polyAt(q.pts,ease(k));p.position.set(x,y-0.9-0.0,k>0?0.3:-1.2);p.rotation.y=k>0?(q.route=='left'?-Math.PI/2:q.route=='right'||q.route=='rope'?Math.PI/2:0):0}
+      growPoly(q.dash,t>=TS?clamp01((t-TS-q.k*0.08)/0.7):0)});
+    // 정문
+    J.zs.forEach((z,i)=>{zPose(z,t,0);z.position.z=-4.3-Math.floor(i/6)*0.55+Math.sin(t*5+i)*0.06;z.userData.arms[0].rotation.x=-1.6;z.userData.arms[1].rotation.x=-1.6});
+    J.G.doors.forEach((d,i)=>d.position.z=-3.9+Math.sin(t*14+i)*0.015);
+    title(t,E.chime+0.5);
+    let S2,C;const shk=bk*0.05;
+    if(t<TB){S2=R.sc;C=c1;const k=ease(t/TB);C.position.set(0.2+shk,1.75,2.9-k*0.9);C.lookAt(1.05,1.45,-2.2)}
+    else if(t<TC-0.15){S2=R.sc;C=c1;C.position.set(1.4+shk*2,1.6,1.1);C.lookAt(-1.15,1.35,-0.9)}
+    else if(t<TK){S2=R.sc;C=c1;C.position.set(1.0,1.5,0.2);C.lookAt(1.2,1.0,-1.5)}
+    else if(t<TG){S2=X.sc;C=c2;const k=ease(clamp01((t-TK)/1.2));C.position.set(0,6.4,17-k*1.5);C.lookAt(0,6.2,0)}
+    else{S2=J.sc;C=c3;const k=(t-TG)/2;C.position.set(0,1.9,6.2-k*0.5);C.lookAt(0,2.0,-3.5)}
+    cut(fl,t,[TB,TC-0.15,TK,TG].filter(x=>t>=x).pop()??-9);
+    vig.style.opacity=t<TC?(0.25+0.6*beatPulse(0,t)):0;
+    chipPop(c1a,t,E.chip1);chipPop(c1b,t,E.chip1+0.3);if(t<E.chip1||t>=TG){c1a.style.opacity=0;c1b.style.opacity=0}
+    chipPop(c2c,t,E.chip2);if(t<E.chip2)c2c.style.opacity=0;
     caption(0,t);renderer.render(S2,C);
   };
 };
+function polyAt(pts,k){const r=pathAt(pts,k);return [r[0],r[1]]}
 
 // ---------- 옷 가게 ----------
 function rack(sc,x,z,r,ry=0){const g=new THREE.Group();const bar=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,2.2,8),lamb(0xc0c4cc));bar.rotation.z=Math.PI/2;bar.position.y=1.7;g.add(bar);

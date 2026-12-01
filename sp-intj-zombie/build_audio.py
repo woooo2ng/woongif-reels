@@ -289,7 +289,7 @@ def load(name):
         x = rd(f'lines/{name}.wav', 'atempo=1.15,asetrate=39000,aresample=48000,aecho=0.6:0.5:35:0.25')
         x = np.tanh(x * 2.2) * 0.55; return trim(x, 0.01)
     x = trim(rd(f'lines/{name}.wav', f'atempo={t}'))
-    if name == 'a1': return pa(x)
+    if name[0] == 'a': return pa(x)
     return x
 
 # ---------- 추가 효과음 ----------
@@ -324,13 +324,13 @@ def shuffle(dur, vol=0.1, dens=10):  # 흩어지는 발소리 여러 개
 
 # ---------- 장면 구성: (이름, 직전 줄 끝에서 띄우는 간격) ----------
 SC = [
-    [('n1', 0.2), ('a1', 0.55), ('z1', 0.15), ('k1', 0.75), ('n2', 0.5)],
+    [('n1', 0.15), ('a2', 0.45), ('z1', 0.4), ('k1', 0.75), ('n2', 0.3)],
     [('z2', 1.2), ('h1', 0.3), ('h2', 1.75), ('z3', 0.25), ('h3', 1.0), ('n3', 0.5)],
     [('n4', 0.55), ('h4', 2.6), ('n5', 0.25)],
     [('h5', 1.2), ('h6', 0.25), ('z3', 0.2), ('h7', 0.7), ('h8', 1.5), ('z4', 0.25)],
     [('n6', 1.6), ('n7', 1.5)],
 ]
-POST = {0: 1.4, 1: 0.2, 2: 0.25, 3: 0.9, 4: 1.7}
+POST = {0: 1.5, 1: 0.2, 2: 0.25, 3: 0.9, 4: 1.7}
 info = []
 for si, lines in enumerate(SC):
     t = 0; starts = {}; xs = []
@@ -350,16 +350,22 @@ def sfx(si, ev):
     ve = lambda name, k=0: LEAD + L[name][0] + L[name][1] + k
     b = np.zeros(int(T * SR)); N = len(b); tt = np.arange(N) / SR
     if si == 0:
-        D = {'chime': vt('a1', -0.5), 'roar': vt('z1'), 'turn': vt('z1', 0.35), 'think': vt('k1', -0.1), 'scatter': ve('k1', 0.05), 'top': ve('k1', 0.05),
-             'chip1': ve('k1', 0.45), 'gate': ve('n2', 0.2), 'chip2': ve('n2', 0.4)}
+        D = {'chime': vt('a2', -0.45), 'bang': vt('z1', -0.35), 'close': ve('z1', 0.2), 'think': vt('k1', -0.15), 'esc': ve('k1', 0.05),
+             'chip1': ve('k1', 0.5), 'gate': ve('n2', 0.1), 'chip2': ve('n2', 0.3)}
         ev.update({k: round(x, 3) for k, x in D.items()})
-        cut = np.clip((D['think'] - tt) / 0.08, 0, 1)
+        cut = np.clip((D['close'] - tt) / 0.06, 0, 1)
         b += (drone(T, 0.12, 49) + scrape(T, 0.045) + siren(T, 0.05)) * cut
-        h2, times = hb_track(T, 0.25, D['think'], 95, 150, 0.42); b += h2; ev['beats'] = times
-        for i in range(10): place(b, step(0.09), 0.4 + i * 0.42)  # 에스컬레이터 좀비 발소리
-        place(b, shuffle(1.6, 0.14, 14), D['scatter'])
-        place(b, ding(0.2), D['chip1']); place(b, chime2(0.24), D['chime'])
-        b += hum(T, 0.015) * (1 - cut)
+        h2, times = hb_track(T, 0.2, D['close'], 95, 160, 0.42); b += h2; ev['beats'] = times
+        place(b, chime2(0.24), D['chime'])
+        for k in (0, 0.28, 0.62, 0.9, 1.35, 1.6): place(b, bang(0.5), D['bang'] + k)
+        for k in (0.7, 1.0, 2.5, 2.8): place(b, bang(0.32), k)
+        ev['early'] = [0.7, 1.0, 2.5, 2.8]
+        place(b, thud(0.45), D['close'])
+        place(b, ding(0.2), D['think'])
+        for i in range(6): place(b, whoosh(0.35, 0.16), D['esc'] + i * 0.22)
+        place(b, ding(0.2), D['chip1'])
+        b += (murmur(T, 0.06) + scratch(T, 0.08)) * np.clip((tt - D['gate']) / 0.1, 0, 1)
+        for k in (0.1, 0.5, 0.9): place(b, glassbang(0.3), D['gate'] + k)
         place(b, ding(0.2), D['chip2'])
     elif si == 1:
         D = {'bump': vt('z2', -0.1), 'cnt': ve('h1', 0.15), 'lean': vt('h2', -0.35), 'turnL': ve('z3', 0.05), 'arrive': vt('h3', -0.25), 'run': ve('h3', 0.15), 'chip': ve('h3', 0.6)}
