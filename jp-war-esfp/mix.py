@@ -1,7 +1,7 @@
 # 장면별 대사(v*.wav, 장면 시작+LEAD) + 효과음(x*.wav) + 잔잔한 패드 BGM(목소리보다 약 15dB 낮게) → 영상과 합치기
 import subprocess, json, numpy as np
 V0 = json.load(open('voice.json'))
-SKIP = set()  # ESFP편은 뺀 장면 없음
+SKIP = {1}  # v2: NG(역광) 장면 뺌 — 지웅 피드백
 IDX = [i for i in range(len(V0)) if i not in SKIP]
 V = [V0[i] for i in IDX]
 n = [round((v + 0.7 + (0.3 if i == len(V) - 1 else 0)) * 30) for i, v in enumerate(V)]
@@ -39,5 +39,5 @@ filt.append(f'[vo][fx][{2*N}:a]amix=inputs=3:normalize=0,apad,atrim=0:{T:.3f},lo
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', *inputs, '-filter_complex', ';'.join(filt), '-map', '[out]', '-ac', '2', '-c:a', 'aac', '-b:a', '192k', '-ar', '48000', 'voice.m4a'], check=True)
 open('list.txt', 'w').write(''.join(f"file 'out/scene_{i}.mp4'\n" for i in IDX))
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'concat', '-safe', '0', '-i', 'list.txt', '-c', 'copy', 'video.mp4'], check=True)
-subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'video.mp4', '-i', 'voice.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', 'woongif_JP_007_ESFP_war.mp4'], check=True)
+subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', 'video.mp4', '-i', 'voice.m4a', '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'copy', '-shortest', '-movflags', '+faststart', 'woongif_JP_007_ESFP_war_v2.mp4'], check=True)
 print('T', T, 'starts', starts)

@@ -4,7 +4,7 @@ F = sys.argv[1]
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i',F,'-vn','-ac','1','-ar','16000','-f','s16le','/tmp/a.raw'],check=True)
 a = np.frombuffer(open('/tmp/a.raw','rb').read(), np.int16).astype(float) / 32768
 TM0 = json.load(open('audio/timing.json')); V0 = json.load(open('voice.json'))
-IDX = list(range(len(V0)))
+IDX = [i for i in range(len(V0)) if i != 1]  # v2: NG 장면 뺌
 TM = [TM0[i] for i in IDX]; V = [V0[i] for i in IDX]
 n = [round((v + 0.7 + (0.3 if i == len(V) - 1 else 0)) * 30) for i, v in enumerate(V)]
 st = []; acc = 0
