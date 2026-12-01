@@ -132,7 +132,7 @@ function addLights(scene,o={}){
   scene.add(new THREE.HemisphereLight(o.sky??0xffffff,o.ground??0x8a8070,o.hemi??1.6));
   const d=new THREE.DirectionalLight(o.sun??0xffffff,o.dir??1.6);d.position.set(...(o.dpos||[6,12,8]));scene.add(d);
 }
-const TM=[{"len": 12.078, "lines": {"n1": [0.0, 2.367], "f1": [2.617, 2.414], "CH": [4.882, 1.714], "n2": [7.146, 4.232]}, "ev": {"talk": 2.867, "ch": 5.132, "end": 6.996, "leave": 7.996, "door": [8.696, 9.146, 9.596, 10.046]}}, {"len": 9.71, "lines": {"n3a": [0.2, 2.498], "j3": [3.148, 2.044], "n3b": [5.792, 2.618]}, "ev": {"flip": 0.4, "bite": 1.35, "card": 3.298, "cards": [5.492, 5.582, 5.672, 5.762, 5.852, 5.942, 6.032, 6.122], "month": 5.942, "signs": [6.942, 7.112, 7.282, 7.452, 7.622, 7.792, 7.962, 8.132, 8.302]}}, {"len": 8.544, "lines": {"n4a": [0.2, 2.084], "W": [2.734, 0.677], "n4b": [4.711, 2.933]}, "ev": {"look": 2.534, "w": 2.984, "relay": [3.911, 4.041, 4.171, 4.301, 4.431, 4.561, 4.691, 4.821, 4.951], "calm": 6.561}}, {"len": 12.648, "lines": {"n5a": [0.2, 1.302], "k2": [1.852, 3.768], "n5b": [6.07, 5.678]}, "ev": {"serve": 0.45, "taste": 1.852, "memo": 5.92, "ver": [7.62, 8.35, 8.806, 9.196, 9.547, 9.873, 10.18, 10.472, 10.751, 11.02]}}, {"len": 6.301, "lines": {"n6": [0.25, 3.639], "e3": [4.239, 0.962]}, "ev": {"days": [0.55, 1.4, 2.25], "turn": 4.189, "yes": 5.801, "heart": 6.301}}, {"len": 8.255, "lines": {"n7": [0.45, 7.205]}, "ev": {"throw": 0.5, "win": 1.15, "again": 3.7, "throws": [4.7, 5.2, 5.7, 6.2, 6.7, 7.2]}}, {"len": 6.946, "lines": {"n8": [0.3, 5.446]}, "ev": {"lie": 0.35, "open": 3.15, "spread": 3.65, "wide": 4.45, "sign": 6.096}}, {"len": 16.541, "lines": {"f2": [0.3, 2.283], "e4": [2.933, 1.575], "n9": [5.408, 6.6], "e5": [12.459, 2.983]}, "ev": {"ring": 0.25, "stop": 4.808, "night": 6.258, "bell": 10.258, "kit": 12.409, "warm": 15.892}}, {"len": 6.906, "lines": {"n10": [0.3, 5.806]}, "ev": {}}];
+const TM=[{"len": 11.328, "lines": {"n1": [0.0, 2.367], "f1": [2.617, 2.414], "CH": [4.882, 1.714], "n2": [6.946, 4.232]}, "ev": {"talk": 2.867, "ch": 5.132, "end": 6.996, "leave": 7.796, "door": [8.496, 8.946, 9.396, 9.846]}}, {"len": 8.11, "lines": {"n3a": [0.2, 2.498], "j3": [2.998, 2.044], "n3b": [5.392, 2.618]}, "ev": {"flip": 0.4, "bite": 1.35, "card": 3.148, "cards": [5.342, 5.432, 5.522, 5.612, 5.702, 5.792, 5.882, 5.972], "month": 5.792, "signs": [6.542, 6.712, 6.882, 7.052, 7.222, 7.392, 7.562, 7.732, 7.902]}}, {"len": 7.194, "lines": {"n4a": [0.2, 2.084], "W": [2.584, 0.677], "n4b": [4.011, 2.933]}, "ev": {"look": 2.534, "w": 2.834, "relay": [3.761, 3.891, 4.021, 4.151, 4.281, 4.411, 4.541, 4.671, 4.801], "calm": 5.861}}, {"len": 11.798, "lines": {"n5a": [0.2, 1.302], "k2": [1.752, 3.768], "n5b": [5.82, 5.678]}, "ev": {"serve": 0.45, "taste": 1.752, "memo": 5.82, "ver": [7.37, 8.1, 8.556, 8.946, 9.297, 9.623, 9.93, 10.222, 10.501, 10.77]}}, {"len": 6.401, "lines": {"n6": [0.25, 3.639], "e3": [4.239, 0.962]}, "ev": {"days": [0.55, 1.4, 2.25], "turn": 4.189, "yes": 5.801, "heart": 6.301}}, {"len": 7.605, "lines": {"n7": [0.25, 7.205]}, "ev": {"throw": 0.5, "win": 1.15, "again": 3.5, "throws": [4.5, 5.0, 5.5, 6.0, 6.5, 7.0]}}, {"len": 5.946, "lines": {"n8": [0.2, 5.446]}, "ev": {"lie": 0.35, "open": 3.05, "spread": 3.55, "wide": 4.35, "sign": 5.196}}, {"len": 15.441, "lines": {"f2": [0.3, 2.283], "e4": [2.933, 1.575], "n9": [5.108, 6.6], "e5": [12.059, 2.983]}, "ev": {"ring": 0.25, "stop": 4.808, "night": 5.958, "bell": 9.958, "kit": 12.009, "warm": 15.492}}, {"len": 6.806, "lines": {"n10": [0.2, 5.806]}, "ev": {}}];
 // ===== #019 온 세상이 ENTJ라면? =====
 const C_T='#ff6b5a';
 const TB={bg:'#ffe1dc',fg:'#a3271a'};
@@ -372,7 +372,8 @@ S[1]=()=>{
   for(const x of[-0.95,0.95])box(0.05,1.3,0.05,0xbbbbbb,x,1.7,-0.4,cart);
   const roof=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.08,1.5),lamb(0xffffff));roof.position.set(0,2.36,-0.1);roof.rotation.x=0.12;cart.add(roof);
   for(let i=0;i<6;i++){const st=box(0.4,0.3,0.04,i%2?0xffffff:0xd9483a,-1.0+i*0.4,2.2,0.62,cart)}
-  const sign=signBoard(1.5,0.42,(x,w,h)=>{x.fillStyle='#fff6dc';rr(x,0,0,w,h,10);x.fill();txt(x,'붕어빵 3개 2,000원',w/2,h/2+2,h*0.5,'#9a2a1e')});sign.position.set(0,2.62,0.62);sign.scale.setScalar(1.25);cart.add(sign);
+  const sign=signBoard(1.7,0.5,(x,w,h)=>{x.fillStyle='#fff6dc';rr(x,0,0,w,h,14);x.fill();x.strokeStyle='#9a2a1e';x.lineWidth=8;rr(x,6,6,w-12,h-12,10);x.stroke();
+    txt(x,'붕어빵 3개 2,000원',w/2,h/2+3,h*0.42,'#9a2a1e')});sign.position.set(0,2.95,0.5);for(const a of[-0.7,0.7])box(0.04,0.4,0.04,0x9a2a1e,a,2.55,0.5,cart);cart.add(sign);
   // 붕어빵 틀 + 붕어빵
   const mold=new THREE.Group();mold.position.set(-0.35,1.08,0.05);cart.add(mold);box(0.9,0.05,0.5,0x2b2b30,0,0,0,mold);
   const lidG=new THREE.Group();lidG.position.set(0,0.03,-0.25);mold.add(lidG);box(0.9,0.04,0.5,0x3a3a40,0,0.02,0.25,lidG);
@@ -432,7 +433,7 @@ S[1]=()=>{
       boss.userData.arms[1].rotation.x=t<CARD?-0.9-Math.max(0,Math.sin(t*4))*0.4:-0.6;
       if(t>CARD+0.4){c1.textContent=`받은 명함 ${Math.max(1,n)}장`}
       chipPop(c1,t,t>CARD+0.4?CARD+0.4:0.05);
-      camA.position.set(-0.9+t*0.04,2.9,8.0-t*0.1);camA.lookAt(0.65,2.1,0);
+      camA.position.set(-1.0+t*0.04,2.7,8.4-t*0.1);camA.lookAt(0.55,1.85,0);
       caption(1,t);renderer.render(A,camA);
     }else{
       snB(t);
@@ -622,7 +623,7 @@ S[4]=()=>{
       updHearts(q.hs,t,HT+(i?0.15:0),1.6,1.4)});
     cupA.visible=cupB.visible=day===0;wire.visible=day===1;wire.position.x=0;
     ducks.forEach((d,i)=>{d.position.x=-6+i*0.7+Math.sin(t*0.4+i)*0.3});
-    const pb=ease((t-HT-0.1)/1.0);
+    const pb=ease((t-HT+0.2)/0.9);
     cam.position.set(0,2.0+pb*4.5,6.4+pb*4.0);cam.lookAt(0,1.05-pb*0.2,-pb*6);
     caption(4,t);renderer.render(sc,cam);
   };

@@ -25,7 +25,8 @@ S[1]=()=>{
   for(const x of[-0.95,0.95])box(0.05,1.3,0.05,0xbbbbbb,x,1.7,-0.4,cart);
   const roof=new THREE.Mesh(new THREE.BoxGeometry(2.4,0.08,1.5),lamb(0xffffff));roof.position.set(0,2.36,-0.1);roof.rotation.x=0.12;cart.add(roof);
   for(let i=0;i<6;i++){const st=box(0.4,0.3,0.04,i%2?0xffffff:0xd9483a,-1.0+i*0.4,2.2,0.62,cart)}
-  const sign=signBoard(1.5,0.42,(x,w,h)=>{x.fillStyle='#fff6dc';rr(x,0,0,w,h,10);x.fill();txt(x,'붕어빵 3개 2,000원',w/2,h/2+2,h*0.5,'#9a2a1e')});sign.position.set(0,2.62,0.62);sign.scale.setScalar(1.25);cart.add(sign);
+  const sign=signBoard(1.7,0.5,(x,w,h)=>{x.fillStyle='#fff6dc';rr(x,0,0,w,h,14);x.fill();x.strokeStyle='#9a2a1e';x.lineWidth=8;rr(x,6,6,w-12,h-12,10);x.stroke();
+    txt(x,'붕어빵 3개 2,000원',w/2,h/2+3,h*0.42,'#9a2a1e')});sign.position.set(0,2.95,0.5);for(const a of[-0.7,0.7])box(0.04,0.4,0.04,0x9a2a1e,a,2.55,0.5,cart);cart.add(sign);
   // 붕어빵 틀 + 붕어빵
   const mold=new THREE.Group();mold.position.set(-0.35,1.08,0.05);cart.add(mold);box(0.9,0.05,0.5,0x2b2b30,0,0,0,mold);
   const lidG=new THREE.Group();lidG.position.set(0,0.03,-0.25);mold.add(lidG);box(0.9,0.04,0.5,0x3a3a40,0,0.02,0.25,lidG);
@@ -85,7 +86,7 @@ S[1]=()=>{
       boss.userData.arms[1].rotation.x=t<CARD?-0.9-Math.max(0,Math.sin(t*4))*0.4:-0.6;
       if(t>CARD+0.4){c1.textContent=`받은 명함 ${Math.max(1,n)}장`}
       chipPop(c1,t,t>CARD+0.4?CARD+0.4:0.05);
-      camA.position.set(-0.9+t*0.04,2.9,8.0-t*0.1);camA.lookAt(0.65,2.1,0);
+      camA.position.set(-1.0+t*0.04,2.7,8.4-t*0.1);camA.lookAt(0.55,1.85,0);
       caption(1,t);renderer.render(A,camA);
     }else{
       snB(t);

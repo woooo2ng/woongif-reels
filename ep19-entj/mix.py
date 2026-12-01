@@ -2,7 +2,7 @@ import subprocess,json
 V0=json.load(open('voice.json'))
 ORD=list(range(9))
 V=[V0[i] for i in ORD]
-n=[round((v+0.7+(0.3 if i==len(V)-1 else 0))*30) for i,v in enumerate(V)]
+n=[round((v+0.4+(0.3 if i==len(V)-1 else 0))*30) for i,v in enumerate(V)]
 starts=[];acc=0
 for k in n: starts.append(acc/30); acc+=k
 T=acc/30

@@ -6,7 +6,7 @@ try:
 except OSError: pass
 http.server.SimpleHTTPRequestHandler.log_message=lambda *a:None
 VOICE = json.load(open('voice.json'))
-LEAD, TAIL = 0.25, 0.45
+LEAD, TAIL = 0.25, 0.15
 DURS = [v + LEAD + TAIL for v in VOICE]
 DURS[-1] += 0.3
 ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']

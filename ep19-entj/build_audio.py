@@ -36,17 +36,17 @@ def get(name):
     return LINES[name]
 
 SC = [
-    [('n1', 0.0), ('f1', 0.25), ('CH', -0.15), ('n2', 0.55)],          # 0 카페
-    [('n3a', 0.2), ('j3', 0.45), ('n3b', 0.6)],                         # 1 붕어빵
-    [('n4a', 0.2), ('W', 0.45), ('n4b', 1.3)],                          # 2 지하철
-    [('n5a', 0.2), ('k2', 0.35), ('n5b', 0.45)],                        # 3 김치찌개
+    [('n1', 0.0), ('f1', 0.25), ('CH', -0.15), ('n2', 0.35)],          # 0 카페
+    [('n3a', 0.2), ('j3', 0.3), ('n3b', 0.35)],                         # 1 붕어빵
+    [('n4a', 0.2), ('W', 0.3), ('n4b', 0.75)],                          # 2 지하철
+    [('n5a', 0.2), ('k2', 0.25), ('n5b', 0.3)],                        # 3 김치찌개
     [('n6', 0.25), ('e3', 0.35)],                                       # 4 썸
-    [('n7', 0.45)],                                                      # 5 윷놀이
-    [('n8', 0.3)],                                                      # 6 해변
-    [('f2', 0.3), ('e4', 0.35), ('n9', 0.9), ('e5', 0.45)],             # 7 반전
-    [('n10', 0.3)],                                                     # 8 질문
+    [('n7', 0.25)],                                                      # 5 윷놀이
+    [('n8', 0.2)],                                                      # 6 해변
+    [('f2', 0.3), ('e4', 0.35), ('n9', 0.6), ('e5', 0.35)],             # 7 반전
+    [('n10', 0.2)],                                                     # 8 질문
 ]
-POST = {0: 0.7, 1: 1.3, 2: 0.9, 3: 0.9, 4: 1.1, 5: 0.6, 6: 1.2, 7: 1.1, 8: 0.8}
+POST = {0: 0.15, 1: 0.1, 2: 0.25, 3: 0.3, 4: 1.2, 5: 0.15, 6: 0.3, 7: 0.4, 8: 0.8}
 info = []
 for si, lines in enumerate(SC):
     t = 0; L = {}; xs = []
@@ -118,7 +118,7 @@ def dingdong(vol=0.2):
 def bubpop(vol=0.08): return sine(900, 1500, 0.06, 0.03, 0.001) * vol
 
 for si, d in enumerate(info):
-    T = d['len'] + 0.7 + (0.3 if si == len(SC) - 1 else 0)
+    T = d['len'] + 0.4 + (0.3 if si == len(SC) - 1 else 0)
     L = d['lines']; vt = lambda n, k=0: LEAD + L[n][0] + k; ve = lambda n, k=0: LEAD + L[n][0] + L[n][1] + k
     b = np.zeros(int(T * SR) + SR); ev = d['ev']
     if si == 0:  # 카페
@@ -176,7 +176,7 @@ for si, d in enumerate(info):
         ev['spread'] = round(ev['open'] + 0.5, 3)
         tp = typing(T - ev['open'], 0.06); place(b, tp * np.linspace(0.3, 1.0, len(tp)), ev['open'])
         ev['wide'] = round(vt('n8', 3.9), 3); place(b, whoosh(0.8, 0.1), ev['wide'])
-        ev['sign'] = round(ve('n8', 0.1), 3); place(b, neon(0.12), ev['sign'])
+        ev['sign'] = round(ve('n8', -0.7), 3); place(b, neon(0.12), ev['sign'])
     if si == 7:  # 반전
         place(b, crickets(T + 1, 0.02)[:len(b)], 0)
         ev['ring'] = round(LEAD + 0.0, 3)
@@ -193,4 +193,4 @@ json.dump([d['len'] for d in info], open('voice.json', 'w'))
 json.dump(info, open('timing.json', 'w'), ensure_ascii=False, indent=1)
 open('timing.js', 'w').write('const TM=' + json.dumps(info) + ';\n')
 for i, d in enumerate(info): print(i, d['len'], d['lines'], d['ev'])
-print('total', round(sum(d['len'] + 0.7 for d in info) + 0.3, 2))
+print('total', round(sum(d['len'] + 0.4 for d in info) + 0.3, 2))

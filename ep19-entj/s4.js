@@ -43,7 +43,7 @@ S[4]=()=>{
       updHearts(q.hs,t,HT+(i?0.15:0),1.6,1.4)});
     cupA.visible=cupB.visible=day===0;wire.visible=day===1;wire.position.x=0;
     ducks.forEach((d,i)=>{d.position.x=-6+i*0.7+Math.sin(t*0.4+i)*0.3});
-    const pb=ease((t-HT-0.1)/1.0);
+    const pb=ease((t-HT+0.2)/0.9);
     cam.position.set(0,2.0+pb*4.5,6.4+pb*4.0);cam.lookAt(0,1.05-pb*0.2,-pb*6);
     caption(4,t);renderer.render(sc,cam);
   };
