@@ -156,35 +156,48 @@ S[0]=()=>{
   };
 };
 
-// ===== S1 커튼 뒤 2시간: 시계 1시→3시, 리본 다시 묶기 6번, 10cm 밀기 =====
+// ===== S1 (C안) 커튼 뒤 상상: 생각 풍선 3컷 → 산타가 먼저 오열 → '상상만으로 휴지 3장' =====
+function kidSVG(v){
+  const face=`<circle cx="160" cy="150" r="70" fill="#f6d3b4"/><path d="M90 140 a70 70 0 0 1 140 0 z" fill="#4a3020"/><circle cx="92" cy="105" r="26" fill="#4a3020"/><circle cx="228" cy="105" r="26" fill="#4a3020"/>
+   <rect x="110" y="215" width="100" height="70" rx="18" fill="#8fd3b0"/><rect x="120" y="160" width="18" height="8" rx="4" fill="#f2a3a3" opacity=".9"/><rect x="182" y="160" width="18" height="8" rx="4" fill="#f2a3a3" opacity=".9"/>`;
+  const eyesOpen=`<rect x="134" y="138" width="9" height="13" fill="#222"/><rect x="177" y="138" width="9" height="13" fill="#222"/>`;
+  const eyesHappy=`<path d="M130 146 q8 -10 16 0" stroke="#222" stroke-width="5" fill="none"/><path d="M174 146 q8 -10 16 0" stroke="#222" stroke-width="5" fill="none"/>`;
+  const box=`<rect x="200" y="210" width="90" height="70" fill="#e2335a"/><rect x="238" y="210" width="14" height="70" fill="#f2c14e"/><rect x="190" y="190" width="110" height="24" fill="#e2335a" transform="rotate(-18 245 200)"/>`;
+  const bear=`<circle cx="160" cy="250" r="38" fill="#c98a5a"/><circle cx="160" cy="210" r="28" fill="#c98a5a"/><circle cx="138" cy="188" r="11" fill="#c98a5a"/><circle cx="182" cy="188" r="11" fill="#c98a5a"/><circle cx="160" cy="218" r="10" fill="#f0d2b0"/>`;
+  const tears=`<path d="M136 160 q-6 22 0 40" stroke="#7ec8ff" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M184 160 q6 22 0 40" stroke="#7ec8ff" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+  const sp=`<text x="270" y="90" font-size="44" fill="#ffd84d" font-weight="900">✦</text><text x="30" y="80" font-size="34" fill="#ffd84d" font-weight="900">✦</text>`;
+  const body=v===0?face+eyesOpen+`<ellipse cx="160" cy="185" rx="12" ry="15" fill="#7a2a2a"/>`+box+sp
+    :v===1?face+eyesHappy+`<path d="M145 180 q15 14 30 0" stroke="#7a2a2a" stroke-width="5" fill="none"/>`+bear+`<text x="250" y="120" font-size="54" fill="#ff5a7a">♥</text>`
+    :face+eyesHappy+`<ellipse cx="160" cy="188" rx="14" ry="16" fill="#7a2a2a"/>`+bear+tears;
+  return `<svg viewBox="50 55 250 235" width="100%" height="100%">${body}</svg>`;
+}
 S[1]=()=>{
   sky('#2a2238','#4a3a52','#6a5060');
   const scene=roomScene();const Ls=sceneLights(scene);const R=enfjRoom(scene);
-  const gift=giftBox(0xe2335a,GOLD,0.8);gift.position.copy(GIFT);gift.rotation.y=0.3;scene.add(gift);
-  const sa=makeSanta();scene.add(sa);const hb=bubT(sa,'두근두근',{y:2.45,size:0.0016,bg:'#ffe6cc',fg:'#b8541a'});hb.material.depthTest=false;hb.renderOrder=9;
-  const C0=MK('c0'),O1=MK('out1'),O2=MK('out2'),RB=MK('ribbon');const S2=ln(1,'s2');
-  const ck=chip('배송 <b>1집</b> · 대기 <b>0시간</b> · 리본 다시 묶음 <b>0번</b>');ck.style.fontSize='42px';
-  const clk=document.createElement('div');clk.style.cssText='position:absolute;right:70px;top:400px;width:200px;height:200px;border-radius:50%;background:#fff8ee;border:12px solid #8a5a3a;box-shadow:0 14px 34px rgba(0,0,0,.3)';
-  clk.innerHTML='<div class="hh" style="position:absolute;left:50%;top:50%;width:12px;height:62px;background:#2b2b3a;border-radius:6px;transform-origin:50% 100%;margin:-62px 0 0 -6px"></div><div class="mm" style="position:absolute;left:50%;top:50%;width:8px;height:88px;background:#e2335a;border-radius:4px;transform-origin:50% 100%;margin:-88px 0 0 -4px"></div><div style="position:absolute;left:50%;top:50%;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#2b2b3a"></div>';
-  ui.appendChild(clk);const hh=clk.querySelector('.hh'),mm=clk.querySelector('.mm');
-  const cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);const T1=MK('out2')+1.8;
-  const KN=new THREE.Vector3(GIFT.x-0.7,0,GIFT.z+0.15);
+  const sa=makeSanta();scene.add(sa);sa.position.copy(HIDE);const st=makeTears(sa,{z:0.3});
+  const TK=MK('think'),PN=MK('panels'),SC=MK('scry'),CK=MK('chip1');
+  const cl=document.createElement('div');cl.style.cssText='position:absolute;left:150px;top:200px;width:780px;height:560px;opacity:0';
+  cl.innerHTML=`<div style="position:absolute;inset:0;background:#fff;border-radius:46% 54% 48% 52% / 55% 50% 50% 45%;box-shadow:0 18px 40px rgba(0,0,0,.3)"></div>
+   <div style="position:absolute;left:96px;top:-26px;width:170px;height:170px;border-radius:50%;background:#fff"></div><div style="position:absolute;left:470px;top:-36px;width:200px;height:200px;border-radius:50%;background:#fff"></div>
+   <div style="position:absolute;left:-30px;top:200px;width:160px;height:160px;border-radius:50%;background:#fff"></div><div style="position:absolute;right:-30px;top:220px;width:160px;height:160px;border-radius:50%;background:#fff"></div>
+   <div class="pn" style="position:absolute;left:130px;top:40px;width:520px;height:440px"></div>
+   <div class="lb" style="position:absolute;left:0;right:0;top:478px;text-align:center;font-weight:900;font-size:46px;color:#b8541a"></div>
+   <div style="position:absolute;left:400px;top:600px;width:60px;height:60px;border-radius:50%;background:#fff"></div><div style="position:absolute;left:440px;top:690px;width:36px;height:36px;border-radius:50%;background:#fff"></div>`;
+  ui.appendChild(cl);const pn=cl.querySelector('.pn'),lb=cl.querySelector('.lb');
+  const LBS=['(두근두근 여는 중…)','(곰인형이다!!)','("할아버지 최고ㅠㅠ")'];
+  const ck=chip('상상만으로 휴지 <b>3장</b>',1400);
+  const cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);
   return t=>{updRoom(R,t);dimLights(Ls,0.72);
-    const at=(t>O1&&t<O1+1.0)||(t>O2&&t<O2+1.0);
-    resetP(sa);const u=sa.userData;eyesK(sa,0.8);mood(sa,'smile');
-    if(!at){sa.position.copy(HIDE);sa.rotation.y=0;u.head.rotation.y=0.12*Math.sin(t*2);u.head.rotation.z=0.08*Math.sin(t*3);
-      u.arms.forEach((a,i)=>{a.rotation.x=-0.3-0.12*Math.sin(t*11+i*2);a.rotation.z=(i?0.08:-0.08)});eyesK(sa,speaking(1,'s2',t)?1.1:0.3+0.5*Math.abs(Math.sin(t*1.3)))}
-    else{sa.position.copy(KN);sa.rotation.y=Math.PI/2;kneel(sa);u.arms.forEach((a,i)=>{a.rotation.x=-1.25+0.25*Math.sin(t*16+i*2);a.rotation.z=i?0.2:-0.2});eyesK(sa,0.35)}
-    talkBeard(sa,t,speaking(1,'s2',t));showB(hb,t,0.25,O1);
-    // 리본 다시 묶을 때 뽁
-    let nr=RB.filter(x=>t>x).length;const bk=RB.reduce((m,x)=>Math.max(m,t>x&&t<x+0.25?Math.sin((t-x)/0.25*Math.PI):0),0);gift.userData.bow.scale.setScalar(1+bk*0.6);
-    const pk=ease((t-O2-0.45)/0.35);gift.position.set(GIFT.x+0.1*pk,0,GIFT.z+0.1*pk);
-    const hid=!at;setCurtain(R.cur,hid?0.1+0.02*Math.sin(t*3):0,hid?1:0);
-    // 시계 1:00 → 3:00
-    const prog=clamp01(t/T1);const hrs=1+prog*2;mm.style.transform=`rotate(${hrs*360}deg)`;hh.style.transform=`rotate(${hrs*30}deg)`;clk.style.opacity=at?0:1;
-    chipSet(ck,`배송 <b>1집</b> · 대기 <b>${Math.floor(prog*2.0+0.001)}시간</b> · 리본 다시 묶음 <b>${nr}번</b>`);chipPop(ck,t,C0);
-    if(!at){cam.position.set(-3.75,2.05,0.35);cam.lookAt(-4.6,1.95,-2.6)}
-    else{cam.position.set(GIFT.x+1.5,2.0,GIFT.z+3.4);cam.lookAt(GIFT.x-0.35,0.85,GIFT.z)}
+    resetP(sa);const u=sa.userData;sa.position.copy(HIDE);sa.rotation.y=0;eyesK(sa,0.35);mood(sa,'smile');
+    u.arms.forEach((a,i)=>{a.rotation.x=-0.3-0.12*Math.sin(t*11+i*2);a.rotation.z=(i?0.08:-0.08)});u.head.rotation.x=-0.12;
+    const cry=t>SC;if(cry)cryFace(sa,t);updTears(st,t,cry);
+    talkBeard(sa,t,speaking(1,'s2',t));
+    setCurtain(R.cur,0.12+0.02*Math.sin(t*3),0);
+    const k=pop((t-TK)/0.35);cl.style.opacity=clamp01((t-TK)/0.12);cl.style.transform=`scale(${0.5+0.5*k})`;cl.style.transformOrigin='60% 100%';
+    let v=0;PN.forEach((x,i)=>{if(t>=x)v=i});if(pn.dataset.v!=v){pn.dataset.v=v;pn.innerHTML=kidSVG(v);lb.textContent=LBS[v]}
+    const pk=pop((t-PN[v])/0.25);pn.style.transform=`scale(${0.8+0.2*pk})`;
+    chipPop(ck,t,CK);
+    cam.position.set(-4.7,2.0,0.35-t*0.06);cam.lookAt(-4.7,1.97,-2.6);
     caption(1,t);renderer.render(scene,cam);
   };
 };
@@ -200,8 +213,8 @@ S[2]=()=>{
   const sbN=bubN(sa,{y:2.4,size:0.0017}),kbN=bubN(kid,{y:2.25,size:0.0026});
   const sbH=bubT(sa,'두근두근',{y:2.4,size:0.0016,bg:'#ffe6cc',fg:'#b8541a'}),kbH=bubT(kid,'두근두근',{y:2.3,size:0.0024,bg:'#ffe6cc',fg:'#b8541a'});[sbN,sbH].forEach(b=>{b.material.depthTest=false;b.renderOrder=9});
   const gl=[-1,1].map(s=>{const g=glowSprite('rgba(255,245,200,1)',0.35);scene.add(g);g.userData.s=s;return g});
-  const PN=MK('pan'),GL=MK('glint'),RV=MK('reveal'),SP=MK('split'),CK=MK('chip'),N3=MK('n3');
-  const ck=chip('산타: <b>아이 반응</b> 대기 · 아이: <b>산타 반응</b> 대기');ck.style.fontSize='44px';
+  const PN=MK('pan'),GL=MK('glint'),RV=MK('reveal'),SP=MK('split'),CK=MK('chip2'),N3=MK('n3');
+  const ck=chip('산타: <b>아이 반응</b> 대기 · 아이: <b>산타 반응</b> 대기',1400);ck.style.fontSize='44px';
   const lab=document.createElement('div');lab.style.cssText='position:absolute;left:0;right:0;top:958px;height:8px;background:#fff;opacity:0';ui.appendChild(lab);
   const tagA=document.createElement('div');tagA.className='clock';tagA.style.cssText+='top:830px;left:150px;font-size:40px;padding:6px 22px';tagA.textContent='커튼 뒤';ui.appendChild(tagA);
   const tagB=document.createElement('div');tagB.className='clock';tagB.style.cssText+='top:990px;left:150px;font-size:40px;padding:6px 22px';tagB.textContent='소파 뒤';ui.appendChild(tagB);
@@ -243,7 +256,7 @@ S[3]=()=>{
   const gift=giftBox(0xe2335a,GOLD,0.8);scene.add(gift);
   const off=makeOffer();scene.add(off);off.scale.setScalar(1.3);
   const sa=makeSanta();scene.add(sa);const kid=makeKidN();scene.add(kid);
-  const PU=MK('push'),MM=MK('memo'),DW=MK('dawn'),CK=MK('chip');
+  const PU=MK('push'),MM=MK('memo'),DW=MK('dawn'),CK=MK('chip3');
   // 바닥 포스트잇(3D)
   const COLS=['#fff27a','#ffc2d6','#bff0c8','#c8e0ff','#ffd8a8'];
   const notes=MM.map((x,i)=>{const c=COLS[i%5];const m=new THREE.Mesh(new THREE.PlaneGeometry(0.42,0.42),new THREE.MeshLambertMaterial({map:canvasTex(120,120,(g,w,h)=>{g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='rgba(0,0,0,.08)';g.fillRect(0,0,w,14);g.fillStyle='#e2335a';g.font='900 54px "Noto Sans CJK KR"';g.textAlign='center';g.textBaseline='middle';g.fillText(i%3?'♥':'!!',w/2,h/2+6)}),side:THREE.DoubleSide}));
@@ -292,7 +305,7 @@ S[4]=()=>{
   const sa=makeSanta();scene.add(sa);const kid=makeKidN();scene.add(kid);
   const st=makeTears(sa,{z:0.3}),kt=makeTears(kid);
   const sx=bubT(sa,'!!',{y:2.4,size:0.0022,bg:'#fff3b0',fg:'#a35a00'}),kx=bubT(kid,'!!',{y:2.3,size:0.0032,bg:'#fff3b0',fg:'#a35a00'});
-  const JP=MK('jump'),FZ=MK('freeze'),OP=MK('open'),BR=MK('bear'),K3=MK('k3'),S5=MK('s5'),CR=MK('cry'),CK=MK('chip');
+  const JP=MK('jump'),FZ=MK('freeze'),OP=MK('open'),BR=MK('bear'),K3=MK('k3'),S5=MK('s5'),CR=MK('cry'),CK=MK('chip4');
   const ck=chip('감동 <b>2개</b> 동시 발생 · 휴지 <b>1통</b>');
   const SA=new THREE.Vector3(-0.7,0,0.25),KD=new THREE.Vector3(0.55,0,0.3);
   const S0=new THREE.Vector3(-3.6,0,-1.6),K0=new THREE.Vector3(3.0,0,1.6);
@@ -377,7 +390,7 @@ S[5]=()=>{
   const e0=document.createElement('div');e0.className='end0';e0.textContent='크리스마스 특별편';ui.appendChild(e0);
   const e1=document.createElement('div');e1.className='end1 out';e1.textContent='다음 편은?';ui.appendChild(e1);
   const e2=document.createElement('div');e2.className='end2 out';e2.textContent='팔로우하고 기다려 주세요';ui.appendChild(e2);
-  const DG=MK('ding'),TY=MK('teary'),S7=MK('s7'),TU=MK('turn'),CK=MK('chip'),CD=MK('card');
+  const DG=MK('ding'),TY=MK('teary'),S7=MK('s7'),TU=MK('turn'),CK=MK('chip5'),CD=MK('card');
   const speed=[];for(let i=0;i<10;i++){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.03,1.2),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0.7}));scene.add(m);m.visible=false;speed.push(m)}
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,300);
   return t=>{

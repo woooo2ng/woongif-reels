@@ -264,14 +264,14 @@ cut = int(jd * SR); jb = jb[:cut] * g[:cut]; f_ = int(0.2 * SR); jb[-f_:] *= np.
 X += [(0, jb, 0.0), (0, musicbox(e - M['s1'] + 0.8, 0.026), M['s1'] + 0.1)]
 D.append(e + 0.6)
 
-# 1 커튼 뒤 2시간: 시계 1시→3시, 꼼지락 → 리본 다시 묶기 → 10cm 밀기
-X += [(1, musicbox(10, 0.028), 0.0), (1, crackle(10, 0.012), 0.0), (1, tick(10, 0.03), 0.0)]
-M['c0'] = 0.2; X += [(1, ping(0.06), M['c0'])]
-e = place(1, 's2', 0.5)
-M['out1'] = e + 0.2; X += [(1, curtain(0.07, 0.3), M['out1']), (1, rustle(0.4, 0.08), M['out1'] + 0.5), (1, curtain(0.07, 0.3), M['out1'] + 1.0)]
-M['out2'] = M['out1'] + 1.5; X += [(1, curtain(0.07, 0.3), M['out2']), (1, slidebox(0.09), M['out2'] + 0.45), (1, curtain(0.07, 0.3), M['out2'] + 1.0)]
-M['ribbon'] = [M['out1'] + 0.5] + [M['out2'] + 0.2 + i * 0.12 for i in range(5)]
-D.append(M['out2'] + 1.8)
+# 1 (C안) 커튼 뒤 상상: 생각 풍선 3컷(상자 여는 아이 → 곰인형 안은 아이 → 우는 아이) → 산타가 먼저 오열 → '상상만으로 휴지 3장'
+X += [(1, musicbox(6, 0.03), 0.0), (1, crackle(6, 0.012), 0.0)]
+M['think'] = 0.15; X += [(1, sparkle(0.07), M['think'])]
+e = place(1, 's2', 0.3)
+M['panels'] = [0.35, 1.55, 2.75]; X += [(1, swoosh(0.05, 0.22, 1500, 6000), x) for x in M['panels'][1:]] + [(1, sparkle(0.05), x + 0.05) for x in M['panels']]
+M['scry'] = 3.0
+M['chip1'] = e + 0.1; X += [(1, ping(0.07), M['chip1'])]
+D.append(M['chip1'] + 1.0)
 
 # 2 반전: 커튼 틈 → 소파 쪽 패닝 → 눈 두 개 반짝 → 아이 공개 → 분할 화면 속마음 → '문제는,'
 X += [(2, musicbox(2.4, 0.026), 0.0), (2, crackle(12, 0.012), 0.0)]
@@ -280,7 +280,7 @@ M['reveal'] = 2.1; X += [(2, lightsw(0.0), M['reveal'])]
 M['split'] = 2.6; X += [(2, swoosh(0.08, 0.3), M['split'] - 0.1), (2, heartbeat(4.6, 0.18, 96), M['split'] + 0.2)]
 e = place(2, 's3', M['split'] + 0.3)
 e = place(2, 'k1', e + 0.25)
-M['chip'] = e + 0.15; X += [(2, ping(0.07), M['chip'])]
+M['chip2'] = M['split'] + 0.5; X += [(2, ping(0.07), M['chip2'])]
 M['n3'] = e + 0.35; X += [(2, scratchrec(0.15), M['n3'] - 0.12)]
 e = place(2, 'n3', M['n3'])
 D.append(e + 0.6)
@@ -291,8 +291,8 @@ M['push'] = [0.3, 1.0, 1.7, 2.4]; X += [(3, slidebox(0.09, 0.4), x) for x in M['
 M['memo'] = [3.0, 3.5, 4.0, 4.5, 5.0, 5.4] + [5.7 + i * 0.17 for i in range(14)]
 X += [(3, sticky(0.11 if i < 6 else 0.07), x) for i, x in enumerate(M['memo'])]
 e = place(3, 'n4', 3.4)
-M['dawn'] = 6.2; M['chip'] = max(e, 8.0) - 0.4; X += [(3, ping(0.07), M['chip'])]
-D.append(max(e, M['chip'] + 1.2) + 0.4)
+M['dawn'] = 6.2; M['chip3'] = max(e, 8.0) - 0.4; X += [(3, ping(0.07), M['chip3'])]
+D.append(max(e, M['chip3'] + 1.2) + 0.4)
 
 # 4 동시에 튀어나옴 → 정적 → 쿠키·포장 → 둘 다 오열
 X += [(4, crackle(14, 0.012), 0.0)]
@@ -304,7 +304,7 @@ M['bear'] = M['open'] + 0.75; X += [(4, sparkle(0.08), M['bear'])]
 M['k3'] = M['bear'] + 0.25; e = place(4, 'k3', M['k3'])
 M['s5'] = e + 0.15; e = place(4, 's5', M['s5'])
 X += [(4, musicbox(e - M['bear'] + 4.5, 0.03), M['bear'])]
-M['cry'] = e + 0.1; M['chip'] = M['cry'] + 0.4; X += [(4, ping(0.07), M['chip'])]
+M['cry'] = e + 0.1; M['chip4'] = M['cry'] + 0.4; X += [(4, ping(0.07), M['chip4'])]
 e = place(4, 'n5', M['cry'] + 0.3)
 D.append(e + 0.6)
 
@@ -317,7 +317,7 @@ M['teary'] = M['ding'][-1] + 0.6
 X += [(5, musicbox(4.0, 0.03), M['ding'][0] + 0.2)]
 M['s7'] = M['teary'] + 0.3; e = place(5, 's7', M['s7'])
 M['turn'] = e + 0.2; X += [(5, swoosh(0.14, 0.7, 300, 2500), M['turn']), (5, sleighbells(2.0, 0.05), M['turn'])]
-M['chip'] = M['turn'] + 1.0; X += [(5, ping(0.07), M['chip'])]
+M['chip5'] = M['turn'] + 1.0; X += [(5, ping(0.07), M['chip5'])]
 e = place(5, 'n6', M['turn'] + 1.2)
 X += [(5, jingle(e - M['turn'] + 3.2, 0.03), M['turn'] + 0.3)]
 M['card'] = e + 0.4
