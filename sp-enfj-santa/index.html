@@ -607,43 +607,35 @@ function enfjRoom(scene){
 const HIDE=new THREE.Vector3(-4.7,0,-2.98),GIFT=new THREE.Vector3(0.5,0,-1.25),FP=new THREE.Vector3(-2.4,0,-2.7);
 function walkTo(p,a,b,k,t,sp=8){p.position.lerpVectors(a,b,ease(k));if(k>0&&k<1){walkPose(p,t*sp,0.45);p.rotation.y=Math.atan2(b.x-a.x,b.z-a.z)}}
 
-// ===== S0 타이틀: 착지 → 트리 밑에 선물 → 규칙 칩 → 멈칫 → '여는 것만 보고 갈까?' → 커튼 뒤로 =====
+// ===== S0 타이틀(B안): 0초 선물 앞 → 걸어가다 멈칫 → 규칙 칩 → '여는 것만 보고 갈까?' → 커튼 뒤로 쏙 =====
 S[0]=()=>{
   sky('#2a2238','#4a3a52','#6a5060');
   const scene=roomScene();const Ls=sceneLights(scene);const R=enfjRoom(scene);
-  const gift=giftBox(0xe2335a,GOLD,0.8);gift.position.copy(GIFT);scene.add(gift);
-  const sa=makeSanta();scene.add(sa);const sb=bubN(sa,{y:2.35,size:0.0017});const tb=bubT(sa,'…?',{y:2.4,size:0.0016});
-  const LD=MK('land'),PUT=MK('put'),RU=MK('rule'),WK=MK('walk'),ST=MK('stop'),LK=MK('look'),HD=MK('hide');
-  const ck=chip('산타 규칙 제1조 · <b>선물만 두고 바로 떠날 것</b>');ck.style.fontSize='46px';
+  const gift=giftBox(0xe2335a,GOLD,0.8);gift.position.copy(GIFT);gift.rotation.y=0.3;scene.add(gift);
+  const gs=sprk(scene,8,rng(77),{x:GIFT.x,y:0.7,z:GIFT.z,w:0.9,h:0.6,d:0.6,col:'#fff7c2',size:0.0016});
+  const sa=makeSanta();scene.add(sa);const sb=bubN(sa,{y:2.35,size:0.0019});const tb=bubT(sa,'…?',{y:2.4,size:0.0022});
+  const ST=MK('stop'),LK=MK('look'),RU=MK('rule'),HD=MK('hide');
+  const ck=chip('산타 규칙 제1조 · <b>선물만 두고 바로 떠날 것</b>',1390);ck.style.fontSize='48px';
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);const tl=title();
-  const STOP=new THREE.Vector3(-1.5,0,-1.7),GP=new THREE.Vector3(GIFT.x-0.75,0,GIFT.z+0.1);
-  return t=>{updRoom(R,t);dimLights(Ls,0.78);
-    resetP(sa);const u=sa.userData;eyesK(sa,0.75);mood(sa,'smile');sa.visible=true;
-    let gv=t>PUT+0.45;gift.position.copy(GIFT);gift.rotation.y=0.3;
-    if(t<LD){const k=clamp01(t/LD);sa.position.set(FP.x,1.0*(1-k),FP.z);sa.rotation.y=0;u.arms.forEach(a=>a.rotation.x=-2.9)}
-    else if(t<0.6){sa.position.copy(FP);u.hip.position.y=0.8-0.15*Math.sin(clamp01((t-LD)/0.3)*Math.PI)}
-    else if(t<PUT){walkTo(sa,FP,GP,(t-0.6)/(PUT-0.6),t)}
-    else if(t<RU){sa.position.copy(GP);sa.rotation.y=Math.PI/2;const k=Math.sin(clamp01((t-PUT)/0.9)*Math.PI);u.hip.position.y=0.8-0.25*k;u.hip.rotation.x=0.35*k;u.arms.forEach(a=>a.rotation.x=-1.2*k);
-      if(t<PUT+0.45){gift.position.set(GP.x+0.55,0.35*(1-ease((t-PUT)/0.45))+0.1,GP.z);}}
-    else if(t<WK){sa.position.copy(GP);sa.rotation.y=Math.PI/2;clapPose(sa,t);eyesK(sa,0.3)}
-    else if(t<ST){walkTo(sa,GP,STOP,(t-WK)/(ST-WK),t)}
-    else if(t<HD){sa.position.copy(STOP);const k=ease((t-ST)/0.35);sa.rotation.y=Math.atan2(GP.x-STOP.x,GP.z-STOP.z)*0+(-Math.PI*0.75)*(1-k)+(Math.PI/2)*k;
-      if(t>LK){eyesW(sa,1.25);u.head.rotation.y=-0.25}
+  const A0=new THREE.Vector3(-0.05,0,-1.3),STOP=new THREE.Vector3(-0.75,0,-1.5);
+  return t=>{updRoom(R,t);dimLights(Ls,0.8);updSprk(gs,t,LK,HD);
+    resetP(sa);const u=sa.userData;eyesK(sa,0.75);mood(sa,'smile');
+    if(t<ST){walkTo(sa,A0,STOP,t/ST*0.999+0.001,t);sa.rotation.y=-Math.PI/2}
+    else if(t<HD){sa.position.copy(STOP);
+      if(t<LK){sa.rotation.y=-Math.PI/2;u.hip.position.y=0.8+0.03*Math.sin((t-ST)*30)}
+      else{const k=ease((t-LK)/0.22);sa.rotation.y=-Math.PI/2+(Math.PI/2+1.05)*k;eyesW(sa,1.3);u.head.rotation.z=0.12*k;mood(sa,speaking(0,'s1',t)?'open':'flat')}
       if(speaking(0,'s1',t)){u.arms[0].rotation.x=-0.6;u.arms[0].rotation.z=-0.3}}
     else if(t<HD+0.45){walkTo(sa,STOP,HIDE,(t-HD)/0.45,t,12)}
     else{sa.position.copy(HIDE);sa.rotation.y=0;u.head.rotation.y=0.15;eyesW(sa,1.15);mood(sa,'smile')}
-    gift.visible=gv||t>PUT;talkBeard(sa,t,speaking(0,'s1',t));
-    showB(sb,t,0.5,WK);showB(tb,t,ST+0.2,HD);
-    // 커튼: 숨은 뒤엔 틈 + 배 볼록
-    const hid=t>HD+0.4;const sw=t>HD+0.3&&t<HD+0.75?Math.sin((t-HD-0.3)/0.45*Math.PI)*0.12:0;
-    setCurtain(R.cur,hid?0.1+0.02*Math.sin(t*3):sw,hid?1:0);
-    chipPop(ck,t,RU);if(t>ST+0.15)ck.style.opacity=0;
-    // 카메라
-    if(t<ST){const d=t;cam.position.set(2.2-d*0.08,3.2,8.0-d*0.12);cam.lookAt(-0.8,2.15,-1.2)}
-    else if(t<HD){const d=t-ST;cam.position.set(0.6-d*0.06,2.5,0.7-d*0.05);cam.lookAt(-1.5,2.15,-1.7)}
-    else if(t<HD+0.5){cam.position.set(-2.0,2.4,2.4);cam.lookAt(-3.2,1.6,-2.2)}
-    else{const d=t-HD-0.5;cam.position.set(-4.3-d*0.03,2.2,0.6-d*0.08);cam.lookAt(-4.7,1.85,-2.6)}
-    tl(t,t>RU-0.1);caption(0,t);renderer.render(scene,cam);
+    talkBeard(sa,t,speaking(0,'s1',t));
+    showB(sb,t,0.15,LK);showB(tb,t,LK+0.1,HD);
+    const hid=t>HD+0.4;const sw=t>HD+0.3&&t<HD+0.7?Math.sin((t-HD-0.3)/0.4*Math.PI)*0.12:0;
+    setCurtain(R.cur,hid?0.1+0.02*Math.sin(t*3):sw,0);
+    chipPop(ck,t,RU);if(t>HD)ck.style.opacity=0;
+    if(t<HD){const d=t;cam.position.set(1.7-d*0.05,2.6,3.1-d*0.08);cam.lookAt(-0.25,2.15,-1.4)}
+    else if(t<HD+0.45){cam.position.set(-2.0,2.4,2.4);cam.lookAt(-3.2,1.6,-2.2)}
+    else{const d=t-HD-0.45;cam.position.set(-4.3-d*0.03,2.2,0.6-d*0.08);cam.lookAt(-4.7,1.85,-2.6)}
+    tl(t,t>MK('s1')-0.05);caption(0,t);renderer.render(scene,cam);
   };
 };
 

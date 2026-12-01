@@ -226,7 +226,7 @@ SEG = {
  'k1': ('k', 0.00, 2.89), 'k2': ('k', 3.40, 5.04), 'k3': ('k', 5.47, 9.58),
 }
 TEMPO = {'n': TN, 's': 1.08, 'k': 1.08}
-TEMPO_K = {'s5': 1.0, 'k3': 1.0, 's7': 1.0}
+TEMPO_K = {'s5': 1.0, 'k3': 1.0, 's7': 1.0, 'n1': 1.4}
 L = {k: cutp(R[w], a, b, TEMPO_K.get(k, TEMPO[w])) for k, (w, a, b) in SEG.items()}
 dur = {k: len(v) / SR for k, v in L.items()}
 TXT = {
@@ -249,21 +249,19 @@ WHO = {k: k[0] for k in TXT}
 P = []; X = []; D = []; M = {}
 def place(si, key, t): P.append((si, key, t)); return t + dur[key]
 
-# 0 타이틀: 굴뚝 착지 → 선물 살포시 → 규칙 칩 → 굴뚝 앞 멈칫 → '여는 것만 보고 갈까?' → 커튼 뒤로 쏙
-M['land'] = 0.15; X += [(0, thud(0.32), M['land']), (0, crackle(16, 0.016), 0.0)]
-e = place(0, 'n1', 0.75)
-M['put'] = 1.6; X += [(0, steps(3, 0.22, 0.06), 0.6), (0, thud(0.08), M['put'] + 0.5), (0, sparkle(0.05), M['put'] + 0.6)]
-M['rule'] = e + 0.2; X += [(0, ping(0.08), M['rule'])]
-M['walk'] = M['rule'] + 0.5; X += [(0, steps(4, 0.24, 0.07), M['walk'])]
-M['stop'] = M['walk'] + 1.1; X += [(0, gasp(0.04), M['stop'] + 0.1)]
-M['look'] = M['stop'] + 0.4
-M['s1'] = M['look'] + 0.6; e = place(0, 's1', M['s1'])
-M['hide'] = e + 0.25; X += [(0, steps(3, 0.12, 0.07), M['hide']), (0, curtain(0.12), M['hide'] + 0.45)]
-M['n2'] = M['hide'] + 0.75; e = place(0, 'n2', M['n2'])
-jd = M['look'] - 0.1; jb = jingle_full(jd + 0.1, 0.11)
-tt = np.arange(len(jb)) / SR; g = np.clip(1 - 0.6 * np.clip((tt - 0.55) / 0.25, 0, 1), 0.4, 1)
-cut = int(jd * SR); jb = jb[:cut] * g[:cut]; f_ = int(0.25 * SR); jb[-f_:] *= np.linspace(1, 0, f_)
-X += [(0, jb, 0.0), (0, musicbox(e - M['look'] + 0.8, 0.026), M['look'] + 0.2)]
+# 0 타이틀(B안): 0초 선물 앞 클로즈업 → 걸어가다 멈칫 → 규칙 칩 → '여는 것만 보고 갈까?' → 커튼 뒤로 쏙
+X += [(0, crackle(14, 0.016), 0.0), (0, steps(2, 0.22, 0.06), 0.0)]
+M['stop'] = 0.45; X += [(0, gasp(0.05), M['stop'] + 0.05)]
+M['look'] = 0.75; X += [(0, sparkle(0.06), M['look'] + 0.1)]
+M['rule'] = 1.0; X += [(0, ping(0.08), M['rule'])]
+e = place(0, 'n1', 0.1)
+M['s1'] = e + 0.1; e = place(0, 's1', M['s1'])
+M['hide'] = e + 0.15; X += [(0, steps(3, 0.1, 0.07), M['hide']), (0, curtain(0.12), M['hide'] + 0.4)]
+M['n2'] = M['hide'] + 0.65; e = place(0, 'n2', M['n2'])
+jd = M['s1'] - 0.05; jb = jingle_full(jd + 0.1, 0.11)
+tt = np.arange(len(jb)) / SR; g = np.clip(1 - 0.6 * np.clip((tt - 0.35) / 0.25, 0, 1), 0.4, 1)
+cut = int(jd * SR); jb = jb[:cut] * g[:cut]; f_ = int(0.2 * SR); jb[-f_:] *= np.linspace(1, 0, f_)
+X += [(0, jb, 0.0), (0, musicbox(e - M['s1'] + 0.8, 0.026), M['s1'] + 0.1)]
 D.append(e + 0.6)
 
 # 1 커튼 뒤 2시간: 시계 1시→3시, 꼼지락 → 리본 다시 묶기 → 10cm 밀기
