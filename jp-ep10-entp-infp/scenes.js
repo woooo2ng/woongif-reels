@@ -116,7 +116,7 @@ S[0]=()=>{
   const T=mkT();T.position.set(0.95,0,0.15);T.rotation.y=-Math.PI/2+0.35;sitPose(T);scene.add(T);
   const fq=bF('もし私が虫になったら？',{fs:58,size:0.003});fq.position.set(0.0,1.75,0.4);scene.add(fq);
   const fd=bF('…?',{fs:70,size:0.0034});fd.position.set(-0.8,1.85,0.3);scene.add(fd);
-  const QS=['いつから？','しゃべれる？','俺だけ分かる？','サイズは？','飛べる？','元に戻る？','ごはんは何？','何匹？'];
+  const QS=['いつから？','しゃべれる？','見分けつく？','サイズは？','飛べる？','元に戻る？','何食べるの？','何匹？'];
   const QP=[[0.12,1.9],[1.08,1.98],[0.1,2.16],[1.05,2.25],[0.12,2.43],[1.08,2.52],[0.1,2.7],[1.05,2.79]];
   const qb=QS.map((q,i)=>{const b=bT(q,{fs:58,size:0.0023});b.position.set(QP[i][0],QP[i][1],0.4);scene.add(b);return b});
   const ans=bT('飼うよ。',{fs:84,size:0.0046});ans.position.set(0.3,2.0,0.45);scene.add(ans);
@@ -325,7 +325,7 @@ S[3]=()=>{
       cls.forEach((c,i)=>{const k=pop((t-ns[i])/0.3);c.scale.set(c.userData.base[0]*k,c.userData.base[1]*k,1);c.visible=k>0.01});
       
       F.userData.arms[1].rotation.x=-1.5;ph.rotation.x=0.6;F.userData.head.rotation.x=0.2;F.userData.head.rotation.z=t>ns[0]?Math.sin(t*1.5)*0.08:0;
-      const sc=t<ns[0]?0:Math.min(3,1+Math.floor((t-ns[0])/1.15));ch.textContent=t<ns[0]?'いつもの「！」100% → 今日 0%':`妄想シナリオ #${sc} · ${sc*40}分経過`;ch.style.top='230px';chipPop(ch,t<ns[0]?t:t-ns[0],t<ns[0]?2.0:0);
+      const sc=t<ns[0]?0:Math.min(3,1+Math.floor((t-ns[0])/1.15));ch.textContent=t<ns[0]?'いつものテンション 100% → 今日 0%':`妄想シナリオ #${sc} · ${sc*40}分経過`;ch.style.top='230px';chipPop(ch,t<ns[0]?t:t-ns[0],t<ns[0]?2.0:0);
       camA.position.set(0,2.1,7.0-t*0.08);camA.lookAt(0,2.05,0);
       dom.style.display='';caption(3,t);renderer.render(sA,camA)}
     else{const lt=t-CUT;dom.style.display='none';bgEl.style.background='linear-gradient(#141838,#283066 60%,#3c3e78)';

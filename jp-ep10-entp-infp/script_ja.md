@@ -36,4 +36,4 @@ ENTP彼氏×INFP彼女のカップルなら？💛💜
 
 ※MBTIのイメージを誇張したネタです。性格は人それぞれ！
 
-#MBTI #ENTP #INFP #MBTI相性 #16タイプ
+#MBTI #ENTP #INFP #MBTI相性 #MBTI診断
