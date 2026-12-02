@@ -1,5 +1,6 @@
 # [일본 계정 #10] ISFP彼氏×ISFP彼女のカップルなら？ (日本語) — 相性編
 
+게시: 2026-12-02 · media id 18134008750876765 · 영상 woongif_JP_010_ISFPxISFP.mp4 · 커버 thumb_ISFPxISFP_JP.jpg
 원작: 한국판 궁합편 ISFP♂×ISFP♀ 대본 v2.4(프로젝트 `대본/[초안] ISFP×ISFP 궁합편.md`). 한국판 코드는 저장소에 없어서 #9 틀(`jp-ep10-entp-infp`)로 새로 제작 → 일본판 폴더 `jp-cp-isfp-isfp/` · 약 63초 · 장면 7개 · BGM 없음(내레이션만)
 음성(eleven_v4, ElevenLabs flow P5CInLaU1YoktblAEicC, 1테이크): 내레이터 Sun-taro — 문장마다 문단 → Scribe 경계 근처의 실제 무음 가운데서 자르고 쉼 0.2초 + 1.2배속 (`build_voice.py`)
 지웅 요청(2026-12-02): "ISFP X ISFP 궁합 올리자" → 대본대로 새로 만들기, 완성되면 보여 주고 올리기. 일본 문화 반영 규칙 첫 적용
