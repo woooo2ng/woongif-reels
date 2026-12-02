@@ -304,10 +304,10 @@ S[3]=()=>{
   const car=new THREE.Group();const body=new THREE.Mesh(new THREE.BoxGeometry(1.9,0.6,3.4),lamb(0xffb84d));body.position.y=0.55;car.add(body);
   const cab=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.6,1.7),new THREE.MeshLambertMaterial({color:0x9fd2ff,transparent:true,opacity:0.35}));cab.position.set(0,1.15,-0.2);car.add(cab);
   for(const x of[-0.85,0.85])for(const z of[-1.1,1.1]){const wh=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.2,12),lamb(0x222228));wh.rotation.z=Math.PI/2;wh.position.set(x,0.3,z);car.add(wh)}
-  const Td=mkT();sitPose(Td);Td.position.set(-0.4,0.3,-0.1);Td.rotation.y=Math.PI;Td.scale.setScalar(0.85);car.add(Td);
-  const whl=new THREE.Mesh(new THREE.TorusGeometry(0.18,0.03,6,16),lamb(0x333333));whl.position.set(-0.4,1.05,-0.75);whl.rotation.x=0.4;car.add(whl);
-  car.rotation.y=Math.PI;sB.add(car);
-  const tb=bT('音声入力：「わかった。」',{fs:60,size:0.0027});tb.position.set(0,2.35,0);sB.add(tb);
+  const Td=mkT();sitPose(Td);Td.position.set(0.4,0.3,-0.1);Td.rotation.y=Math.PI;Td.scale.setScalar(0.85);car.add(Td);
+  const whl=new THREE.Mesh(new THREE.TorusGeometry(0.18,0.03,6,16),lamb(0x333333));whl.position.set(0.4,1.05,-0.75);whl.rotation.x=0.4;car.add(whl);
+  car.rotation.y=Math.PI;car.position.x=1.3;sB.add(car); // 일본: 좌측통행·오른쪽 운전석
+  const tb=bT('音声入力：「わかった。」',{fs:60,size:0.0027});tb.position.set(1.3,2.35,0);sB.add(tb);
   const camB=new THREE.PerspectiveCamera(50,W/H,0.1,200);
   // DOM 메시지
   const SV='<svg class="cir" viewBox="0 0 100 100" style="position:absolute;left:-28px;top:48px;width:80px;height:80px;overflow:visible"><ellipse cx="50" cy="52" rx="44" ry="40" fill="none" stroke="#e2335a" stroke-width="9" stroke-linecap="round" stroke-dasharray="270" stroke-dashoffset="270" transform="rotate(-100 50 50)"/></svg>';
@@ -329,11 +329,11 @@ S[3]=()=>{
       camA.position.set(0,2.1,7.0-t*0.08);camA.lookAt(0,2.05,0);
       dom.style.display='';caption(3,t);renderer.render(sA,camA)}
     else{const lt=t-CUT;dom.style.display='none';bgEl.style.background='linear-gradient(#141838,#283066 60%,#3c3e78)';
-      lines.forEach((l,i)=>{l.position.z=((-i*4+lt*14)%80)-60+20});
+      lines.forEach((l,i)=>{l.position.z=20-((i*4+lt*14)%80)});
       scaleBubble(tb,pop((lt-0.3)/0.25));
       Td.userData.arms.forEach(a=>{a.rotation.x=-1.3});
       ch.textContent='同じころ · 運転中';ch.style.top='230px';chipPop(ch,lt,0.05);
-      camB.position.set(1.6,2.8,4.6);camB.lookAt(0,1.4,0);
+      camB.position.set(-0.3,3.0,5.3);camB.lookAt(1.1,1.4,0);
       caption(3,t);renderer.render(sB,camB)}
   };
 };
