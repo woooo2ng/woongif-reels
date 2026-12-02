@@ -1,0 +1,14 @@
+# 역할별 음성을 대사 단위로 자름 (silencedetect 무음 구간 가운데 기준, scribe 단어 시각으로 대사 확인)
+import subprocess, os
+os.makedirs('lines', exist_ok=True)
+R = {
+ 'raw/nar.mp3': {'n1': (0, 3.6), 'n2': (3.6, 8.09), 'n3': (8.09, 11.56), 'n4': (11.56, 17.9), 'n5': (17.9, 21.93), 'n6': (21.93, 27.79)},
+ 'raw/jh.mp3': {'h1': (0, 1.68), 'h2': (1.68, 4.69), 'h3': (4.69, 7.70), 'h4': (7.70, 10.5), 'h5': (10.5, 13.48)},
+ 'raw/yh.mp3': {'y1': (0, 2.98), 'y2': (2.98, 6.16), 'y3': (6.16, 8.82), 'y4': (8.82, 11.07), 'y5': (11.07, 15.07)},
+ 'raw/kang.mp3': {'k1': (0, 3.0)},
+ 'raw/zom.mp3': {'z1': (0, 2.6), 'z2': (2.6, 4.48), 'z3': (5.26, 6.76)},
+}
+for f, d in R.items():
+    for k, (a, b) in d.items():
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f, '-ss', f'{a:.3f}', '-to', f'{b:.3f}', '-ar', '48000', '-ac', '1', f'lines/{k}.wav'], check=True)
+print('ok')
