@@ -115,6 +115,7 @@ const endOf=(si,nm,k=0)=>LEAD+LN(si,nm)[0]+LN(si,nm)[1]+k;
 .doc .thick{position:absolute;left:-28px;right:0;bottom:-26px;height:26px;background:repeating-linear-gradient(#e8e3d6 0 5px,#cfc8b6 5px 7px);border-radius:0 0 10px 10px}
 .endt1{position:absolute;left:0;right:0;text-align:center;top:560px;font-size:110px}
 .endt2{position:absolute;left:0;right:0;text-align:center;top:720px;font-size:62px}
+.redp{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 55%,rgba(255,30,30,.55) 100%);opacity:0}
 .chip2{white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);background:#2a2f55;color:#fff;font-weight:900;font-size:56px;padding:10px 34px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .chip2 b{color:#ffd84d}
 `;document.head.appendChild(st)}

@@ -72,6 +72,7 @@ def sfx(si, ev):
         cut = np.clip((D['close'] - tt) / 0.06, 0, 1)
         b += (drone(T, 0.12, 49) + siren(T, 0.06) + scrape(T, 0.035)) * cut
         b += shuffle(T, 0.12, 14) * cut
+        b += murmur(T, 0.09) * cut + filt(noise(T), "bandpass", [1500, 5000], 2)[:N] * 0.012 * cut
         h2, times = hb_track(T, 0.2, D['close'], 100, 165, 0.42); b += h2; ev['beats'] = times
         place(b, buzz(0.22), D['alert'])
         place(b, whoosh(0.4, 0.2), D['raise'])
