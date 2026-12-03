@@ -136,13 +136,13 @@ function addLights(scene,o={}){
 const C_T='#e0b3ff';
 const TM=await (await fetch('audio/timing.json')).json();
 const TXT={
- n1:[''],h1:['와라…!'],h2:['(속마음) …잠깐.','아이스크림이 왜 두 개지?'],h3:['…아이 주려고 산 거죠? 그쵸??'],
+ n1:[''],h1:['와라…!'],h2:['(속마음) …잠깐.','저 조끼… 구조대원이잖아.'],h3:['…저희 구하다가','그렇게 되신 거죠? 그쵸??'],
  n2:['이 나라 사람들은,','좀비를 때리기 전에','사연부터 만들어 줬습니다.'],z1:['으어어!!'],
  y1:['…괜찮아요.','저 원래 이런 거 익숙해요.'],y2:['(속마음) 왜 나만…?','내가 맛이 없나…?'],n3:['좀비한테 안 물려서,','서운한 사람들이었습니다.'],
  y3:['나 오늘… 좀 서운했어.'],z2:['…으어.'],y4:['…맞아.','너도 그렇구나.'],y5:['다들 말 끊고 조언만 하는데…','넌 끝까지 들어주네.'],
  n4:['내 얘기를 이렇게','열심히 들어주는 존재.','INFP가 평생 찾던 사람이었습니다.'],
  h4:['몽실아,','내 얘기 좀 들어 줄래…?'],z3:['…으어.'],n5:['좀비는 치료 대상이 아니라,','상담 상대가 되었습니다.'],
- k1:['치료제가 개발되었습니다!','신청하세요!'],h5:['…이거 저 주려고','두 개 산 거예요?'],n6:['좀비 사태 1년째.','치료제가 나왔습니다.','근데, 아무도 안 맞습니다.'],
+ k1:['치료제가 개발되었습니다!','신청하세요!'],h5:['…오늘도','구해 주셨네요.'],n6:['좀비 사태 1년째.','치료제가 나왔습니다.','근데, 아무도 안 맞습니다.'],
 };
 const CAPL={};
 TM.forEach((sc,si)=>{const L=[];for(const [nm,[st,d]] of Object.entries(sc.lines)){const parts=TXT[nm]||[''];
@@ -541,6 +541,7 @@ function longHair(p,col=0x3a2a2a){const h=p.userData.head;const m=smooth(col);
   const back=new THREE.Mesh(new THREE.SphereGeometry(0.27,40,30),m);back.scale.set(1.02,1.35,0.8);back.position.set(0,0.12,-0.08);h.add(back);
   h.children[1].material=m;return p}
 function heroine(){const p=infp(rng(5151),{shirt:0xd9c2ff,pants:0x5a5470});longHair(p);return p}
+function mouthOpen0(p){const h=p.userData.head;if(!p.userData.om){const m=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.08,0.02),basic(0x5a1a1a));m.position.set(0,0.13,0.245);h.add(m);p.userData.om=m}p.userData.om.visible=true}
 function eyesK(p,k){eyesOf(p).forEach(e=>e.scale.y=k)}
 function eyesBig(p,k){eyesOf(p).forEach(e=>e.scale.set(1+0.5*k,1+0.6*k,1))}
 function tremble(p,t,k=1){p.userData.hip.rotation.z=Math.sin(t*41+(p.userData.ph||0))*0.03*k}
@@ -598,38 +599,43 @@ function popIn(b,t,t0,t1=99){scaleBubble(b,t>=t0&&t<t1?pop((t-t0)/0.25):0)}
 function hideCap(){const c=ui.querySelector('.cap');if(c)c.style.opacity=0}
 
 // ===== 0. 벚꽃 공원: 좀비 떼 질주(타이틀) → 방망이 번쩍 → 아이스크림 두 개 → 세피아 사연 3컷 → 오열 → 방망이 툭툭툭 → 좀비 돌진, 울면서 도망 =====
-function flashSet(sc,r){// 지어낸 사연 3컷 (x=0 사무실 / x=30 편의점 / x=60 현관)
-  sc.add(new THREE.HemisphereLight(0xfff2e0,0x806a5a,1.6));const d=new THREE.DirectionalLight(0xfff0e0,0.9);d.position.set(3,8,6);sc.add(d);
-  const man=()=>{const p=addFace(makePerson(rng(777),{shirt:0x8899aa,pants:0x4a4f5a}));setFace(p,false);badge(p);eyesK(p,0.55);return p};
-  // 사무실 새벽
-  const f1=new THREE.Mesh(new THREE.PlaneGeometry(12,12),lamb(0x6a6478));f1.rotation.x=-Math.PI/2;sc.add(f1);
-  const w1=new THREE.Mesh(new THREE.PlaneGeometry(12,6),lamb(0x3e3a55));w1.position.set(0,3,-2.5);sc.add(w1);
-  const win=new THREE.Mesh(new THREE.PlaneGeometry(2.4,1.4),basic(0x1a1d3a));win.position.set(0,2.2,-2.48);sc.add(win);
-  const mo=new THREE.Mesh(new THREE.PlaneGeometry(1.0,0.36),basic(0xfff3c0));mo.position.set(0.7,2.4,-2.47);sc.add(mo);
-  const dk=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.08,0.8),lamb(0x8a7a66));dk.position.set(0,0.78,-0.9);sc.add(dk);
-  const mon=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.5,0.05),lamb(0x222));mon.position.set(0,1.15,-1.15);sc.add(mon);
-  const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.72,0.42),basic(0xbfe0ff));scr.position.set(0,1.15,-1.12);sc.add(scr);
-  const g1=glowSprite('rgba(190,220,255,1)',1.8);g1.position.set(0,1.15,-1.0);sc.add(g1);
-  const m1=man();sitPose(m1);m1.position.set(0,-0.3,-0.2);m1.rotation.y=Math.PI;m1.userData.arms.forEach(a=>a.rotation.x=-1.25);sc.add(m1);
-  // 편의점
-  const f2=new THREE.Mesh(new THREE.PlaneGeometry(12,12),lamb(0xe8e8ee));f2.rotation.x=-Math.PI/2;f2.position.x=30;sc.add(f2);
-  const w2=new THREE.Mesh(new THREE.PlaneGeometry(12,6),lamb(0xf2f2f6));w2.position.set(30,3,-2.5);sc.add(w2);
-  const fr=new THREE.Mesh(new THREE.BoxGeometry(2.6,2.2,0.7),lamb(0xdde3ea));fr.position.set(30,1.1,-2.1);sc.add(fr);
-  const gl=new THREE.Mesh(new THREE.PlaneGeometry(2.3,1.8),basic(0xd8f0ff));gl.position.set(30,1.2,-1.74);sc.add(gl);
-  for(let i=0;i<12;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.22,0.14,0.05),lamb(pick(r,[0xff9fc0,0x9fe0c0,0xffd88a,0xa8c8ff])));b.position.set(29.1+(i%6)*0.36,0.7+Math.floor(i/6)*0.5,-1.72);sc.add(b)}
-  signPlane(sc,'아이스크림','#ff8fb3','#ffffff',30,2.5,-1.73,1.6,0.36,0,96);
-  const m2=man();m2.position.set(30,0,-0.6);m2.rotation.y=0.25;sc.add(m2);const u2=m2.userData;u2.arms.forEach(a=>a.rotation.x=-1.3);
-  [0xffb3cf,0xb3f0d4].forEach((c,i)=>{const ic=iceCone(c);ic.position.y=-0.66;u2.arms[i].add(ic)});setFace(m2,true);eyesK(m2,0.8);
-  // 현관
-  const f3=new THREE.Mesh(new THREE.PlaneGeometry(12,12),lamb(0xc9a888));f3.rotation.x=-Math.PI/2;f3.position.x=60;sc.add(f3);
-  const w3=new THREE.Mesh(new THREE.PlaneGeometry(12,6),lamb(0xf0dcc8));w3.position.set(60,3,-2.5);sc.add(w3);
-  const dr=new THREE.Mesh(new THREE.BoxGeometry(1.2,2.3,0.08),lamb(0x8a6a4e));dr.position.set(60,1.15,-2.44);sc.add(dr);
-  const kid=addFace(makePerson(rng(31),{shirt:0xffd36b,pants:0x6a8acb}));setFace(kid,true);kid.scale.setScalar(0.58);kid.position.set(60,0,-1.2);sc.add(kid);
-  armUp(kid,0,1);armUp(kid,1,1);kid.userData.arms[0].rotation.z=-0.6;kid.userData.arms[1].rotation.z=0.6;
-  const shoes=new THREE.Mesh(new THREE.BoxGeometry(0.3,0.08,0.2),lamb(0xffffff));shoes.position.set(59.5,0.04,-1.6);sc.add(shoes);
-  const hearts=[];for(let i=0;i<4;i++){const h=textSprite('♥',80,'#ff8fb3',0.0016);h.position.set(59.6+i*0.28,1.3,-1.0);sc.add(h);hearts.push(h)}
-  return {kid,hearts}}
-
+function vest(p,o={}){const u=p.userData;const g=new THREE.Group();
+  const v=new THREE.Mesh(new THREE.BoxGeometry(0.58,0.5,0.37),lamb(0xff7a1a));v.position.y=0.38;g.add(v);
+  for(const y of[0.24,0.46]){const st=new THREE.Mesh(new THREE.BoxGeometry(0.59,0.045,0.375),lamb(0xeaf2f2));st.position.y=y;g.add(st)}
+  const bk=new THREE.Mesh(new THREE.PlaneGeometry(0.46,0.17),new THREE.MeshBasicMaterial({map:signTex('구조대','#1d2a5a','#ffffff',420,160,110)}));bk.position.set(0,0.35,-0.19);bk.rotation.y=Math.PI;g.add(bk);
+  const fr=new THREE.Mesh(new THREE.PlaneGeometry(0.2,0.08),new THREE.MeshBasicMaterial({map:signTex('구조대','#1d2a5a','#ffffff',300,120,80)}));fr.position.set(0.13,0.5,0.19);g.add(fr);
+  u.hip.add(g);if(o.helmet){const h=new THREE.Mesh(new THREE.SphereGeometry(0.29,32,16,0,Math.PI*2,0,Math.PI*0.5),smooth(0xffd23a));h.position.y=0.3;u.head.add(h);u.helmet=h}
+  return p}
+function rescueZombie(seed=777){const z=zm(rng(seed),{shirt:0x4a5a7a,pants:0x2e3648});vest(z);return z}
+function rescuer(o={}){const p=addFace(makePerson(rng(777),{shirt:0x4a5a7a,pants:0x2e3648}));setFace(p,false);sadBrows(p);vest(p,{helmet:o.helmet!==false});return p}
+function flashSet(sc,r){// 상상 속 사연 3컷 (x=0 무너진 건물 / x=30 대피소 문 / x=60 문 밖)
+  sc.add(new THREE.HemisphereLight(0xfff2e0,0x806a5a,1.7));const d=new THREE.DirectionalLight(0xfff0e0,0.9);d.position.set(3,8,6);sc.add(d);
+  // 1. 무너진 건물에서 아이 업고 나옴
+  const g1=new THREE.Mesh(new THREE.PlaneGeometry(14,14),lamb(0x8a8078));g1.rotation.x=-Math.PI/2;sc.add(g1);
+  for(let i=0;i<14;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.4+r()*1.4,0.3+r()*0.8,0.4+r()*1.0),lamb(pick(r,[0x9a9088,0xb0a498,0x7a7068])));b.position.set((r()-0.5)*6,0.2,-1.5-r()*3);b.rotation.set(r()*0.6,r()*3,r()*0.6);sc.add(b)}
+  const wall=new THREE.Mesh(new THREE.BoxGeometry(3.5,3.2,0.4),lamb(0xa89888));wall.position.set(-1.6,1.3,-3.2);wall.rotation.z=0.35;sc.add(wall);
+  const dust=glowSprite('rgba(220,210,190,1)',6);dust.position.set(0,1.5,-2.5);sc.add(dust);
+  const R1=rescuer();R1.position.set(0,0,-0.3);sc.add(R1);R1.userData.arms.forEach(a=>{a.rotation.x=-0.6});
+  const kid=addFace(makePerson(rng(31),{shirt:0xffd36b,pants:0x6a8acb}));setFace(kid,false);kid.scale.setScalar(0.55);kid.position.set(0,0.75,-0.55);sc.add(kid);kid.userData.arms.forEach(a=>a.rotation.x=-1.4);sitPose(kid);
+  // 2. 마지막 시민을 대피소 안으로 밀어 넣고 문 닫음
+  const g2=new THREE.Mesh(new THREE.PlaneGeometry(14,14),lamb(0x9a9a9a));g2.rotation.x=-Math.PI/2;g2.position.x=30;sc.add(g2);
+  const fw=new THREE.Mesh(new THREE.BoxGeometry(6,3.4,0.3),lamb(0xd0c8c0));fw.position.set(30,1.7,-1.6);sc.add(fw);
+  const hole=new THREE.Mesh(new THREE.PlaneGeometry(1.3,2.3),basic(0x2a2a30));hole.position.set(30,1.15,-1.44);sc.add(hole);
+  signPlane(sc,'대피소','#3a5a9a','#ffffff',30,2.75,-1.43,1.6,0.42,0,100);
+  const dr=new THREE.Group();const dm=new THREE.Mesh(new THREE.BoxGeometry(1.3,2.3,0.08),lamb(0x7a8aa6));dm.position.x=0.65;dr.add(dm);dr.position.set(29.35,1.15,-1.4);dr.rotation.y=-0.9;sc.add(dr);
+  const cit=infp(rng(55));cit.position.set(30,0,-1.35);cit.rotation.y=Math.PI;sc.add(cit);
+  const R2=rescuer();R2.position.set(30,0,-0.55);R2.rotation.y=Math.PI;sc.add(R2);R2.userData.arms.forEach(a=>a.rotation.x=-1.4);
+  const zs=[];for(let i=0;i<3;i++){const z=zm(rng(70+i));z.position.set(27.6-i*0.7,0,0.4+i*0.5);z.rotation.y=Math.PI/2;zPose(z,i,0);sc.add(z);zs.push(z)}
+  // 3. 문 밖에 혼자 남아 문에 기대 주저앉음
+  const g3=new THREE.Mesh(new THREE.PlaneGeometry(14,14),lamb(0x9a9a9a));g3.rotation.x=-Math.PI/2;g3.position.x=60;sc.add(g3);
+  const fw3=new THREE.Mesh(new THREE.BoxGeometry(6,3.4,0.3),lamb(0xd0c8c0));fw3.position.set(60,1.7,-1.6);sc.add(fw3);
+  const d3=new THREE.Mesh(new THREE.BoxGeometry(1.3,2.3,0.08),lamb(0x7a8aa6));d3.position.set(60,1.15,-1.42);sc.add(d3);
+  signPlane(sc,'대피소','#3a5a9a','#ffffff',60,2.75,-1.43,1.6,0.42,0,100);
+  const R3=rescuer({helmet:false});sitPose(R3);R3.position.set(60,-0.3,-1.05);sc.add(R3);R3.userData.head.rotation.x=0.5;R3.userData.arms.forEach(a=>{a.rotation.x=-0.3});eyesK(R3,0.15);
+  const hm=new THREE.Mesh(new THREE.SphereGeometry(0.29,32,16,0,Math.PI*2,0,Math.PI*0.5),smooth(0xffd23a));hm.position.set(60.7,0.12,-0.6);hm.rotation.z=1.3;sc.add(hm);
+  const zarm=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.15,0.9),lamb(0x8fb07a));zarm.position.set(59.3,1.3,-0.95);zarm.rotation.y=-1.0;sc.add(zarm);
+  const zh=zm(rng(81));zh.position.set(58.6,0,-0.4);zh.rotation.y=1.2;zPose(zh,0,0);sc.add(zh);
+  return {dr,R2,zs}}
 // 꽃놀이하다 아수라장이 된 공원: 연기 기둥·불빛·버려진 소품·재·도망치는 사람
 const SKY_CHAOS='linear-gradient(#5e5258,#9a7f78 40%,#d9a888 75%,#e8c0a0)';
 function chaos(sc,r){
@@ -669,56 +675,67 @@ S[0]=()=>{
     const prop=hold(p,i%2?panMesh():batMesh());const b=bubP(p,'INFP',{size:0.0034});const g=(i%2?panMesh():batMesh());sc.add(g);g.visible=false;
     line.push({p,b,prop,g,x,i})});
   const hero=line[3].p;
-  const Z=[];const zI=iceZombie();zI.position.set(0,0,-16);sc.add(zI);Z.push({z:zI,x:0,z0:-16,stop:0.75,sp:4.6});
-  for(let i=0;i<22;i++){const z=zm(r);const x=(r()-0.5)*7.5;const z0=-15-r()*12;sc.add(z);Z.push({z,x,z0,stop:-0.6-r()*7,sp:4.4+r()*1.2})}
-  const FB=new THREE.Scene();FB.background=null;const F=flashSet(FB,r);
+  // 덮쳐지는 시민 2명
+  const vic=[[-1.9,-0.6,E.grab,-1],[2.1,-1.2,E.grab2,1]].map(([x,z,tg,s],i)=>{const p=infp(rng(60+i));p.position.set(x,0,z);p.rotation.y=Math.PI;sc.add(p);
+    const z2=zm(rng(90+i));sc.add(z2);return {p,z2,x,z,tg,s}});
+  const R=rescueZombie();sc.add(R);
+  const Z=[];for(let i=0;i<24;i++){const z=zm(r);const x=(r()-0.5)*9;if(Math.abs(x)<0.8)continue;const z0=-5-r()*10;sc.add(z);Z.push({z,x,z0,stop:-1.8-r()*6,sp:2.2+r()*1.2})}
+  const FB=new THREE.Scene();const F=flashSet(FB,r);
   const c=cam(50),cf=cam(45);
   const title=titleEls();const fl=div('flash');const vig=div('vig');
-  const al=div('alertb','<div class="h"><i>긴급재난문자</i> 지금</div><div class="m">좀비를 보면 망설이지 말고<br>머리를 공격하십시오</div>');
-  const film=div('chip2','INFP가 지어낸 <b>이 좀비의 이야기</b>');film.style.top='240px';film.style.background='#5a4630';
+  const film=div('chip2','INFP가 떠올린 <b>이 좀비의 사연</b>');film.style.top='240px';film.style.background='#5a4630';
   const fc=div('chip2','');fc.style.top='330px';fc.style.background='rgba(60,45,30,.85)';
-  const ch1=div('chip2','공격 <b>0회</b>');ch1.style.top='300px';const ch2=div('chip2','지어낸 좀비 사연 <b>1,204편</b>');ch2.style.top='400px';
+  const ch1=div('chip2','공격 <b>0회</b>');ch1.style.top='300px';const ch2=div('chip2','떠올린 좀비 사연 <b>1,204편</b>');ch2.style.top='400px';
   return t=>{
-    const TH=at(0,'h1'),TC=E.close,TF=E.f1,TB=E.back,TD=E.drop,TZ=E.charge,TR=E.flee;
-    bgEl.style.background=SKY_CHAOS;P.upd(t);CH.upd(t);
-    red.style.opacity=(t<TF||t>=TB)?(0.25+0.35*Math.max(0,Math.sin(t*9))):0;
-    // 좀비
-    Z.forEach((q,i)=>{const z=q.z;let zz=Math.min(q.stop,q.z0+q.sp*t);const moving=zz<q.stop-0.01;
-      if(t>=TZ){zz=q.stop+(t-TZ)*3.2;}
-      z.position.set(q.x+Math.sin(t*2+i)*0.08*(moving?1:0.3),0,zz);z.rotation.y=0;zPose(z,t,moving||t>=TZ?1.6:0);
-      if(t>=TZ){mouthOpen(z,0.8);z.userData.arms.forEach(a=>a.rotation.x=-1.7)}else mouthOpen(z,i==0?0.15:0.4)});
-    drip(zI,t);
-    // 사람
+    const TH=at(0,'h1'),TS=E.swing,TF=E.freeze,T1=E.f1,TB=E.back,TD=E.drop,TZ=E.charge,TR=E.flee;
+    const frozen=t>=TF&&t<TB;const ta=t<TF?t:t<TB?TF:t-(TB-TF);
+    bgEl.style.background=SKY_CHAOS;P.upd(ta);CH.upd(ta);
+    red.style.opacity=frozen||(t>=T1&&t<TB)?0:(0.25+0.35*Math.max(0,Math.sin(ta*9)));
+    // 좀비 떼
+    Z.forEach((q,i)=>{const z=q.z;let zz=Math.min(q.stop,q.z0+q.sp*ta);const moving=zz<q.stop-0.01;
+      if(t>=TZ){zz=q.stop+(t-TZ)*3.2}
+      z.position.set(q.x,0,zz);z.rotation.y=0;zPose(z,ta,moving||t>=TZ?1.6:0.3);mouthOpen(z,0.5+0.3*Math.sin(ta*6+i));
+      if(t>=TZ)z.userData.arms.forEach(a=>a.rotation.x=-1.7)});
+    // 덮치기
+    vic.forEach(q=>{const k=clamp01((ta-q.tg+0.25)/0.25),f=clamp01((ta-q.tg)/0.35);
+      q.z2.position.set(q.x+q.s*0.3,0,q.z-1.6+1.3*k);q.z2.rotation.y=0;zPose(q.z2,ta,0);q.z2.userData.arms.forEach(a=>a.rotation.x=-1.6);mouthOpen(q.z2,k>0.9?1:0.5);
+      q.p.rotation.y=Math.PI;q.p.rotation.x=0;q.p.position.set(q.x,0,q.z);standPose(q.p);q.p.userData.arms.forEach(a=>a.rotation.x=-2.8);cry(q.p,ta,1);
+      if(f>0){q.p.rotation.z=-q.s*1.3*ease(f);q.p.position.y=0;q.z2.rotation.z=-q.s*0.9*ease(f);q.z2.position.x+=q.s*0.2*f}});
+    // 구조대원 좀비: 2.3초부터 주인공에게 돌진
+    {const k=clamp01((ta-E.lunge)/(TH-E.lunge));R.position.set(0.15*(1-k),0,-5+(5.75)*ease(k));R.rotation.y=0;
+      zPose(R,ta,k<1?1.8:0.2);R.userData.arms.forEach(a=>a.rotation.x=-1.5);mouthOpen(R,0.6+0.4*Math.abs(Math.sin(ta*10)))}
+    // INFP 줄
     line.forEach(q=>{const p=q.p;standPose(p);const u=p.userData;
-      if(t<TZ+0.15){p.rotation.y=Math.PI;p.position.z=2+Math.abs(q.x)*0.25;
-        u.arms[1].rotation.x=-2.0;u.arms[0].rotation.x=-1.8;u.arms[0].rotation.z=0.35;
-        if(q.x===0&&t>=E.raise){const k=ease((t-E.raise)/0.3);u.arms[1].rotation.x=-2.0-0.95*k;u.arms[0].rotation.x=-1.8-1.1*k;u.arms[0].rotation.z=0.35-0.2*k}
-        tremble(p,t,t<TB?0.6:1.4)}
-      else{const lt=t-TZ-0.15;p.rotation.y=lerpAng(Math.PI,0,ease(lt/0.25));if(lt>0.25){walkPose(p,lt*13,0.8);p.position.z=2+Math.abs(q.x)*0.25+(lt-0.25)*3.6}}
-      const crying=t>=TB||(q.x!==0&&t>=TD-0.4);cry(p,t,crying?1:0);
-      // 방망이 떨어뜨리기
+      if(t<TZ+0.15){p.rotation.y=Math.PI;p.position.z=2+Math.abs(q.x)*0.25+Math.min(ta,2.5)*0.12;
+        u.arms[1].rotation.x=-2.0;u.arms[0].rotation.x=-1.8;u.arms[0].rotation.z=0.35;u.hip.rotation.y=0;
+        if(q.x===0&&t>=TS){const w=ease((Math.min(ta,TF)-TS)/0.25),sw=clamp01((Math.min(ta,TF)-TS-0.25)/(TF-TS-0.25));const a=-2.0-1.1*w+1.25*(sw*sw*(3-2*sw));
+          u.arms[1].rotation.x=a;u.arms[0].rotation.x=a+0.1;u.arms[0].rotation.z=0.1;u.hip.rotation.y=0.35*w-0.6*sw}
+        tremble(p,ta,t<TB?0.6:1.4)}
+      else{const lt=t-TZ-0.15;p.rotation.y=lerpAng(Math.PI,0,ease(lt/0.25));if(lt>0.25){walkPose(p,lt*13,0.8);p.position.z=2.3+Math.abs(q.x)*0.25+(lt-0.25)*3.6}}
+      const crying=t>=TB||(q.x!==0&&t>=TD-0.4);cry(p,ta,crying?1:0);
       const td=TD+q.i*0.13;q.prop.visible=t<td;q.g.visible=t>=td&&t<TZ+0.5;
-      if(t>=td){const k=clamp01((t-td)/0.35);const k2=k*k;q.g.position.set(p.position.x+0.25,1.2*(1-k2)+0.05,p.position.z-0.2);q.g.rotation.set(0,0,k*Math.PI/2)}
-      if(t>=TD&&t<TZ){u.arms.forEach(a=>{a.rotation.x=-0.3;a.rotation.z=0});u.head.rotation.x=0.25}
+      if(t>=td){const k=clamp01((t-td)/0.35);q.g.position.set(p.position.x+0.25,1.2*(1-k*k)+0.05,p.position.z-0.2);q.g.rotation.set(0,0,k*Math.PI/2)}
+      if(t>=TD&&t<TZ){u.arms.forEach(a=>{a.rotation.x=-0.3;a.rotation.z=0});u.head.rotation.x=0.25;u.hip.rotation.y=0}
       popIn(q.b,t,0.35+q.i*0.06,TH-0.1)});
     title(t,TH-0.2);
-    al.style.top='980px';al.style.display=(t>=E.alert&&t<TH)?'':'none';popEl(al,t,E.alert);al.style.transform=`scale(${pop((t-E.alert)/0.3)})`;
     // 카메라
-    let S2=sc,C=c;const fb=t>=TF&&t<TB;sepia(fb);
-    if(t<TH){const k=ease(t/TH);const sk=0.05*k;c.position.set(Math.sin(t*37)*sk,5.2-k*0.6+Math.sin(t*29)*sk,12.5-k*2.0);c.lookAt(0,0.2,-12)}
-    else if(t<TC){const k=ease((t-TH)/(TC-TH));c.position.set(1.5-k*0.2,2.05,-1.3+k*0.3);c.lookAt(0,1.55,2.0)}
-    else if(t<TF){const k=ease((t-TC)/(TF-TC));c.position.set(0.95-k*0.15,1.22,2.35-k*0.25);c.lookAt(-0.05,1.32,0.95)}
+    let S2=sc,C=c;const fb=t>=T1&&t<TB;sepia(fb);if(frozen&&!fb)cvs.style.filter='saturate(0.4) brightness(0.92) contrast(1.1)';
+    const shk=(frozen?0:1)*(t<TH?0.06:0.03);const jx=Math.sin(t*37)*shk,jy=Math.sin(t*29)*shk;
+    if(t<1.35){const k=ease(t/1.35);c.position.set(-3.6+k*0.3+jx,1.6+jy,1.3);c.lookAt(-1.6,1.0,-0.8)}
+    else if(t<TH){const k=ease((t-1.35)/(TH-1.35));c.position.set(jx,3.4-k*0.4+jy,8.4-k*1.8);c.lookAt(0,1.9,-4)}
+    else if(t<TF){const k=ease((t-TH)/(TF-TH));c.position.set(5.0-k*0.5+jx,1.7+jy,1.55);c.lookAt(0,1.45,1.5)}
+    else if(t<T1){const k=ease((t-TF)/(T1-TF));const ang=1.2+k*1.75;c.position.set(Math.sin(ang)*3.0,1.8-k*0.15,0.9+Math.cos(ang)*3.0);c.lookAt(0,1.35,0.9)}
     else if(fb){S2=FB;C=cf;const seg=t<E.f2?0:t<E.f3?1:2;const lt=t-[E.f1,E.f2,E.f3][seg];const X=seg*30;
-      if(seg==0){cf.position.set(1.9-lt*0.3,1.6,-1.45);cf.lookAt(0,1.25,-0.45)}
-      else if(seg==1){cf.position.set(X+0.2,1.6,2.0-lt*0.3);cf.lookAt(X,1.35,-0.6)}
-      else{cf.position.set(X+0.6,1.4,1.6-lt*0.2);cf.lookAt(X-0.2,0.8,-1.2);F.hearts.forEach((h,i)=>{h.position.y=1.2+((lt*1.2+i*0.25)%1)*0.8})}
-      fc.textContent=['새벽 2시 · 야근 끝','편의점 · 아이스크림 두 개','집 · 기다리는 아이'][seg]}
-    else if(t<TD){const k=ease((t-TB)/(TD-TB));c.position.set(0.5,1.95,0.35+k*0.3);c.lookAt(0,1.55,2.1)}
+      if(seg==0){cf.position.set(-3.0,2.1,-3.3+lt*0.2);cf.lookAt(0,1.05,-0.45)}
+      else if(seg==1){cf.position.set(X+1.6,1.8,2.6-lt*0.3);cf.lookAt(X-0.3,1.2,-0.8);F.dr.rotation.y=-0.9+lt*0.9}
+      else{cf.position.set(X+1.0,1.3,1.9-lt*0.3);cf.lookAt(X-0.1,0.7,-1.0)}
+      fc.textContent=['무너진 건물 · 아이를 업고','마지막 시민까지 대피소 안으로','문 밖에 혼자 남음'][seg]}
+    else if(t<TD){const k=ease((t-TB)/(TD-TB));c.position.set(1.1,1.85,0.0+k*0.2);c.lookAt(0,1.6,1.9)}
     else if(t<TZ){const k=ease((t-TD)/(TZ-TD));c.position.set(4.6+k*0.6,3.0,7.4+k*0.6);c.lookAt(0,1.1,0.6)}
     else{const k=ease((t-TZ)/1.2);c.position.set(0,2.0,10.5+k*1.2);c.lookAt(0,1.4,0)}
     sh(film,fb);sh(fc,fb);if(fb){film.style.transform='translateX(-50%)';fc.style.transform='translateX(-50%)'}
-    vig.style.opacity=t<TC?(0.2+0.6*beatPulse(0,t)):(t>=TZ?0.5:0);
-    cut(fl,t,[TH,TC,TF,E.f2,E.f3,TB,TD,TZ].filter(x=>t>=x).pop()??-9);
+    vig.style.opacity=t<TF?(0.25+0.6*beatPulse(0,t)):(t>=TZ?0.5:0);
+    cut(fl,t,[1.35,TH,TF,T1,E.f2,E.f3,TB,TD,TZ].filter(x=>t>=x).pop()??-9);
     chipPop(ch1,t,E.chip);chipPop(ch2,t,E.chip+0.3);if(t<E.chip||t>=TZ){ch1.style.opacity=0;ch2.style.opacity=0}
     caption(0,t);renderer.render(S2,C);
   };
@@ -738,12 +755,20 @@ S[1]=()=>{
   const E=EV(1);const r=rng(5202);sepia(false);
   const sc=new THREE.Scene();const SH=shelter(sc,r);
   const H=heroine();sitPose(H);H.position.set(0,-0.3,0.4);sc.add(H);
-  const ppl=[[-2.2,0.1],[2.2,0.2],[-1.1,-0.6],[1.1,-0.5],[-3.2,0.8],[3.2,0.7]].map(([x,z],i)=>{const p=infp(r);sitPose(p);p.position.set(x,-0.3,z);p.rotation.y=Math.atan2(-x,2-z)*0.4;sc.add(p);
-    const zz=zm(rng(300+i),{shirt:p.userData.hip.children[0].material.color.getHex()});sitPose(zz);zz.position.copy(p.position);zz.rotation.y=p.rotation.y;zz.visible=false;sc.add(zz);return {p,zz,x,z}});
-  // 좀비 5: A→ppl0(b1), B→ppl1(b2), C,D,E → 주인공 킁킁 후 ppl2,3,4
-  const plan=[[0,E.b1,null],[1,E.b2,null],[2,E.s1+0.35,E.s1],[3,E.s2+0.35,E.s2],[4,E.s3+0.35,E.s3]];
-  const Z=plan.map(([pi,tb,ts],i)=>{const z=zm(rng(410+i));z.position.set((i-2)*0.6,0,-5.6);sc.add(z);return {z,pi,tb,ts}});
-  const c=cam(50);const fl=div('flash');const vig=div('vig');
+  const ppl=[[-1.35,-0.35],[1.45,-0.3],[-0.78,0.45],[0.78,0.45],[-1.7,-0.95],[1.7,-0.9]].map(([x,z],i)=>{const p=infp(r);sitPose(p);p.position.set(x,-0.3,z);p.rotation.y=Math.atan2(-x,2-z)*0.4;sc.add(p);
+    const zz=zm(rng(300+i),{shirt:p.userData.hip.children[0].material.color.getHex()});sitPose(zz);zz.position.copy(p.position);zz.rotation.y=p.rotation.y;zz.visible=false;sc.add(zz);return {p,zz,x,z,tb:99}});
+  // 좀비 경로 [시각,x,z] + 무는 시각·대상, 킁킁 구간
+  const plan=[
+    {k:[[0.15,-0.6,-5.4],[0.47,-1.35,-0.8]],tb:E.b1,v:0},
+    {k:[[0.15,0.6,-5.4],[0.87,1.45,-0.75]],tb:E.b2,v:1},
+    {k:[[0.2,0.35,-5.4],[E.s1,0.58,0.62],[E.c1-0.12,0.58,0.62],[E.c1,-0.78,0.92]],tb:E.c1,v:2,sn:[E.s1,E.c1-0.12]},
+    {k:[[0.3,0.5,-5.4],[E.s2,0.35,0.98],[E.c2-0.1,0.35,0.98],[E.c2,0.78,0.92]],tb:E.c2,v:3,sn:[E.s2,E.c2-0.1]},
+    {k:[[0.35,-1.0,-5.4],[E.s3,-0.45,-0.05],[E.c3-0.1,-0.45,-0.05],[E.c3,-1.7,-0.3]],tb:E.c3,v:4,sn:[E.s3,E.c3-0.1]},
+  ];
+  plan.forEach(q=>{ppl[q.v].tb=q.tb});
+  const Z=plan.map((q,i)=>{const z=zm(rng(410+i));sc.add(z);return Object.assign({z},q)});
+  function pth(k,t){if(t<=k[0][0])return[k[0][1],k[0][2],0];for(let i=1;i<k.length;i++){if(t<=k[i][0]){const f=(t-k[i-1][0])/(k[i][0]-k[i-1][0]);return[k[i-1][1]+(k[i][1]-k[i-1][1])*f,k[i-1][2]+(k[i][2]-k[i-1][2])*f,1]}}const l=k[k.length-1];return[l[1],l[2],0]}
+  const c=cam(50);const fl=div('flash');const bf=div('flash');const vig=div('vig');
   const ch=div('chip2','물린 사람 <b>47명</b> · 안 물린 사람 <b>1명</b>');ch.style.top='300px';
   // 밤 이불 속
   const N=new THREE.Scene();N.add(new THREE.HemisphereLight(0x8a90d0,0x2a2440,0.9));bed(N,0,-0.95);const bl=blanket(N,0xd9c2ff);
@@ -760,24 +785,27 @@ S[1]=()=>{
     // 주인공
     const u=H.userData;eyesK(H,t<TA?0.12:1);setFace(H,t>=at(1,'y1')-0.1);u.head.rotation.y=t<TA?0.5:Math.sin(t*1.2)*0.25;u.arms.forEach(a=>a.rotation.x=-0.9);tremble(H,t,t<TA?1:0);
     if(t>=TA)u.head.rotation.y=(t<TA+0.8)?Math.sin((t-TA)*8)*0.4:0;
-    // 좀비 이동
-    Z.forEach((q,i)=>{const z=q.z;const tgt=ppl[q.pi];const t0=0.3+i*0.12;let x=z.position.x,zz;
-      if(q.ts==null){const k=clamp01((t-t0)/(q.tb-t0-0.1));x=(i-2)*0.6+(tgt.x-(i-2)*0.6)*k;zz=-5.6+(tgt.z-0.6+5.6)*k}
-      else{const k1=clamp01((t-t0)/(q.ts-t0));const k2=clamp01((t-q.ts-0.15)/0.3);x=(i-2)*0.6*(1-k1)+(0+(tgt.x)*k2)*1;zz=-5.6+(0.4-0.65+5.6)*k1;if(k2>0)zz=-0.25+(tgt.z-0.6+0.25)*k2;x=(i-2)*0.6*(1-k1)+((0.05)*(1-k2)+tgt.x*k2)*k1}
-      z.position.set(x,0,zz);z.rotation.y=Math.atan2(tgt.x-x,tgt.z-zz);
-      const sniff=q.ts!=null&&t>=q.ts-0.1&&t<q.ts+0.2;if(sniff){z.rotation.y=Math.atan2(0-x,0.4-zz);z.userData.head.rotation.x=0.4+Math.sin(t*30)*0.12}
-      zPose(z,t,(t<q.tb-0.1)?1.4:0);if(sniff)z.userData.head.rotation.x=0.45+Math.sin(t*30)*0.12;
-      mouthOpen(z,t>=q.tb-0.15&&t<q.tb+0.3?1:0.3);
-      if(t>=q.tb){tgt.p.visible=false;tgt.zz.visible=true}else{tgt.p.visible=true;tgt.zz.visible=false}
+    // 좀비: 걸어와서 → (킁킁) → 덮쳐서 목덜미를 콱
+    Z.forEach((q,i)=>{const z=q.z;const [x,zz,mv]=pth(q.k,t);z.position.set(x,0,zz);const v=ppl[q.v];
+      const sniff=q.sn&&t>=q.sn[0]&&t<q.sn[1];const tgx=sniff?0:v.x,tgz=sniff?0.62:v.z;z.rotation.y=Math.atan2(tgx-x,tgz-zz);
+      zPose(z,t,mv?1.5:0);const u=z.userData;
+      if(sniff){u.head.rotation.x=0.6+Math.sin(t*28)*0.08;u.hip.rotation.x=0.45;u.arms.forEach(a=>{a.rotation.x=-0.35;a.rotation.z=0});mouthOpen(z,0.4)}
+      else if(t>=q.tb-0.12){u.hip.rotation.x=0.45;u.head.rotation.x=0.7;u.arms.forEach(a=>{a.rotation.x=-1.0});mouthOpen(z,t<q.tb+0.1?1:0.6)}
+      else{u.hip.rotation.x=0;mouthOpen(z,0.5)}
       z.visible=t<TA});
-    ppl.forEach(q=>{if(t>=TA){q.p.visible=false;q.zz.visible=false}cry(q.p,t,1);tremble(q.p,t,1);eyesK(q.p,0.6);if(q.zz.visible){q.zz.userData.arms.forEach(a=>a.rotation.x=-1.4);mouthOpen(q.zz,0.5)}});
+    ppl.forEach(q=>{const bit=t>=q.tb,turned=t>=q.tb+0.55;q.p.visible=!turned;q.zz.visible=turned&&t<TA;const u=q.p.userData;
+      if(bit&&!turned){u.hip.rotation.x=-0.4;u.hip.rotation.z=Math.sin(t*38)*0.18;u.arms.forEach((a,k)=>{a.rotation.x=-2.6+Math.sin(t*30+k*2)*0.5;a.rotation.z=(k?1:-1)*0.4});mouthOpen0(q.p)}
+      else{u.hip.rotation.x=0;tremble(q.p,t,1);u.arms.forEach(a=>{a.rotation.x=-0.9;a.rotation.z=0})}
+      if(t>=TA){q.p.visible=false;q.zz.visible=false}cry(q.p,t,1);eyesK(q.p,bit?1.3:0.6);
+      if(q.zz.visible){q.zz.userData.arms.forEach(a=>a.rotation.x=-1.4);mouthOpen(q.zz,0.6);q.zz.userData.hip.rotation.z=Math.sin(t*20)*0.05}});
     let S2=sc,C=c;
-    if(t<E.s1-0.3){c.position.set(shk*0.15,3.4,7.2);c.lookAt(0,1.0,-1.5)}
-    else if(t<TA){const k=ease((t-E.s1+0.3)/1.2);c.position.set(1.6-k*0.4,1.5,2.9-k*0.3);c.lookAt(-0.1,0.95,0.1)}
+    if(t<E.s1-0.05){c.position.set(0.1+shk*0.2,2.9,6.4);c.lookAt(0,0.7,-1.0)}
+    else if(t<E.c1+0.05){const k=ease((t-E.s1)/(E.c1-E.s1));c.position.set(-0.7,1.5,3.0-k*0.35);c.lookAt(0.2,1.0,0.5)}
+    else if(t<TA){const k=ease((t-E.c1)/(TA-E.c1));c.position.set(0.9-k*0.3,2.1,3.7-k*0.3);c.lookAt(0,0.8,0.1)}
     else if(t<TN){const k=ease((t-TA)/(TN-TA));c.position.set(0,4.8-k*1.4,8.5-k*2.8);c.lookAt(0,0.6,-0.5)}
     else{S2=N;C=cn;const k=ease((t-TN)/0.8);cn.position.set(1.6,2.6-k*0.4,1.6);cn.lookAt(0,0.8,-0.6);bl(0.85);bgEl.style.background='linear-gradient(#1a1830,#2a2648)'}
     vig.style.opacity=t<TA?(0.25+0.5*beatPulse(1,t)):0;
-    cut(fl,t,[E.s1-0.3,TA,TN].filter(x=>t>=x).pop()??-9);
+    cut(fl,t,[E.s1,E.c1,TA,TN].filter(x=>t>=x).pop()??-9);{const bt=[E.b1,E.b2,E.c2,E.c3].filter(x=>t>=x).pop()??-9;bf.style.opacity=Math.max(0,0.55-(t-bt)*5)}
     chipPop(ch,t,E.chip);if(t<E.chip||t>=TN)ch.style.opacity=0;
     const showPh=t>=TN+0.45;sh(ph,showPh);if(showPh){ph.style.transform=`scale(${pop((t-TN-0.45)/0.3)})`;
       const q='좀비가 나만 안 무는 이유';const n=Math.floor(clamp01((t-E.type)/1.3)*q.length);sbox.textContent=q.slice(0,n)+((t*2|0)%2&&n<q.length?'|':'');
@@ -918,10 +946,11 @@ S[4]=()=>{
   // 주인공 벤치 (가운데)
   const B=benchMesh();B.position.set(0,0,0);sc.add(B);
   const hero=infp(rng(9090),{shirt:0xc9b3f2,pants:0x5a5470});sitPose(hero);hero.position.set(-0.45,-0.28,0.05);sc.add(hero);
-  const zI=iceZombie();sitPose(zI);zI.position.set(0.45,-0.28,0.05);sc.add(zI);ribbon(zI);
+  const zI=rescueZombie();sitPose(zI);zI.position.set(0.45,-0.28,0.05);sc.add(zI);ribbon(zI);
   for(let k=0;k<3;k++){const rr2=new THREE.Mesh(new THREE.TorusGeometry(0.4,0.03,6,18),lamb(k==1?0xff8fc0:0xffb3d0));rr2.rotation.x=Math.PI/2;rr2.position.y=0.12+k*0.14;zI.userData.hip.add(rr2)}
   const leash=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,1,6),basic(0xff8fc0));sc.add(leash);
-  zI.userData.ice[0].visible=false;
+  const leg=hero.userData.legs[0];const scr=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.09,0.01),basic(0xd86a6a));scr.position.set(0,-0.55,0.125);leg.add(scr);
+  const band=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.13,0.02),basic(0xffd9b0));band.position.set(0,-0.55,0.135);leg.add(band);
   const c=cam(50);const card=div('yr out','1년 후');const fl=div('flash');
   const ch=div('chip2','치료제 신청자: <b>0명</b>');ch.style.top='300px';
   const e1=div('endt1 out','다음 좀비편은?');const e2=div('endt2 out','팔로우하고 기다려 주세요');
@@ -935,14 +964,14 @@ S[4]=()=>{
     // 주인공 & 좀비
     const hu=hero.userData,zu=zI.userData;hu.head.rotation.y=-0.35;hu.arms[0].rotation.x=-0.5;hu.arms[1].rotation.x=-0.7;hu.arms[1].rotation.z=0.3;
     zu.head.rotation.z=0.2;zu.head.rotation.y=0.4;mouthOpen(zI,0.15);zu.arms[0].rotation.x=-0.4;
-    const ko=ease((t-TO)/0.8);zu.arms[1].rotation.x=-0.4-1.0*ko;zu.arms[1].rotation.z=0;zI.rotation.y=-0.5*ko;drip(zI,t);
+    const ko=Math.sin(clamp01((t-TO)/1.4)*Math.PI);zu.arms[1].rotation.x=-0.4-0.6*ko;zu.arms[1].rotation.z=0.5*ko;zI.rotation.y=-0.6*ko;zu.head.rotation.x=0.35*ko;band.visible=t>=E.stick;scr.visible=t<E.stick;band.scale.setScalar(t>=E.stick?pop((t-E.stick)/0.2):0);hu.head.rotation.x=t<at(4,'h5')?0.45:0.1;
     cry(hero,t,t>=at(4,'h5')-0.2?1:0);setFace(hero,t>=TN);
     // 리드줄: 좀비 허리 → 주인공 손
     zu.hip.getWorldPosition(_a);_a.y+=0.15;hu.arms[1].children[1].getWorldPosition(_b);hero.updateMatrixWorld(true);zI.updateMatrixWorld(true);
     zu.hip.getWorldPosition(_a);_a.y+=0.2;hu.arms[1].children[1].getWorldPosition(_b);
     leash.position.copy(_a).add(_b).multiplyScalar(0.5);leash.scale.y=_a.distanceTo(_b);leash.lookAt(_b);leash.rotateX(Math.PI/2);
     if(t<TBN){const k=ease(t/TBN);c.position.set(0,2.6,11-k*1.5);c.lookAt(0,1.6,-6)}
-    else if(t<TW){const k=ease((t-TBN)/(TW-TBN));c.position.set(0.15,1.45,3.0-k*0.5);c.lookAt(0,1.1,0)}
+    else if(t<TW){const k=ease((t-TBN)/(TW-TBN));c.position.set(0.05,2.25,2.8-k*0.3);c.lookAt(0,0.72,0.25)}
     else{const k=ease((t-TW)/3.2);c.position.set(0,1.5+k*9,2.5+k*15);c.lookAt(0,0.8-k*0.5,-4*k)}
     cut(fl,t,[0.55,TBN,TW].filter(x=>t>=x).pop()??-9);
     chipPop(ch,t,E.chip);if(t<E.chip||t>=E.end)ch.style.opacity=0;
@@ -957,13 +986,14 @@ S[4]=()=>{
 S[5]=()=>{
   const r=rng(4101);sepia(false);const sc=new THREE.Scene();const P=park(sc,r,{bench:false});P.upd(2);const CH=chaos(sc,rng(4242));CH.upd(3.5);const red=div('redp');red.style.opacity=0.45;
   const hero=infp(rng(9090),{shirt:0xc9b3f2,pants:0x5a5470});hold(hero,batMesh());hero.position.set(-0.62,0,0.3);hero.rotation.y=Math.PI/2-0.45;sc.add(hero);
-  const u=hero.userData;u.arms[1].rotation.x=-2.95;u.arms[0].rotation.x=-2.9;u.arms[0].rotation.z=0.15;
-  const zI=iceZombie();zI.position.set(0.55,0,0.1);zI.rotation.y=-Math.PI/2+0.55;sc.add(zI);zPose(zI,1,0);mouthOpen(zI,0.3);
+  const u=hero.userData;u.arms[1].rotation.x=-2.4;u.arms[0].rotation.x=-2.35;u.arms[0].rotation.z=0.15;
+  const zI=rescueZombie();zI.position.set(0.55,0,0.1);zI.rotation.y=-Math.PI/2+0.55;sc.add(zI);zPose(zI,1,0);mouthOpen(zI,0.3);
   for(let i=0;i<14;i++){const z=zm(r);z.position.set((r()-0.5)*7,0,-3-r()*9);z.rotation.y=(r()-0.5)*0.4;sc.add(z);zPose(z,i,0)}
   const c=cam(50);
   ui.insertAdjacentHTML('beforeend',`<div class="tag" style="background:#e0b3ff;color:#3d1f5c">INFP × 좀비편</div><div class="title1 out">온 세상이</div><div class="title2 out" style="color:${C_T}">INFP인데</div><div class="title3 out">좀비 사태가 터진다면?</div>`);
-  const q=div('chip2','…아이스크림이 <b>왜 두 개지?</b>');q.style.top='800px';
-  return t=>{bgEl.style.background=SKY_CHAOS;cry(hero,1.2,1);drip(zI,0.4);
+  const q=div('chip2','…잠깐. <b>저 조끼…?</b>');q.style.top='800px';
+  zI.rotation.y=-Math.PI/2+0.9;
+  return t=>{bgEl.style.background=SKY_CHAOS;cry(hero,1.2,0);
     c.position.set(0.2,1.7,5.2);c.lookAt(0,1.95,0.1);q.style.transform='translateX(-50%)';renderer.render(sc,c)}};
 
 let curUpd=null,cur=-1;
