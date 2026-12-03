@@ -297,7 +297,7 @@ S[1]=()=>{
     const shk=t<0.6?Math.max(0,1-(t-0.15)/0.4)*(t>=0.15?1:0):0;
     SH.doors.forEach(q=>{const k=t>=E.burst?clamp01((t-E.burst)/0.3):0;q.g.rotation.x=Math.PI/2*k*k;q.g.position.z=-5.9+k*0.2});
     // 주인공
-    const u=H.userData;eyesK(H,t<TA?0.12:1);setFace(H,t>=at(1,'y1')-0.1);u.head.rotation.y=t<TA?0.5:Math.sin(t*1.2)*0.25;u.arms.forEach(a=>a.rotation.x=-0.9);tremble(H,t,t<TA?1:0);
+    const u=H.userData;eyesK(H,t<TA?0.12:1);setFace(H,false);if(t>=at(1,'y1')-0.1)H.userData.head.rotation.z=0.25;else H.userData.head.rotation.z=0;u.head.rotation.y=t<TA?0.5:Math.sin(t*1.2)*0.25;u.arms.forEach(a=>a.rotation.x=-0.9);tremble(H,t,t<TA?1:0);
     if(t>=TA)u.head.rotation.y=(t<TA+0.8)?Math.sin((t-TA)*8)*0.4:0;
     // 좀비: 걸어와서 → (킁킁) → 덮쳐서 목덜미를 콱
     Z.forEach((q,i)=>{const z=q.z;const [x,zz,mv]=pth(q.k,t);z.position.set(x,0,zz);const v=ppl[q.v];
