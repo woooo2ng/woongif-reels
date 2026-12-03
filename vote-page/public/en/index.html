@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>What If? Club · @woong.if.en</title>
-<meta name="description" content="@woong.if.en — MBTI type boards, a 5-minute MBTI blind date game, and next-episode ideas">
+<meta name="description" content="@woong.if.en — suggest and vote on the next episode, and talk to every MBTI type">
 <meta property="og:title" content="What If? Club · @woong.if.en">
-<meta property="og:description" content="Talk to every MBTI type, go on a blind date with one, and pick what we make next.">
+<meta property="og:description" content="Pick what we make next, and talk to every MBTI type.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://woongif.pages.dev/sogaeting/img/start.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -114,18 +114,6 @@ a{color:inherit}
 .cnt{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--mute)}
 .composer .go{width:72px;border-radius:14px;border:2px solid var(--ink);background:var(--yellow);font-size:14px;font-weight:900}
 .composer .go:disabled{background:#e8edf0;color:var(--mute)}
-/* date */
-.dhero{margin:16px 20px 0;border-radius:24px;border:2px solid var(--ink);background:linear-gradient(160deg,#ffe0f0,#fff3c4);box-shadow:0 4px 0 var(--ink);padding:18px 18px 18px;text-align:center;overflow:hidden}
-.dhero img{width:100%;max-width:340px;display:block;margin:4px auto 0}
-.dhero h2{margin:6px 0 0;font-size:30px}
-.dhero p{margin:8px 0 14px;font-size:14px;font-weight:600;line-height:1.5;color:#3b3040}
-.dhero .btn{background:#ff6fb5;color:#fff}
-.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 20px 0}
-.dgrid a,.dgrid span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:48px;border-radius:12px;font-size:12px;font-weight:900;text-decoration:none}
-.dgrid a{border:2px solid var(--ink);background:#fff;color:var(--ink)}
-.dgrid a i{font-style:normal;font-size:10px;font-weight:800;color:#ff3f9a}
-.dgrid span{border:1.5px dashed #c9cfd4;color:#9aa3ab}
-.dgrid span i{font-style:normal;font-size:10px;font-weight:700}
 /* ideas */
 .form{margin:16px 20px 0;padding:16px}
 .form .t{font-size:16px;font-weight:900}
@@ -158,7 +146,6 @@ a{color:inherit}
 .nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;height:calc(var(--nav) + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink);display:flex;gap:6px;padding:10px 10px env(safe-area-inset-bottom);z-index:10}
 .nav button{flex:1;height:46px;border:2px solid transparent;border-radius:14px;background:none;font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
 .nav button.on{border-color:var(--ink);background:var(--yellow);color:var(--ink);font-weight:900}
-.nav button.dt.on{background:var(--pink)}
 .dim{position:fixed;inset:0;background:rgba(18,32,44,.5);z-index:30;display:none;align-items:flex-end;justify-content:center}
 .dim.show{display:flex}
 .sheet{width:100%;max-width:480px;background:#fff;border-radius:30px 30px 0 0;border-top:2px solid var(--ink);padding:12px 24px calc(28px + env(safe-area-inset-bottom));animation:up .22s ease-out;max-height:92vh;overflow-y:auto}
@@ -182,7 +169,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:32px;line-h
 </div>
 <div class="composer" id="composer" hidden></div>
 <nav class="nav" id="nav">
-  <button data-tab="ideas">🎬 Next Episode</button><button data-tab="date" class="dt">💗 Blind Date</button><button data-tab="board">💬 Boards</button>
+  <button data-tab="ideas">🎬 Next Episode</button><button data-tab="board">💬 Boards</button>
 </nav>
 <div class="dim" id="dim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
@@ -198,7 +185,6 @@ const TAG = {
   ISTJ: "On time. Always. Unlike you.", ISFJ: "Remembers your coffee order forever", ESTJ: "Per my last email…", ESFJ: "The group chat's mom",
   ISTP: "Fixes it, says nothing", ISFP: "Aesthetic, spontaneous, will cancel", ESTP: "Act first, think… eventually", ESFP: "Main character energy",
 };
-const DATE_OPEN = ["INTJ","INTP","ENTP","INFJ","ENFP","INFP"];
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3.2 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5c3.4 0 5.5 3.4 4.1 6.8C19.5 16.4 12 21 12 21z"/></svg>';
@@ -240,7 +226,7 @@ function go(tab) {
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
   try { history.replaceState(null, "", tab === "ideas" ? location.pathname : "#" + tab + (tab === "board" ? "/" + S.btype : "")); } catch {}
   window.scrollTo(0, 0);
-  ({ board: renderBoard, date: renderDate, ideas: renderIdeas })[tab]();
+  ({ board: renderBoard, ideas: renderIdeas })[tab]();
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
 function header(title, lead, tag) {
@@ -353,24 +339,6 @@ function renderComposer() {
   };
 }
 
-// ---------- 소개팅 ----------
-function renderDate() {
-  renderComposer();
-  const best = (() => { try { return JSON.parse(localStorage.getItem("sgten_dex") || "{}"); } catch { return {}; } })();
-  $("#view").innerHTML = header("Blind Date", "", "MBTI dating sim") +
-    `<div class="dhero"><img src="/sogaeting/img/start.png" alt="MBTI characters">
-      <h2 class="out">Date an MBTI.<br>Get your match %.</h2>
-      <p>5 minutes, 7 scenes. Your choices decide the ending (yes, there's a hidden one).</p>
-      <a class="btn shadow" href="/en/date/">💗 Start a blind date</a></div>
-    <div class="sec">Who's dating right now <small>${DATE_OPEN.length * 2} of 32 open</small></div>
-    <div class="dgrid">${MBTI.map(t => DATE_OPEN.includes(t)
-      ? `<a href="/en/date/?pick=${t}" style="box-shadow:inset 0 -4px 0 ${GC(t)}">${t}<i>${["f", "m"].map(g => best[t.toLowerCase() + "-" + g]?.best).filter(Boolean).map(x => x + "%").join(" · ") || "♡ open"}</i></a>`
-      : `<span>${t}<i>soon</i></span>`).join("")}</div>
-    <p class="muted" style="padding:10px 22px 0">More types are coming. Want yours next? Drop it in <a href="#ideas" id="toideas">Next Episode</a> 👀</p>`;
-  bindHeader();
-  $("#toideas").onclick = e => { e.preventDefault(); go("ideas"); };
-}
-
 // ---------- 다음 편 (게시판처럼: 바로 올라가고 좋아요) ----------
 const ideaLine = i => `<span class="q">What if</span> everyone was <b>${i.type || "___"}</b> and ${esc(i.text)}?`;
 const stageBadge = i => i.stage === "done" && i.link ? `<a class="badge done" href="${esc(i.link)}" target="_blank" rel="noopener">▶ Out now · Watch</a>`
@@ -413,7 +381,7 @@ async function renderIdeas() {
 // ---------- 시작 ----------
 const h = location.hash.replace("#", "").split("/");
 if (h[0] === "board" && MBTI.includes((h[1] || "").toUpperCase())) S.btype = h[1].toUpperCase();
-go(["board", "date", "ideas"].includes(h[0]) ? h[0] : "ideas");
+go(["board", "ideas"].includes(h[0]) ? h[0] : "ideas");
 })();
 </script>
 </body>

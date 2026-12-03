@@ -1,6 +1,6 @@
 // woong.if.en — English community page API (/api/en/*)
 // Korean API(/api/*)와 완전히 분리: 테이블 이름이 모두 en_ 로 시작. 같은 D1(DB)·ADMIN_PASSWORD를 씀.
-// 기능: 유형별 게시판(msg·ask·trait, 답글은 ask만) · 다음 편 주제 추천(승인 후 공개, 하트) · 소개팅 판 수 집계
+// 기능: 다음 편 주제 게시판(바로 공개, 좋아요) · 유형별 게시판(msg·ask·trait, 답글은 ask만)
 
 const MBTI = [
   "ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP",
@@ -71,7 +71,6 @@ async function setup(db) {
       stage TEXT NOT NULL DEFAULT 'open', link TEXT, hearts INTEGER NOT NULL DEFAULT 0, ip TEXT, voter TEXT, created_at INTEGER)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS en_ideas_list ON en_ideas(approved, hearts)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS en_idea_likes (idea_id INTEGER NOT NULL, voter TEXT NOT NULL, day TEXT NOT NULL, ip TEXT, PRIMARY KEY(idea_id, voter, day))`),
-    db.prepare(`CREATE TABLE IF NOT EXISTS en_date_plays (day TEXT NOT NULL, partner TEXT NOT NULL, me_type TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, partner, me_type))`),
     db.prepare(`CREATE TABLE IF NOT EXISTS en_visits (day TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY(day, voter))`),
   ]);
   for (const col of ["writer_type TEXT", "reports INTEGER NOT NULL DEFAULT 0", "hidden INTEGER NOT NULL DEFAULT 0"]) {
@@ -313,31 +312,20 @@ export async function onRequest({ request, env, params }) {
     return json({ liked: !had, hearts: r.hearts });
   }
 
-  // ---------- blind date play count ----------
-  if (path === "date/play" && method === "POST") {
-    const partner = String(body.partner || "");
-    const me = MBTI.includes(String(body.me || "").toUpperCase()) ? String(body.me).toUpperCase() : "UNKNOWN";
-    if (!/^(istj|isfj|infj|intj|istp|isfp|infp|intp|estp|esfp|enfp|entp|estj|esfj|enfj|entj)-(f|m)$/.test(partner)) return err("Bad partner");
-    await db.prepare(`INSERT INTO en_date_plays (day, partner, me_type, n) VALUES (?,?,?,1) ON CONFLICT(day, partner, me_type) DO UPDATE SET n=n+1`)
-      .bind(kstDay(), partner, me).run();
-    return json({ ok: true });
-  }
-
   // ---------- admin ----------
   if (path.startsWith("admin/")) {
     if (!isAdmin(request, env)) return err("Wrong password", 401);
     if (path === "admin/check") return json({ ok: true });
     if (path === "admin/overview" && method === "GET") {
       const d = kstDay();
-      const [v, p, i, pend, plays, res] = await Promise.all([
+      const [v, p, i, pend, res] = await Promise.all([
         db.prepare("SELECT COUNT(*) n FROM en_visits WHERE day=?").bind(d).first(),
         db.prepare("SELECT COUNT(*) n FROM en_posts WHERE created_at>?").bind(Date.now() - 864e5).first(),
         db.prepare("SELECT COUNT(*) n FROM en_ideas WHERE created_at>?").bind(Date.now() - 864e5).first(),
         db.prepare("SELECT COUNT(*) n FROM en_ideas WHERE approved=1 AND hidden=1").first(),
-        db.prepare("SELECT partner, SUM(n) n FROM en_date_plays GROUP BY partner ORDER BY n DESC").all(),
         db.prepare("SELECT type, COUNT(*) n FROM en_residents GROUP BY type ORDER BY n DESC").all(),
       ]);
-      return json({ visitsToday: v.n, posts24h: p.n, ideas24h: i.n, pendingIdeas: pend.n, plays: plays.results, residents: res.results });
+      return json({ visitsToday: v.n, posts24h: p.n, ideas24h: i.n, pendingIdeas: pend.n, residents: res.results });
     }
     if (path === "admin/ideas" && method === "GET") {
       const r = await db.prepare("SELECT id, text, type, approved, hidden, reports, writer_type, voter, stage, link, hearts, created_at FROM en_ideas ORDER BY created_at DESC LIMIT 500").all();
