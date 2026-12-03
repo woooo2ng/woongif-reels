@@ -9,7 +9,7 @@ const MBTI = [
 const CATS = ["msg", "ask", "trait"];
 const catOf = (c) => (CATS.includes(c) ? c : "msg");
 const POST_MAX = 140, REPLY_MAX = 140, IDEA_MAX = 80;
-const DAILY_IP_POSTS = 10, DAILY_IP_REPLIES = 30, DAILY_IP_IDEAS = 5, SAME_ITEM_PER_IP = 3, REPORT_HIDE = 3;
+const DAILY_IP_POSTS = 10, DAILY_IP_REPLIES = 30, DAILY_IP_IDEAS = 10, SAME_ITEM_PER_IP = 3, REPORT_HIDE = 3;
 const BAD = ["fuck", "shit", "bitch", "cunt", "nigg", "fag", "retard", "kys", "kill yourself", "porn", "onlyfans", "nude",
   "시발", "씨발", "병신", "좆"];
 const SPAM = /https?:|www\.|\.com\b|\.net\b|\.ly\b|link in bio|dm me|telegram|whatsapp|t\.me|discord\.gg|promo|crypto|forex/i;
@@ -74,6 +74,10 @@ async function setup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS en_date_plays (day TEXT NOT NULL, partner TEXT NOT NULL, me_type TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(day, partner, me_type))`),
     db.prepare(`CREATE TABLE IF NOT EXISTS en_visits (day TEXT NOT NULL, voter TEXT NOT NULL, PRIMARY KEY(day, voter))`),
   ]);
+  for (const col of ["writer_type TEXT", "reports INTEGER NOT NULL DEFAULT 0", "hidden INTEGER NOT NULL DEFAULT 0"]) {
+    try { await db.prepare(`ALTER TABLE en_ideas ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
+  }
+  await db.prepare(`CREATE TABLE IF NOT EXISTS en_idea_reports (idea_id INTEGER NOT NULL, voter TEXT NOT NULL, ip TEXT, created_at INTEGER, PRIMARY KEY(idea_id, voter))`).run();
   ready = true;
 }
 
@@ -237,47 +241,72 @@ export async function onRequest({ request, env, params }) {
     return json({ ok: true });
   }
 
-  // ---------- next-episode ideas ----------
+  // ---------- next-episode ideas (게시판처럼: 바로 올라가고, 좋아요는 기기당 1번, 신고 3번이면 숨김) ----------
+  // approved: 1 = 공개, -1 = 관리자가 숨김. hidden = 신고로 숨김
+  const ideaRow = (r, voter, liked) => ({ id: r.id, text: r.text, type: r.type, stage: r.stage, link: r.link, hearts: r.hearts,
+    writer: r.writer_type || null, nick: r.voter ? nickOf(r.writer_type || "", r.voter) : "woong.if.en", official: !r.voter,
+    at: r.created_at, liked: !!liked, mine: !!voter && r.voter === voter });
   if (path === "ideas" && method === "GET") {
     const sort = url.searchParams.get("sort") === "new" ? "created_at DESC" : "hearts DESC, created_at DESC";
     const voter = url.searchParams.get("voter") || "";
-    const [list, mine, pending] = await Promise.all([
-      db.prepare(`SELECT id, text, type, stage, link, hearts FROM en_ideas WHERE approved=1 ORDER BY ${sort} LIMIT 300`).all(),
-      db.prepare("SELECT idea_id FROM en_idea_likes WHERE voter=? AND day=?").bind(voter, kstDay()).all(),
-      validVoter(voter) ? db.prepare("SELECT text, type FROM en_ideas WHERE voter=? AND approved=0 ORDER BY created_at DESC LIMIT 5").bind(voter).all() : { results: [] },
-    ]);
-    const liked = new Set(mine.results.map((r) => r.idea_id));
-    return json({ ideas: list.results.map((r) => ({ ...r, liked: liked.has(r.id) })), pending: pending.results });
+    const ft = String(url.searchParams.get("type") || "").toUpperCase();
+    const byType = MBTI.includes(ft);
+    const list = await db.prepare(`SELECT id, text, type, stage, link, hearts, writer_type, voter, created_at FROM en_ideas
+      WHERE approved=1 AND hidden=0 ${byType ? "AND type=?" : ""} ORDER BY ${sort} LIMIT 300`).bind(...(byType ? [ft] : [])).all();
+    let liked = new Set();
+    if (validVoter(voter) && list.results.length) {
+      const ids = list.results.map((r) => r.id);
+      const q = await db.prepare(`SELECT idea_id FROM en_idea_likes WHERE voter=? AND day='all' AND idea_id IN (${ids.map(() => "?").join(",")})`).bind(voter, ...ids).all();
+      liked = new Set(q.results.map((x) => x.idea_id));
+    }
+    const counts = await db.prepare("SELECT type, COUNT(*) n, SUM(hearts) h FROM en_ideas WHERE approved=1 AND hidden=0 AND type IS NOT NULL GROUP BY type").all();
+    return json({ ideas: list.results.map((r) => ideaRow(r, voter, liked.has(r.id))),
+      types: Object.fromEntries(counts.results.map((x) => [x.type, { n: x.n, hearts: x.h || 0 }])) });
   }
   if (path === "ideas" && method === "POST") {
-    const text = clean(body.text, IDEA_MAX).replace(/^what if (everyone was )?/i, "").replace(/\?+$/, "").trim();
+    const text = clean(body.text, IDEA_MAX).replace(/^what if (everyone was \w+ )?(and )?/i, "").replace(/\?+$/, "").trim();
     const type = MBTI.includes(String(body.type || "").toUpperCase()) ? String(body.type).toUpperCase() : null;
     if (!validVoter(body.voter)) return err("Please try again");
     const bad = textProblem(text, 3); if (bad) return err(bad);
     const ip = await ipHash(request, salt);
     const n = await db.prepare("SELECT COUNT(*) n FROM en_ideas WHERE ip=? AND created_at>?").bind(ip, Date.now() - 864e5).first();
-    if (n.n >= DAILY_IP_IDEAS) return err("Max 5 ideas a day");
-    const dup = await db.prepare("SELECT approved FROM en_ideas WHERE lower(text)=lower(?) AND IFNULL(type,'')=?").bind(text, type || "").first();
-    if (dup) return err(dup.approved === 1 ? "Already on the list — give it a ❤️!" : "Already submitted. It'll show up once approved!");
-    await db.prepare("INSERT INTO en_ideas (text, type, ip, voter, created_at) VALUES (?,?,?,?,?)").bind(text, type, ip, body.voter, Date.now()).run();
-    return json({ ok: true });
+    if (n.n >= DAILY_IP_IDEAS) return err("Max 10 ideas a day");
+    const dup = await db.prepare("SELECT id FROM en_ideas WHERE lower(text)=lower(?) AND IFNULL(type,'')=? AND approved=1 AND hidden=0").bind(text, type || "").first();
+    if (dup) return err("Someone already suggested that — give it a ❤️ instead!");
+    const me = await db.prepare("SELECT type FROM en_residents WHERE voter=?").bind(body.voter).first();
+    const r = await db.prepare("INSERT INTO en_ideas (text, type, approved, writer_type, ip, voter, created_at) VALUES (?,?,1,?,?,?,?)")
+      .bind(text, type, me?.type || null, ip, body.voter, Date.now()).run();
+    return json({ ok: true, id: r.meta.last_row_id });
   }
-  const ideaHeart = path.match(/^ideas\/(\d+)\/heart$/);
-  if (ideaHeart && method === "POST") {
-    const id = Number(ideaHeart[1]);
+  const ideaAct = path.match(/^ideas\/(\d+)\/(heart|report|delete)$/);
+  if (ideaAct && method === "POST") {
+    const id = Number(ideaAct[1]), act = ideaAct[2];
     if (!validVoter(body.voter)) return err("Please try again");
-    const idea = await db.prepare("SELECT id FROM en_ideas WHERE id=? AND approved=1").bind(id).first();
+    const idea = await db.prepare("SELECT id, voter, stage FROM en_ideas WHERE id=? AND approved=1 AND hidden=0").bind(id).first();
     if (!idea) return err("Idea not found", 404);
-    const day = kstDay();
-    const had = await db.prepare("SELECT 1 x FROM en_idea_likes WHERE idea_id=? AND voter=? AND day=?").bind(id, body.voter, day).first();
+    if (act === "delete") {
+      if (idea.voter !== body.voter) return err("You can only delete your own idea", 403);
+      await db.batch([db.prepare("DELETE FROM en_idea_likes WHERE idea_id=?").bind(id), db.prepare("DELETE FROM en_idea_reports WHERE idea_id=?").bind(id),
+        db.prepare("DELETE FROM en_ideas WHERE id=?").bind(id)]);
+      return json({ ok: true });
+    }
+    const ip = await ipHash(request, salt);
+    if (act === "report") {
+      const ins = await db.prepare("INSERT OR IGNORE INTO en_idea_reports (idea_id, voter, ip, created_at) VALUES (?,?,?,?)").bind(id, body.voter, ip, Date.now()).run();
+      if (ins.meta.changes) {
+        const c = await db.prepare("SELECT COUNT(DISTINCT ip) n FROM en_idea_reports WHERE idea_id=?").bind(id).first();
+        await db.prepare("UPDATE en_ideas SET reports=?, hidden=CASE WHEN ?>=? THEN 1 ELSE hidden END WHERE id=?").bind(c.n, c.n, REPORT_HIDE, id).run();
+      }
+      return json({ ok: true });
+    }
+    const had = await db.prepare("SELECT 1 x FROM en_idea_likes WHERE idea_id=? AND voter=? AND day='all'").bind(id, body.voter).first();
     if (had) {
-      await db.batch([db.prepare("DELETE FROM en_idea_likes WHERE idea_id=? AND voter=? AND day=?").bind(id, body.voter, day),
+      await db.batch([db.prepare("DELETE FROM en_idea_likes WHERE idea_id=? AND voter=? AND day='all'").bind(id, body.voter),
         db.prepare("UPDATE en_ideas SET hearts=MAX(hearts-1,0) WHERE id=?").bind(id)]);
     } else {
-      const ip = await ipHash(request, salt);
-      const same = await db.prepare("SELECT COUNT(*) n FROM en_idea_likes WHERE idea_id=? AND ip=? AND day=?").bind(id, ip, day).first();
-      if (same.n >= SAME_ITEM_PER_IP) return err("This network already liked this today");
-      const ins = await db.prepare("INSERT OR IGNORE INTO en_idea_likes (idea_id, voter, day, ip) VALUES (?,?,?,?)").bind(id, body.voter, day, ip).run();
+      const same = await db.prepare("SELECT COUNT(*) n FROM en_idea_likes WHERE idea_id=? AND ip=? AND day='all'").bind(id, ip).first();
+      if (same.n >= SAME_ITEM_PER_IP) return err("This network already liked this a few times");
+      const ins = await db.prepare("INSERT OR IGNORE INTO en_idea_likes (idea_id, voter, day, ip) VALUES (?,?,'all',?)").bind(id, body.voter, ip).run();
       if (ins.meta.changes) await db.prepare("UPDATE en_ideas SET hearts=hearts+1 WHERE id=?").bind(id).run();
     }
     const r = await db.prepare("SELECT hearts FROM en_ideas WHERE id=?").bind(id).first();
@@ -304,21 +333,21 @@ export async function onRequest({ request, env, params }) {
         db.prepare("SELECT COUNT(*) n FROM en_visits WHERE day=?").bind(d).first(),
         db.prepare("SELECT COUNT(*) n FROM en_posts WHERE created_at>?").bind(Date.now() - 864e5).first(),
         db.prepare("SELECT COUNT(*) n FROM en_ideas WHERE created_at>?").bind(Date.now() - 864e5).first(),
-        db.prepare("SELECT COUNT(*) n FROM en_ideas WHERE approved=0").first(),
+        db.prepare("SELECT COUNT(*) n FROM en_ideas WHERE approved=1 AND hidden=1").first(),
         db.prepare("SELECT partner, SUM(n) n FROM en_date_plays GROUP BY partner ORDER BY n DESC").all(),
         db.prepare("SELECT type, COUNT(*) n FROM en_residents GROUP BY type ORDER BY n DESC").all(),
       ]);
       return json({ visitsToday: v.n, posts24h: p.n, ideas24h: i.n, pendingIdeas: pend.n, plays: plays.results, residents: res.results });
     }
     if (path === "admin/ideas" && method === "GET") {
-      const r = await db.prepare("SELECT id, text, type, approved, stage, link, hearts, created_at FROM en_ideas ORDER BY approved ASC, created_at DESC LIMIT 500").all();
+      const r = await db.prepare("SELECT id, text, type, approved, hidden, reports, writer_type, voter, stage, link, hearts, created_at FROM en_ideas ORDER BY created_at DESC LIMIT 500").all();
       return json({ ideas: r.results });
     }
     if (path === "admin/ideas/update" && method === "POST") {
       const id = Number(body.id);
-      if (body.delete) { await db.batch([db.prepare("DELETE FROM en_idea_likes WHERE idea_id=?").bind(id), db.prepare("DELETE FROM en_ideas WHERE id=?").bind(id)]); return json({ ok: true }); }
+      if (body.delete) { await db.batch([db.prepare("DELETE FROM en_idea_likes WHERE idea_id=?").bind(id), db.prepare("DELETE FROM en_idea_reports WHERE idea_id=?").bind(id), db.prepare("DELETE FROM en_ideas WHERE id=?").bind(id)]); return json({ ok: true }); }
       const sets = [], vals = [];
-      if (body.approved != null) { sets.push("approved=?"); vals.push(body.approved ? 1 : -1); }
+      if (body.approved != null) { sets.push("approved=?", "hidden=?"); vals.push(body.approved ? 1 : -1, 0); }
       if (STAGES.includes(body.stage)) { sets.push("stage=?"); vals.push(body.stage); }
       if (body.link != null) { sets.push("link=?"); vals.push(clean(body.link, 300) || null); }
       if (body.text != null) { sets.push("text=?"); vals.push(clean(body.text, IDEA_MAX)); }

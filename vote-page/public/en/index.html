@@ -32,6 +32,19 @@ a{color:inherit}
 .tag{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:800;transform:rotate(-2deg);margin-top:6px}
 .out{font-weight:900;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;line-height:1.08;letter-spacing:-.5px}
 .ttl{margin-top:10px;font-size:34px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:16px 20px 0}
+.chips button{flex:none;height:34px;padding:0 12px;border-radius:17px;border:1.5px solid rgba(26,26,26,.25);background:#fff;font-size:13px;font-weight:800;box-shadow:inset 0 -3px 0 var(--gc,transparent)}
+.chips button small{font-size:11px;color:var(--sub)}
+.chips button.on{background:var(--gc,var(--yellow));border:2px solid var(--ink)}
+.hs{scrollbar-width:none}.hs::-webkit-scrollbar{display:none}
+.post.idea .it{font-size:17px;font-weight:700;line-height:1.4;margin:8px 0 10px}
+.post.idea .it b{font-weight:900}
+.post .rank{font-size:11px;font-weight:900;padding:3px 8px;border-radius:8px;background:#ffe8ec;color:var(--red);border:1.5px solid var(--red);flex:none}
+.stg{margin:-2px 0 10px}
+.wif2{font-size:13px!important;font-weight:800;color:var(--ink)!important}
+.csel{position:relative;display:inline-block}
+.csel select{height:30px;border-radius:10px;border:2px solid var(--ink);background:var(--yellow);padding:0 24px 0 8px;font-size:13px;font-weight:900;-webkit-appearance:none;appearance:none;outline:none}
+.csel::after{content:"▼";position:absolute;right:8px;top:9px;font-size:8px;pointer-events:none}
 .lead{margin:10px 0 0;font-size:14px;line-height:1.5;font-weight:600;color:#2a3a46}
 .pad{padding:20px 20px 0}
 .sec{padding:24px 20px 0;font-size:17px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline}
@@ -169,7 +182,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:32px;line-h
 </div>
 <div class="composer" id="composer" hidden></div>
 <nav class="nav" id="nav">
-  <button data-tab="board">💬 Boards</button><button data-tab="date" class="dt">💗 Blind Date</button><button data-tab="ideas">🎬 Next Episode</button>
+  <button data-tab="ideas">🎬 Next Episode</button><button data-tab="date" class="dt">💗 Blind Date</button><button data-tab="board">💬 Boards</button>
 </nav>
 <div class="dim" id="dim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
 <div class="toast" id="toast"></div>
@@ -201,9 +214,9 @@ function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("s
 function ago(ts) { const s = (Date.now() - ts) / 1000; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + "m"; if (s < 86400) return Math.floor(s / 3600) + "h"; if (s < 86400 * 30) return Math.floor(s / 86400) + "d"; return new Date(ts).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
 const ftag = t => t ? `<span class="ft" style="background:${GC(t)}">${t}</span>` : "";
 
-const S = { tab: "board", me: store.get("me", null), nick: null, btype: store.get("btype", "INTJ"), cat: "msg", sort: "top", isort: "top", open: new Set() };
+const S = { tab: "ideas", ifilter: "", me: store.get("me", null), nick: null, btype: store.get("btype", "INTJ"), cat: "msg", sort: "top", isort: "top", open: new Set() };
 api("visit", {}).catch(() => {});
-api("me?voter=" + encodeURIComponent(voter)).then(d => { if (d.type) { S.me = d.type; S.nick = d.nick; store.set("me", d.type); if (S.tab === "board") renderComposer(); } }).catch(() => {});
+api("me?voter=" + encodeURIComponent(voter)).then(d => { if (d.type) { S.me = d.type; S.nick = d.nick; store.set("me", d.type); if (S.tab === "board" || S.tab === "ideas") renderComposer(); } }).catch(() => {});
 
 // ---------- 시트: 내 MBTI ----------
 function pickMe(then) {
@@ -225,7 +238,7 @@ $("#dim").onclick = e => { if (e.target.id === "dim") closeSheet(); };
 function go(tab) {
   S.tab = tab;
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
-  try { history.replaceState(null, "", "#" + tab + (tab === "board" ? "/" + S.btype : "")); } catch {}
+  try { history.replaceState(null, "", tab === "ideas" ? location.pathname : "#" + tab + (tab === "board" ? "/" + S.btype : "")); } catch {}
   window.scrollTo(0, 0);
   ({ board: renderBoard, date: renderDate, ideas: renderIdeas })[tab]();
 }
@@ -315,20 +328,28 @@ async function loadReplies(id, el) {
 }
 function renderComposer() {
   const c = $("#composer");
-  const on = S.tab === "board";
+  const on = S.tab === "board" || S.tab === "ideas";
   c.hidden = !on; $("#app").classList.toggle("with-composer", on);
   if (!on) return;
-  const T = S.btype, ph = CATS[S.cat][1].replace("{T}", T);
-  c.innerHTML = `<div class="w"><span>${S.me ? `Posting as <b>${S.me}</b> · be nice, no links` : "Pick your MBTI to post (no sign-up)"}</span>${S.me ? '<button id="chg">change</button>' : ""}</div>
-    <div class="row"><div class="ta"><textarea id="txt" maxlength="140" placeholder="${esc(ph)}"></textarea><span class="cnt" id="cnt">0/140</span></div><button class="go" id="go" disabled>Post</button></div>`;
-  const ta = $("#txt"), go3 = $("#go");
-  ta.oninput = () => { $("#cnt").textContent = ta.value.length + "/140"; go3.disabled = ta.value.trim().length < 4; };
-  ta.onfocus = () => { if (!S.me) { ta.blur(); pickMe(() => $("#txt") && $("#txt").focus()); } };
+  const idea = S.tab === "ideas";
+  const T = S.btype, ph = idea ? "zombies attacked" : CATS[S.cat][1].replace("{T}", T);
+  const deft = idea ? (S.ifilter || S.me || "") : "";
+  c.innerHTML = (idea
+    ? `<div class="w wif2"><span>What if everyone was <span class="csel"><select id="ctype"><option value="">any type</option>${MBTI.map(t => `<option ${t === deft ? "selected" : ""}>${t}</option>`).join("")}</select></span> and…</span></div>`
+    : `<div class="w"><span>${S.me ? `Posting as <b>${S.me}</b> · be nice, no links` : "Pick your MBTI to post (no sign-up)"}</span>${S.me ? '<button id="chg">change</button>' : ""}</div>`) +
+    `<div class="row"><div class="ta"><textarea id="txt" maxlength="${idea ? 80 : 140}" placeholder="${esc(ph)}"></textarea><span class="cnt" id="cnt">0/${idea ? 80 : 140}</span></div><button class="go" id="go" disabled>Post</button></div>`;
+  const ta = $("#txt"), go3 = $("#go"), max = idea ? 80 : 140, min = idea ? 3 : 4;
+  ta.oninput = () => { $("#cnt").textContent = ta.value.length + "/" + max; go3.disabled = ta.value.trim().length < min; };
+  if (!idea) ta.onfocus = () => { if (!S.me) { ta.blur(); pickMe(() => $("#txt") && $("#txt").focus()); } };
   if ($("#chg")) $("#chg").onclick = () => pickMe(() => {});
   go3.onclick = async () => {
     go3.disabled = true;
-    try { await api("board", { type: T, cat: S.cat, text: ta.value }); ta.value = ""; $("#cnt").textContent = "0/140"; S.sort = "new"; toast("Posted ✨"); renderBoard(); }
-    catch (e) { toast(e.message); go3.disabled = false; }
+    try {
+      if (idea) { await api("ideas", { type: $("#ctype").value, text: ta.value.trim() }); S.isort = "new"; toast("Posted 🎬 Now get people to ❤️ it"); }
+      else { await api("board", { type: T, cat: S.cat, text: ta.value }); S.sort = "new"; toast("Posted ✨"); }
+      ta.value = ""; $("#cnt").textContent = "0/" + max;
+      idea ? renderIdeas() : renderBoard();
+    } catch (e) { toast(e.message); go3.disabled = false; }
   };
 }
 
@@ -350,58 +371,49 @@ function renderDate() {
   $("#toideas").onclick = e => { e.preventDefault(); go("ideas"); };
 }
 
-// ---------- 다음 편 ----------
-const SUGG = ["zombies attacked", "a war broke out", "they had to share one group chat", "they went to prom", "they ran a startup", "they got stuck in an elevator"];
+// ---------- 다음 편 (게시판처럼: 바로 올라가고 좋아요) ----------
+const ideaLine = i => `<span class="q">What if</span> everyone was <b>${i.type || "___"}</b> and ${esc(i.text)}?`;
+const stageBadge = i => i.stage === "done" && i.link ? `<a class="badge done" href="${esc(i.link)}" target="_blank" rel="noopener">▶ Out now · Watch</a>`
+  : i.stage === "done" ? '<span class="badge done">Out now</span>' : i.stage === "making" ? '<span class="badge making">🎬 In the works</span>' : "";
 async function renderIdeas() {
   renderComposer();
-  $("#view").innerHTML = header("Next Episode", "You pick, we make it. Suggest a 'What if' and ❤️ the ones you want. The top ones become reels.", "you decide") +
-    `<div class="card form"><div class="t">Suggest an episode</div>
-      <div class="lbl">What if everyone was…</div>
-      <div class="wif"><span class="selw"><select id="itype"><option value="">any type</option>${MBTI.map(t => `<option ${t === S.me ? "selected" : ""}>${t}</option>`).join("")}</select></span><span>and…</span></div>
-      <input class="inp" id="itext" maxlength="80" placeholder="zombies attacked" style="margin-top:8px">
-      <div class="sugg">${SUGG.map(s => `<button data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
-      <div class="preview"><small>Preview</small><div id="iprev">What if everyone was ${S.me || "___"} and…?</div></div>
-      <button class="btn" id="isend" style="margin-top:12px" disabled>Send idea</button>
-      <p class="muted" style="margin:8px 2px 0">Ideas show up after a quick review (no spam, no links).</p></div>
-    <div id="mine"></div>
-    <div class="sec">Ideas board <span class="bsort" style="padding:0"><div><button data-s="top" class="${S.isort === "top" ? "on" : ""}">Top</button><button data-s="new" class="${S.isort === "new" ? "on" : ""}">New</button></div></span></div>
+  const F = S.ifilter || "";
+  $("#view").innerHTML = header("Next Episode", "Post a 'What if…' and ❤️ the ones you want to see. The most-liked ideas become reels.", "you decide") +
+    `<div class="chips hs" id="ichips"><button data-f="" class="${F ? "" : "on"}">All</button>${MBTI.map(t => `<button data-f="${t}" class="${t === F ? "on" : ""}" style="--gc:${GC(t)}">${t}<small></small></button>`).join("")}</div>
+    <div class="bsort"><span id="icount"></span><div><button data-s="top" class="${S.isort === "top" ? "on" : ""}">Top</button><button data-s="new" class="${S.isort === "new" ? "on" : ""}">New</button></div></div>
     <div id="ilist"><div class="skel"></div></div>`;
   bindHeader();
-  const ty = $("#itype"), tx = $("#itext"), sd = $("#isend");
-  const prev = () => { const t = ty.value, v = tx.value.trim().replace(/\?+$/, ""); $("#iprev").textContent = `What if everyone was ${t || "___"}${v ? " and " + v.replace(/^and\s+/i, "") : " and…"}?`; sd.disabled = v.length < 3; };
-  ty.onchange = prev; tx.oninput = prev; prev();
-  document.querySelectorAll(".sugg button").forEach(b => b.onclick = () => { tx.value = b.dataset.s; prev(); });
-  document.querySelectorAll(".sec [data-s]").forEach(b => b.onclick = () => { S.isort = b.dataset.s; renderIdeas(); });
-  sd.onclick = async () => {
-    sd.disabled = true;
-    try { await api("ideas", { type: ty.value, text: tx.value.trim().replace(/^and\s+/i, "") }); tx.value = ""; prev(); toast("Got it! It'll show up after review 🎬"); loadIdeas(); }
-    catch (e) { toast(e.message); sd.disabled = false; }
-  };
-  loadIdeas();
-}
-const ideaText = i => `${i.type ? `Everyone is ${i.type}` : "Everyone"}… and ${esc(i.text)}`;
-async function loadIdeas() {
+  document.querySelectorAll("#ichips button").forEach(b => b.onclick = () => { S.ifilter = b.dataset.f; renderIdeas(); });
+  document.querySelectorAll(".bsort [data-s]").forEach(b => b.onclick = () => { S.isort = b.dataset.s; renderIdeas(); });
+  const on = $("#ichips .on"); if (on) on.scrollIntoView({ inline: "center", block: "nearest" });
   try {
-    const d = await api(`ideas?sort=${S.isort}&voter=${encodeURIComponent(voter)}`);
-    if (S.tab !== "ideas") return;
-    $("#mine").innerHTML = d.pending.length ? `<div class="sec">Waiting for review <small>only you can see these</small></div><div class="card list">${d.pending.map(p => `<div class="li"><span class="badge wait">review</span><div class="bd"><div class="tt">${ideaText(p)}</div></div></div>`).join("")}</div>` : "";
-    if (!d.ideas.length) { $("#ilist").innerHTML = '<div class="empty"><b>No ideas on the board yet</b><small>Be the first to suggest one ☝️</small></div>'; return; }
-    $("#ilist").innerHTML = `<div class="card list">${d.ideas.map((i, k) => `<div class="li" data-id="${i.id}"><span class="n">${S.isort === "top" ? k + 1 : ""}</span>
-      <div class="bd"><div class="tt">${ideaText(i)}</div><div class="mt">${i.stage === "done" && i.link ? `<a class="badge done" href="${esc(i.link)}" target="_blank" rel="noopener">▶ Watch</a>` : i.stage === "done" ? '<span class="badge done">Out now</span>' : i.stage === "making" ? '<span class="badge making">In the works</span>' : ""}</div></div>
-      ${i.stage === "done" ? "" : `<button class="hsm ${i.liked ? "on" : ""}">${HEART}<span>${i.hearts}</span></button>`}</div>`).join("")}</div>
-      <p class="muted" style="padding:8px 22px 0">❤️ once per idea per day. Hearts add up.</p>`;
-    document.querySelectorAll("#ilist .hsm").forEach(b => b.onclick = async () => {
-      const id = b.closest(".li").dataset.id;
-      try { const r = await api(`ideas/${id}/heart`, {}); b.classList.toggle("on", r.liked); b.querySelector("span").textContent = r.hearts; if (r.liked) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
-      catch (e) { toast(e.message); }
-    });
+    const d = await api(`ideas?sort=${S.isort}&type=${F}&voter=${encodeURIComponent(voter)}`);
+    if (S.tab !== "ideas" || (S.ifilter || "") !== F) return;
+    document.querySelectorAll("#ichips button[data-f]").forEach(b => { const x = d.types[b.dataset.f]; const sm = b.querySelector("small"); if (sm) sm.textContent = x ? " " + x.n : ""; });
+    $("#icount").textContent = `${F ? F + " ideas" : "All ideas"} · ${d.ideas.length}`;
+    if (!d.ideas.length) { $("#ilist").innerHTML = `<div class="empty"><b>No ${F ? F + " " : ""}ideas yet</b><small>Post the first "What if" below 👇</small></div>`; return; }
+    $("#ilist").innerHTML = `<div class="posts">${d.ideas.map((i, k) => `<div class="post idea" data-id="${i.id}">
+      <div class="h"><span class="nk">${i.official ? "📌 woong.if.en" : esc(i.nick)}</span>${S.isort === "top" && k < 3 && i.hearts > 0 ? `<span class="rank">🔥 #${k + 1}</span>` : ftag(i.writer)}</div>
+      <p class="it">${ideaLine(i)}</p>${stageBadge(i) ? `<div class="stg">${stageBadge(i)}</div>` : ""}
+      <div class="bt"><div class="l"><button class="lk ${i.liked ? "on" : ""}" data-a="heart">${HEART}<span>${i.hearts}</span></button><span class="tm">${ago(i.at)}</span></div>
+        ${i.mine ? '<button class="ac del" data-a="delete">Delete</button>' : i.official ? "" : '<button class="ac" data-a="report">Report</button>'}</div></div>`).join("")}</div>`;
+    document.querySelectorAll("#ilist .post").forEach(el => el.querySelectorAll("[data-a]").forEach(b => b.onclick = async () => {
+      const id = el.dataset.id, a = b.dataset.a;
+      if (a === "delete" && !confirm("Delete this idea?")) return;
+      if (a === "report" && !confirm("Report this idea? Ideas with 3 reports get hidden.")) return;
+      try {
+        const r = await api(`ideas/${id}/${a}`, {});
+        if (a === "heart") { b.classList.toggle("on", r.liked); b.querySelector("span").textContent = r.hearts; if (r.liked) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
+        else if (a === "delete") { el.remove(); toast("Deleted"); } else toast("Reported. Thanks 🙏");
+      } catch (e) { toast(e.message); }
+    }));
   } catch (e) { $("#ilist").innerHTML = `<div class="empty"><b>Couldn't load ideas</b><small>${esc(e.message)}</small></div>`; }
 }
 
 // ---------- 시작 ----------
 const h = location.hash.replace("#", "").split("/");
 if (h[0] === "board" && MBTI.includes((h[1] || "").toUpperCase())) S.btype = h[1].toUpperCase();
-go(["board", "date", "ideas"].includes(h[0]) ? h[0] : "board");
+go(["board", "date", "ideas"].includes(h[0]) ? h[0] : "ideas");
 })();
 </script>
 </body>

@@ -53,14 +53,14 @@ document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab =
 async function start() { $("#login").hidden = true; $("#main").hidden = false; load(); }
 async function load() {
   const o = await api("overview");
-  $("#stats").innerHTML = `<div><b>${o.visitsToday}</b><span class="muted">오늘 방문</span></div><div><b>${o.posts24h}</b><span class="muted">새 글 24h</span></div><div><b>${o.ideas24h}</b><span class="muted">새 주제 24h</span></div><div><b>${o.pendingIdeas}</b><span class="muted">승인 대기</span></div>`;
+  $("#stats").innerHTML = `<div><b>${o.visitsToday}</b><span class="muted">오늘 방문</span></div><div><b>${o.posts24h}</b><span class="muted">새 글 24h</span></div><div><b>${o.ideas24h}</b><span class="muted">새 주제 24h</span></div><div><b>${o.pendingIdeas}</b><span class="muted">신고로 숨김</span></div>`;
   const B = $("#body");
   if (tab === "ideas") {
     const d = await api("ideas");
     B.innerHTML = `<div class="card"><div class="row"><select id="nt"><option value="">유형 없음</option>${"ISTJ ISFJ INFJ INTJ ISTP ISFP INFP INTP ESTP ESFP ENFP ENTP ESTJ ESFJ ENFJ ENTJ".split(" ").map(t => `<option>${t}</option>`).join("")}</select><input id="nx" placeholder="and … (예: zombies attacked)" style="flex:1"><button class="b y" id="add">바로 올리기</button></div></div>` +
-      d.ideas.map(i => `<div class="card" data-id="${i.id}"><div class="row"><span class="st ${i.approved === 1 ? "a" : i.approved === 0 ? "p" : "x"}">${i.approved === 1 ? "공개" : i.approved === 0 ? "대기" : "거절"}</span><span class="muted">#${i.id} · ${when(i.created_at)} · ❤️ ${i.hearts}</span></div>
+      d.ideas.map(i => `<div class="card" data-id="${i.id}"><div class="row"><span class="st ${i.approved !== 1 ? "x" : i.hidden ? "h" : "a"}">${i.approved !== 1 ? "숨김(관리자)" : i.hidden ? "숨김(신고)" : "공개"}</span><span class="muted">#${i.id} · ${when(i.created_at)} · ❤️ ${i.hearts} · 신고 ${i.reports || 0} · ${i.voter ? "쓴 사람 " + (i.writer_type || "?") : "관리자"}</span></div>
         <div class="tt">${i.type ? `Everyone is ${i.type}` : "Everyone"}… and ${esc(i.text)}</div>
-        <div class="row">${i.approved !== 1 ? '<button class="b g" data-a="ok">승인</button>' : ""}${i.approved !== -1 ? '<button class="b r" data-a="no">거절</button>' : ""}
+        <div class="row">${i.approved !== 1 || i.hidden ? '<button class="b g" data-a="ok">다시 보이기</button>' : '<button class="b r" data-a="no">숨기기</button>'}
         <select data-a="stage">${[["open", "투표 중"], ["making", "제작 중"], ["done", "나옴"]].map(([v, l]) => `<option value="${v}" ${i.stage === v ? "selected" : ""}>${l}</option>`).join("")}</select>
         <input data-a="link" placeholder="릴스 주소 (나옴일 때)" value="${esc(i.link || "")}" style="flex:1;min-width:160px"><button class="b" data-a="save">저장</button><button class="b r" data-a="del">삭제</button></div></div>`).join("");
     $("#add").onclick = async () => { try { await api("ideas/add", { type: $("#nt").value, text: $("#nx").value }); load(); } catch (e) { alert(e.message); } };
