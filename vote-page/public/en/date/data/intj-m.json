@@ -1,0 +1,661 @@
+{
+ "id": "intj-m",
+ "version": 2,
+ "mbti": "INTJ",
+ "gender": "m",
+ "label": "INTJ guy",
+ "color": "#55505e",
+ "img": "img/intj-m/",
+ "model": "intj-m",
+ "intro": {
+  "chip": "Sat 12:00 PM · Reserved sushi bar",
+  "text": "Blind date at a sushi place your date booked. You walk in exactly on time."
+ },
+ "callbacks": {
+  "s4": {
+   "A": "5-year plan",
+   "B": "job interview",
+   "C": "5-years-from-now"
+  }
+ },
+ "kakao": {
+  "head": "Saturday Date",
+  "drafts": [
+   "Had a great ti",
+   "Highlights from today: 1.",
+   "is this too long",
+   "Had a great time today."
+  ],
+  "msg": "Had a great time today. There are three things I liked — I'll tell you in person next time.",
+  "pics": []
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "First Meeting",
+   "bg": "sushi",
+   "chip": "312 reviews: fully read",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "Hi. Right on the dot."
+    },
+    {
+     "expr": "smile",
+     "text": "I read all 312 reviews of this place. This table's the quietest one. Already booked us the omakase.",
+     "act": "point",
+     "fx": "menu:오마카세 런치"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F",
+      "E"
+     ],
+     "text": "312?? Okay, thanks to you we got the best seat haha",
+     "score": 3,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "…It's nothing. That's just how I am."
+      },
+      {
+       "expr": "blush",
+       "text": "(Internally: first impression +10)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "J",
+      "S"
+     ],
+     "text": "I read the reviews too! Apparently the dessert slaps",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Oh."
+      },
+      {
+       "expr": "smile",
+       "text": "…I missed that. Adding it to my review analysis."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "P"
+     ],
+     "text": "I just followed Google Maps lol",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "That's efficient too."
+      },
+      {
+       "expr": "smile",
+       "text": "(Internally: spontaneous type. Interesting.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Art Exhibit",
+   "bg": "gallery",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(After lunch, at a gallery) So I listened to the audio guide for this piece."
+    },
+    {
+     "expr": "smile",
+     "text": "It was kind of lacking, so I did my own research. Want to hear it?"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "F"
+     ],
+     "text": "Yes! Tell me",
+     "score": 3,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "(10-minute breakdown, from the artist's life to the brushwork. Beats the audio guide.)"
+      },
+      {
+       "expr": "blush",
+       "text": "…Sorry. That was a lot."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "S",
+      "F"
+     ],
+     "text": "Honestly I just like the colors",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…"
+      },
+      {
+       "expr": "smile",
+       "text": "That's a valid take. Maybe the most accurate one, actually."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "P"
+     ],
+     "text": "I kinda like that one over there more?",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Oh."
+      },
+      {
+       "expr": "smile",
+       "text": "(Instantly looks it up. Lecture part 2 starts in 3 minutes.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Honesty",
+   "bg": "rain",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Staring at the rain outside) Can I be honest?"
+    },
+    {
+     "expr": "blush",
+     "text": "I almost skipped today. Figured it'd be a waste of time. But… time's going weirdly fast."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F"
+     ],
+     "text": "Same, today flew by",
+     "score": 3,
+     "react": [
+      {
+       "expr": "blush",
+       "text": "…"
+      },
+      {
+       "expr": "blush",
+       "text": "(Checks watch again for no reason)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "E",
+      "T"
+     ],
+     "text": "Phew, so not a waste of time lol",
+     "score": 2,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "No. Not at all."
+      },
+      {
+       "expr": "smile",
+       "text": "Best decision I made all week."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "T"
+     ],
+     "text": "I like that you're honest",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "I'm bad at sugarcoating."
+      },
+      {
+       "expr": "blush",
+       "text": "…So what I just said was real too."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Riverside",
+   "bg": "river",
+   "chip": "This is a date, not an interview",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Bench by the river at night) Can I ask you something?"
+    },
+    {
+     "expr": "smile",
+     "text": "Where do you see yourself in five years?"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "F"
+     ],
+     "text": "Hopefully doing something I love. What about you?",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…"
+      },
+      {
+       "expr": "happy",
+       "text": "(Excitedly walks you through the 5-year AND 10-year plan. For 20 minutes.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "E",
+      "P"
+     ],
+     "text": "lol is this a job interview?",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Oh."
+      },
+      {
+       "expr": "blush",
+       "text": "…Fair. That's just how I ask when I'm curious."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "S",
+      "P"
+     ],
+     "text": "Never really thought about it haha",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "That's fair."
+      },
+      {
+       "expr": "smile",
+       "text": "(Internally: it's fine. Planning is my department.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Subway Station",
+   "bg": "subway",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(On the platform, train in 2 min) Are you free next Saturday afternoon?"
+    },
+    {
+     "expr": "smile",
+     "text": "I found three places worth trying. You just have to pick one.",
+     "act": "phone"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "P",
+      "F"
+     ],
+     "text": "Already? lol they all sound good, you pick",
+     "score": 3,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "(Internally: Option 1 locked. Tickets booked.)"
+      },
+      {
+       "expr": "blush",
+       "text": "…See you Saturday, then."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "J",
+      "E"
+     ],
+     "text": "Then this time I'll pick a spot",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Oh."
+      },
+      {
+       "expr": "smile",
+       "text": "Love that. Adding it to my list."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "J"
+     ],
+     "text": "Let me check my schedule and get back to you",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "Sure, whenever works."
+      },
+      {
+       "expr": "smile",
+       "text": "(List saved. No expiration date.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "That Night",
+   "bg": "room",
+   "chip": "30 min in Notes · 412 chars cut",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Sitting on the bed, recapping today in the Notes app…)",
+     "act": "phone",
+     "fx": "ktyping"
+    },
+    {
+     "expr": "smile",
+     "text": "…Too long is too much. Cut it down.",
+     "act": "phone"
+    },
+    {
+     "expr": "smile",
+     "text": "(Sent)",
+     "act": "phone",
+     "fx": "kmsg"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "E"
+     ],
+     "text": "Wait, what are the three? Now I'm curious lol",
+     "score": 3,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "Next time. In person.",
+       "fx": "kme"
+      },
+      {
+       "expr": "blush",
+       "text": "(#1: your smile. That one has to be said face to face.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "F"
+     ],
+     "text": "Me too! Loved our {cb:s4} talk today",
+     "score": 2,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Same.",
+       "fx": "kme"
+      },
+      {
+       "expr": "smile",
+       "text": "(Adds 'easy to talk to' to the Notes app)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "J"
+     ],
+     "text": "Me too! Get home safe",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "You too. Night.",
+       "fx": "kme"
+      },
+      {
+       "expr": "smile",
+       "text": "(The three things: saved for next time. Added to calendar.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Second Date",
+   "bg": "gukbap",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(A 4.8-star Korean soup spot. The INTJ found it, obviously) So. The three things I liked last time."
+    },
+    {
+     "expr": "blush",
+     "text": "#1, your smile. #2, talking was easy. #3 is… still in draft."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F",
+      "N"
+     ],
+     "text": "Tell me #3 when it's final",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…"
+      },
+      {
+       "expr": "blush",
+       "text": "(It's been final for days. Still calculating the right moment.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "E",
+      "F"
+     ],
+     "text": "Can I share my list too?",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…Yes."
+      },
+      {
+       "expr": "blush",
+       "text": "(Fighting the urge to take notes)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "S"
+     ],
+     "text": "Honestly #1 and #2 are plenty",
+     "score": 1,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Right."
+      },
+      {
+       "expr": "smile",
+       "text": "…I'll tell you #3 next time."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endings": [
+  {
+   "id": "hidden",
+   "emoji": "✨",
+   "name": "Hidden · #3",
+   "locked": false,
+   "when": {
+    "s4": "A",
+    "s6": "A",
+    "s7": "A"
+   },
+   "chip": "1 year later",
+   "expr": "blush",
+   "set": "room",
+   "act": "shy",
+   "special": "memo",
+   "lines": [
+    "1 year later. A note on the INTJ's wall:",
+    "'3. With you, not having a plan doesn't scare me.'",
+    "…Took a whole year to say it out loud."
+   ],
+   "stat": "Notes app 'things I liked': 365",
+   "punch": "Finally learned to love a day with no plan",
+   "theme": [
+    "#4a5aa8",
+    "#e8ecfa",
+    "#ffe7a8"
+   ]
+  },
+  {
+   "id": "after",
+   "emoji": "💗",
+   "name": "Second Date Secured",
+   "minPct": 75,
+   "expr": "smile",
+   "set": "bus",
+   "act": "phone",
+   "lines": [
+    "Bus ride home. A text comes in.",
+    "\"Next Sat, 2 PM. Pick one of those three places.\"",
+    "\"Sending links for Options 1, 2 and 3.\""
+   ],
+   "stat": "3 links · route already mapped",
+   "punch": "The second-date pitch deck just dropped",
+   "theme": [
+    "#5a6ad8",
+    "#e8ecfa",
+    "#ffe0f0"
+   ]
+  },
+  {
+   "id": "friend",
+   "emoji": "📚",
+   "name": "Book Buddy Ending",
+   "minPct": 50,
+   "expr": "smile",
+   "set": "room",
+   "act": "phone",
+   "lines": [
+    "A few days later, the INTJ texted.",
+    "\"Reading anything lately? Let's swap reading lists.\"",
+    "…Since then: one book rec every Monday, 9:00 AM sharp."
+   ],
+   "stat": "Books recommended: 47",
+   "punch": "You got a book buddy",
+   "theme": [
+    "#6f7398",
+    "#ecebf7",
+    "#fff3c4"
+   ]
+  },
+  {
+   "id": "matchmaker",
+   "emoji": "📋",
+   "name": "Polite Verdict Ending",
+   "minPct": 0,
+   "expr": "smile",
+   "set": "sushi",
+   "lines": [
+    "INTJs reach conclusions fast.",
+    "\"Thanks for today. I think we're headed in different directions.\"",
+    "…Polite. And precise."
+   ],
+   "stat": "Time to verdict: 1 day",
+   "punch": "Rejected, but make it efficient",
+   "theme": [
+    "#3a3a48",
+    "#ececf2",
+    "#f3e9ee"
+   ]
+  }
+ ],
+ "result": {
+  "funStats": [
+   "312 reviews read, cover to cover",
+   "Secret score: classified",
+   "Next-date options: 3"
+  ]
+ }
+}

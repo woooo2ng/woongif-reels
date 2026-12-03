@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MBTI Blind Date · @woong.if.en</title>
+<meta name="description" content="Go on a 5-minute blind date with an MBTI character. Your choices decide the match % and the ending.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://woongif.pages.dev/sogaeting/img/start.png">
+<meta property="og:url" content="https://woongif.pages.dev/en/date/">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="MBTI Blind Date · @woong.if.en">
+<meta property="og:description" content="Go on a blind date with an MBTI and see your match %!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Fredoka:wght@500;600&family=Inter:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="/sogaeting/style.css">
+<style>
+:root{--cute:"Fredoka","Jua",sans-serif}
+html,body{font-family:Inter,-apple-system,system-ui,sans-serif}
+h1,h2,.btn,.cell,.chip,.stat,.who,.choice,.tag,.end-name,.end-punch,.card-tag,.card-who,.card-pct,.card-end,.wipe-card b,.modal-title,.menu-pill,.fx .flight .route,.dex-title,.dex-row,.gbtn b,.dex-rank li,.fx .khead{font-family:var(--cute)!important;font-weight:600!important}
+#scr-start h1{font-size:46px}
+.who-in a{color:inherit}
+</style>
+</head>
+<body>
+<main id="app">
+  <!-- 시작 -->
+  <section class="screen" id="scr-start">
+    <a class="home-link" id="home-link" href="/en/">← What If? Club</a>
+    <div class="start-top">
+      <div class="tag">@woong.if.en</div>
+      <h1 class="out">What if you went<br>on a <span class="pink">blind date</span><br>with an MBTI?</h1>
+      <img class="start-char lineup" src="/sogaeting/img/start.png" alt="MBTI characters">
+    </div>
+    <p class="sub">Pick an MBTI. Go on a 5-minute date.<br>Your choices decide the match % and the ending.</p>
+    <div class="who-in" id="who-in" hidden></div>
+    <button class="btn main" id="btn-start" disabled>One sec…</button>
+    <p class="tiny" id="start-tiny"></p>
+  </section>
+
+  <!-- 내 MBTI -->
+  <section class="screen" id="scr-me">
+    <h2>What's your MBTI?</h2>
+    <div class="grid" id="grid-me"></div>
+    <button class="btn ghost" data-pick-me="unknown">No idea, honestly</button>
+  </section>
+
+  <!-- 상대 고르기 -->
+  <section class="screen" id="scr-partner">
+    <h2>Who are you dating?</h2>
+    <div class="grid partner" id="grid-partner"></div>
+  </section>
+
+  <!-- 게임 -->
+  <section class="screen" id="scr-game">
+    <div class="stage" id="stage">
+      <canvas id="c3d"></canvas>
+      <div class="rainfx"></div>
+      <div class="fx" id="fx"></div>
+      <div class="hud">
+        <div class="prog" id="prog"></div>
+        <div class="chip" id="scene-chip"></div>
+      </div>
+      <div class="stat" id="stat-chip"></div>
+      <img class="char" id="char" alt="">
+      <div class="heart-pop" id="heart-pop">♥</div>
+      <div class="wipe" id="wipe"><div class="wipe-card"><span id="wipe-n"></span><b id="wipe-t"></b></div></div>
+    </div>
+    <div class="dialog" id="dialog">
+      <div class="who" id="who"></div>
+      <div class="text" id="text"></div>
+      <div class="next" id="next">▼</div>
+    </div>
+    <div class="choices" id="choices"></div>
+  </section>
+
+  <!-- 엔딩 -->
+  <section class="screen" id="scr-ending">
+    <div class="end-stage">
+      <div class="chip" id="end-chip"></div>
+      <img class="char" id="end-char" alt="">
+    </div>
+    <div class="end-box">
+      <div class="end-name" id="end-name"></div>
+      <div class="end-lines" id="end-lines"></div>
+      <div class="end-stat" id="end-stat"></div>
+      <button class="btn main" id="btn-result">See my result card</button>
+    </div>
+  </section>
+
+  <!-- 결과 카드 -->
+  <section class="screen" id="scr-result">
+    <div class="card" id="card">
+      <div class="card-tag">MBTI Blind Date · @woong.if.en</div>
+      <div class="card-who" id="card-who"></div>
+      <img class="card-photo" id="card-photo" alt="">
+      <div class="card-pct"><span id="card-pct">0</span>%</div>
+      <div class="card-end" id="card-end"></div>
+      <div class="card-pattern" id="card-pattern"></div>
+      <ul class="card-fun" id="card-fun"></ul>
+      <div class="card-dex" id="card-dex"></div>
+    </div>
+    <div class="dex" id="dex"></div>
+    <div class="result-btns">
+      <button class="btn main" id="btn-share">Send to a friend</button>
+      <a class="btn vote" id="btn-vote" href="/en/#ideas">🎬 Suggest the next episode</a>
+      <button class="btn" id="btn-other">Date another MBTI</button>
+      <button class="btn ghost" id="btn-again">Replay</button>
+    </div>
+    <div class="ad-slot" id="ad-slot" hidden></div>
+  </section>
+
+  <!-- 잠금 안내 (지금은 결제 없음: '준비 중'만) -->
+  <div class="modal" id="modal" hidden>
+    <div class="modal-box">
+      <div class="modal-title" id="modal-title"></div>
+      <p id="modal-text"></p>
+      <button class="btn main" id="modal-ok">OK</button>
+    </div>
+  </div>
+  <button class="quit" id="quit" aria-label="Leave the date">✕</button>
+  <button class="snd" id="snd" aria-label="Sound on/off">🔊</button>
+  <div class="toast" id="toast"></div>
+</main>
+<script src="i18n.js"></script>
+<script type="module" src="/sogaeting/scene3d.js"></script>
+<script src="/sogaeting/audio.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

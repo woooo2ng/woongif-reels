@@ -1,0 +1,657 @@
+{
+ "id": "entp-m",
+ "version": 1,
+ "mbti": "ENTP",
+ "gender": "m",
+ "label": "ENTP guy",
+ "color": "#5a7ab8",
+ "img": "img/entp-m/",
+ "model": "entp-m",
+ "intro": {
+  "chip": "Sat 1 PM · Wood-fired pizza place",
+  "text": "Your blind date is at a wood-fired pizza place. The whole room smells like melted cheese."
+ },
+ "callbacks": {
+  "s3": {
+   "A": "our house rules",
+   "B": "me beating you fair and square",
+   "C": "the rules you rigged for me"
+  }
+ },
+ "kakao": {
+  "head": "Pizza Debate Date",
+  "drafts": [
+   "Today",
+   "about crust clu",
+   "Had fun tod",
+   "ok but one thing"
+  ],
+  "msg": "Had fun today. Also, the Crust Club co-founder role is still open lol",
+  "pics": []
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "First Meeting",
+   "bg": "pizza",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "Hi! Half-and-half pizza? Today's first debate: pepperoni vs. pineapple.",
+     "act": "point",
+     "fx": "menu:반반 피자"
+    },
+    {
+     "expr": "happy",
+     "text": "Loser buys the sodas. Kidding. Mostly."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "E"
+     ],
+     "text": "I'll argue for team pepperoni",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Oh, you're actually in?"
+      },
+      {
+       "expr": "happy",
+       "text": "(Comes back with three real rebuttals. You both crack up.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "F",
+      "P"
+     ],
+     "text": "Aren't they both good? lol",
+     "score": 2,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Fence-sitting is illegal here lol"
+      },
+      {
+       "expr": "smile",
+       "text": "…okay, you convinced me. Half-and-half it is."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "I"
+     ],
+     "text": "I'm not great at debating haha",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "No worries! I'll argue both sides myself."
+      },
+      {
+       "expr": "happy",
+       "text": "(Starts a one-person debate. It's hilarious.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "The Idea",
+   "bg": "pizza",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Mid-slice) Wait. I just had a business idea."
+    },
+    {
+     "expr": "excited",
+     "text": "A shop that only sells pizza crusts. Called 'Crust Club.' Thoughts?"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "I'm in. I want 30% equity",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Oh, so we're negotiating now?"
+      },
+      {
+       "expr": "happy",
+       "text": "(Starts drawing a business plan on a napkin.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "T"
+     ],
+     "text": "Okay but what are the dipping sauces?",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Ooh, love the attention to detail."
+      },
+      {
+       "expr": "happy",
+       "text": "Honey, garlic, Nashville hot. Hot is seasonal only."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "S"
+     ],
+     "text": "lol are you actually doing this?",
+     "score": 1,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Hmm… probably never lol"
+      },
+      {
+       "expr": "smile",
+       "text": "Coming up with ideas is the fun part."
+      }
+     ]
+    }
+   ],
+   "chip": "Business ideas so far today: 1"
+  },
+  {
+   "id": "s3",
+   "title": "Board Game Café",
+   "bg": "boardgame",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(At a board game café) Ever played this? I'll teach you the rules."
+    },
+    {
+     "expr": "happy",
+     "text": "…Actually, can I tweak one rule? I think it'd be more fun."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "Sure, let's play by our own house rules",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "See? We just get each other!"
+      },
+      {
+       "expr": "happy",
+       "text": "(Adds 3 new rules. The game gets twice as fun.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "S",
+      "J"
+     ],
+     "text": "Let's try the original rules first",
+     "score": 2,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "Fair. Fundamentals first."
+      },
+      {
+       "expr": "happy",
+       "text": "(You win by the book. They're genuinely impressed.)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "F"
+     ],
+     "text": "I'll play whatever you decide",
+     "score": 1,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Wow, no pressure lol"
+      },
+      {
+       "expr": "smile",
+       "text": "(Only adds rules that help you win.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "VR Arcade",
+   "bg": "vr",
+   "lines": [
+    {
+     "expr": "excited",
+     "text": "(At a VR arcade) Zombie survival or space exploration? Pick!"
+    },
+    {
+     "expr": "happy",
+     "text": "I'm doing both anyway, so no pressure lol"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "S",
+      "P"
+     ],
+     "text": "Zombie survival!",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Bet. I've got your back."
+      },
+      {
+       "expr": "happy",
+       "text": "(Screams the loudest of anyone in VR.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N"
+     ],
+     "text": "Space exploration",
+     "score": 2,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Space! Okay, what do we say if we meet aliens?"
+      },
+      {
+       "expr": "smile",
+       "text": "(Invents an alien greeting on the spot.)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "F"
+     ],
+     "text": "Nothing scary please haha",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "Then we're going to space."
+      },
+      {
+       "expr": "smile",
+       "text": "(Still sneaks in pranks. In space.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Thrift Shop",
+   "bg": "thrift",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Tries on a very weird hat at the thrift shop) How's this? Be honest."
+    },
+    {
+     "expr": "happy",
+     "text": "Oh, and if you honestly say it works, I'm buying it."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "E",
+      "P"
+     ],
+     "text": "Honestly? It kinda works lol",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Wait, really?"
+      },
+      {
+       "expr": "happy",
+       "text": "(Actually buys it. Wears it to the next date.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "F"
+     ],
+     "text": "Let me pick one for you",
+     "score": 2,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Ooh, I'm intrigued."
+      },
+      {
+       "expr": "happy",
+       "text": "(Spends the longest in the mirror with your pick.)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "T"
+     ],
+     "text": "Hmm… maybe try a few more?",
+     "score": 1,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "lol, polite 'no' received."
+      },
+      {
+       "expr": "smile",
+       "text": "(Tries on 7 more hats back-to-back.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "That Night",
+   "bg": "room",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Home, replaying today's convo and laughing alone…)",
+     "act": "phone",
+     "fx": "ktyping"
+    },
+    {
+     "expr": "happy",
+     "text": "Gotta slip in one joke.",
+     "act": "phone"
+    },
+    {
+     "expr": "smile",
+     "text": "(Sent.)",
+     "act": "phone",
+     "fx": "kmsg"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "E"
+     ],
+     "text": "Applying for co-founder lol. I had fun too",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "You're hired. First meeting is next week.",
+       "fx": "kme"
+      },
+      {
+       "expr": "happy",
+       "text": "(Actually puts the meeting on the calendar.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "Can't stop thinking about {cb:s3} lol",
+     "score": 2,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Should we patent that?",
+       "fx": "kme"
+      },
+      {
+       "expr": "smile",
+       "text": "(Texts you 2 brand-new rules.)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "I"
+     ],
+     "text": "lol good night!",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "Night. Dream of crusts.",
+       "fx": "kme"
+      },
+      {
+       "expr": "smile",
+       "text": "(Laughs alone at your reply.)"
+      }
+     ]
+    }
+   ],
+   "chip": "Jokes drafted, then deleted: 5"
+  },
+  {
+   "id": "s7",
+   "title": "Second Date",
+   "bg": "boardgame",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Second date. Same board game café.)"
+    },
+    {
+     "expr": "blush",
+     "text": "No rule changes today. …Not because I want to win. I just want this to last longer."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F"
+     ],
+     "text": "Then let's make it last",
+     "score": 3,
+     "react": [
+      {
+       "expr": "blush",
+       "text": "…"
+      },
+      {
+       "expr": "happy",
+       "text": "(Plays extra slow on purpose.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "E"
+     ],
+     "text": "Can I make up a rule this time?",
+     "score": 2,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Finally!"
+      },
+      {
+       "expr": "happy",
+       "text": "(Writes down your rule, dead serious.)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "T"
+     ],
+     "text": "I'm winning this time",
+     "score": 1,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Oh, challenge accepted."
+      },
+      {
+       "expr": "smile",
+       "text": "(Loses, and laughs the hardest.)"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endings": [
+  {
+   "id": "hidden",
+   "emoji": "✨",
+   "name": "Hidden · Crust Club",
+   "locked": false,
+   "when": {
+    "s3": "A",
+    "s5": "A",
+    "s7": "A"
+   },
+   "chip": "1 year later",
+   "expr": "blush",
+   "set": "boardgame",
+   "act": "shy",
+   "lines": [
+    "1 year later: a business plan drawn on a napkin.",
+    "'Crust Club.' Two co-founders.",
+    "Ideas launched: 0. Days spent laughing together: 365."
+   ],
+   "stat": "Ideas pitched together: 312",
+   "punch": "The funniest co-founders alive",
+   "theme": [
+    "#ff9f43",
+    "#f6f2fb",
+    "#ffe7a8"
+   ],
+   "special": "h_entp"
+  },
+  {
+   "id": "after",
+   "emoji": "💗",
+   "name": "Second Date Secured",
+   "minPct": 75,
+   "expr": "happy",
+   "set": "bus",
+   "act": "phone",
+   "lines": [
+    "Bus ride home. A text comes in.",
+    "\"Round two next week. Topic: is a hot dog a sandwich?\"",
+    "\"Whatever side you pick, I'm taking the other lol\""
+   ],
+   "stat": "Next debate topic: booked",
+   "punch": "Second date: confirmed",
+   "theme": [
+    "#5a7ab8",
+    "#f3eef8",
+    "#ffe0f0"
+   ]
+  },
+  {
+   "id": "friend",
+   "emoji": "😂",
+   "name": "Meme Buddy Ending",
+   "minPct": 50,
+   "expr": "smile",
+   "set": "room",
+   "act": "phone",
+   "lines": [
+    "A few days later, the ENTP texts you.",
+    "\"Saw this and thought of you lol\"",
+    "…Now you get three memes a day. Every day."
+   ],
+   "stat": "Memes received: 412",
+   "punch": "You gained an elite meme buddy",
+   "theme": [
+    "#6f7398",
+    "#ecebf7",
+    "#fff3c4"
+   ]
+  },
+  {
+   "id": "matchmaker",
+   "emoji": "🙏",
+   "name": "Polite Rejection Ending",
+   "minPct": 0,
+   "expr": "smile",
+   "set": "pizza",
+   "lines": [
+    "Even the ENTP's exit line is witty.",
+    "\"Today was so fun. But I think we'd make better debate partners than actual partners lol\"",
+    "…You couldn't argue with that."
+   ],
+   "stat": "Counterarguments attempted: 0",
+   "punch": "A rejection with no rebuttal",
+   "theme": [
+    "#5b6b8f",
+    "#e6ebf5",
+    "#f3e9ee"
+   ]
+  }
+ ],
+ "result": {
+  "funStats": [
+   "Rules changed today: 3",
+   "Business ideas pitched: 7",
+   "Hats tried on: 8"
+  ]
+ }
+}

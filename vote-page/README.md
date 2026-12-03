@@ -65,3 +65,14 @@ npx wrangler pages dev
 - 결제: 토스페이먼츠 결제위젯. Cloudflare 환경 변수 `TOSS_CLIENT_KEY`(결제위젯 연동 키 test_gck…/live_gck…)와 `TOSS_SECRET_KEY`(시크릿 키, **Secret**으로) 둘 다 넣으면 그 키로, 없으면 토스 문서용 테스트 키로 돌아가요(돈 안 나감).
 - 흐름: 주문서 → `order/create`(결제 전 pending) → 토스 결제창 → `/order?pay=success` → `order/confirm`(서버에서 금액 확인 후 승인) → 접수.
 - 상태: 접수(paid) → 제작 중(making) → 완성(done, 다운로드 링크). 접수 상태에서만 구매자가 직접 취소(자동 환불).
+
+## 영어판 `/en/` (What If? Club · @woong.if.en, 2026-12-03)
+
+woong.if.en 프로필 링크용. 한국판과 데이터·API가 완전히 분리돼 있음(같은 D1, 테이블은 모두 `en_`로 시작, API는 `functions/api/en/[[path]].js` → `/api/en/*`). 로그인 없음, 기기 기준.
+
+- 하단 탭 3개: 💬 **Boards** 16유형 게시판(Messages · Ask(답글) · #OnlyA, 신고 3번이면 자동 숨김) · 💗 **Blind Date** 소개팅 게임 영어판 `/en/date/` · 🎬 **Next Episode** 다음 편 주제 추천(관리자 승인 후 공개, 하트는 하루 1번 누적)
+- 바로가기: `/en/#board/INTJ` · `/en/#date` · `/en/#ideas` · `/en/date/?pick=INTJ`
+- 관리: `/en/admin.html` (비밀번호 = 한국판 ADMIN_PASSWORD). 주제 승인·거절·제작 중/나옴+릴스 주소, 게시판 글·답글 숨기기, 기기 차단(한국판 blocks 테이블에 추가 → 양쪽 다 막힘), 소개팅 상대별 시작 수
+- 소개팅 영어판: 화면 코드 `en/date/app.js`(한국판 app.js에서 글만 영어로), 대본 `en/date/data/*.json`(지금 INTJ·INTP·ENTP·INFJ·ENFP·INFP 남녀 12명). 이미지·3D·소리는 `/sogaeting/` 것을 그대로 씀.
+  - 3D 배경 속 한글 간판·메뉴판은 `en/date/i18n.js`가 캔버스 fillText를 가로채 영어로 바꿔 그림(표에 없는 한글은 지움 → `window.__koMiss`에 기록)
+  - 새 상대 추가: 한국판 `sogaeting/data/<유형>-<f|m>.json`을 현지화해 `en/date/data/`에 넣고 `python3 tools/en_check.py <파일명>`(오류 0이어야 함) → `en/date/app.js`의 `OPEN`과 `en/index.html`의 `DATE_OPEN`에 유형 추가

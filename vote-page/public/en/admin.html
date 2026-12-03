@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>영어판 관리 · What If? Club</title>
+<style>
+:root{--ink:#1a1a1a;--y:#ffd84d;--red:#ff3b5c;--sub:#66717a;--line:#e6edf2}
+*{box-sizing:border-box}body{margin:0;background:#f4f9fc;font-family:-apple-system,system-ui,"Apple SD Gothic Neo",sans-serif;color:var(--ink)}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:20px;margin:6px 0 12px}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.tabs button,.b{height:34px;padding:0 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:13px;cursor:pointer}
+.tabs button.on{background:var(--y)}
+.b.y{background:var(--y)}.b.r{background:#ffe1e7;border-color:var(--red);color:var(--red)}.b.g{background:#dff5e3}
+.card{background:#fff;border:2px solid var(--ink);border-radius:14px;padding:12px 14px;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.muted{color:var(--sub);font-size:12px}
+.tt{font-weight:800;margin:4px 0 8px;word-break:break-word}
+.st{font-size:11px;font-weight:800;padding:2px 7px;border-radius:7px;border:1.5px solid var(--ink)}
+.st.p{background:#fff3b8}.st.a{background:#dff5e3}.st.x{background:#eee;color:#888;border-color:#ccc}.st.h{background:#ffe1e7}
+input,select{height:34px;border-radius:10px;border:2px solid var(--ink);padding:0 10px;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.stats div{background:#fff;border:2px solid var(--ink);border-radius:12px;padding:10px;text-align:center}
+.stats b{display:block;font-size:22px}
+table{width:100%;border-collapse:collapse;font-size:13px}td{padding:4px 6px;border-bottom:1px solid var(--line)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>영어판 관리 <span class="muted">/en · woong.if.en</span></h1>
+  <div id="login" class="card"><div class="row"><input id="pw" type="password" placeholder="관리자 비밀번호 (한국판과 같음)"><button class="b y" id="go">들어가기</button></div></div>
+  <div id="main" hidden>
+    <div class="stats" id="stats"></div>
+    <div class="tabs"><button data-t="ideas" class="on">다음 편 주제</button><button data-t="posts">게시판 글</button><button data-t="replies">답글</button><button data-t="plays">소개팅·유형</button></div>
+    <div id="body"></div>
+  </div>
+</div>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let key = sessionStorage.getItem("en_admin") || "", tab = "ideas";
+async function api(path, body) {
+  const r = await fetch("/api/en/admin/" + path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json", "x-admin-key": encodeURIComponent(key) }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "오류");
+  return d;
+}
+const when = t => t ? new Date(t).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+$("#go").onclick = async () => { key = $("#pw").value.trim(); try { await api("check"); sessionStorage.setItem("en_admin", key); start(); } catch (e) { alert(e.message); } };
+document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { tab = b.dataset.t; document.querySelectorAll(".tabs button").forEach(x => x.classList.toggle("on", x === b)); load(); });
+async function start() { $("#login").hidden = true; $("#main").hidden = false; load(); }
+async function load() {
+  const o = await api("overview");
+  $("#stats").innerHTML = `<div><b>${o.visitsToday}</b><span class="muted">오늘 방문</span></div><div><b>${o.posts24h}</b><span class="muted">새 글 24h</span></div><div><b>${o.ideas24h}</b><span class="muted">새 주제 24h</span></div><div><b>${o.pendingIdeas}</b><span class="muted">승인 대기</span></div>`;
+  const B = $("#body");
+  if (tab === "ideas") {
+    const d = await api("ideas");
+    B.innerHTML = `<div class="card"><div class="row"><select id="nt"><option value="">유형 없음</option>${"ISTJ ISFJ INFJ INTJ ISTP ISFP INFP INTP ESTP ESFP ENFP ENTP ESTJ ESFJ ENFJ ENTJ".split(" ").map(t => `<option>${t}</option>`).join("")}</select><input id="nx" placeholder="and … (예: zombies attacked)" style="flex:1"><button class="b y" id="add">바로 올리기</button></div></div>` +
+      d.ideas.map(i => `<div class="card" data-id="${i.id}"><div class="row"><span class="st ${i.approved === 1 ? "a" : i.approved === 0 ? "p" : "x"}">${i.approved === 1 ? "공개" : i.approved === 0 ? "대기" : "거절"}</span><span class="muted">#${i.id} · ${when(i.created_at)} · ❤️ ${i.hearts}</span></div>
+        <div class="tt">${i.type ? `Everyone is ${i.type}` : "Everyone"}… and ${esc(i.text)}</div>
+        <div class="row">${i.approved !== 1 ? '<button class="b g" data-a="ok">승인</button>' : ""}${i.approved !== -1 ? '<button class="b r" data-a="no">거절</button>' : ""}
+        <select data-a="stage">${[["open", "투표 중"], ["making", "제작 중"], ["done", "나옴"]].map(([v, l]) => `<option value="${v}" ${i.stage === v ? "selected" : ""}>${l}</option>`).join("")}</select>
+        <input data-a="link" placeholder="릴스 주소 (나옴일 때)" value="${esc(i.link || "")}" style="flex:1;min-width:160px"><button class="b" data-a="save">저장</button><button class="b r" data-a="del">삭제</button></div></div>`).join("");
+    $("#add").onclick = async () => { try { await api("ideas/add", { type: $("#nt").value, text: $("#nx").value }); load(); } catch (e) { alert(e.message); } };
+    B.querySelectorAll("[data-id]").forEach(c => {
+      const id = +c.dataset.id;
+      c.querySelectorAll("button[data-a]").forEach(b => b.onclick = async () => {
+        const a = b.dataset.a;
+        try {
+          if (a === "ok") await api("ideas/update", { id, approved: true });
+          if (a === "no") await api("ideas/update", { id, approved: false });
+          if (a === "del" && confirm("삭제할까요?")) await api("ideas/update", { id, delete: true });
+          if (a === "save") await api("ideas/update", { id, stage: c.querySelector("select[data-a=stage]").value, link: c.querySelector("input[data-a=link]").value });
+          load();
+        } catch (e) { alert(e.message); }
+      });
+    });
+  } else if (tab === "posts" || tab === "replies") {
+    const d = await api("board");
+    const list = tab === "posts" ? d.posts : d.replies;
+    B.innerHTML = list.length ? list.map(p => `<div class="card" data-id="${p.id}" data-v="${esc(p.voter)}"><div class="row"><span class="st ${p.hidden ? "h" : "a"}">${p.hidden ? "숨김" : "공개"}</span>
+      <span class="muted">${tab === "posts" ? `${p.type} 게시판 · ${p.cat}` : `${p.type || "?"} 질문 #${p.post_id}의 답글`} · 쓴 사람 ${p.writer_type || "?"} · ${when(p.created_at)} · 신고 ${p.reports}${tab === "posts" ? ` · ❤️ ${p.hearts}` : ""}</span></div>
+      <div class="tt">${esc(p.text)}</div><div class="row"><button class="b ${p.hidden ? "g" : "r"}" data-a="toggle">${p.hidden ? "다시 보이기" : "숨기기"}</button><button class="b" data-a="block">이 기기 차단</button></div></div>`).join("") : '<div class="card muted">아직 없어요</div>';
+    B.querySelectorAll("[data-id]").forEach(c => {
+      c.querySelector("[data-a=toggle]").onclick = async () => { const hid = c.querySelector(".st").textContent === "숨김"; await api("board/update", { kind: tab === "posts" ? "post" : "reply", id: +c.dataset.id, hidden: !hid }); load(); };
+      c.querySelector("[data-a=block]").onclick = async () => { if (!confirm("이 기기를 차단할까요? (영어판·한국판 글쓰기·하트 막힘)")) return; try { await api("block", { voter: c.dataset.v, note: c.querySelector(".tt").textContent.slice(0, 40) }); alert("차단했어요"); } catch (e) { alert(e.message); } };
+    });
+  } else {
+    const o2 = await api("overview");
+    B.innerHTML = `<div class="card"><b>소개팅 시작 수 (상대별)</b><table>${o2.plays.map(p => `<tr><td>${p.partner}</td><td>${p.n}</td></tr>`).join("") || '<tr><td class="muted">아직 없음</td></tr>'}</table></div>
+      <div class="card"><b>게시판 참여자 유형</b><table>${o2.residents.map(r => `<tr><td>${r.type}</td><td>${r.n}</td></tr>`).join("") || '<tr><td class="muted">아직 없음</td></tr>'}</table></div>`;
+  }
+}
+if (key) api("check").then(start).catch(() => { sessionStorage.removeItem("en_admin"); key = ""; });
+</script>
+</body>
+</html>

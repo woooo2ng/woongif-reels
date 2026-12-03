@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>What If? Club · @woong.if.en</title>
+<meta name="description" content="@woong.if.en — MBTI type boards, a 5-minute MBTI blind date game, and next-episode ideas">
+<meta property="og:title" content="What If? Club · @woong.if.en">
+<meta property="og:description" content="Talk to every MBTI type, go on a blind date with one, and pick what we make next.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://woongif.pages.dev/sogaeting/img/start.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#bfe0f4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap">
+<style>
+:root{--ink:#1a1a1a;--sky:#bfe0f4;--bg:#f4f9fc;--yellow:#ffd84d;--red:#ff3b5c;--pink:#ffd9ec;--sub:#5d6870;--mute:#86909a;--line:#eef3f6;--nav:76px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#dfeef7;color:var(--ink);font-family:Inter,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+[hidden]{display:none !important}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--bg);position:relative;padding-bottom:calc(var(--nav) + 30px + env(safe-area-inset-bottom));box-shadow:0 0 0 1px rgba(0,0,0,.06)}
+.app.with-composer{padding-bottom:calc(var(--nav) + 150px + env(safe-area-inset-bottom))}
+.hd{background:var(--sky);padding:calc(6px + env(safe-area-inset-top)) 20px 20px;border-bottom:2px solid var(--ink);border-radius:0 0 30px 30px}
+.brand{display:flex;align-items:center;justify-content:space-between;height:44px;gap:8px}
+.brand b{font-size:17px;font-weight:900}
+.brand span{font-size:12px;font-weight:600;opacity:.6;margin-left:4px}
+.pill{height:32px;padding:0 12px;border-radius:16px;border:2px solid var(--ink);background:#fff;display:flex;align-items:center;gap:6px;font-size:12px;font-weight:800;white-space:nowrap}
+.tag{display:inline-block;background:var(--yellow);border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:800;transform:rotate(-2deg);margin-top:6px}
+.out{font-weight:900;color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;line-height:1.08;letter-spacing:-.5px}
+.ttl{margin-top:10px;font-size:34px}
+.lead{margin:10px 0 0;font-size:14px;line-height:1.5;font-weight:600;color:#2a3a46}
+.pad{padding:20px 20px 0}
+.sec{padding:24px 20px 0;font-size:17px;font-weight:900;display:flex;justify-content:space-between;align-items:baseline}
+.sec small{font-size:12px;font-weight:700;color:var(--sub)}
+.card{background:#fff;border:2px solid var(--ink);border-radius:20px}
+.muted{font-size:12px;color:var(--sub)}
+.empty{margin:12px 20px 0;border:2px dashed rgba(26,26,26,.25);border-radius:22px;padding:28px 20px;text-align:center}
+.empty b{display:block;font-size:16px;font-weight:800}
+.empty small{display:block;margin-top:6px;font-size:13px;color:var(--sub)}
+.skel{margin:12px 20px 0;height:120px;border-radius:22px;background:linear-gradient(90deg,#eaf2f7,#fff,#eaf2f7);background-size:200% 100%;animation:sk 1.2s infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.btn{width:100%;height:52px;border-radius:16px;border:2px solid var(--ink);background:var(--yellow);font-size:16px;font-weight:900;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px}
+.btn:disabled{background:#e8edf0;color:var(--mute)}
+.btn.shadow{box-shadow:0 4px 0 var(--ink)}
+.btn.shadow:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+.seg{display:flex;margin-top:14px;padding:3px;border-radius:14px;border:2px solid var(--ink);background:#fff}
+.seg button{flex:1;height:36px;border:0;border-radius:10px;background:transparent;font-size:13px;font-weight:700;color:var(--sub)}
+.seg button.on{background:var(--yellow);color:var(--ink);font-weight:900}
+.seg button small{font-size:11px;opacity:.7;margin-left:2px}
+/* type grid */
+.bgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 20px 0}
+.bgrid button{height:40px;display:flex;align-items:center;justify-content:center;gap:4px;border:2px solid var(--ink);border-radius:12px;background:#fff;font-size:13px;font-weight:800;box-shadow:inset 0 -4px 0 var(--gc)}
+.bgrid button small{font-size:11px;font-weight:700;color:var(--sub)}
+.bgrid button.on{background:var(--gc);box-shadow:0 3px 0 var(--ink);font-weight:900;transform:translateY(-1px)}
+.bgrid button.on small{color:var(--ink)}
+.bhead{margin:16px 20px 0;padding:14px 16px;border-radius:18px;border:2px solid var(--ink);background:var(--gc);box-shadow:0 4px 0 var(--ink)}
+.bhead b{display:block;font-size:22px;font-weight:900}
+.bhead small{display:block;margin-top:2px;font-size:13px;font-weight:700;color:#2a3a46}
+.bsort{display:flex;align-items:center;justify-content:space-between;padding:14px 22px 8px}
+.bsort span{font-size:12px;font-weight:600;color:var(--sub)}
+.bsort div{display:flex;gap:12px}
+.bsort button{border:0;background:none;padding:0;font-size:13px;font-weight:700;color:var(--mute)}
+.bsort button.on{color:var(--ink)}
+.posts{padding:0 20px;display:flex;flex-direction:column;gap:10px}
+.post{background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:14px 16px}
+.post .h{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.post .nk{font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ft{font-size:11px;font-weight:800;padding:3px 8px;border-radius:8px;white-space:nowrap;flex:none;border:1.5px solid var(--ink)}
+.post p{margin:8px 0 10px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}
+.post .q{color:var(--red);font-weight:900}
+.post .bt{display:flex;align-items:center;justify-content:space-between}
+.post .bt .l{display:flex;align-items:center;gap:8px}
+.lk{display:flex;align-items:center;gap:4px;height:30px;padding:0 10px 0 8px;border-radius:15px;border:1.5px solid rgba(255,59,92,.35);background:#fff;font-size:12px;font-weight:800;color:var(--red)}
+.lk svg{width:15px;height:15px}.lk path{fill:none;stroke:var(--red);stroke-width:2}
+.lk.on{background:#ffe8ec;border-color:var(--red)}.lk.on path{fill:var(--red)}
+.rb{display:flex;align-items:center;height:30px;padding:0 10px;border-radius:15px;border:1.5px solid rgba(26,26,26,.25);background:#fff;font-size:12px;font-weight:800}
+.rb.on{border-color:var(--ink);background:var(--yellow)}
+.tm{font-size:12px;color:var(--mute)}
+.ac{border:0;background:none;padding:4px;font-size:12px;font-weight:600;color:var(--mute)}
+.ac.del{color:var(--red)}
+.replies{margin-top:12px;border-top:1.5px dashed rgba(26,26,26,.2);padding-top:10px;display:flex;flex-direction:column;gap:8px}
+.reply{background:var(--bg);border-radius:12px;padding:10px 12px}
+.reply .rh{display:flex;align-items:center;gap:6px;font-size:12px}
+.reply .rh b{font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.reply .rh .ft{font-size:10px;padding:2px 6px}
+.reply .rh .tm{margin-left:auto;flex:none}
+.reply .rt{margin-top:4px;font-size:14px;line-height:1.5;overflow-wrap:anywhere}
+.rin{display:flex;gap:6px;margin-top:2px}
+.rin input{height:42px;font-size:15px;flex:1;min-width:0;border-radius:12px;border:2px solid var(--ink);padding:0 12px;background:#fff;outline:none}
+.rin button{width:64px;border-radius:12px;border:2px solid var(--ink);background:var(--yellow);font-size:13px;font-weight:900}
+.composer{position:fixed;left:50%;transform:translateX(-50%);width:100%;max-width:480px;bottom:calc(var(--nav) + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink);padding:10px 16px 12px;z-index:9}
+.composer .w{font-size:11px;color:var(--mute);margin:0 4px 8px;display:flex;justify-content:space-between}
+.composer .w button{border:0;background:none;padding:0;font-size:11px;font-weight:800;color:var(--ink);text-decoration:underline}
+.composer .row{display:flex;gap:8px;align-items:stretch}
+.composer .ta{flex:1;position:relative}
+.composer textarea{width:100%;height:64px;border-radius:14px;border:2px solid var(--ink);padding:10px 12px 18px;font-size:15px;line-height:1.4;background:var(--bg);resize:none;outline:none}
+.cnt{position:absolute;right:10px;bottom:8px;font-size:11px;color:var(--mute)}
+.composer .go{width:72px;border-radius:14px;border:2px solid var(--ink);background:var(--yellow);font-size:14px;font-weight:900}
+.composer .go:disabled{background:#e8edf0;color:var(--mute)}
+/* date */
+.dhero{margin:16px 20px 0;border-radius:24px;border:2px solid var(--ink);background:linear-gradient(160deg,#ffe0f0,#fff3c4);box-shadow:0 4px 0 var(--ink);padding:18px 18px 18px;text-align:center;overflow:hidden}
+.dhero img{width:100%;max-width:340px;display:block;margin:4px auto 0}
+.dhero h2{margin:6px 0 0;font-size:30px}
+.dhero p{margin:8px 0 14px;font-size:14px;font-weight:600;line-height:1.5;color:#3b3040}
+.dhero .btn{background:#ff6fb5;color:#fff}
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:12px 20px 0}
+.dgrid a,.dgrid span{display:flex;flex-direction:column;align-items:center;justify-content:center;height:48px;border-radius:12px;font-size:12px;font-weight:900;text-decoration:none}
+.dgrid a{border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.dgrid a i{font-style:normal;font-size:10px;font-weight:800;color:#ff3f9a}
+.dgrid span{border:1.5px dashed #c9cfd4;color:#9aa3ab}
+.dgrid span i{font-style:normal;font-size:10px;font-weight:700}
+/* ideas */
+.form{margin:16px 20px 0;padding:16px}
+.form .t{font-size:16px;font-weight:900}
+.form .lbl{font-size:13px;font-weight:800;margin:14px 0 8px}
+.wif{display:flex;align-items:center;flex-wrap:wrap;gap:6px;font-size:15px;font-weight:800}
+.selw{position:relative}
+.selw select{height:44px;border-radius:12px;border:2px solid var(--ink);background:#fff;padding:0 30px 0 12px;font-size:15px;font-weight:800;-webkit-appearance:none;appearance:none;outline:none}
+.selw::after{content:"▼";position:absolute;right:10px;top:15px;font-size:10px;pointer-events:none}
+.inp{width:100%;height:46px;border-radius:12px;border:2px solid var(--ink);padding:0 12px;font-size:16px;background:var(--bg);outline:none}
+.preview{margin-top:12px;border:2px dashed rgba(26,26,26,.3);border-radius:14px;background:#eaf5fc;padding:12px 14px}
+.preview small{font-size:11px;font-weight:700;color:var(--sub)}
+.preview div{font-size:16px;font-weight:900;margin-top:4px}
+.sugg{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sugg button{height:30px;padding:0 10px;border-radius:15px;border:1.5px solid rgba(26,26,26,.25);background:#fff;font-size:12px;font-weight:700}
+.list{margin:12px 20px 0;overflow:hidden}
+.li{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1.5px solid var(--line)}
+.li:last-child{border-bottom:0}
+.li .n{width:18px;font-size:13px;font-weight:900;color:var(--sub);flex:none;text-align:center}
+.li .bd{flex:1;min-width:0}
+.li .tt{font-size:14px;font-weight:800;line-height:1.4}
+.li .mt{display:flex;gap:6px;align-items:center;margin-top:4px;font-size:12px;color:var(--mute)}
+.badge{flex:none;font-size:11px;font-weight:800;padding:2px 7px;border-radius:8px;border:1.5px solid var(--ink)}
+.badge.making{background:var(--yellow)}.badge.done{background:var(--ink);color:#fff;text-decoration:none}.badge.wait{background:var(--line);border-color:transparent;color:#3b4650}
+.hsm{flex:none;display:flex;align-items:center;gap:4px;height:32px;padding:0 10px 0 8px;border-radius:16px;border:1.5px solid var(--ink);background:#fff;font-size:13px;font-weight:800}
+.hsm svg{width:15px;height:15px}.hsm path{fill:none;stroke:var(--ink);stroke-width:2}
+.hsm.on{border-color:var(--red);background:#ffe8ec;color:var(--red)}.hsm.on path{fill:var(--red);stroke:var(--red)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.45)}70%{transform:scale(.9)}100%{transform:scale(1)}}
+.pop svg{animation:pop .45s cubic-bezier(.3,1.8,.5,1)}
+/* nav, sheet, toast */
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;height:calc(var(--nav) + env(safe-area-inset-bottom));background:#fff;border-top:2px solid var(--ink);display:flex;gap:6px;padding:10px 10px env(safe-area-inset-bottom);z-index:10}
+.nav button{flex:1;height:46px;border:2px solid transparent;border-radius:14px;background:none;font-size:13px;font-weight:700;color:var(--sub);white-space:nowrap}
+.nav button.on{border-color:var(--ink);background:var(--yellow);color:var(--ink);font-weight:900}
+.nav button.dt.on{background:var(--pink)}
+.dim{position:fixed;inset:0;background:rgba(18,32,44,.5);z-index:30;display:none;align-items:flex-end;justify-content:center}
+.dim.show{display:flex}
+.sheet{width:100%;max-width:480px;background:#fff;border-radius:30px 30px 0 0;border-top:2px solid var(--ink);padding:12px 24px calc(28px + env(safe-area-inset-bottom));animation:up .22s ease-out;max-height:92vh;overflow-y:auto}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet .grab{width:40px;height:5px;border-radius:3px;background:#d5dbe0;margin:0 auto}
+.sheet h2{margin:12px 0 0;text-align:center;font-size:22px;font-weight:900}
+.sheet .d{margin:8px 0 16px;text-align:center;font-size:14px;line-height:1.55;color:#55606a}
+.tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.tgrid button{height:46px;border-radius:14px;border:1.5px solid rgba(26,26,26,.2);background:#fff;font-size:15px;font-weight:800}
+.tgrid button.on{border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.later{margin-top:8px;width:100%;height:44px;border:0;background:none;font-size:14px;font-weight:600;color:var(--sub)}
+.toast{pointer-events:none;position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+footer{text-align:center;color:var(--mute);font-size:12px;margin-top:32px;line-height:1.8;padding:0 20px}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <div id="view"></div>
+  <footer>Reels on Instagram <a href="https://www.instagram.com/woong.if.en/" target="_blank" rel="noopener">@woong.if.en</a><br>MBTI stereotypes exaggerated for laughs. Everyone's different!</footer>
+</div>
+<div class="composer" id="composer" hidden></div>
+<nav class="nav" id="nav">
+  <button data-tab="board">💬 Boards</button><button data-tab="date" class="dt">💗 Blind Date</button><button data-tab="ideas">🎬 Next Episode</button>
+</nav>
+<div class="dim" id="dim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<script>
+(() => {
+'use strict';
+const MBTI = ["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+// 그룹 색 (NT 보라 · NF 초록 · SJ 파랑 · SP 노랑)
+const GC = t => /NT/.test(t) ? "#dccdf5" : /NF/.test(t) ? "#cdeec0" : /S.J/.test(t) ? "#c6e3f7" : "#ffe9a8";
+const TAG = {
+  INTJ: "Masterminds with a 5-year plan", INTP: "Thinkers lost in a 3 AM rabbit hole", ENTJ: "Born to run the meeting", ENTP: "Will argue the other side for fun",
+  INFJ: "Rare, mysterious, remembers everything", INFP: "Soft hearts, loud playlists", ENFJ: "Everyone's emotional support human", ENFP: "Golden retrievers with 47 tabs open",
+  ISTJ: "On time. Always. Unlike you.", ISFJ: "Remembers your coffee order forever", ESTJ: "Per my last email…", ESFJ: "The group chat's mom",
+  ISTP: "Fixes it, says nothing", ISFP: "Aesthetic, spontaneous, will cancel", ESTP: "Act first, think… eventually", ESFP: "Main character energy",
+};
+const DATE_OPEN = ["INTJ","INTP","ENTP","INFJ","ENFP","INFP"];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const HEART = '<svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.5-9.2C1.1 8.4 3.2 5 6.6 5c2 0 3.6 1.1 4.4 2.6h2C13.8 6.1 15.4 5 17.4 5c3.4 0 5.5 3.4 4.1 6.8C19.5 16.4 12 21 12 21z"/></svg>';
+let voter; try { voter = localStorage.getItem("wf_voter"); if (!voter) { voter = crypto.randomUUID(); localStorage.setItem("wf_voter", voter); } } catch { voter = crypto.randomUUID ? crypto.randomUUID() : String(Math.random()).slice(2) + "abcdefabcdef"; }
+const store = { get(k, d) { try { const v = localStorage.getItem("wfen_" + k); return v == null ? d : JSON.parse(v); } catch { return d; } }, set(k, v) { try { localStorage.setItem("wfen_" + k, JSON.stringify(v)); } catch {} } };
+async function api(path, body) {
+  const r = await fetch("/api/en/" + path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json" }, body: body ? JSON.stringify({ ...body, voter }) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "Something went wrong. Try again in a bit.");
+  return d;
+}
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2000); }
+function ago(ts) { const s = (Date.now() - ts) / 1000; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + "m"; if (s < 86400) return Math.floor(s / 3600) + "h"; if (s < 86400 * 30) return Math.floor(s / 86400) + "d"; return new Date(ts).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+const ftag = t => t ? `<span class="ft" style="background:${GC(t)}">${t}</span>` : "";
+
+const S = { tab: "board", me: store.get("me", null), nick: null, btype: store.get("btype", "INTJ"), cat: "msg", sort: "top", isort: "top", open: new Set() };
+api("visit", {}).catch(() => {});
+api("me?voter=" + encodeURIComponent(voter)).then(d => { if (d.type) { S.me = d.type; S.nick = d.nick; store.set("me", d.type); if (S.tab === "board") renderComposer(); } }).catch(() => {});
+
+// ---------- 시트: 내 MBTI ----------
+function pickMe(then) {
+  const sh = $("#sheet");
+  sh.innerHTML = `<div class="grab"></div><h2>What's your MBTI?</h2><p class="d">It shows next to your posts as a badge.<br>No sign-up, no email.</p>
+    <div class="tgrid">${MBTI.map(t => `<button data-t="${t}" class="${t === S.me ? "on" : ""}" style="box-shadow:inset 0 -4px 0 ${GC(t)}">${t}</button>`).join("")}</div>
+    <button class="later" id="sh-x">Not now</button>`;
+  $("#dim").classList.add("show");
+  sh.querySelectorAll("[data-t]").forEach(b => b.onclick = async () => {
+    try { const d = await api("me", { type: b.dataset.t }); S.me = d.type; S.nick = d.nick; store.set("me", d.type); closeSheet(); toast(`You're ${d.type} 👋`); renderComposer(); then && then(); }
+    catch (e) { toast(e.message); }
+  });
+  $("#sh-x").onclick = closeSheet;
+}
+function closeSheet() { $("#dim").classList.remove("show"); }
+$("#dim").onclick = e => { if (e.target.id === "dim") closeSheet(); };
+
+// ---------- 탭 ----------
+function go(tab) {
+  S.tab = tab;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  try { history.replaceState(null, "", "#" + tab + (tab === "board" ? "/" + S.btype : "")); } catch {}
+  window.scrollTo(0, 0);
+  ({ board: renderBoard, date: renderDate, ideas: renderIdeas })[tab]();
+}
+document.querySelectorAll("#nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
+function header(title, lead, tag) {
+  return `<div class="hd"><div class="brand"><div><b>What If? Club</b><span>@woong.if.en</span></div>
+    <button class="pill" id="mebtn">${S.me ? `I'm ${S.me}` : "Pick my MBTI"}</button></div>
+    ${tag ? `<div class="tag">${tag}</div>` : ""}<div class="out ttl">${title}</div>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
+}
+function bindHeader() { const b = $("#mebtn"); if (b) b.onclick = () => pickMe(() => go(S.tab)); }
+
+// ---------- 게시판 ----------
+const CATS = { msg: ["Messages", "Say something to {T}s…", "Messages to {T}s"], ask: ["Ask", "Ask {T}s anything…", "Questions for {T}s"], trait: ["#OnlyA" , "Only a {T} would…", "Things only {T}s do"] };
+async function renderBoard() {
+  const T = S.btype;
+  $("#view").innerHTML = header("Type Boards", "Pick a type. Say hi, ask them anything, or call out their habits.", "16 boards") +
+    `<div class="bgrid" id="bgrid">${MBTI.map(t => `<button data-t="${t}" class="${t === T ? "on" : ""}" style="--gc:${GC(t)}">${t}<small></small></button>`).join("")}</div>
+    <div class="bhead" style="--gc:${GC(T)}"><b>${T} Board</b><small>${TAG[T]}</small></div>
+    <div style="padding:0 20px"><div class="seg" id="cats">${Object.entries(CATS).map(([k, v]) => `<button data-c="${k}" class="${k === S.cat ? "on" : ""}">${v[0]}<small id="cc-${k}"></small></button>`).join("")}</div></div>
+    <div class="bsort"><span id="bcount"></span><div><button data-s="top" class="${S.sort === "top" ? "on" : ""}">Top</button><button data-s="new" class="${S.sort === "new" ? "on" : ""}">New</button></div></div>
+    <div id="posts"><div class="skel"></div></div>`;
+  bindHeader();
+  document.querySelectorAll("#bgrid button").forEach(b => b.onclick = () => { S.btype = b.dataset.t; store.set("btype", S.btype); S.open.clear(); go("board"); });
+  document.querySelectorAll("#cats button").forEach(b => b.onclick = () => { S.cat = b.dataset.c; S.open.clear(); renderBoard(); });
+  document.querySelectorAll(".bsort [data-s]").forEach(b => b.onclick = () => { S.sort = b.dataset.s; renderBoard(); });
+  renderComposer();
+  try {
+    const d = await api(`board?type=${T}&cat=${S.cat}&sort=${S.sort}&voter=${encodeURIComponent(voter)}`);
+    if (S.tab !== "board" || S.btype !== T) return;
+    document.querySelectorAll("#bgrid button").forEach(b => { const n = d.counts[b.dataset.t]; b.querySelector("small").textContent = n ? n : ""; });
+    for (const k in d.catCounts) { const el = $("#cc-" + k); if (el) el.textContent = d.catCounts[k] ? " " + d.catCounts[k] : ""; }
+    $("#bcount").textContent = `${CATS[S.cat][2].replace("{T}", T)} · ${d.posts.length}`;
+    drawPosts(d.posts);
+  } catch (e) { $("#posts").innerHTML = `<div class="empty"><b>Couldn't load posts</b><small>${esc(e.message)}</small></div>`; }
+}
+function drawPosts(posts) {
+  const T = S.btype;
+  if (!posts.length) {
+    $("#posts").innerHTML = `<div class="empty"><b>${S.cat === "ask" ? `No questions for ${T}s yet` : S.cat === "trait" ? `No "${T} things" yet` : `Nobody's talked to ${T}s yet`}</b><small>Be the first. Write it below 👇</small></div>`;
+    return;
+  }
+  $("#posts").innerHTML = `<div class="posts">${posts.map(p => `<div class="post" data-id="${p.id}">
+    <div class="h"><span class="nk">${esc(p.nick)}</span>${ftag(p.writer)}</div>
+    <p>${p.cat === "ask" ? '<span class="q">Q. </span>' : p.cat === "trait" ? `<span class="q">Only a ${T}: </span>` : ""}${esc(p.text)}</p>
+    <div class="bt"><div class="l"><button class="lk ${p.liked ? "on" : ""}" data-a="heart">${HEART}<span>${p.hearts}</span></button>
+      ${p.cat === "ask" ? `<button class="rb ${S.open.has(p.id) ? "on" : ""}" data-a="replies">💬 ${p.replies || "Reply"}</button>` : ""}<span class="tm">${ago(p.at)}</span></div>
+      ${p.mine ? '<button class="ac del" data-a="delete">Delete</button>' : '<button class="ac" data-a="report">Report</button>'}</div>
+    <div class="rep" ${S.open.has(p.id) ? "" : "hidden"}></div></div>`).join("")}</div>`;
+  document.querySelectorAll(".post").forEach(el => {
+    const id = +el.dataset.id;
+    el.querySelectorAll("[data-a]").forEach(b => b.onclick = () => postAct(id, b.dataset.a, b, el));
+    if (S.open.has(id)) loadReplies(id, el);
+  });
+}
+async function postAct(id, a, b, el) {
+  if (a === "replies") { if (S.open.has(id)) { S.open.delete(id); el.querySelector(".rep").hidden = true; b.classList.remove("on"); } else { S.open.add(id); b.classList.add("on"); loadReplies(id, el); } return; }
+  if (a === "delete" && !confirm("Delete this post?")) return;
+  if (a === "report" && !confirm("Report this post? Posts with 3 reports get hidden.")) return;
+  try {
+    const d = await api(`board/${id}/${a}`, {});
+    if (a === "heart") { b.classList.toggle("on", d.liked); b.querySelector("span").textContent = d.hearts; if (d.liked) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
+    else if (a === "delete") { el.remove(); toast("Deleted"); }
+    else toast("Reported. Thanks for keeping it chill 🙏");
+  } catch (e) { toast(e.message); }
+}
+async function loadReplies(id, el) {
+  const box = el.querySelector(".rep"); box.hidden = false; box.innerHTML = '<div class="replies"><span class="muted">Loading…</span></div>';
+  try {
+    const d = await api(`board/${id}/replies?voter=${encodeURIComponent(voter)}`);
+    box.innerHTML = `<div class="replies">${d.replies.map(r => `<div class="reply" data-r="${r.id}"><div class="rh"><b>${esc(r.nick)}</b>${ftag(r.writer)}<span class="tm">${ago(r.at)}</span>
+      ${r.mine ? '<button class="ac del" data-ra="delete">Delete</button>' : '<button class="ac" data-ra="report">Report</button>'}</div><div class="rt">${esc(r.text)}</div></div>`).join("")}
+      <div class="rin"><input maxlength="140" placeholder="${S.me === S.btype ? `Answer as a ${S.me}…` : "Write a reply…"}"><button>Reply</button></div></div>`;
+    box.querySelectorAll("[data-ra]").forEach(b => b.onclick = async () => {
+      const rid = b.closest(".reply").dataset.r, a = b.dataset.ra;
+      if (a === "delete" && !confirm("Delete this reply?")) return;
+      try { await api(`board/reply/${rid}/${a}`, {}); if (a === "delete") loadReplies(id, el); else toast("Reported 🙏"); } catch (e) { toast(e.message); }
+    });
+    const inp = box.querySelector("input"), go2 = box.querySelector(".rin button");
+    const send = async () => {
+      if (!S.me) return pickMe(() => {});
+      const text = inp.value.trim(); if (text.length < 2) return;
+      go2.disabled = true;
+      try { await api(`board/${id}/replies`, { text }); loadReplies(id, el); const rb = el.querySelector(".rb"); if (rb) rb.textContent = "💬 " + ((parseInt(rb.textContent.replace(/\D/g, "")) || 0) + 1); } catch (e) { toast(e.message); go2.disabled = false; }
+    };
+    go2.onclick = send; inp.onkeydown = e => { if (e.key === "Enter") send(); };
+  } catch (e) { box.innerHTML = `<div class="replies"><span class="muted">${esc(e.message)}</span></div>`; }
+}
+function renderComposer() {
+  const c = $("#composer");
+  const on = S.tab === "board";
+  c.hidden = !on; $("#app").classList.toggle("with-composer", on);
+  if (!on) return;
+  const T = S.btype, ph = CATS[S.cat][1].replace("{T}", T);
+  c.innerHTML = `<div class="w"><span>${S.me ? `Posting as <b>${S.me}</b> · be nice, no links` : "Pick your MBTI to post (no sign-up)"}</span>${S.me ? '<button id="chg">change</button>' : ""}</div>
+    <div class="row"><div class="ta"><textarea id="txt" maxlength="140" placeholder="${esc(ph)}"></textarea><span class="cnt" id="cnt">0/140</span></div><button class="go" id="go" disabled>Post</button></div>`;
+  const ta = $("#txt"), go3 = $("#go");
+  ta.oninput = () => { $("#cnt").textContent = ta.value.length + "/140"; go3.disabled = ta.value.trim().length < 4; };
+  ta.onfocus = () => { if (!S.me) { ta.blur(); pickMe(() => $("#txt") && $("#txt").focus()); } };
+  if ($("#chg")) $("#chg").onclick = () => pickMe(() => {});
+  go3.onclick = async () => {
+    go3.disabled = true;
+    try { await api("board", { type: T, cat: S.cat, text: ta.value }); ta.value = ""; $("#cnt").textContent = "0/140"; S.sort = "new"; toast("Posted ✨"); renderBoard(); }
+    catch (e) { toast(e.message); go3.disabled = false; }
+  };
+}
+
+// ---------- 소개팅 ----------
+function renderDate() {
+  renderComposer();
+  const best = (() => { try { return JSON.parse(localStorage.getItem("sgten_dex") || "{}"); } catch { return {}; } })();
+  $("#view").innerHTML = header("Blind Date", "", "MBTI dating sim") +
+    `<div class="dhero"><img src="/sogaeting/img/start.png" alt="MBTI characters">
+      <h2 class="out">Date an MBTI.<br>Get your match %.</h2>
+      <p>5 minutes, 7 scenes. Your choices decide the ending (yes, there's a hidden one).</p>
+      <a class="btn shadow" href="/en/date/">💗 Start a blind date</a></div>
+    <div class="sec">Who's dating right now <small>${DATE_OPEN.length * 2} of 32 open</small></div>
+    <div class="dgrid">${MBTI.map(t => DATE_OPEN.includes(t)
+      ? `<a href="/en/date/?pick=${t}" style="box-shadow:inset 0 -4px 0 ${GC(t)}">${t}<i>${["f", "m"].map(g => best[t.toLowerCase() + "-" + g]?.best).filter(Boolean).map(x => x + "%").join(" · ") || "♡ open"}</i></a>`
+      : `<span>${t}<i>soon</i></span>`).join("")}</div>
+    <p class="muted" style="padding:10px 22px 0">More types are coming. Want yours next? Drop it in <a href="#ideas" id="toideas">Next Episode</a> 👀</p>`;
+  bindHeader();
+  $("#toideas").onclick = e => { e.preventDefault(); go("ideas"); };
+}
+
+// ---------- 다음 편 ----------
+const SUGG = ["zombies attacked", "a war broke out", "they had to share one group chat", "they went to prom", "they ran a startup", "they got stuck in an elevator"];
+async function renderIdeas() {
+  renderComposer();
+  $("#view").innerHTML = header("Next Episode", "You pick, we make it. Suggest a 'What if' and ❤️ the ones you want. The top ones become reels.", "you decide") +
+    `<div class="card form"><div class="t">Suggest an episode</div>
+      <div class="lbl">What if everyone was…</div>
+      <div class="wif"><span class="selw"><select id="itype"><option value="">any type</option>${MBTI.map(t => `<option ${t === S.me ? "selected" : ""}>${t}</option>`).join("")}</select></span><span>and…</span></div>
+      <input class="inp" id="itext" maxlength="80" placeholder="zombies attacked" style="margin-top:8px">
+      <div class="sugg">${SUGG.map(s => `<button data-s="${esc(s)}">${esc(s)}</button>`).join("")}</div>
+      <div class="preview"><small>Preview</small><div id="iprev">What if everyone was ${S.me || "___"} and…?</div></div>
+      <button class="btn" id="isend" style="margin-top:12px" disabled>Send idea</button>
+      <p class="muted" style="margin:8px 2px 0">Ideas show up after a quick review (no spam, no links).</p></div>
+    <div id="mine"></div>
+    <div class="sec">Ideas board <span class="bsort" style="padding:0"><div><button data-s="top" class="${S.isort === "top" ? "on" : ""}">Top</button><button data-s="new" class="${S.isort === "new" ? "on" : ""}">New</button></div></span></div>
+    <div id="ilist"><div class="skel"></div></div>`;
+  bindHeader();
+  const ty = $("#itype"), tx = $("#itext"), sd = $("#isend");
+  const prev = () => { const t = ty.value, v = tx.value.trim().replace(/\?+$/, ""); $("#iprev").textContent = `What if everyone was ${t || "___"}${v ? " and " + v.replace(/^and\s+/i, "") : " and…"}?`; sd.disabled = v.length < 3; };
+  ty.onchange = prev; tx.oninput = prev; prev();
+  document.querySelectorAll(".sugg button").forEach(b => b.onclick = () => { tx.value = b.dataset.s; prev(); });
+  document.querySelectorAll(".sec [data-s]").forEach(b => b.onclick = () => { S.isort = b.dataset.s; renderIdeas(); });
+  sd.onclick = async () => {
+    sd.disabled = true;
+    try { await api("ideas", { type: ty.value, text: tx.value.trim().replace(/^and\s+/i, "") }); tx.value = ""; prev(); toast("Got it! It'll show up after review 🎬"); loadIdeas(); }
+    catch (e) { toast(e.message); sd.disabled = false; }
+  };
+  loadIdeas();
+}
+const ideaText = i => `${i.type ? `Everyone is ${i.type}` : "Everyone"}… and ${esc(i.text)}`;
+async function loadIdeas() {
+  try {
+    const d = await api(`ideas?sort=${S.isort}&voter=${encodeURIComponent(voter)}`);
+    if (S.tab !== "ideas") return;
+    $("#mine").innerHTML = d.pending.length ? `<div class="sec">Waiting for review <small>only you can see these</small></div><div class="card list">${d.pending.map(p => `<div class="li"><span class="badge wait">review</span><div class="bd"><div class="tt">${ideaText(p)}</div></div></div>`).join("")}</div>` : "";
+    if (!d.ideas.length) { $("#ilist").innerHTML = '<div class="empty"><b>No ideas on the board yet</b><small>Be the first to suggest one ☝️</small></div>'; return; }
+    $("#ilist").innerHTML = `<div class="card list">${d.ideas.map((i, k) => `<div class="li" data-id="${i.id}"><span class="n">${S.isort === "top" ? k + 1 : ""}</span>
+      <div class="bd"><div class="tt">${ideaText(i)}</div><div class="mt">${i.stage === "done" && i.link ? `<a class="badge done" href="${esc(i.link)}" target="_blank" rel="noopener">▶ Watch</a>` : i.stage === "done" ? '<span class="badge done">Out now</span>' : i.stage === "making" ? '<span class="badge making">In the works</span>' : ""}</div></div>
+      ${i.stage === "done" ? "" : `<button class="hsm ${i.liked ? "on" : ""}">${HEART}<span>${i.hearts}</span></button>`}</div>`).join("")}</div>
+      <p class="muted" style="padding:8px 22px 0">❤️ once per idea per day. Hearts add up.</p>`;
+    document.querySelectorAll("#ilist .hsm").forEach(b => b.onclick = async () => {
+      const id = b.closest(".li").dataset.id;
+      try { const r = await api(`ideas/${id}/heart`, {}); b.classList.toggle("on", r.liked); b.querySelector("span").textContent = r.hearts; if (r.liked) { b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); } }
+      catch (e) { toast(e.message); }
+    });
+  } catch (e) { $("#ilist").innerHTML = `<div class="empty"><b>Couldn't load ideas</b><small>${esc(e.message)}</small></div>`; }
+}
+
+// ---------- 시작 ----------
+const h = location.hash.replace("#", "").split("/");
+if (h[0] === "board" && MBTI.includes((h[1] || "").toUpperCase())) S.btype = h[1].toUpperCase();
+go(["board", "date", "ideas"].includes(h[0]) ? h[0] : "board");
+})();
+</script>
+</body>
+</html>

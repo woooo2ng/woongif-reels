@@ -1,0 +1,666 @@
+{
+ "id": "enfp-m",
+ "version": 4,
+ "mbti": "ENFP",
+ "gender": "m",
+ "label": "ENFP guy",
+ "color": "#8fd3ff",
+ "img": "img/enfp-m/",
+ "intro": {
+  "chip": "Sat 1 PM · Korean street-food spot",
+  "text": "Your date picked a tteokbokki (spicy rice cake) spot. You open the door and get hit with a wall of spice."
+ },
+ "callbacks": {
+  "s4": {
+   "A": "weapons-vs-vibes",
+   "B": "raid-the-grocery-store",
+   "C": "no-dates-in-a-zombie-apocalypse"
+  }
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "First Meeting",
+   "bg": "bunsik",
+   "lines": [
+    {
+     "expr": "excited",
+     "act": "wave",
+     "text": "OMG wait, are you my blind date?! Hiii!!"
+    },
+    {
+     "expr": "surprised",
+     "text": "We've never met before, right? Why do you feel so familiar?"
+    },
+    {
+     "expr": "happy",
+     "text": "We're the same age, right? So can we drop the polite first-date act already?!"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "E"
+     ],
+     "text": "Yes! Drop it",
+     "score": 2,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Wait, you said yes that fast?"
+      },
+      {
+       "expr": "happy",
+       "text": "We're basically friends now!! Okay not *friends*… you know what I mean!"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "I",
+      "J"
+     ],
+     "text": "Let's ease into it a little first",
+     "score": -1,
+     "react": [
+      {
+       "expr": "pout",
+       "text": "(puffed-up cheeks, 2 seconds)"
+      },
+      {
+       "expr": "smile",
+       "text": "…Okay! New goal: we get close before today's over."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "I'll alternate. One polite line, one unhinged one",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "lol what does that even mean?"
+      },
+      {
+       "expr": "blush",
+       "text": "…okay wait, that's cute. Do that."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Ordering",
+   "bg": "bunsik",
+   "chip": "Items considered: 3 · picked: 0",
+   "lines": [
+    {
+     "expr": "excited",
+     "text": "Excuse me, do you make the tteokbokki here yourselves? That's insane.",
+     "act": "point",
+     "fx": "menu:떡볶이"
+    },
+    {
+     "expr": "surprised",
+     "text": "Oh but the Korean sausage looks good too… and the fried stuff…",
+     "fx": "menu:순대>모둠 튀김"
+    },
+    {
+     "expr": "happy",
+     "text": "I can't pick! Wanna just order all three and share?!"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "P",
+      "E"
+     ],
+     "text": "Sure, order everything!",
+     "score": 2,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Eek, I knew it!!"
+      },
+      {
+       "expr": "happy",
+       "text": "Our food compatibility is 100%. No, 120%!"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "J",
+      "S"
+     ],
+     "text": "We can't finish all that… let's do two",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Ooh, realistic…"
+      },
+      {
+       "expr": "smile",
+       "text": "No, you're right! Leftovers are sad. Smart."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "J",
+      "I"
+     ],
+     "text": "Just the tteokbokki is plenty for me",
+     "score": -1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Whoa, a tteokbokki purist…"
+      },
+      {
+       "expr": "happy",
+       "text": "Next time I'm taking you on a food adventure. Brace yourself."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s3",
+   "title": "Spur of the Moment",
+   "bg": "street",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Outside the shop) Do you have to go already? …Wait!"
+    },
+    {
+     "expr": "surprised",
+     "text": "(Checks phone) The beach is two hours from here by bus. And the bus is literally pulling up!",
+     "act": "phone",
+     "fx": "bus"
+    },
+    {
+     "expr": "excited",
+     "text": "Wanna go see the ocean right now?!"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "P",
+      "E"
+     ],
+     "text": "Okay, let's go. Right now",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Eek, really?!"
+      },
+      {
+       "expr": "happy",
+       "text": "Are we actually doing this?? Get on, get on!!"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "J"
+     ],
+     "text": "Let's go! But let's check the last bus back first",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Whoa, responsible…"
+      },
+      {
+       "expr": "happy",
+       "text": "But I like it. You're on last-bus duty, I'm on ocean duty!"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "E",
+      "F"
+     ],
+     "text": "Two hours? Fine, but I'm picking the snacks",
+     "score": 2,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Deal!!"
+      },
+      {
+       "expr": "happy",
+       "text": "Rest-stop gummy worms are mandatory though. Non-negotiable."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s4",
+   "title": "Bus to the Beach",
+   "bg": "bus",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Staring out the window) Okay, random question."
+    },
+    {
+     "expr": "excited",
+     "text": "What if we'd met for the first time in a zombie apocalypse?"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "F"
+     ],
+     "text": "I'm on weapons, you're on vibes",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Omg perfect!! I could totally small-talk a zombie."
+      },
+      {
+       "expr": "blush",
+       "text": "…So we'd have found each other even in the apocalypse."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "S",
+      "T"
+     ],
+     "text": "First we raid the grocery store. Water, canned food",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "lol you would 100% survive."
+      },
+      {
+       "expr": "happy",
+       "text": "I'm just gonna follow you around. I'll open the cans!"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "T"
+     ],
+     "text": "In a zombie apocalypse, I wouldn't be on a blind date",
+     "score": -1,
+     "react": [
+      {
+       "expr": "pout",
+       "text": "…lol okay, you're SUCH a T."
+      },
+      {
+       "expr": "happy",
+       "text": "(laughing anyway) Ugh, you're right though. I've got nothing."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Beach at Night",
+   "bg": "beach",
+   "lines": [
+    {
+     "expr": "excited",
+     "text": "(Lights sparklers from the corner store) Make a wish, make a wish!!",
+     "fx": "fireworks"
+    },
+    {
+     "expr": "blush",
+     "text": "So I have this problem… I want to do SO many things, I don't know where to start. I want to do all of them!"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F",
+      "N"
+     ],
+     "text": "Do all of them. If anyone can, it's you",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "(eyes sparkle)"
+      },
+      {
+       "expr": "blush",
+       "text": "…I really needed to hear that. Thank you."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "T",
+      "J"
+     ],
+     "text": "Let's prioritize. What do you want most?",
+     "score": 0,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "lol I feel like I just booked a life coach"
+      },
+      {
+       "expr": "smile",
+       "text": "…okay but that actually helped. Glad I told you."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "F",
+      "P"
+     ],
+     "text": "Same. Wanna start one together?",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "!!!! For real?? Together?"
+      },
+      {
+       "expr": "happy",
+       "text": "What do we do? Climbing? Knitting? Ugh I want to do ALL of them!!"
+      }
+     ]
+    }
+   ],
+   "chip": "Sparklers: 3 · Wishes: 1 each"
+  },
+  {
+   "id": "s6",
+   "title": "That Night",
+   "bg": "room",
+   "chip": "Texts typed & deleted: 47",
+   "lines": [
+    {
+     "expr": "blush",
+     "act": "phone",
+     "text": "(In bed. Typing… delete… typing… delete…)",
+     "fx": "ktyping"
+    },
+    {
+     "expr": "excited",
+     "act": "phone",
+     "text": "Ugh, whatever! Send!",
+     "fx": "kmsg"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "E",
+      "F"
+     ],
+     "text": "Same!!! lol saved all the pics 🥹🥹🥹",
+     "score": 2,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "(kicking feet in bed)",
+       "fx": "kme"
+      },
+      {
+       "expr": "happy",
+       "text": "Fast reply… three emojis… I'm so happy…"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "I",
+      "T"
+     ],
+     "text": "Had fun too! Get home safe :)",
+     "score": -1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…Only one exclamation point?",
+       "fx": "kme"
+      },
+      {
+       "expr": "blush",
+       "text": "No, there's a smiley, so it's good. It's good, right? (screenshots it to the group chat)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "I",
+      "F"
+     ],
+     "text": "(1 hr later) Thanks for today. That {cb:s4} bit killed me",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "(checked phone 37 times in that hour)",
+       "fx": "kme"
+      },
+      {
+       "expr": "blush",
+       "text": "…You remembered that? Okay, I'm gonna go scream into my pillow."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s7",
+   "title": "Second Date",
+   "bg": "cafe",
+   "lines": [
+    {
+     "expr": "pout",
+     "act": "turn",
+     "text": "(You checked one notification. Now: aggressive straw stirring.)"
+    },
+    {
+     "expr": "pout",
+     "text": "When I was talking earlier… you were on your phone. That kinda hurt."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F"
+     ],
+     "text": "Sorry. I was listening, guess it didn't show. Tell me again?",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…Okay."
+      },
+      {
+       "expr": "blush",
+       "text": "Why are you apologizing so sweetly? That's cheating. Starting over from the top!!"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "T"
+     ],
+     "text": "Oh, that was urgent. I was still listening",
+     "score": -1,
+     "react": [
+      {
+       "expr": "pout",
+       "text": "Oh… okay."
+      },
+      {
+       "expr": "smile",
+       "text": "I get it! Just tell me next time if it's urgent. Then I won't be sad."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "P",
+      "E"
+     ],
+     "text": "Nooo~ when did I ever~",
+     "score": 0,
+     "react": [
+      {
+       "expr": "pout",
+       "text": "…I was actually hurt though."
+      },
+      {
+       "expr": "happy",
+       "text": "(half-smiling) Next time I'm sulking for real. And confiscating your phone."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endings": [
+  {
+   "id": "hidden",
+   "emoji": "✨",
+   "name": "Hidden · The One That Stuck",
+   "locked": false,
+   "when": {
+    "s5": "C",
+    "s3": "A",
+    "s7": "A"
+   },
+   "chip": "1 year later",
+   "expr": "blush",
+   "set": "hobby",
+   "act": "shy",
+   "lines": [
+    "Hobbies you two started together in one year: 10.",
+    "Climbing, knitting, baking, running, ukulele… quit every one.",
+    "Except one."
+   ],
+   "stat": "Hobbies started: 10 · kept: 1",
+   "punch": "The 1 that stuck = you",
+   "theme": [
+    "#8b6cf0",
+    "#f3edff",
+    "#ffe7a8"
+   ]
+  },
+  {
+   "id": "after",
+   "emoji": "💗",
+   "name": "Second Date: Secured",
+   "minPct": 75,
+   "expr": "happy",
+   "set": "bus",
+   "act": "phone",
+   "lines": [
+    "Bus ride home. A text comes in.",
+    "\"Today was SO fun!!! 🥹\"",
+    "\"Keep next Saturday free!! I have 47 places to take you\""
+   ],
+   "stat": "Next date in: 6 days",
+   "punch": "Second date locked in",
+   "theme": [
+    "#ff6fb5",
+    "#ffe0f0",
+    "#fff3c4"
+   ]
+  },
+  {
+   "id": "friend",
+   "emoji": "😐",
+   "name": "Bestie Ending",
+   "minPct": 50,
+   "expr": "excited",
+   "set": "room",
+   "act": "phone",
+   "special": "notif",
+   "lines": [
+    "The second you get home, a text.",
+    "\"omg you're gonna be my new bestie!!\"",
+    "Then, instantly: a group chat invite."
+   ],
+   "stat": "Added to 'ENFP Friends Club (47)'",
+   "punch": "You gained 47 friends",
+   "theme": [
+    "#f2a400",
+    "#fff3c4",
+    "#e3f6cf"
+   ]
+  },
+  {
+   "id": "matchmaker",
+   "emoji": "💀",
+   "name": "Matchmaker Ending",
+   "minPct": 0,
+   "expr": "smile",
+   "set": "cafe",
+   "special": "istj",
+   "lines": [
+    "ENFPs don't leave you on read.",
+    "\"You're SO nice, I'm setting you up with my friend!!\"",
+    "\"They're super sweet! And they LOVE making plans!\""
+   ],
+   "stat": "Second dates: 0 · Setups: 1",
+   "punch": "Next up: an ISTJ",
+   "theme": [
+    "#5b6b8f",
+    "#e6ebf5",
+    "#f3e9ee"
+   ]
+  }
+ ],
+ "result": {
+  "funStats": [
+   "Texts typed & deleted: 47",
+   "Bucket list items: 47",
+   "Zombie apocalypse survival odds: ?%"
+  ]
+ },
+ "model": "enfp-m"
+}

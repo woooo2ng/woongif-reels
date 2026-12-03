@@ -1,0 +1,664 @@
+{
+ "id": "intp-m",
+ "version": 1,
+ "mbti": "INTP",
+ "gender": "m",
+ "label": "INTP guy",
+ "color": "#8f8fa0",
+ "img": "img/intp-m/",
+ "model": "intp-m",
+ "intro": {
+  "chip": "Sat 1:00 PM · Mala hot pot spot",
+  "text": "Blind date at a mala hot pot place your date picked. The air smells like numbing spice."
+ },
+ "callbacks": {
+  "s3": {
+   "A": "the 3:47 code",
+   "B": "our lock teamwork",
+   "C": "us caving on that one hint"
+  }
+ },
+ "kakao": {
+  "head": "Today's Date",
+  "drafts": [
+   "Today",
+   "Today was fu",
+   "But re: the mala ratio",
+   "Had fun today"
+  ],
+  "msg": "Had fun today. Also, revising my mala ratio hypothesis: it all tastes good when it's the two of us.",
+  "pics": []
+ },
+ "scenes": [
+  {
+   "id": "s1",
+   "title": "First Meeting",
+   "bg": "mala",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "Oh hi. You okay with mala? I'm kind of researching topping combos here."
+    },
+    {
+     "expr": "smile",
+     "text": "Bean sprouts, tofu skin, potato noodle balls at 3:2:1. Peak flavor. Still just a hypothesis though.",
+     "act": "point",
+     "fx": "menu:마라탕"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "Ooh, let's test that hypothesis together today",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "…!"
+      },
+      {
+       "expr": "happy",
+       "text": "(Eyes light up. Picking toppings takes 15 minutes.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "T"
+     ],
+     "text": "Wait, how did you figure out that ratio?",
+     "score": 2,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Oh, that? I've eaten here 47 times."
+      },
+      {
+       "expr": "blush",
+       "text": "…Was that too much detail for a first date?"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "S"
+     ],
+     "text": "I'll just do mild spice haha",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "Good choice."
+      },
+      {
+       "expr": "smile",
+       "text": "Even mild has a real flavor difference. I've verified this personally."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s2",
+   "title": "Why Though?",
+   "bg": "mala",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Stops mid-bite) Wait, I just thought of something."
+    },
+    {
+     "expr": "smile",
+     "text": "Why does mala make you want more the more you eat? Spice is literally pain."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "Huh, true. Wanna look it up together?",
+     "score": 3,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "(Already googling. Finds actual research papers.)",
+       "act": "phone"
+      },
+      {
+       "expr": "happy",
+       "text": "So capsaicin triggers endorphins… wait, you're actually still listening?"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "F"
+     ],
+     "text": "No because I've always wondered that too!",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Wait, really?"
+      },
+      {
+       "expr": "blush",
+       "text": "…Okay. Glad I showed up to this blind date."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "S",
+      "T"
+     ],
+     "text": "Because it's good lol",
+     "score": 1,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "Lol. That's also a valid answer."
+      },
+      {
+       "expr": "smile",
+       "text": "(Internally: honestly the cleanest conclusion.)"
+      }
+     ]
+    }
+   ],
+   "chip": "'Why though?' count: 1"
+  },
+  {
+   "id": "s3",
+   "title": "Escape Room",
+   "bg": "escape",
+   "lines": [
+    {
+     "expr": "surprised",
+     "text": "(10 minutes left in the escape room) …Hold on."
+    },
+    {
+     "expr": "smile",
+     "text": "That clock's stopped at 3:47. I think that's the code."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "Punch it in!",
+     "score": 2,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "(Click) It opened!!"
+      },
+      {
+       "expr": "happy",
+       "text": "My brain works better with you here."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "T",
+      "J"
+     ],
+     "text": "I'll take the lock, you call out the numbers",
+     "score": 3,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "3, 4, 7."
+      },
+      {
+       "expr": "excited",
+       "text": "(Click) …Okay, our teamwork is kinda elite?"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "S"
+     ],
+     "text": "Should we just use a hint?",
+     "score": 1,
+     "react": [
+      {
+       "expr": "pout",
+       "text": "(Hints feel like losing. Hesitates for a sec.)"
+      },
+      {
+       "expr": "smile",
+       "text": "…Fine. Getting out in time matters more."
+      }
+     ]
+    }
+   ],
+   "chip": "Time left 10:00"
+  },
+  {
+   "id": "s4",
+   "title": "Planetarium",
+   "bg": "planetarium",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Under the dome, staring up at the stars) You know that starlight?"
+    },
+    {
+     "expr": "blush",
+     "text": "The light we're seeing left hundreds of years ago. …Are you into this kind of stuff?"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "F"
+     ],
+     "text": "I am. Keep going",
+     "score": 3,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "(20 minutes of star talk. Both crack up halfway.)"
+      },
+      {
+       "expr": "blush",
+       "text": "…I think I've talked more today than ever."
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "T"
+     ],
+     "text": "So we're literally looking at the past right now",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "!"
+      },
+      {
+       "expr": "happy",
+       "text": "Yes. That. Exactly that."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "S"
+     ],
+     "text": "Teach me just one constellation",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "There. The three in a row. Orion's Belt."
+      },
+      {
+       "expr": "smile",
+       "text": "(Holding back 30 more constellations.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s5",
+   "title": "Korean Tent Bar",
+   "bg": "pocha",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Korean tent bar, mid-skewer) Random thought."
+    },
+    {
+     "expr": "smile",
+     "text": "How many thoughts does a person have a day? I feel like I've had triple my usual today."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F",
+      "E"
+     ],
+     "text": "Same lol, I've been thinking a lot today too",
+     "score": 3,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…About what?"
+      },
+      {
+       "expr": "blush",
+       "text": "Oh, no, you don't have to answer. (Is dying to know.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "F"
+     ],
+     "text": "Was I one of those thoughts?",
+     "score": 2,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "…"
+      },
+      {
+       "expr": "blush",
+       "text": "…I'll tell you next time."
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "T",
+      "J"
+     ],
+     "text": "Want a trick for organizing your thoughts?",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "Oh, that's a thing?"
+      },
+      {
+       "expr": "happy",
+       "text": "(Takes notes. Very seriously.)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "s6",
+   "title": "That Night",
+   "bg": "room",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(1 AM. Mentally replaying today's entire conversation…)",
+     "act": "phone",
+     "fx": "ktyping"
+    },
+    {
+     "expr": "smile",
+     "text": "…Okay. Cut the extra stuff. Just send it.",
+     "act": "phone"
+    },
+    {
+     "expr": "smile",
+     "text": "(Sent)",
+     "act": "phone",
+     "fx": "kmsg"
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "N",
+      "E"
+     ],
+     "text": "LOL hypothesis revision accepted. I had fun too!",
+     "score": 3,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "(Replies in 0.1 sec)",
+       "fx": "kme"
+      },
+      {
+       "expr": "blush",
+       "text": "(The conversation goes until 3 AM)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "N",
+      "P"
+     ],
+     "text": "Okay but {cb:s3} was so funny lol",
+     "score": 2,
+     "react": [
+      {
+       "expr": "happy",
+       "text": "I keep thinking about that too.",
+       "fx": "kme"
+      },
+      {
+       "expr": "smile",
+       "text": "(Mentally replays that moment. Rewatch #4.)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "J"
+     ],
+     "text": "Had fun too! Sleep well",
+     "score": 1,
+     "react": [
+      {
+       "expr": "smile",
+       "text": "Yeah, good night.",
+       "fx": "kme"
+      },
+      {
+       "expr": "smile",
+       "text": "(…and then stays up till 4 AM.)"
+      }
+     ]
+    }
+   ],
+   "chip": "Replays: 3 · Sentences typed: 31"
+  },
+  {
+   "id": "s7",
+   "title": "Second Date",
+   "bg": "escape",
+   "lines": [
+    {
+     "expr": "smile",
+     "text": "(Escape Room 2. This time the INTP booked it first.)"
+    },
+    {
+     "expr": "blush",
+     "text": "My brain worked better with you last time. …Honestly, I liked you more than the room."
+    }
+   ],
+   "choices": [
+    {
+     "key": "A",
+     "tags": [
+      "F"
+     ],
+     "text": "Same. Let's solve this one together too",
+     "score": 3,
+     "react": [
+      {
+       "expr": "blush",
+       "text": "…"
+      },
+      {
+       "expr": "happy",
+       "text": "(First lock opens 5 minutes in.)"
+      }
+     ]
+    },
+    {
+     "key": "B",
+     "tags": [
+      "T",
+      "P"
+     ],
+     "text": "Let's beat this one with zero hints!",
+     "score": 2,
+     "react": [
+      {
+       "expr": "excited",
+       "text": "Let's."
+      },
+      {
+       "expr": "happy",
+       "text": "(Locked-in face: activated.)"
+      }
+     ]
+    },
+    {
+     "key": "C",
+     "tags": [
+      "E",
+      "J"
+     ],
+     "text": "I'll take the lead this time",
+     "score": 1,
+     "react": [
+      {
+       "expr": "surprised",
+       "text": "Oh."
+      },
+      {
+       "expr": "smile",
+       "text": "Then I'll just stand next to you and throw out ideas."
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "endings": [
+  {
+   "id": "hidden",
+   "emoji": "✨",
+   "name": "Hidden · Co-Researchers",
+   "locked": false,
+   "when": {
+    "s3": "B",
+    "s4": "A",
+    "s7": "A"
+   },
+   "chip": "1 year later",
+   "expr": "blush",
+   "set": "escape",
+   "act": "shy",
+   "lines": [
+    "1 year later. From the INTP's notebook:",
+    "Hypothesis 'it all tastes good with the two of us': verified 365 times.",
+    "Co-researchers listed: one. Always the same one."
+   ],
+   "stat": "Hypotheses tested together: 58",
+   "punch": "Now the overthinking happens together",
+   "theme": [
+    "#a9a9b8",
+    "#f6f2fb",
+    "#ffe7a8"
+   ],
+   "special": "h_intp"
+  },
+  {
+   "id": "after",
+   "emoji": "💗",
+   "name": "Second Date Secured",
+   "minPct": 75,
+   "expr": "happy",
+   "set": "bus",
+   "act": "phone",
+   "lines": [
+    "Bus ride home. A text comes in.",
+    "\"Booked Escape Room Part 2 for next week.\"",
+    "\"…Wanna come? Pretty sure I asked in the wrong order.\""
+   ],
+   "stat": "Booked first, asked later",
+   "punch": "Second date: confirmed",
+   "theme": [
+    "#8f8fa0",
+    "#f3eef8",
+    "#ffe0f0"
+   ]
+  },
+  {
+   "id": "friend",
+   "emoji": "🔭",
+   "name": "Documentary Buddy Ending",
+   "minPct": 50,
+   "expr": "smile",
+   "set": "room",
+   "act": "phone",
+   "lines": [
+    "A few days later, the INTP sends a link.",
+    "\"Saw this and thought of you. 3-hour black hole documentary.\"",
+    "…Now a new documentary link drops every week."
+   ],
+   "stat": "Documentary links received: 23",
+   "punch": "Found a friend to be curious with",
+   "theme": [
+    "#6f7398",
+    "#ecebf7",
+    "#fff3c4"
+   ]
+  },
+  {
+   "id": "matchmaker",
+   "emoji": "🙏",
+   "name": "Polite Rejection Ending",
+   "minPct": 0,
+   "expr": "smile",
+   "set": "mala",
+   "lines": [
+    "The INTP is honest.",
+    "\"Loved talking today. But you feel more like a great conversation buddy than a date.\"",
+    "…Polite. And extremely logical."
+   ],
+   "stat": "Time to reach a conclusion: 3 days",
+   "punch": "A polite, perfectly logical rejection",
+   "theme": [
+    "#5b6b8f",
+    "#e6ebf5",
+    "#f3e9ee"
+   ]
+  }
+ ],
+ "result": {
+  "funStats": [
+   "'Why though?' count: 23",
+   "Mental replays: 3",
+   "Time spent picking mala toppings: 15 min"
+  ]
+ }
+}
