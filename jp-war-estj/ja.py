@@ -1,0 +1,61 @@
+# [JP] 영어판(en-war-estj) 화면 글씨를 일본어로 바꾼다 (한 번만 실행)
+s=open('scenes.js').read()
+R=[
+("x.fillText(o.title||'WAR ROOM',30,60)","x.fillText(o.title||'作戦会議',30,60)"),
+("['PLT 1',200,520,'#d94c3d'],['PLT 2',420,560,'#3d7bd9'],['PLT 3',640,600,'#3da35a']","['1小隊',200,520,'#d94c3d'],['2小隊',420,560,'#3d7bd9'],['3小隊',640,600,'#3da35a']"),
+("x.font=`900 40px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,X,Y+2)","x.font=`900 34px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText(t,X,Y+2)"),
+("x.fillText('ENEMY',w/2,90)","x.fillText('敵',w/2,90)"),
+("x.fillText('VICTORY DINNER',w/2,h/2+4)","x.fillText('祝勝会',w/2,h/2+4)"),
+("labelSprite(ally?'ALLY':'ENEMY',","labelSprite(ally?'味方':'敵',"),
+("sb(scene,'Platoon 1, charge!',0,2.75,-1.45,{size:0.0022}),sb(scene,'Platoon 2, cover!',0,2.75,-1.45,{size:0.0022}),sb(scene,'Platoon 3, supply!',0,2.75,-1.45,{size:0.0022}),sb(scene,'Questions? None. Dismissed.',0,2.75,-1.45,{size:0.0021})",
+ "sb(scene,'第一小隊、突撃！',0,2.75,-1.45,{size:0.0021}),sb(scene,'第二小隊、援護！',0,2.75,-1.45,{size:0.0021}),sb(scene,'第三小隊、補給！',0,2.75,-1.45,{size:0.0021}),sb(scene,'質問は？ないな？解散！',0,2.75,-1.45,{size:0.0019})"),
+("chip('Strategy meeting: 3 sec')","chip('作戦会議 3秒')"),
+("""`<div class="tag">ESTJ × WAR</div><div class="title1 out" style="font-size:120px">If everyone</div><div class="title2 out" style="color:${C_T};font-size:170px;letter-spacing:-5px">was ESTJ</div><div class="title3 out" style="font-size:86px;letter-spacing:-2px">and a war broke out?</div>`""",
+ """`<div class="tag" style="top:150px">ESTJ × 戦争</div><div class="title1 out" style="top:215px;font-size:118px;letter-spacing:0">もし世界中が</div><div class="title2 out" style="top:345px;color:${C_T};font-size:180px;letter-spacing:-4px">ESTJで、</div><div class="title3 out" style="top:570px;font-size:108px;letter-spacing:0">戦争が起きたら？</div>`"""),
+("sb(scene,'Wait. Chin strap.',0,2.4,0.2,{size:0.0016})","sb(scene,'待って。あご紐。',0,2.4,0.2,{size:0.0016})"),
+("sb(scene,'Huh?',0,2.4,-0.3,{c:FB,size:0.0016})","sb(scene,'え？',0,2.4,-0.3,{c:FB,size:0.0016})"),
+("sb(scene,'Who\\'s responsible?!',0,2.4,0.1,{size:0.0015})","sb(scene,'誰が責任取るんですか！',0,2.4,0.1,{size:0.0014})"),
+("sb(scene,'Your dog tags!',0,2.4,-0.2,{c:FB,size:0.0016})","sb(scene,'そっちこそ認識票！',0,2.4,-0.2,{c:FB,size:0.0015})"),
+("sb(scene,'…Valid.',0,2.4,0.15,{size:0.0016})","sb(scene,'…それはそう。',0,2.4,0.15,{size:0.0016})"),
+("chip('Shots fired: 0 · Call-outs: 147')","chip('交戦 0回 · 指摘 147回')"),
+("textSprite('TING!',110,'#ffd84d',0.0032)","textSprite('カーン！',110,'#ffd84d',0.0030)"),
+("sb(scene,'No, no. Give it here.',-0.3,2.45,0.2,{size:0.0017})","sb(scene,'ちょっといいですか',-0.3,2.45,0.2,{size:0.0017})"),
+("sb(scene,'Elbows in. Breathe.',-0.3,2.45,0.2,{size:0.0017})","sb(scene,'脇締めて、息止めて',-0.3,2.45,0.2,{size:0.0016})"),
+("sb(scene,'Fire.',-0.3,2.45,0.2,{size:0.0018})","sb(scene,'撃って',-0.3,2.45,0.2,{size:0.0018})"),
+("sb(scene,'YES!! Like that!',TX-0.35,2.5,0,{size:0.0017})","sb(scene,'そう！それです！',TX-0.35,2.5,0,{size:0.0017})"),
+("ch.textContent=t>SH+0.1?'Enemy accuracy: 0% → 100%':'Enemy accuracy: 0%'","ch.textContent=t>SH+0.1?'敵の命中率 0% → 100%':'敵の命中率 0%'"),
+("chip('Enemy accuracy: 0%')","chip('敵の命中率 0%')"),
+("while(x.measureText('DECLARATION OF WAR').width>w-150&&fs>40){fs-=4;x.font=`900 ${fs}px ${FONT}`}x.textAlign='center';x.textBaseline='middle';x.fillText('DECLARATION OF WAR',w/2,h/2+6)",
+ "while(x.measureText('宣戦布告').width>w-150&&fs>40){fs-=4;x.font=`900 ${fs}px ${FONT}`}x.textAlign='center';x.textBaseline='middle';x.fillText('宣戦布告',w/2,h/2+6)"),
+("sb(scene,'Our glorious army…',0,3.55,-8,{c:FB,size:0.0024})","sb(scene,'栄光ある我が軍は…',0,3.55,-8,{c:FB,size:0.0023})"),
+("sb(scene,'Point? 3 bullets.',0,2.9,3,{size:0.0019})","sb(scene,'結論は？三行で',0,2.9,3,{size:0.0019})"),
+("sb(scene,'Was that so hard?',0,2.9,3,{size:0.0019})","sb(scene,'最初からそう言え',0,2.9,3,{size:0.0019})"),
+("cardEl(['• Attack tomorrow','• 5:00 AM','• Head-on'])","cardEl(['・明日 攻撃','・05:00','・正面から'])"),
+("chip('Could\\'ve been an email')","chip('演説 30秒経過 · 本題まだ')"),
+("sb(scene,'…Kinda hard.',0,2.5,0.45,{c:FB,size:0.0018})","sb(scene,'…ちょっとキツいっす',0,2.5,0.45,{c:FB,size:0.0017})"),
+("[['g4','Shells! Bare hands!',AB,-0.3,0.0018],['e3','Barbed wire! Teeth!',FB,0.3,0.002],['g5','Same boots, 3 years!!',AB,-0.2,0.0023],['e4','We had NO boots!!!',FB,0.05,0.0025]]",
+ "[['g4','砲弾を素手で！',AB,-0.3,0.0018],['e3','鉄条網を歯で！',FB,0.3,0.002],['g5','軍靴一足で3年！！',AB,-0.2,0.0021],['e4','軍靴なんてなかった！！！',FB,0.05,0.0021]]"),
+("[['Back in my day…',AB,-0.6],['Back in MY day…!',FB,0.6]]","[['俺の若い頃は…',AB,-0.6],['いや俺の若い頃は…！',FB,0.6]]"),
+("chip('\"Back in my day\": 47 min')","chip('武勇伝バトル 47分経過')"),
+("chip('Prisoner exchange')","chip('捕虜交換')"),
+("sb(scene,'FIRE!',-2.3,2.95,4.0,{size:0.0028})","sb(scene,'撃てーっ！',-2.3,2.95,4.0,{size:0.0026})"),
+("['Your wire\\'s crooked!','Wrong report format!','Straighten that line!','Bootlace untied!','Early = on time!','Uniform check!']",
+ "['鉄条網 曲がってる！','書式が違う！','列を揃えろ！','靴ひも ほどけてる！','5分前行動！','服装チェック！']"),
+("['That trench will cave!','Per my last email!','Roll call is 0600!','Helmet\\'s crooked!','Clean this up!']",
+ "['塹壕が崩れるぞ！','前にも言ったよね？','点呼は6時！','ヘルメット曲がってる！','片付けろ！']"),
+("chip('Shells: 0 · Nitpicks: incoming')","chip('砲弾 0発 · ダメ出し爆撃中')"),
+("['Line up!','Report\\'s late!','Fix your uniform!','Roll call!','Wrong format!','Per my last email!','Tidy up!','Square it away!']",
+ "['整列！','報告が遅い！','服装を直せ！','点呼！','書式が違う！','前にも言ったよね？','片付けろ！','やり直し！']"),
+("[['Winter',","[['冬',"),("['Spring',","['春',"),("['Summer',","['夏',"),("['Fall',","['秋',"),
+("div('statbox','<div><small>War</small><b>Year 3</b></div><div><small>Casualties</small><b>0</b></div>')","div('statbox','<div><small>戦争</small><b>3年目</b></div><div><small>死傷者</small><b>0人</b></div>')"),
+("div('statbox','<div><small>Nitpicks exchanged</small><b>2,676</b></div>')","div('statbox','<div><small>ダメ出し</small><b>2,676回</b></div>')"),
+("div('end1 out','Follow for more!'),e2=div('end2 out','Which type goes to war next?')","div('end1 out','フォローしてね！'),e2=div('end2 out','次に戦争するのはどのタイプ？')"),
+("`Standoff: Year ${years} · ${nm}`","`戦争 ${years}年目 · ${nm}`"),
+]
+for a,b in R:
+    n=s.count(a)
+    if n!=1: print('MISS' if n==0 else 'MULTI',n,a[:70])
+    s=s.replace(a,b)
+open('scenes.js','w').write(s)
+import re
+print('left:',sorted(set(re.findall(r"'([^'\n]*[A-Za-z]{4,}[^'\n]*)'",s)))[:80])
