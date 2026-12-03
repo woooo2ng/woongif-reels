@@ -93,7 +93,7 @@ def sfx(si, ev):
         place(b, scream('s3', 0.3), 0.9)
         for i in range(6): place(b, step(0.2), D['lunge'] + i * 0.18)
         place(b, slowswoosh(D['freeze'] - D['swing'], 0.3), D['swing'])
-        place(b, thud(0.3), D['freeze']); place(b, ring(D['back'] - D['freeze'], 0.035), D['freeze'])
+        place(b, thud(0.3), D['freeze'])
         for k in ('f1', 'f2', 'f3'): place(b, page(0.14), D[k])
         place(b, whoosh(0.3, 0.15), D['back'])
         for i in range(6): place(b, thud(0.32) * (1 - i * 0.08), D['drop'] + i * 0.13)
