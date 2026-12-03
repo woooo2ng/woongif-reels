@@ -545,8 +545,10 @@ function mouthOpen0(p){const h=p.userData.head;if(!p.userData.om){const m=new TH
 function eyesK(p,k){eyesOf(p).forEach(e=>e.scale.y=k)}
 function eyesBig(p,k){eyesOf(p).forEach(e=>e.scale.set(1+0.5*k,1+0.6*k,1))}
 function tremble(p,t,k=1){p.userData.hip.rotation.z=Math.sin(t*41+(p.userData.ph||0))*0.03*k}
-function batMesh(){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(0.055,0.025,0.8,10),lamb(0xd8a868));m.position.y=-0.38;g.add(m);
-  const cap=new THREE.Mesh(new THREE.SphereGeometry(0.055,10,8),lamb(0xd8a868));cap.position.y=-0.78;g.add(cap);return g}
+function batMesh(){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.CylinderGeometry(0.024,0.06,0.82,12),lamb(0xd8a868));m.position.y=-0.36;g.add(m);
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,8),lamb(0xd8a868));cap.position.y=-0.77;g.add(cap);
+  const knob=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.03,10),lamb(0x6a4a2a));knob.position.y=0.06;g.add(knob);
+  const grip=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.03,0.18,10),lamb(0x3a3a44));grip.position.y=-0.02;g.add(grip);return g}
 function panMesh(){const g=new THREE.Group();const h=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.32,0.04),lamb(0x3a3030));h.position.y=-0.16;g.add(h);
   const d=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.17,0.05,16),lamb(0x55555f));d.rotation.x=Math.PI/2;d.position.y=-0.48;g.add(d);return g}
 function hold(p,mesh){const a=p.userData.arms[1];mesh.position.y=-0.6;a.add(mesh);p.userData.prop=mesh;return mesh}
@@ -654,7 +656,7 @@ function chaos(sc,r){
   const st=new THREE.Group();const sb=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.45,0.8),lamb(0xa8d8f0));sb.position.y=0.5;st.add(sb);
   for(const x of[-0.25,0.25])for(const z of[-0.3,0.3]){const w=new THREE.Mesh(new THREE.TorusGeometry(0.1,0.03,6,12),lamb(0x222));w.position.set(x,0.12,z);w.rotation.y=Math.PI/2;st.add(w)}
   st.rotation.z=1.4;st.position.set(-3.0,0.35,-6.5);sc.add(st);
-  const balloons=[];for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.22,14,10),smooth(pick(r,[0xff6b8a,0xffd36b,0x6bc8ff,0xb88aff])));b.scale.y=1.2;sc.add(b);
+  const balloons=[];for(let i=0;i<2;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.22,14,10),smooth(pick(r,[0xff6b8a,0xffd36b,0x6bc8ff,0xb88aff])));b.scale.y=1.2;sc.add(b);
     const str=new THREE.Mesh(new THREE.CylinderGeometry(0.005,0.005,0.7,4),basic(0xeeeeee));str.position.y=-0.55;b.add(str);balloons.push({b,x:(r()-0.5)*6,z:-2-r()*10,ph:r()})}
   const n=380,pos=[],ph=[];for(let i=0;i<n;i++){pos.push((r()-0.5)*24,r()*8,4-r()*40);ph.push(r())}
   const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
@@ -672,7 +674,7 @@ S[0]=()=>{
   const sc=new THREE.Scene();const P=park(sc,r,{bench:false});const CH=chaos(sc,rng(4242));const red=div('redp');
   const line=[];const xs=[-3,-2,-1,0,1,2,3];
   xs.forEach((x,i)=>{const p=x===0?infp(rng(9090),{shirt:0xc9b3f2,pants:0x5a5470}):infp(r);p.position.set(x,0,2+Math.abs(x)*0.25);p.rotation.y=Math.PI;sc.add(p);
-    const prop=hold(p,i%2?panMesh():batMesh());const b=bubP(p,'INFP',{size:0.0034});const g=(i%2?panMesh():batMesh());sc.add(g);g.visible=false;
+    const isPan=x!==0&&i%2;const prop=hold(p,isPan?panMesh():batMesh());const b=bubP(p,'INFP',{size:0.0034});const g=(isPan?panMesh():batMesh());sc.add(g);g.visible=false;
     line.push({p,b,prop,g,x,i})});
   const hero=line[3].p;
   // 덮쳐지는 시민 2명
@@ -708,6 +710,7 @@ S[0]=()=>{
     line.forEach(q=>{const p=q.p;standPose(p);const u=p.userData;
       if(t<TZ+0.15){p.rotation.y=Math.PI;p.position.z=2+Math.abs(q.x)*0.25+Math.min(ta,2.5)*0.12;
         u.arms[1].rotation.x=-2.0;u.arms[0].rotation.x=-1.8;u.arms[0].rotation.z=0.35;u.hip.rotation.y=0;
+        if(q.x===0&&t>=TH-0.15&&t<TS){const w=ease((t-TH+0.15)/0.3);u.arms[1].rotation.x=-2.0-1.05*w;u.arms[0].rotation.x=-1.8-1.2*w;u.arms[0].rotation.z=0.35-0.25*w}
         if(q.x===0&&t>=TS){const w=ease((Math.min(ta,TF)-TS)/0.25),sw=clamp01((Math.min(ta,TF)-TS-0.25)/(TF-TS-0.25));const a=-2.0-1.1*w+1.25*(sw*sw*(3-2*sw));
           u.arms[1].rotation.x=a;u.arms[0].rotation.x=a+0.1;u.arms[0].rotation.z=0.1;u.hip.rotation.y=0.35*w-0.6*sw}
         tremble(p,ta,t<TB?0.6:1.4)}
@@ -719,23 +722,25 @@ S[0]=()=>{
       popIn(q.b,t,0.35+q.i*0.06,TH-0.1)});
     title(t,TH-0.2);
     // 카메라
-    let S2=sc,C=c;const fb=t>=T1&&t<TB;sepia(fb);if(frozen&&!fb)cvs.style.filter='saturate(0.4) brightness(0.92) contrast(1.1)';
+    let S2=sc,C=c;const fb=t>=T1&&t<TB;sepia(fb);if(frozen&&!fb)cvs.style.filter='contrast(1.08)';
     const shk=(frozen?0:1)*(t<TH?0.06:0.03);const jx=Math.sin(t*37)*shk,jy=Math.sin(t*29)*shk;
     if(t<1.35){const k=ease(t/1.35);c.position.set(-3.6+k*0.3+jx,1.6+jy,1.3);c.lookAt(-1.6,1.0,-0.8)}
-    else if(t<TH){const k=ease((t-1.35)/(TH-1.35));c.position.set(jx,3.4-k*0.4+jy,8.4-k*1.8);c.lookAt(0,1.9,-4)}
-    else if(t<TF){const k=ease((t-TH)/(TF-TH));c.position.set(5.0-k*0.5+jx,1.7+jy,1.55);c.lookAt(0,1.45,1.5)}
-    else if(t<T1){const k=ease((t-TF)/(T1-TF));const ang=1.2+k*1.75;c.position.set(Math.sin(ang)*3.0,1.8-k*0.15,0.9+Math.cos(ang)*3.0);c.lookAt(0,1.35,0.9)}
+    else if(t<TH){const k=ease((t-1.35)/(TH-1.35));c.position.set(jx,2.7-k*0.3+jy,6.6-k*1.2);c.lookAt(0,2.35,-3)}
+    else if(t<TS+0.2){const k=ease((t-TH)/(TS+0.2-TH));c.position.set(0.75+jx,1.8+jy,0.05+k*0.15);c.lookAt(-0.05,1.8,2.3)}
+    else if(t<TF){const k=ease((t-TS-0.2)/(TF-TS-0.2));c.position.set(2.9-k*0.6,0.75+k*0.2,1.6);c.lookAt(0,1.65,1.45)}
+    else if(t<TF+0.9){const k=ease((t-TF)/0.9);c.position.set(1.15-k*0.15,1.8,0.95);c.lookAt(0,1.8,0.85)}
+    else if(t<T1){const k=ease((t-TF-0.9)/0.5);c.position.set(0.15,1.45,-1.9+k*0.9);c.lookAt(0,1.25,0.75)}
     else if(fb){S2=FB;C=cf;const seg=t<E.f2?0:t<E.f3?1:2;const lt=t-[E.f1,E.f2,E.f3][seg];const X=seg*30;
-      if(seg==0){cf.position.set(-3.0,2.1,-3.3+lt*0.2);cf.lookAt(0,1.05,-0.45)}
-      else if(seg==1){cf.position.set(X+1.6,1.8,2.6-lt*0.3);cf.lookAt(X-0.3,1.2,-0.8);F.dr.rotation.y=-0.9+lt*0.9}
-      else{cf.position.set(X+1.0,1.3,1.9-lt*0.3);cf.lookAt(X-0.1,0.7,-1.0)}
+      if(seg==0){cf.position.set(-1.7,1.6,-1.9+lt*0.15);cf.lookAt(0,1.2,-0.4)}
+      else if(seg==1){cf.position.set(X+1.25,1.55,1.3-lt*0.2);cf.lookAt(X-0.1,1.3,-0.95);F.dr.rotation.y=-0.9+lt*0.9}
+      else{cf.position.set(X+0.8,1.05,0.55-lt*0.15);cf.lookAt(X-0.05,0.75,-1.05)}
       fc.textContent=['무너진 건물 · 아이를 업고','마지막 시민까지 대피소 안으로','문 밖에 혼자 남음'][seg]}
     else if(t<TD){const k=ease((t-TB)/(TD-TB));c.position.set(1.1,1.85,0.0+k*0.2);c.lookAt(0,1.6,1.9)}
     else if(t<TZ){const k=ease((t-TD)/(TZ-TD));c.position.set(4.6+k*0.6,3.0,7.4+k*0.6);c.lookAt(0,1.1,0.6)}
     else{const k=ease((t-TZ)/1.2);c.position.set(0,2.0,10.5+k*1.2);c.lookAt(0,1.4,0)}
     sh(film,fb);sh(fc,fb);if(fb){film.style.transform='translateX(-50%)';fc.style.transform='translateX(-50%)'}
-    vig.style.opacity=t<TF?(0.25+0.6*beatPulse(0,t)):(t>=TZ?0.5:0);
-    cut(fl,t,[1.35,TH,TF,T1,E.f2,E.f3,TB,TD,TZ].filter(x=>t>=x).pop()??-9);
+    vig.style.opacity=t<TF?(0.25+0.6*beatPulse(0,t)):(frozen&&!fb)?0.95:(t>=TZ?0.5:0);
+    cut(fl,t,[1.35,TH,TS+0.2,TF,TF+0.9,T1,E.f2,E.f3,TB,TD,TZ].filter(x=>t>=x).pop()??-9);
     chipPop(ch1,t,E.chip);chipPop(ch2,t,E.chip+0.3);if(t<E.chip||t>=TZ){ch1.style.opacity=0;ch2.style.opacity=0}
     caption(0,t);renderer.render(S2,C);
   };
