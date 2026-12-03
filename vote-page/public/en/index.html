@@ -156,6 +156,20 @@ a{color:inherit}
 .tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .tgrid button{height:46px;border-radius:14px;border:1.5px solid rgba(26,26,26,.2);background:#fff;font-size:15px;font-weight:800}
 .tgrid button.on{border:2.5px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:50px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-size:15px;font-weight:800;text-decoration:none;color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.gbtn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
+.composer .gbtn{height:48px}
+.tb{font-size:11px;font-weight:800;padding:2px 7px;border-radius:10px;flex:none;border:1.5px solid var(--ink)}
+.pill svg{flex:none}.pill .nk{max-width:84px;overflow:hidden;text-overflow:ellipsis}
+.brand>div{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:400px){.brand span{display:none}}
+.fine{margin:10px 0 0;text-align:center;font-size:12px;color:var(--mute)}
+.glabel{font-size:12px;font-weight:800;color:#55606a;margin:16px 0 8px}
+.iab{margin:0 0 14px;padding:12px 14px;border-radius:14px;border:2px solid var(--ink);background:#fff6cc;font-size:13px;line-height:1.55}
+.iab b:first-child{display:block;font-size:14px;margin-bottom:2px}
+.iab-b{display:flex;gap:8px;margin-top:10px}.iab-b .btn{height:40px;font-size:13px;border-radius:12px}.btn.ghost{background:#fff}
+.two{display:flex;gap:8px;margin-top:18px}.two button{flex:1;height:42px;border-radius:12px;border:2px solid var(--ink);background:#fff;font-size:13px;font-weight:800}
+.two button.dl{border-color:var(--red);color:var(--red)}
 .later{margin-top:8px;width:100%;height:44px;border:0;background:none;font-size:14px;font-weight:600;color:var(--sub)}
 .toast{pointer-events:none;position:fixed;left:50%;top:calc(16px + env(safe-area-inset-top));transform:translateX(-50%) translateY(-20px);background:var(--ink);color:#fff;font-weight:700;font-size:14px;padding:12px 18px;border-radius:14px;opacity:0;transition:.25s;z-index:50;max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
@@ -165,7 +179,7 @@ footer{text-align:center;color:var(--mute);font-size:12px;margin-top:32px;line-h
 <body>
 <div class="app" id="app">
   <div id="view"></div>
-  <footer>Reels on Instagram <a href="https://www.instagram.com/woong.if.en/" target="_blank" rel="noopener">@woong.if.en</a><br>MBTI stereotypes exaggerated for laughs. Everyone's different!</footer>
+  <footer>Reels on Instagram <a href="https://www.instagram.com/woong.if.en/" target="_blank" rel="noopener">@woong.if.en</a><br>MBTI stereotypes exaggerated for laughs. Everyone's different!<br><a href="/en/privacy.html">Privacy</a></footer>
 </div>
 <div class="composer" id="composer" hidden></div>
 <nav class="nav" id="nav">
@@ -193,21 +207,80 @@ const store = { get(k, d) { try { const v = localStorage.getItem("wfen_" + k); r
 async function api(path, body) {
   const r = await fetch("/api/en/" + path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json" }, body: body ? JSON.stringify({ ...body, voter }) : undefined });
   const d = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(d.error || "Something went wrong. Try again in a bit.");
+  if (!r.ok) {
+    if (d.login) { S.loggedIn = false; signIn(); }
+    const e = new Error(d.error || "Something went wrong. Try again in a bit."); e.login = !!d.login; throw e;
+  }
   return d;
 }
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove("show"), 2000); }
 function ago(ts) { const s = (Date.now() - ts) / 1000; if (s < 60) return "just now"; if (s < 3600) return Math.floor(s / 60) + "m"; if (s < 86400) return Math.floor(s / 3600) + "h"; if (s < 86400 * 30) return Math.floor(s / 86400) + "d"; return new Date(ts).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
 const ftag = t => t ? `<span class="ft" style="background:${GC(t)}">${t}</span>` : "";
 
-const S = { tab: "ideas", ifilter: "", me: store.get("me", null), nick: null, btype: store.get("btype", "INTJ"), cat: "msg", sort: "top", isort: "top", open: new Set() };
+const S = { tab: "ideas", ifilter: "", me: store.get("me", null), nick: null, google: false, loggedIn: false, name: null, email: null, btype: store.get("btype", "INTJ"), cat: "msg", sort: "top", isort: "top", open: new Set() };
 api("visit", {}).catch(() => {});
-api("me?voter=" + encodeURIComponent(voter)).then(d => { if (d.type) { S.me = d.type; S.nick = d.nick; store.set("me", d.type); if (S.tab === "board" || S.tab === "ideas") renderComposer(); } }).catch(() => {});
+const needAuth = () => S.google && !S.loggedIn;
+function refreshChrome() { const b = $("#mebtn"); if (b) b.outerHTML = pillHTML(); bindHeader(); renderComposer(); }
+async function loadMe(first) {
+  try {
+    const d = await api("me?voter=" + encodeURIComponent(voter));
+    Object.assign(S, { google: d.google, loggedIn: d.loggedIn, nick: d.nick, name: d.name, email: d.email });
+    if (d.type || d.loggedIn) { S.me = d.type; store.set("me", d.type); }
+    refreshChrome();
+    if (first) {
+      const q = new URLSearchParams(location.search), lg = q.get("login");
+      if (lg) {
+        try { history.replaceState(null, "", location.pathname + location.hash); } catch {}
+        if (lg === "ok" && S.loggedIn) { toast(`Signed in 👋 ${S.name ? "Hi " + S.name.split(" ")[0] + "!" : ""}`); if (!S.me) setTimeout(() => pickMe(() => {}, true), 500); }
+        else if (lg === "fail") toast("Sign-in didn't work. Try again?");
+      }
+    }
+  } catch {}
+}
+loadMe(true);
 
-// ---------- 시트: 내 MBTI ----------
-function pickMe(then) {
+// ---------- 시트: 로그인 · 계정 · 내 MBTI ----------
+const GLOGO = '<svg width="20" height="20" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>';
+const inApp = () => /Instagram|FBAN|FBAV|FB_IAB|Threads|musical_ly|TikTok|Bytedance|Line\/|KAKAOTALK|Snapchat/i.test(navigator.userAgent);
+const isAndroid = () => /Android/i.test(navigator.userAgent);
+const loginHref = () => "/api/en/auth/google?voter=" + encodeURIComponent(voter) + "&next=" + encodeURIComponent(location.pathname + location.hash);
+function signIn() {
   const sh = $("#sheet");
-  sh.innerHTML = `<div class="grab"></div><h2>What's your MBTI?</h2><p class="d">It shows next to your posts as a badge.<br>No sign-up, no email.</p>
+  const ia = inApp();
+  sh.innerHTML = `<div class="grab"></div><h2>Sign in to post</h2><p class="d">Reading and ❤️ never need an account.<br>To post, sign in once. We only get your name and email, and never post anything for you.</p>
+    ${ia ? `<div class="iab"><b>⚠️ You're inside the ${/Instagram/i.test(navigator.userAgent) ? "Instagram" : "app's"} browser</b>Google blocks sign-in here. Open this page in ${isAndroid() ? "Chrome" : "Safari"} first:<br>tap <b>•••</b> (top right) → <b>Open in external browser</b>.
+      <div class="iab-b">${isAndroid() ? `<a class="btn sm" href="intent://${location.host}${location.pathname}${location.hash}#Intent;scheme=https;package=com.android.chrome;end">Open in Chrome</a>` : ""}<button class="btn sm ghost" id="cplink">Copy link</button></div></div>` : ""}
+    <a class="gbtn" href="${loginHref()}" id="gbtn">${GLOGO}<span>Continue with Google</span></a>
+    <p class="fine">By continuing you agree to our <a href="/en/privacy.html">Privacy Policy</a>.</p>
+    <button class="later" id="sh-x">Not now</button>`;
+  $("#dim").classList.add("show");
+  $("#sh-x").onclick = closeSheet;
+  const cp = $("#cplink"); if (cp) cp.onclick = async () => { try { await navigator.clipboard.writeText(location.href); toast("Link copied. Paste it in your browser"); } catch { toast(location.href); } };
+}
+function account() {
+  const sh = $("#sheet");
+  sh.innerHTML = `<div class="grab"></div><h2>Your account</h2><p class="d">${esc(S.name || "")}${S.email ? `<br><small>${esc(S.email)}</small>` : ""}</p>
+    <div class="glabel">Nickname (shown on your posts)</div>
+    <div class="rin"><input id="nk" maxlength="20" value="${esc(S.nick || "")}" placeholder="Pick a nickname"><button id="nksave">Save</button></div>
+    <div class="glabel">Your MBTI</div>
+    <div class="tgrid">${MBTI.map(t => `<button data-t="${t}" class="${t === S.me ? "on" : ""}" style="box-shadow:inset 0 -4px 0 ${GC(t)}">${t}</button>`).join("")}</div>
+    <div class="two"><button id="logout">Sign out</button><button id="delacc" class="dl">Delete account</button></div>
+    <p class="fine"><a href="/en/privacy.html">Privacy Policy</a></p>
+    <button class="later" id="sh-x">Close</button>`;
+  $("#dim").classList.add("show");
+  $("#sh-x").onclick = closeSheet;
+  $("#nksave").onclick = async () => { try { const d = await api("me/nick", { nick: $("#nk").value }); S.nick = d.nick; toast("Nickname saved ✨"); refreshChrome(); go(S.tab); closeSheet(); } catch (e) { toast(e.message); } };
+  sh.querySelectorAll("[data-t]").forEach(b => b.onclick = async () => { try { const d = await api("me", { type: b.dataset.t }); S.me = d.type; S.nick = d.nick; store.set("me", d.type); toast(`You're ${d.type} 👋`); closeSheet(); go(S.tab); } catch (e) { toast(e.message); } });
+  $("#logout").onclick = async () => { await fetch("/api/en/auth/logout", { method: "POST" }).catch(() => {}); S.loggedIn = false; S.nick = null; S.me = null; store.set("me", null); closeSheet(); toast("Signed out"); go(S.tab); };
+  $("#delacc").onclick = async () => {
+    if (!confirm("Delete your account? Your posts, replies and ideas will be deleted too. This can't be undone.")) return;
+    try { await api("me/delete", {}); S.loggedIn = false; S.nick = null; S.me = null; store.set("me", null); closeSheet(); toast("Account deleted"); go(S.tab); } catch (e) { toast(e.message); }
+  };
+}
+function pickMe(then, afterLogin) {
+  if (needAuth()) return signIn();
+  const sh = $("#sheet");
+  sh.innerHTML = `<div class="grab"></div><h2>${afterLogin ? "One last thing: your MBTI?" : "What's your MBTI?"}</h2><p class="d">It shows next to your posts as a badge.</p>
     <div class="tgrid">${MBTI.map(t => `<button data-t="${t}" class="${t === S.me ? "on" : ""}" style="box-shadow:inset 0 -4px 0 ${GC(t)}">${t}</button>`).join("")}</div>
     <button class="later" id="sh-x">Not now</button>`;
   $("#dim").classList.add("show");
@@ -231,10 +304,15 @@ function go(tab) {
 document.querySelectorAll("#nav button").forEach(b => b.onclick = () => go(b.dataset.tab));
 function header(title, lead, tag) {
   return `<div class="hd"><div class="brand"><div><b>What If? Club</b><span>@woong.if.en</span></div>
-    <button class="pill" id="mebtn">${S.me ? `I'm ${S.me}` : "Pick my MBTI"}</button></div>
+    ${pillHTML()}</div>
     ${tag ? `<div class="tag">${tag}</div>` : ""}<div class="out ttl">${title}</div>${lead ? `<p class="lead">${lead}</p>` : ""}</div>`;
 }
-function bindHeader() { const b = $("#mebtn"); if (b) b.onclick = () => pickMe(() => go(S.tab)); }
+function pillHTML() {
+  if (needAuth()) return `<button class="pill" id="mebtn">${GLOGO.replace(/20/g, "16")}Sign in</button>`;
+  if (S.loggedIn) return `<button class="pill" id="mebtn">${S.me ? `<span class="tb" style="background:${GC(S.me)}">${S.me}</span>` : ""}<span class="nk">${esc(S.nick || "Account")}</span> ▾</button>`;
+  return `<button class="pill" id="mebtn">${S.me ? `I'm ${S.me}` : "Pick my MBTI"}</button>`;
+}
+function bindHeader() { const b = $("#mebtn"); if (b) b.onclick = () => needAuth() ? signIn() : S.loggedIn ? account() : pickMe(() => go(S.tab)); }
 
 // ---------- 게시판 ----------
 const CATS = { msg: ["Messages", "Say something to {T}s…", "Messages to {T}s"], ask: ["Ask", "Ask {T}s anything…", "Questions for {T}s"], trait: ["#OnlyA" , "Only a {T} would…", "Things only {T}s do"] };
@@ -296,7 +374,7 @@ async function loadReplies(id, el) {
     const d = await api(`board/${id}/replies?voter=${encodeURIComponent(voter)}`);
     box.innerHTML = `<div class="replies">${d.replies.map(r => `<div class="reply" data-r="${r.id}"><div class="rh"><b>${esc(r.nick)}</b>${ftag(r.writer)}<span class="tm">${ago(r.at)}</span>
       ${r.mine ? '<button class="ac del" data-ra="delete">Delete</button>' : '<button class="ac" data-ra="report">Report</button>'}</div><div class="rt">${esc(r.text)}</div></div>`).join("")}
-      <div class="rin"><input maxlength="140" placeholder="${S.me === S.btype ? `Answer as a ${S.me}…` : "Write a reply…"}"><button>Reply</button></div></div>`;
+      <div class="rin"><input maxlength="140" placeholder="${needAuth() ? "Sign in to reply" : S.me === S.btype ? `Answer as a ${S.me}…` : "Write a reply…"}"><button>Reply</button></div></div>`;
     box.querySelectorAll("[data-ra]").forEach(b => b.onclick = async () => {
       const rid = b.closest(".reply").dataset.r, a = b.dataset.ra;
       if (a === "delete" && !confirm("Delete this reply?")) return;
@@ -304,12 +382,14 @@ async function loadReplies(id, el) {
     });
     const inp = box.querySelector("input"), go2 = box.querySelector(".rin button");
     const send = async () => {
+      if (needAuth()) return signIn();
       if (!S.me) return pickMe(() => {});
       const text = inp.value.trim(); if (text.length < 2) return;
       go2.disabled = true;
       try { await api(`board/${id}/replies`, { text }); loadReplies(id, el); const rb = el.querySelector(".rb"); if (rb) rb.textContent = "💬 " + ((parseInt(rb.textContent.replace(/\D/g, "")) || 0) + 1); } catch (e) { toast(e.message); go2.disabled = false; }
     };
     go2.onclick = send; inp.onkeydown = e => { if (e.key === "Enter") send(); };
+    inp.onfocus = () => { if (needAuth()) { inp.blur(); signIn(); } };
   } catch (e) { box.innerHTML = `<div class="replies"><span class="muted">${esc(e.message)}</span></div>`; }
 }
 function renderComposer() {
@@ -318,11 +398,17 @@ function renderComposer() {
   c.hidden = !on; $("#app").classList.toggle("with-composer", on);
   if (!on) return;
   const idea = S.tab === "ideas";
+  if (needAuth()) {
+    c.innerHTML = `<div class="w"><span>${idea ? "Got a 'What if…' idea?" : `Want to talk to ${S.btype}s?`} Sign in once to post. ❤️ works without an account.</span></div>
+      <a class="gbtn" id="cgbtn" href="${loginHref()}">${GLOGO}<span>Continue with Google to post</span></a>`;
+    $("#cgbtn").onclick = e => { if (inApp()) { e.preventDefault(); signIn(); } };
+    return;
+  }
   const T = S.btype, ph = idea ? "zombies attacked" : CATS[S.cat][1].replace("{T}", T);
   const deft = idea ? (S.ifilter || S.me || "") : "";
   c.innerHTML = (idea
     ? `<div class="w wif2"><span>What if everyone was <span class="csel"><select id="ctype"><option value="">any type</option>${MBTI.map(t => `<option ${t === deft ? "selected" : ""}>${t}</option>`).join("")}</select></span> and…</span></div>`
-    : `<div class="w"><span>${S.me ? `Posting as <b>${S.me}</b> · be nice, no links` : "Pick your MBTI to post (no sign-up)"}</span>${S.me ? '<button id="chg">change</button>' : ""}</div>`) +
+    : `<div class="w"><span>${S.me ? `Posting as <b>${esc(S.loggedIn ? S.nick : S.me)}</b> · be nice, no links` : "Pick your MBTI to post"}</span>${S.me && !S.loggedIn ? '<button id="chg">change</button>' : ""}</div>`) +
     `<div class="row"><div class="ta"><textarea id="txt" maxlength="${idea ? 80 : 140}" placeholder="${esc(ph)}"></textarea><span class="cnt" id="cnt">0/${idea ? 80 : 140}</span></div><button class="go" id="go" disabled>Post</button></div>`;
   const ta = $("#txt"), go3 = $("#go"), max = idea ? 80 : 140, min = idea ? 3 : 4;
   ta.oninput = () => { $("#cnt").textContent = ta.value.length + "/" + max; go3.disabled = ta.value.trim().length < min; };

@@ -33,7 +33,7 @@ table{width:100%;border-collapse:collapse;font-size:13px}td{padding:4px 6px;bord
   <div id="login" class="card"><div class="row"><input id="pw" type="password" placeholder="관리자 비밀번호 (한국판과 같음)"><button class="b y" id="go">들어가기</button></div></div>
   <div id="main" hidden>
     <div class="stats" id="stats"></div>
-    <div class="tabs"><button data-t="ideas" class="on">다음 편 주제</button><button data-t="posts">게시판 글</button><button data-t="replies">답글</button><button data-t="plays">참여 유형</button></div>
+    <div class="tabs"><button data-t="ideas" class="on">다음 편 주제</button><button data-t="posts">게시판 글</button><button data-t="replies">답글</button><button data-t="plays">로그인·유형</button></div>
     <div id="body"></div>
   </div>
 </div>
@@ -89,7 +89,10 @@ async function load() {
     });
   } else {
     const o2 = await api("overview");
-    B.innerHTML = `<div class="card"><b>게시판 참여자 유형</b><table>${o2.residents.map(r => `<tr><td>${r.type}</td><td>${r.n}</td></tr>`).join("") || '<tr><td class="muted">아직 없음</td></tr>'}</table></div>`;
+    B.innerHTML = `<div class="card"><b>Google 로그인</b> <span class="st ${o2.google ? "a" : "x"}">${o2.google ? "켜짐" : "꺼짐 (Cloudflare에 GOOGLE_CLIENT_ID·SECRET 없음 → 기기 기준으로 글쓰기)"}</span>
+        <p class="muted">가입자 ${o2.users}명 · 날짜별: 로그인 버튼 누름 / 성공 / 실패. 누름 대비 성공이 많이 낮으면 Apple 로그인 추가를 검토</p>
+        <table><tr><td class="muted">날짜</td><td class="muted">누름</td><td class="muted">성공</td><td class="muted">실패</td></tr>${o2.auth.map(a => `<tr><td>${a.day}</td><td>${a.starts}</td><td>${a.done}</td><td>${a.fails}</td></tr>`).join("") || '<tr><td class="muted">아직 없음</td></tr>'}</table></div>
+      <div class="card"><b>게시판 참여자 유형</b><table>${o2.residents.map(r => `<tr><td>${r.type}</td><td>${r.n}</td></tr>`).join("") || '<tr><td class="muted">아직 없음</td></tr>'}</table></div>`;
   }
 }
 if (key) api("check").then(start).catch(() => { sessionStorage.removeItem("en_admin"); key = ""; });

@@ -71,6 +71,7 @@ npx wrangler pages dev
 woong.if.en 프로필 링크용. 한국판과 데이터·API가 완전히 분리돼 있음(같은 D1, 테이블은 모두 `en_`로 시작, API는 `functions/api/en/[[path]].js` → `/api/en/*`). 로그인 없음, 기기 기준.
 
 - 하단 탭 2개(순서대로): 🎬 **Next Episode** 첫 화면. 다음 편 주제 게시판 — "What if everyone was [유형] and …?"를 쓰면 바로 올라가고 좋아요(기기당 1번), 유형별 필터, Top/New, 신고 3번이면 자동 숨김 · 💬 **Boards** 16유형 게시판(Messages · Ask(답글) · #OnlyA)
-- 바로가기: `/en/#board/INTJ` · `/en/#ideas`
+- 바로가기: `/en/#board/INTJ` · `/en/#ideas` · 개인정보처리방침 `/en/privacy.html`
+- **Google 로그인**(2026-12-04): Cloudflare Pages 환경 변수 `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`(Secret)를 넣으면 켜짐 → 글·답글·주제 쓰기에 로그인 필요(보기·❤️·신고는 로그인 없이). 없으면 예전처럼 기기 기준. Google Cloud OAuth 클라이언트(웹)의 승인된 리디렉션 URI = `https://woongif.pages.dev/api/en/auth/google/callback`. 로그인하면 그 기기로 쓴 글·유형이 계정으로 옮겨짐. 닉네임 직접 설정·로그아웃·계정 삭제는 오른쪽 위 계정 메뉴. 인스타 앱 안 브라우저에선 Google이 로그인을 막아서 "외부 브라우저로 열기" 안내가 뜸. 관리 페이지 '로그인·유형' 탭에 날짜별 로그인 시도/성공/실패
 - 관리: `/en/admin.html` (비밀번호 = 한국판 ADMIN_PASSWORD). 주제 숨기기·다시 보이기·제작 중/나옴+릴스 주소(나옴이면 카드에 ▶ Watch), 게시판 글·답글 숨기기, 기기 차단(한국판 blocks 테이블에 추가 → 양쪽 다 막힘)
 - (2026-12-04) 소개팅 게임 영어판(/en/date/)은 지웅 결정으로 뺌. 한국판 /sogaeting/은 그대로.
