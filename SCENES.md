@@ -294,3 +294,6 @@ DOM 도파민 게이지(MAX → 60% → MAX → 3% 깜빡임)를 장면을 잇�
 영어 계정 오리지널 나라 대결편. 약 90초, 장면 5개.
 - 장면: 확성기 항복 요구 → "Define 'surrender.'… philosophically." 단어 하나로 40분 토론 / 예측 312개 vs 탱크를 '어떻게 돌아가나 보려고' 분해하는 INTP / 24시간 최후통첩 → 해먹 "I'll get to it." → 3초 남기고 40쪽 제출, 3쪽에서 INTJ 계획 허점 지적 / 밤샘 토론 7시간 + "Are they… friends now?" / 3년째 평화조약 초안 47 vs INTP "Almost done."
 - 새 연출: 땅에 나라 이름 글씨 + 흰 국경선 부감(양쪽 군대 대비: 격자 vs 제각각), 확성기를 머리에 붙여 입 앞에 고정, 큰 타이머 박스(.timer — 빨리 감기·빨간 마감·초록 제출), 해먹(그룹으로 눕힌 사람), 분해된 탱크(포탑·포신 떼어 바닥에), DOM 편지(.letter)·문서 페이지(.pg + 빨간 동그라미 .ring), 누운 두 사람 위에서 내려다보는 속삭임 컷.
+
+## [EN] INTP 좀비편 영어판 (woong.if.en #16, en-sp-intp-zombie/) — 2026-12-04
+한국판 sp-intp-zombie 장면 그대로(새 연출 없음). 화면 글씨·자막·음성만 영어로: Emergency Alert, Food Delivery "No restaurants open", Move 1~4 회피 기술, Questions: 1→47, 현관 표지 "⚠ WARNING / ASKS QUESTIONS / Do NOT bite this human". 출동 BGM은 효과음으로 대체.
