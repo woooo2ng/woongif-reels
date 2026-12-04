@@ -51,7 +51,9 @@ def groan(vol=0.12): return filt(sine(220,160,0.5,None)*env(int(0.5*SR),0.05,0.3
 def beep(vol=0.12):
     x=np.zeros(int(0.5*SR));place(x,sine(880,880,0.1,0.06),0);place(x,sine(660,660,0.15,0.08),0.15);return x*vol
 def sniff(vol=0.12): x=np.zeros(int(0.6*SR));place(x,filt(noise(0.12),'highpass',1500)*env(int(0.12*SR),0.01,0.04),0);place(x,filt(noise(0.15),'highpass',1500)*env(int(0.15*SR),0.01,0.05),0.22);return x*vol
-FX={'pop':lambda v:pop(0.3*v),'ping':lambda v:ding(0.22*v),'boing':lambda v:boing(0.22*v),'meow':lambda v:cat_meow(0.22*v),'meow2':lambda v:cat_meow(0.18*v,560),
+def waves(vol=0.04,d=3.4):
+    nn=filt(noise(d),'lowpass',900);t=np.arange(len(nn))/SR;return fadeout(nn*(0.6+0.4*np.sin(2*np.pi*t/1.7))*np.minimum(1,t/0.4),0.6)*vol
+FX={'waves':lambda v:waves(0.05*v),'pop':lambda v:pop(0.3*v),'ping':lambda v:ding(0.22*v),'boing':lambda v:boing(0.22*v),'meow':lambda v:cat_meow(0.22*v),'meow2':lambda v:cat_meow(0.18*v,560),
  'gasp':lambda v:gasp(0.3*v),'steps':lambda v:steps4(v),'sparkle':lambda v:sparkle(0.14*v),'msgJ':lambda v:kakao(0.16*v),'msg2':lambda v:kakao(0.2*v),'shutter':lambda v:shutter(0.25*v),
  'swoosh':lambda v:whoosh(0.35,0.18*v),'slurp':lambda v:slurp(0.15*v),'gulp':lambda v:gulp(0.3*v),'popup':lambda v:popup(0.2*v),'key':lambda v:key(v),'pour':lambda v:pour(0.12*v),
  'tick':lambda v:tickk(0.18*v),'rain':lambda v:rainx(0.06*v),'clack':lambda v:clack(0.35*v),'whoosh_up':lambda v:whoosh_up(0.22*v),'groan':lambda v:groan(0.15*v),'beep':lambda v:beep(0.14*v),
