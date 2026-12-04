@@ -13,9 +13,10 @@ if not os.path.exists('ev.json'):
         json.dump(pg.evaluate('getEV()'),open('ev.json','w'));b.close()
 EV=json.load(open('ev.json'))
 V=json.load(open('voice.json'))
-n=[round((v+0.7+(0.3 if i==len(V)-1 else 0))*30) for i,v in enumerate(V)]
-st=[];acc=0
-for k in n: st.append(acc/30); acc+=k
+ORDER=[0,1,2,3,5,6]  # v1.4(지웅): 5번 냉전 장면(S[4]) 제거 — 코드는 남기고 영상·소리에서만 뺌
+n={i:round((V[i]+0.7+(0.3 if i==len(V)-1 else 0))*30) for i in ORDER}
+st={};acc=0
+for i in ORDER: st[i]=acc/30; acc+=n[i]
 T=acc/30
 def cat_meow(vol=0.25,f0=720):
     d=0.45;x=sine(f0,f0*1.35,d*0.4,None)[:int(d*0.4*SR)];y=sine(f0*1.35,f0*0.8,d*0.6,None)
@@ -60,10 +61,11 @@ FX={'waves':lambda v:waves(0.05*v),'pop':lambda v:pop(0.3*v),'ping':lambda v:din
  'page':lambda v:page(0.22*v),'sniff':lambda v:sniff(0.18*v)}
 buf=np.zeros(int((T+0.5)*SR))
 for si,evs in EV.items():
+    if int(si) not in st: continue
     for t,k,v in evs: place(buf,FX[k](v),st[int(si)]+t)
 def ld(f): return np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i',f,'-f','f32le','-ac','1','-ar',str(SR),'-']),np.float32)
 vo=np.zeros_like(buf)
-for i in range(len(V)): place(vo,ld(f'audio/v{i+1}.mp3'),st[i]+0.25)
+for i in ORDER: place(vo,ld(f'audio/v{i+1}.mp3'),st[i]+0.25)
 # 효과음 피크가 목소리를 넘지 않게
 vp=np.percentile(np.abs(vo[vo!=0]),99.5);sp=np.abs(buf).max();g=min(1.0,0.7*vp/(sp+1e-9))
 mix=vo+buf*g;print('sfx gain',round(g,2))
