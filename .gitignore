@@ -102,3 +102,13 @@ en-sp-intp-zombie/*.log
 en-sp-intp-zombie/tile.jpg
 en-sp-intp-zombie/chk.jpg
 en-sp-intp-zombie/f05.jpg
+en-sp-enfp-zombie/lines/
+en-sp-enfp-zombie/raw/
+en-sp-enfp-zombie/raw_ko/
+en-sp-enfp-zombie/list.txt
+en-sp-enfp-zombie/video.mp4
+en-sp-enfp-zombie/shots/
+en-sp-enfp-zombie/*.log
+en-sp-enfp-zombie/tile*.jpg
+en-sp-enfp-zombie/node_modules
+en-sp-enfp-zombie/chk.jpg
