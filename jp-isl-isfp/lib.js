@@ -62,50 +62,6 @@ function showB(b,t,t0,t1=1e9){const k=t<t1?pop((t-t0)/0.25):1-clamp01((t-t1)/0.1
 function sprk(scene,n,r,o){const a=[];for(let i=0;i<n;i++){const s=textSprite('✦',90,o.col||'#fff7c2',o.size||0.0013);scene.add(s);s.visible=false;a.push({s,x:o.x+(r()-0.5)*o.w,y:o.y+(r()-0.5)*o.h,z:o.z+(r()-0.5)*(o.d||0.1),ph:r()})}return a}
 function updSprk(a,t,t0,t1=1e9){a.forEach(q=>{const lt=((t-t0)*1.3+q.ph)%1;const on=t>t0&&t<t1;q.s.visible=on;q.s.position.set(q.x,q.y+lt*0.05,q.z);const k=Math.sin(lt*Math.PI)*(on?1:0);q.s.scale.set(q.s.userData.base[0]*k,q.s.userData.base[1]*k,1)})}
 
-// ---------- 라곰 셀럽 마이크로 폼 클렌저 튜브 ----------
-// 실제 제품: 흰 무광 튜브, 아래가 원형 캡(세워 두는 형태), 위는 납작하게 눌린 끝. 로고·문구는 정면(+z), 좌우반전 없음
-// 로고: 라곰 1차 피드백 — 기존(300·자간18px)보다 굵게, 자간 좁게
-let LOGO={w:500,ls:6,fs:150};
-window.setLogo=(o)=>{LOGO=Object.assign(LOGO,o);_tubeTex=null};
-function tubeLabel(){
-  return canvasTex(4096,2800,(x,w,h)=>{x.scale(2,2);w=2048;h=1400;
-    x.fillStyle='#f4f4f2';x.fillRect(0,0,w,h);
-    {const g=x.createLinearGradient(0,0,w*0.5,0);g.addColorStop(0,'rgba(0,0,0,0.10)');g.addColorStop(0.2,'rgba(255,255,255,0)');g.addColorStop(0.3,'rgba(255,255,255,0.85)');g.addColorStop(0.36,'rgba(255,255,255,0.15)');g.addColorStop(0.75,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,0.12)');x.fillStyle=g;x.fillRect(0,0,w*0.5,h)}
-    // 정면은 u=0.25(가로 512px 부근) — 아래에서 x 좌표를 u로 맞춰 그림
-    const cx=w*0.25;x.fillStyle='#000';x.textAlign='center';x.textBaseline='middle';
-    x.font=`${LOGO.w} ${LOGO.fs}px "Noto Sans CJK KR"`;x.letterSpacing=LOGO.ls+'px';x.fillText('LAGOM',cx+LOGO.ls/2,h*0.30);
-    x.font=`700 34px "Noto Sans CJK KR"`;x.letterSpacing='1.5px';x.fillText('NOT TOO LITTLE, NOT TOO MUCH',cx,h*0.385);
-    x.font=`900 46px "Noto Sans CJK KR"`;x.letterSpacing='2px';x.fillText('CELLUP',cx,h*0.55);x.fillText('MICRO FOAM CLEANSER',cx,h*0.597);
-    // 저울 아이콘
-    x.strokeStyle='#111';x.lineWidth=5;const iy=h*0.70;
-    x.beginPath();x.moveTo(cx-46,iy);x.lineTo(cx+46,iy);x.moveTo(cx,iy-14);x.lineTo(cx,iy+30);x.moveTo(cx-20,iy+30);x.lineTo(cx+20,iy+30);x.stroke();
-    for(const s of[-1,1]){x.beginPath();x.arc(cx+s*42,iy+14,16,0,Math.PI);x.stroke();x.beginPath();x.moveTo(cx+s*42-16,iy+14);x.lineTo(cx+s*42,iy);x.lineTo(cx+s*42+16,iy+14);x.stroke()}
-    x.font=`700 30px "Noto Sans CJK KR"`;x.letterSpacing='1px';x.fillText('150mL · 5.07 FL.OZ.',cx,h*0.80);
-    x.letterSpacing='0px';
-  });
-}
-let _tubeTex=null;
-function makeTube(){
-  const g=new THREE.Group();_tubeTex=_tubeTex||tubeLabel();
-  // 단면: 아래(캡 쪽) 원형 → 위로 갈수록 가로로 넓어지고 앞뒤로 납작해짐
-  const SEG=160,HS=80,H=1.5;const pos=[],uv=[],idx=[];
-  for(let j=0;j<=HS;j++){const v=j/HS;const rx=0.36+0.17*Math.pow(v,1.1),rz=0.36*(1-Math.pow(v,1.6))+0.025;
-    for(let i=0;i<=SEG;i++){const u=i/SEG,th=u*Math.PI*2;pos.push(-rx*Math.cos(th),v*H,rz*Math.sin(th));uv.push(u,v)}}
-  for(let j=0;j<HS;j++)for(let i=0;i<SEG;i++){const a=j*(SEG+1)+i,b=a+SEG+1;idx.push(a,a+1,b,b,a+1,b+1)}
-  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));geo.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));geo.setIndex(idx);geo.computeVertexNormals();
-  const body=new THREE.Mesh(geo,new THREE.MeshStandardMaterial({map:_tubeTex,roughness:0.5,metalness:0,emissive:0x343436}));body.position.y=0.36;g.add(body);
-  const crimp=new THREE.Mesh(new THREE.BoxGeometry(1.08,0.1,0.06),new THREE.MeshLambertMaterial({color:0xefefec,emissive:0x2a2a28}));crimp.position.y=0.36+H+0.03;g.add(crimp);
-  for(let i=0;i<9;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(0.008,0.08,0.065),basic(0xd8d8d4));l.position.set(-0.48+i*0.12,0.36+H+0.03,0);g.add(l)}
-  const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.37,0.37,0.36,96),new THREE.MeshStandardMaterial({color:0xf7f7f5,roughness:0.4,emissive:0x343436}));cap.position.y=0.18;g.add(cap);
-  const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.372,0.372,0.02,48),basic(0xdcdcd8));ring.position.y=0.355;g.add(ring);
-  // 바닥 접지 그림자(부드러운 원형 그라데이션)
-  const sh=new THREE.Mesh(new THREE.PlaneGeometry(1.5,1.0),new THREE.MeshBasicMaterial({map:canvasTex(256,256,(x,w,h)=>{const gr=x.createRadialGradient(w/2,h/2,0,w/2,h/2,w/2);gr.addColorStop(0,'rgba(40,50,48,0.55)');gr.addColorStop(0.45,'rgba(40,50,48,0.28)');gr.addColorStop(1,'rgba(40,50,48,0)');x.fillStyle=gr;x.fillRect(0,0,w,h)}),transparent:true,depthWrite:false}));
-  sh.rotation.x=-Math.PI/2;sh.position.set(0.12,0.006,0.06);g.add(sh);
-  g.userData={body};return g;
-}
-function tubeLights(scene,tube){ // 튜브 왼쪽 앞에서 비추는 소프트 키라이트 → 세로 하이라이트
-  const k=new THREE.PointLight(0xffffff,6,4,1.6);k.position.set(tube.position.x-0.55,tube.position.y+0.75,tube.position.z+0.9);scene.add(k);
-  const rim=new THREE.PointLight(0xe8fff6,3,3,1.6);rim.position.set(tube.position.x+0.5,tube.position.y+0.6,tube.position.z-0.4);scene.add(rim)}
 // 쫀쫀한 미세 거품: 작은 매끈 구를 촘촘하게
 function makeFoam(r,n,rad,o={}){const g=new THREE.Group();const m=new THREE.MeshLambertMaterial({color:0xffffff,emissive:0x3a3c40});
   const geo=new THREE.SphereGeometry(1,14,10);const items=[];

@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Noto Sans CJK KR',sans-serif;}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Noto Sans CJK JP',sans-serif;}
 #bg{position:absolute;inset:0}
 #c{position:absolute;inset:0;width:1080px;height:1920px}
 #ui{position:absolute;inset:0;overflow:hidden}
@@ -45,7 +45,7 @@ const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),anti
 renderer.setPixelRatio(1);renderer.setSize(W,H,false);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const bgEl=document.getElementById('bg'),ui=document.getElementById('ui');
-const FONT='"Noto Sans CJK KR"';
+const FONT='"Noto Sans CJK JP"';
 const clamp01=x=>Math.max(0,Math.min(1,x));
 const ease=x=>{x=clamp01(x);return x*x*(3-2*x)};
 const pop=x=>{x=clamp01(x);if(x>=1)return 1;const c=1.70158*1.3;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};

@@ -1,0 +1,63 @@
+// ---------- S5 떠밀려온 가방 → 잡동사니 → 주인공은 베개를 발견 → 안고 눕기 "……あ、まくら入ってる。……最高。" ----------
+S[5]=()=>{
+  sky('#7fc6ef','#c9eef6','#eafaf8');
+  const scene=IS();const r=rng(1051);const B=beach(scene,r,{shore:-2.2});
+  palm(scene,-3.6,-0.6,1.35,0.3,0.4);palm(scene,3.8,0.2,1.3,-0.3,2.4);rock(scene,3.0,-1.0,0.8);
+  const sc=suitcase();scene.add(sc);
+  const tube=new THREE.Group();{const pm=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.12,0.3),lamb(0xfff3f6));pm.scale.set(1,1,1);tube.add(pm);const pe=new THREE.Mesh(new THREE.BoxGeometry(0.48,0.02,0.32),lamb(0xffd0dc));pe.position.y=-0.06;tube.add(pe)}scene.add(tube);const kl=new THREE.PointLight(0xffffff,0.0,1.0,1.6);scene.add(kl);
+  // 가방 속 잡동사니
+  const hat=new THREE.Group();{const b=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.03,24),lamb(0xe8d29a));hat.add(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.2,0.16,20),lamb(0xe8d29a));c.position.y=0.09;hat.add(c);const bd=new THREE.Mesh(new THREE.CylinderGeometry(0.205,0.205,0.04,20),lamb(0xe2557a));bd.position.y=0.04;hat.add(bd)}
+  const duck=new THREE.Group();{const b=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,12),smooth(0xffd84d));b.scale.set(1.2,0.85,1);duck.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),smooth(0xffd84d));h.position.set(0.12,0.13,0);duck.add(h);const bk=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.08,8),lamb(0xff8a3c));bk.rotation.z=-Math.PI/2;bk.position.set(0.22,0.12,0);duck.add(bk);for(const z of[-0.045,0.045]){const e=new THREE.Mesh(new THREE.SphereGeometry(0.013,8,6),basic(0x1a1a1a));e.position.set(0.17,0.16,z);duck.add(e)}}
+  const uke=new THREE.Group();{for(const [y,r_] of [[0,0.13],[0.15,0.1]]){const b=new THREE.Mesh(new THREE.CylinderGeometry(r_,r_,0.06,20),lamb(0xc98a4a));b.rotation.x=Math.PI/2;b.position.y=y;uke.add(b)}const hole=new THREE.Mesh(new THREE.CircleGeometry(0.035,12),basic(0x4a2a14));hole.position.set(0,0.06,0.031);uke.add(hole);const nk=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.32,0.03),lamb(0x7a5230));nk.position.y=0.38;uke.add(nk)}
+  const ball=new THREE.Mesh(new THREE.SphereGeometry(0.13,20,14),new THREE.MeshLambertMaterial({map:canvasTex(256,128,(x,w,h)=>{const c=['#ff6b6b','#ffffff','#4fb9ff','#ffffff','#ffd84d','#ffffff'];for(let k=0;k<6;k++){x.fillStyle=c[k];x.fillRect(k*w/6,0,w/6,h)}})}));
+  const book=new THREE.Mesh(new THREE.BoxGeometry(0.26,0.06,0.34),lamb(0x7fb7c9));
+  const glass=new THREE.Group();for(const x of[-0.07,0.07]){const g=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.07,0.02),lamb(0x22222a));g.position.x=x;glass.add(g)}
+  const towel=new THREE.Mesh(new THREE.BoxGeometry(0.32,0.08,0.26),lamb(0xff9fb8));
+  const items=[[hat,0.33,0.33,-0.12],[duck,-0.3,0.4,0.12],[uke,-0.22,0.36,-0.18],[ball,0.36,0.43,0.2],[book,0.02,0.33,0.24],[glass,0.12,0.34,-0.27],[towel,-0.45,0.34,0.05]];
+  items.forEach(([o,x,y,z])=>{scene.add(o);o.position.set(x,y,z);o.userData.home=new THREE.Vector3(x,y,z);o.visible=false});uke.rotation.set(-Math.PI/2,0,0.4);
+  // 주변에 누운 셋(모자·오리·우쿨렐레) + 클렌저 고르는 주인공(가방 뒤)
+  const pA=makePerson(r,{shirt:0x8cc9a0}),pB=makePerson(r,{shirt:0xc7a3c9}),pC=makePerson(r,{shirt:0xe0c070});
+  const wA=lie(pA,1.0,-0.45,0,{}),wB=lie(pB,-0.75,1.55,0,{}),wC=lie(pC,0.8,1.55,0,{});[wA,wB,wC].forEach(w=>scene.add(w));
+  const H0=makeHero({shirt:0xd98c8c,pants:0x55506a});H0.position.set(-0.85,0,-0.8);H0.rotation.y=0.55;scene.add(H0);messy(H0);eyesK(H0,0.35);
+  scene.updateMatrixWorld(true);const wp=o=>o.getWorldPosition(new THREE.Vector3());
+  const hA=wp(pA.userData.head).add(new THREE.Vector3(0,0.3,0)),hB=wp(pB.userData.hip).add(new THREE.Vector3(0,0.25,0)),hC=wp(pC.userData.hip).add(new THREE.Vector3(0,0.28,0));
+  const bA=bub(pA,'완벽해',{y:0,size:0.0028,fs:64});pA.remove(bA);scene.add(bA);bA.position.copy(hA).add(new THREE.Vector3(-0.1,0.45,0));
+  const bB=bub(pB,'귀여워…',{y:0,size:0.0028,fs:64});pB.remove(bB);scene.add(bB);bB.position.copy(hB).add(new THREE.Vector3(0.15,0.5,0));
+  const bC=bub(pC,'띵~',{y:0,size:0.0028,fs:64});pC.remove(bC);scene.add(bC);bC.position.copy(hC).add(new THREE.Vector3(-0.1,0.55,0));
+  const bH=bub(H0,'음…',{y:2.1,size:0.0028,fs:64});
+  const fly=(o,t,t0,to,rot)=>{const k=ease((t-t0)/0.35);o.position.lerpVectors(o.userData.home,to,k);o.position.y+=Math.sin(k*Math.PI)*0.6;if(rot)o.rotation.y=k*rot};
+  const j1=ln(5,'j1');const CUT=999;
+  const HL=makeHero({shirt:0xd98c8c,pants:0x55506a});const wHL=lie(HL,-0.85,-0.8,0.55,{});wHL.visible=false;scene.add(wHL);messy(HL);eyesK(HL,0.2);
+  const ck=chip('무인도 3일째');
+  const cam=new THREE.PerspectiveCamera(40,W/H,0.1,200);
+  return t=>{B.upd(t);
+    if(t<CUT){
+      // 가방: 먼 바다에서 둥실둥실 떠내려옴(0~2.1) → 자던 사람 발에 툭 → 잠결에 기지개+발차기 → 딸깍 저절로 열림(2.55) → 잡동사니 하나씩 → 주인공은 클렌저를 고름
+      const fk=ease(Math.min(1,t/2.1));const bob=t<2.1?Math.sin(t*4.2)*0.08*(1-fk*0.7):0;
+      sc.position.set(-0.35+0.35*fk+Math.sin(t*1.3)*0.15*(1-fk),(t<1.7?-0.12:0)+bob,-8.5+8.5*fk);sc.rotation.set(Math.sin(t*3.1)*0.12*(1-fk),(1-fk)*0.9,Math.sin(t*2.6)*0.14*(1-fk));
+      if(t>2.1&&t<2.3){sc.position.z+=Math.sin((t-2.1)/0.2*Math.PI)*0.05}
+      // 잠결 기지개 + 발차기(A)
+      const sk=ease((t-2.25)/0.2)*(1-ease((t-2.75)/0.3));pA.userData.arms.forEach((a,i)=>{a.rotation.x=-2.9*sk;a.rotation.z=(i?0.5:-0.5)*sk});pA.userData.legs[0].rotation.z=0.55*Math.sin(Math.min(1,clamp01((t-2.38)/0.25))*Math.PI);
+      const lk=t<2.55?0:Math.min(1,pop((t-2.55)/0.3));sc.userData.lid.rotation.x=-1.9*lk;
+      const t2=t-1.5;
+      const open=t>2.6;items.forEach(([o])=>o.visible=open);tube.visible=open;
+      [pA,pB,pC].forEach((p,i)=>{p.userData.head.rotation.x=-0.7*ease((t2-1.7-i*0.08)/0.25)*(1-ease((t2-2.3-i*0.35)/0.3))});
+      fly(hat,t2,2.0,hA,0);if(t2>2.35){hat.rotation.set(0,0,0)}
+      fly(duck,t2,2.35,hB,0);fly(uke,t2,2.7,hC,0);if(t2>3.05){uke.rotation.set(-Math.PI/2,0,0.4+Math.sin(t*20)*0.04);pC.userData.arms[1].rotation.x=-0.6+Math.sin(t*18)*0.25}
+      showB(bA,t2,2.45);showB(bB,t2,2.8);showB(bC,t2,3.1);
+      // 주인공: 가방 뒤에서 잡동사니 보다가(음…) 클렌저 집어 들기
+      standPose(H0);const u0=H0.userData;u0.head.rotation.x=0.35*(1-ease((t2-3.6)/0.3));showB(bH,t2,3.0,3.5);
+      const reach=ease((t2-3.15)/0.25)*(1-ease((t2-3.45)/0.25)*0.35);u0.arms[1].rotation.x=-1.3*reach;u0.arms[1].rotation.z=0.25*reach;
+      const tk=ease((t2-3.4)/0.3);const hand=wp(u0.arms[1].children[1]);
+      const homeT=new THREE.Vector3(0.08,0.29,0.02);tube.position.lerpVectors(homeT,hand.clone().add(new THREE.Vector3(0,-0.12,0.1)),tk);tube.rotation.set(0,0,0);
+      kl.position.copy(tube.position).add(new THREE.Vector3(-0.3,0.45,0.7));kl.visible=open;
+      // 카메라: 바다 위 가방을 따라오다 해변으로
+      cam.fov=46;const pz=ease(Math.min(1,t/2.3));const ck2=ease((t2-1.2)/1.2);
+      cam.position.set(0.5,4.8-ck2*0.4,6.6-ck2*0.6-(1-pz)*6.5);cam.lookAt(0,0.3,0.15-(1-pz)*7.0);
+      fh.visible=false;
+    }
+    cam.updateProjectionMatrix();chipPop(ck,t,0.05);ck.style.display=t<2.0||t>CUT?'block':'none';
+    caption(5,t);{const cp=ui.querySelector('.cap');if(cp)cp.style.top=t>CUT?'370px':'1250px';}renderer.render(scene,cam);
+  };
+};
+

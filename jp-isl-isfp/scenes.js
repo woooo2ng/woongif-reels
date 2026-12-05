@@ -4,7 +4,7 @@ const C_T='#9df2c8';
 .tag{top:250px}
 .title1{top:320px;font-size:118px}
 .title2{top:450px;font-size:156px;letter-spacing:-4px;color:#9df2c8}
-.title3{position:absolute;left:0;right:0;top:640px;text-align:center;font-size:104px;letter-spacing:-4px;white-space:nowrap}
+.title3{position:absolute;left:0;right:0;top:650px;text-align:center;font-size:84px;letter-spacing:-3px;white-space:nowrap}
 .big{white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);top:560px;background:rgba(255,255,255,.95);color:#2b2b3a;font-weight:900;font-size:76px;padding:20px 50px;border-radius:999px;box-shadow:0 12px 30px rgba(0,0,0,.2)}
 .big b{color:#e2335a}
 .gauge{position:absolute;left:240px;right:240px;top:420px;height:70px;border-radius:999px;background:rgba(40,40,60,.85);padding:10px;box-sizing:border-box;box-shadow:0 10px 26px rgba(0,0,0,.25)}
@@ -37,7 +37,7 @@ const C_T='#9df2c8';
 `;document.head.appendChild(st)}
 const ln=(si,k)=>TM.lines.find(l=>l.s===si&&l.k===k);
 function title(t){
-  ui.insertAdjacentHTML('beforeend',`<div class="tag">ISFP × 무인도편</div><div class="title1 out">온 세상이</div><div class="title2 out">ISFP인데</div><div class="title3 out">무인도에 떨어진다면?</div>`);
+  ui.insertAdjacentHTML('beforeend',`<div class="tag">ISFP × 無人島編</div><div class="title1 out">もし世界中が</div><div class="title2 out">ISFPで、</div><div class="title3 out">無人島に流れ着いたら？</div>`);
   const el=['.tag','.title1','.title2','.title3'].map(s=>ui.querySelector(s));
   return t=>{el[0].style.transform=`translateX(-50%) scale(${pop(t/0.3)})`;
     el.slice(1).forEach((e,i)=>{const t0=0.1+i*0.25;e.style.transform=`scale(${pop((t-t0)/0.35)})`;e.style.opacity=clamp01((t-t0)/0.1)})};
@@ -138,7 +138,7 @@ S[0]=()=>{
   const spots=[[-2.6,0.2],[-1.2,1.2],[0.6,0.5],[2.0,1.4],[3.0,0.2],[-3.4,1.6],[1.2,2.3],[-0.4,2.8],[2.8,2.9],[-2.0,3.2],[0.2,-0.6],[-1.6,-0.4],[1.8,-0.5]];
   ppl.forEach((p,i)=>{const [x,z]=spots[i];const w=lie(p,x,z,r()*Math.PI*2,{star:i%3===0});scene.add(w);lay.push({w,p,z,x,del:r()*0.6})});
   // 리더(앞줄 가운데)
-  const L=makeHero({shirt:0xd98c8c,pants:0x55506a});scene.add(L);const Lb=bub(L,'살아남아 볼까요…?',{y:2.1,size:0.0024,fs:68});
+  const L=makeHero({shirt:0xd98c8c,pants:0x55506a});scene.add(L);const Lb=bub(L,'生き残る…？',{y:2.1,size:0.0024,fs:68});
   const nods=[];
   const l1=ln(0,'l1');const T1=LEAD+0,TS=l1.t0-0.6;
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,300);
@@ -168,11 +168,11 @@ S[1]=()=>{
   palm(scene,-4.2,-2.5,1.3,0.3,0.4);palm(scene,4.0,-2.0,1.25,-0.35,2.2);rock(scene,-3,-3.5,0.8);
   const L=makeHero({shirt:0xd98c8c,pants:0x55506a});L.position.set(0,0,-1.6);scene.add(L);
   const front=crowd(r,10);const fr=[];
-  front.forEach((p,i)=>{const row=i<5?0:1;const x=(i%5-2)*1.15+(row?0.55:0);p.position.set(x,0,2.0+row*1.2);p.rotation.y=Math.PI+(r()-0.5)*0.2;scene.add(p);const b=bub(p,'네에…',{y:2.05,size:0.0024,fs:68});fr.push({p,b,i})});
-  const labs=[['집 짓는 팀',-1.25,'#ffe0a8'],['불 피우는 팀',1.25,'#ffc2b0'],['구조 신호 팀',0,'#cfe3ff']].map(([tx,x,bg],i)=>{const s=labelSprite(tx,{bg,fg:'#2b2b3a',fs:66,size:0.0040});s.position.set(x,i===2?4.1:3.4,-2.2);scene.add(s);scaleBubble(s,0);return s});
+  front.forEach((p,i)=>{const row=i<5?0:1;const x=(i%5-2)*1.15+(row?0.55:0);p.position.set(x,0,2.0+row*1.2);p.rotation.y=Math.PI+(r()-0.5)*0.2;scene.add(p);const b=bub(p,'はーい…',{y:2.05,size:0.0024,fs:68});fr.push({p,b,i})});
+  const labs=[['家づくりチーム',-1.25,'#ffe0a8'],['火おこしチーム',1.25,'#ffc2b0'],['SOSチーム',0,'#cfe3ff']].map(([tx,x,bg],i)=>{const s=labelSprite(tx,{bg,fg:'#2b2b3a',fs:66,size:0.0040});s.position.set(x,i===2?4.1:3.4,-2.2);scene.add(s);scaleBubble(s,0);return s});
   // 컷 뒤: 부감 — 팀별로 둥글게 누워 있음
   const top=new THREE.Group();top.visible=false;scene.add(top);
-  const groups=[[-1.7,-2.6,'집 짓는 팀','#ffe0a8'],[1.8,0.3,'불 피우는 팀','#ffc2b0'],[-1.5,3.1,'구조 신호 팀','#cfe3ff'],[2.0,5.0,null]];
+  const groups=[[-1.7,-2.6,'家づくりチーム','#ffe0a8'],[1.8,0.3,'火おこしチーム','#ffc2b0'],[-1.5,3.1,'SOSチーム','#cfe3ff'],[2.0,5.0,null]];
   const tops=[];const zz=[];
   groups.forEach(([gx,gz,tx,bg],gi)=>{const n=gi===3?4:5;const ps=crowd(rng(700+gi),n);ps.forEach((p,i)=>{const a=i/n*Math.PI*2+gi;const w=lie(p,gx+Math.cos(a)*1.2,gz+Math.sin(a)*1.2,-a+Math.PI/2+(r()-0.5)*0.6,{star:(i+gi)%2===0,arms:(i+gi)%3===0?'head':null});top.add(w);
       if(i%2===0){const z=textSprite('Zz',70,'#ffffff',0.006);z.position.set(gx+Math.cos(a)*1.2,0.9,gz+Math.sin(a)*1.2);top.add(z);zz.push({z,ph:r(),y0:0.9})}});
@@ -207,12 +207,12 @@ S[2]=()=>{
   const scene=IS();const r=rng(721);const B=beach(scene,r,{shore:-4});
   // A: 구조 신호 대신 모래에 '집에 / 가고 / 싶다' → 다 쓰자마자 그 위에 눕기
   const A=new THREE.Group();scene.add(A);
-  const CH=['집','에','가','고','싶','다'];const chars=[];
+  const CH=['家','に','帰','り','た','い'];const chars=[];
   CH.forEach((c,k)=>{const tx=canvasTex(256,256,(x,w,h)=>{x.clearRect(0,0,w,h);x.font=`900 200px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillStyle='rgba(150,112,62,0.9)';x.fillText(c,w/2,h/2+10);x.strokeStyle='rgba(255,240,210,0.6)';x.lineWidth=5;x.strokeText(c,w/2-4,h/2+6)});
     const m=new THREE.Mesh(new THREE.PlaneGeometry(0.95,0.95),new THREE.MeshLambertMaterial({map:tx,transparent:true,depthWrite:false}));m.rotation.x=-Math.PI/2;
     const row=Math.floor(k/2),col=k%2;m.position.set(-0.5+col*1.0,0.006,-1.05+row*1.05);A.add(m);chars.push(m)});
   const wr=makePerson(r,{shirt:0xc7a3c9});A.add(wr);const stick=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,0.9,5),lamb(0x8a6846));stick.position.set(0,-0.75,0.25);stick.rotation.x=0.9;wr.userData.arms[1].add(stick);
-  const wb=bub(wr,'후…',{y:0,size:0.0026,fs:64});wr.remove(wb);A.add(wb);wb.position.set(0.0,1.1,-0.35);
+  const wb=bub(wr,'ふぅ……',{y:0,size:0.0026,fs:64});wr.remove(wb);A.add(wb);wb.position.set(0.0,1.1,-0.35);
   const TW=[0.3,0.55,0.85,1.1,1.4,1.65],TL=2.0;
   // B: 해먹
   const Bg=new THREE.Group();Bg.position.set(30,0,0);scene.add(Bg);
@@ -225,7 +225,7 @@ S[2]=()=>{
   const lei=new THREE.Group();for(let i=0;i<10;i++){const f=new THREE.Mesh(new THREE.SphereGeometry(0.045,8,6),lamb([0xff8fb3,0xffd166,0xffffff][i%3]));f.position.set(Math.cos(i/10*Math.PI*2)*0.2,Math.sin(i/10*Math.PI*2)*0.2,0);lei.add(f)}
   lei.position.set(0,0.63,0.17);hp.userData.hip.add(lei);
   for(let i=0;i<7;i++){const f=flower(scene,0,0,[0xff8fb3,0xffd166,0xc79bff][i%3],1.3);Bg.add(f);f.position.set(-1.6+i*0.55,0.0,0.9+Math.sin(i)*0.3)}
-  const hb=labelSprite('완벽한 집',{bg:'#ffe0a8',fg:'#2b2b3a',fs:66,size:0.0055});hb.position.set(0,3.6,0);Bg.add(hb);
+  const hb=labelSprite('完璧なおうち',{bg:'#ffe0a8',fg:'#2b2b3a',fs:66,size:0.0055});hb.position.set(0,3.6,0);Bg.add(hb);
   const sp=sprk(scene,10,r,{x:30,y:2.4,z:0.4,w:3.2,h:1.6,col:'#fffbd8',size:0.004});
   const ck=chip('');const CUT=3.0;
   const cam=new THREE.PerspectiveCamera(40,W/H,0.1,200);
@@ -237,9 +237,9 @@ S[2]=()=>{
       if(t<TL){standPose(wr);wr.position.set(tc.x+0.7,0,tc.z+0.1);wr.rotation.set(0,-1.45,0,'YXZ');wr.userData.arms[1].rotation.x=-0.9-Math.max(0,Math.sin(t*14))*0.35;wr.userData.head.rotation.x=0.5}
       else{const lk=ease((t-TL)/0.3);standPose(wr);riseK(wr,0.0,1.55,1-lk,0);wr.userData.arms.forEach(a=>{a.rotation.x=-2.9*lk;a.rotation.z=0});}
       showB(wb,t,TL+0.35);
-      cam.fov=40;cam.position.set(0.15,6.8,4.4);cam.lookAt(0.1,0,-0.2);ck.textContent='구조 신호 팀';}
+      cam.fov=40;cam.position.set(0.15,6.8,4.4);cam.lookAt(0.1,0,-0.2);ck.textContent='SOSチーム';}
     else{const lt=t-CUT;hm.rotation.x=Math.sin(lt*1.6)*0.12;scaleBubble(hb,pop((lt-0.3)/0.3));updSprk(sp,t,CUT+0.3);
-      cam.fov=40;cam.position.set(30+Math.sin(lt*0.3)*0.4,4.6,9.6-lt*0.3);cam.lookAt(30,1.9,0);ck.textContent='집 짓는 팀';}
+      cam.fov=40;cam.position.set(30+Math.sin(lt*0.3)*0.4,4.6,9.6-lt*0.3);cam.lookAt(30,1.9,0);ck.textContent='家づくりチーム';}
     cam.updateProjectionMatrix();chipPop(ck,t<CUT?t:t-CUT,0.05);
     caption(2,t);renderer.render(scene,cam);
   };
@@ -262,23 +262,23 @@ S[3]=()=>{
   const scene=IS();const r=rng(833);const B=beach(scene,r,{shore:-2.6});
   palm(scene,-3.6,0.6,1.3,0.3,0.5);palm(scene,-4.6,-1.2,1.2,0.2,1.6);rock(scene,2.9,-1.6,0.7);
   // 출발 지점 팻말
-  const post=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.1,0.08),lamb(0x8a6846));post.position.set(2.0,0.55,0.0);scene.add(post);
-  const sign=labelSprite('출발 지점',{bg:'#f2d9a8',fg:'#5a3a1a',fs:60,size:0.0036});sign.position.set(2.0,1.25,0.0);scene.add(sign);
+  const post=new THREE.Mesh(new THREE.BoxGeometry(0.08,1.7,0.08),lamb(0x8a6846));post.position.set(1.55,0.85,0.0);scene.add(post);
+  const sign=labelSprite('スタート地点',{bg:'#f2d9a8',fg:'#5a3a1a',fs:60,size:0.0027});sign.position.set(1.55,1.7,0.0);scene.add(sign);
   // 뗏목
   const raft=new THREE.Group();scene.add(raft);const TOP=0.32;
   for(let i=0;i<9;i++){const lg=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.17,3.0,8),lamb(i%2?0x9a7652:0x8a6846));lg.rotation.x=Math.PI/2;lg.position.set(-1.4+i*0.35,0.16,0);raft.add(lg)}
   for(const z of[-1.15,1.15]){const rp=new THREE.Mesh(new THREE.BoxGeometry(3.2,0.06,0.12),lamb(0xd9c39a));rp.position.set(0,0.33,z);raft.add(rp)}
   const mast=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,2.4,6),lamb(0x6b4a2f));mast.position.set(1.25,1.4,-1.2);raft.add(mast);
   const sail=new THREE.Mesh(new THREE.ConeGeometry(0.7,1.5,4),new THREE.MeshLambertMaterial({color:0x5fb36a,side:THREE.DoubleSide}));sail.scale.z=0.12;sail.position.set(0.75,1.75,-1.2);sail.rotation.z=-0.15;raft.add(sail);
-  const flag=labelSprite('탈출호',{bg:'#ffe08a',fg:'#2b2b3a',fs:60,size:0.0036});flag.position.set(1.25,2.85,-1.2);raft.add(flag);
+  const flag=labelSprite('脱出号',{bg:'#ffe08a',fg:'#2b2b3a',fs:60,size:0.0036});flag.position.set(1.25,2.85,-1.2);raft.add(flag);
   // 리더(뗏목 위) + 미는 사람들(뗏목 뒤 모래)
   const L=makeHero({shirt:0xd98c8c,pants:0x55506a});const Lg=new THREE.Group();Lg.position.y=TOP;raft.add(Lg);Lg.add(L);
   const ps=crowd(r,4);const riders=[{p:L,g:Lg,sx:0,hx:0,hz:0.2}];
   const xs=[-1.05,-0.52,0.52,1.05];
-  ps.forEach((p,i)=>{const g=new THREE.Group();raft.add(g);g.add(p);riders.push({p,g,sx:xs[i]*1.15,hx:xs[i],hz:1.85,b:bub(p,'네에…',{y:2.05,size:0.0024,fs:68})})});
+  ps.forEach((p,i)=>{const g=new THREE.Group();raft.add(g);g.add(p);riders.push({p,g,sx:xs[i]*1.15,hx:xs[i],hz:1.85,b:bub(p,'はーい…',{y:2.05,size:0.0024,fs:68})})});
   const zz=riders.map(q=>{const z=textSprite('Zz',70,'#ffffff',0.005);raft.add(z);return z});
   const l3=ln(3,'l3'),c1=ln(3,'c1b'),n4=ln(3,'n4');const TP=c1.t1+0.35,TL=n4.t1+0.4;
-  const ck=chip('탈출 시도 1회차');
+  const ck=chip('脱出チャレンジ1回目');
   const cam=new THREE.PerspectiveCamera(44,W/H,0.1,300);
   return t=>{B.upd(t);
     // 뗏목 위치: 모래 → 바다(-5) → 밀려서 해변(-2.3) 복귀
@@ -303,7 +303,7 @@ S[3]=()=>{
         p.rotation.y=lk<1?0:Math.PI;if(lk>=1)p.rotation.y=Math.PI;showB(q.b,t,c1.t0+i*0.03,TP)}
       const z0=zz[i];const on=lk<0.2;z0.visible=on;const lt=((t*0.6)+i*0.23)%1;z0.position.set((i===0?0:lx)+0.2,0.9+lt*0.7,0.6);const sk=Math.sin(lt*Math.PI)*(on?1:0);z0.scale.set(z0.userData.base[0]*sk,z0.userData.base[1]*sk,1)});
     const fz=raft.position.z;cam.fov=46;cam.position.set(5.2,7.0,6.0+fz*0.5);cam.lookAt(-0.2,0.5,fz*0.8-0.4);
-    chipPop(ck,t,0.05);ck.innerHTML=t>TL+0.15?'탈출 시도 1회차 · <b>원위치</b>':'탈출 시도 1회차';
+    chipPop(ck,t,0.05);ck.innerHTML=t>TL+0.15?'1回目 · <b>振り出しに戻る</b>':'脱出チャレンジ1回目';
     caption(3,t);renderer.render(scene,cam);
   };
 };
@@ -319,10 +319,10 @@ S[4]=()=>{
     const st=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.75,6),lamb(0x8a6846));st.rotation.x=Math.PI/2;st.position.z=0.33;g.add(st);
     const cl=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.24),new THREE.MeshLambertMaterial({map:flagTex,side:THREE.DoubleSide}));cl.rotation.x=Math.PI/2;cl.position.set(0.18,0,0.58);g.add(cl);
     return g});
-  const kk=ps.map(p=>bub(p,'(휘적휘적)',{x:0.0,y:0.4,z:1.0,size:0.0024,fs:60}));for(let i=0;i<8;i++)shell(scene,-1.6+i*0.45,1.4+Math.sin(i*2)*0.3,[0xffb3c6,0xfff0b3,0xb3e6ff][i%3],1.3);
+  const kk=ps.map(p=>bub(p,'（ひらひら）',{x:0.0,y:0.4,z:1.0,size:0.0024,fs:60}));for(let i=0;i<8;i++)shell(scene,-1.6+i*0.45,1.4+Math.sin(i*2)*0.3,[0xffb3c6,0xfff0b3,0xb3e6ff][i%3],1.3);
   palm(scene,-3.4,-1.5,1.4,0.35,0.8);palm(scene,3.2,-2.2,1.3,-0.3,2.2);
   const pl=plane();scene.add(pl);const cl=[cloud(scene,-6,9,-14,1.2),cloud(scene,5,11,-18,1.4)];
-  const ck=chip('무인도 3일째');const CUT=1.7;
+  const ck=chip('無人島 3日目');const CUT=1.7;
   const cam=new THREE.PerspectiveCamera(42,W/H,0.1,300);
   return t=>{B.upd(t);
     // 손가락 까딱(팔이 아주 살짝만 들림)
@@ -335,13 +335,13 @@ S[4]=()=>{
   };
 };
 
-// ---------- S5 (제품) 떠밀려온 가방 → 라곰 클렌저 → 빗물 세수 → "…살 것 같다." ----------
+// ---------- S5 떠밀려온 가방 → 잡동사니 → 주인공은 베개를 발견 → 안고 눕기 "……あ、まくら入ってる。……最高。" ----------
 S[5]=()=>{
   sky('#7fc6ef','#c9eef6','#eafaf8');
   const scene=IS();const r=rng(1051);const B=beach(scene,r,{shore:-2.2});
   palm(scene,-3.6,-0.6,1.35,0.3,0.4);palm(scene,3.8,0.2,1.3,-0.3,2.4);rock(scene,3.0,-1.0,0.8);
   const sc=suitcase();scene.add(sc);
-  const tube=makeTube();tube.scale.setScalar(0.27);scene.add(tube);const kl=new THREE.PointLight(0xffffff,0.9,1.0,1.6);scene.add(kl);
+  const tube=new THREE.Group();{const pm=new THREE.Mesh(new THREE.BoxGeometry(0.46,0.12,0.3),lamb(0xfff3f6));pm.scale.set(1,1,1);tube.add(pm);const pe=new THREE.Mesh(new THREE.BoxGeometry(0.48,0.02,0.32),lamb(0xffd0dc));pe.position.y=-0.06;tube.add(pe)}scene.add(tube);const kl=new THREE.PointLight(0xffffff,0.0,1.0,1.6);scene.add(kl);
   // 가방 속 잡동사니
   const hat=new THREE.Group();{const b=new THREE.Mesh(new THREE.CylinderGeometry(0.34,0.34,0.03,24),lamb(0xe8d29a));hat.add(b);const c=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.2,0.16,20),lamb(0xe8d29a));c.position.y=0.09;hat.add(c);const bd=new THREE.Mesh(new THREE.CylinderGeometry(0.205,0.205,0.04,20),lamb(0xe2557a));bd.position.y=0.04;hat.add(bd)}
   const duck=new THREE.Group();{const b=new THREE.Mesh(new THREE.SphereGeometry(0.14,16,12),smooth(0xffd84d));b.scale.set(1.2,0.85,1);duck.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(0.09,16,12),smooth(0xffd84d));h.position.set(0.12,0.13,0);duck.add(h);const bk=new THREE.Mesh(new THREE.ConeGeometry(0.035,0.08,8),lamb(0xff8a3c));bk.rotation.z=-Math.PI/2;bk.position.set(0.22,0.12,0);duck.add(bk);for(const z of[-0.045,0.045]){const e=new THREE.Mesh(new THREE.SphereGeometry(0.013,8,6),basic(0x1a1a1a));e.position.set(0.17,0.16,z);duck.add(e)}}
@@ -358,26 +358,14 @@ S[5]=()=>{
   const H0=makeHero({shirt:0xd98c8c,pants:0x55506a});H0.position.set(-0.85,0,-0.8);H0.rotation.y=0.55;scene.add(H0);messy(H0);eyesK(H0,0.35);
   scene.updateMatrixWorld(true);const wp=o=>o.getWorldPosition(new THREE.Vector3());
   const hA=wp(pA.userData.head).add(new THREE.Vector3(0,0.3,0)),hB=wp(pB.userData.hip).add(new THREE.Vector3(0,0.25,0)),hC=wp(pC.userData.hip).add(new THREE.Vector3(0,0.28,0));
-  const bA=bub(pA,'완벽해',{y:0,size:0.0028,fs:64});pA.remove(bA);scene.add(bA);bA.position.copy(hA).add(new THREE.Vector3(-0.1,0.45,0));
-  const bB=bub(pB,'귀여워…',{y:0,size:0.0028,fs:64});pB.remove(bB);scene.add(bB);bB.position.copy(hB).add(new THREE.Vector3(0.15,0.5,0));
-  const bC=bub(pC,'띵~',{y:0,size:0.0028,fs:64});pC.remove(bC);scene.add(bC);bC.position.copy(hC).add(new THREE.Vector3(-0.1,0.55,0));
-  const bH=bub(H0,'음…',{y:2.1,size:0.0028,fs:64});
+  const bA=bub(pA,'完璧',{y:0,size:0.0028,fs:64});pA.remove(bA);scene.add(bA);bA.position.copy(hA).add(new THREE.Vector3(-0.1,0.45,0));
+  const bB=bub(pB,'かわいい…',{y:0,size:0.0028,fs:64});pB.remove(bB);scene.add(bB);bB.position.copy(hB).add(new THREE.Vector3(0.15,0.5,0));
+  const bC=bub(pC,'ポロン～',{y:0,size:0.0028,fs:64});pC.remove(bC);scene.add(bC);bC.position.copy(hC).add(new THREE.Vector3(-0.1,0.55,0));
+  const bH=bub(H0,'うーん…',{y:2.1,size:0.0028,fs:64});
   const fly=(o,t,t0,to,rot)=>{const k=ease((t-t0)/0.35);o.position.lerpVectors(o.userData.home,to,k);o.position.y+=Math.sin(k*Math.PI)*0.6;if(rot)o.rotation.y=k*rot};
-  // 세안 파트(별도 공간, x=40)
-  const HR=makeHero({shirt:0xd98c8c,pants:0x55506a});HR.position.set(40,0,0);scene.add(HR);const M=messy(HR);eyesK(HR,0.35);
-  const rk2=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.34,0.86,12),lamb(0x9a7652));rk2.scale.set(1,1.15,1);rk2.position.set(39.58,0.495,1.95);scene.add(rk2);const rkTop=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.3,0.02,12),lamb(0xd9b98a));rkTop.position.set(39.58,0.975,1.95);scene.add(rkTop);
-  const tube2=makeTube();tube2.scale.setScalar(0.33);tube2.position.set(39.58,0.98,1.95);tube2.rotation.y=0.11;scene.add(tube2);// 실제 제품처럼 하얀 튜브(라곰 3차 피드백) — 라벨 맵을 발광 맵으로 써서 글씨는 진하게 유지
-  tube2.traverse(o=>{if(o.isMesh&&o.material&&o.material.isMeshStandardMaterial){o.material=o.material.clone();o.material.color=new THREE.Color(0xffffff);o.material.emissive=new THREE.Color(0x707070);if(o.material.map)o.material.emissiveMap=o.material.map;o.material.roughness=0.75}});
-  const kl2=new THREE.PointLight(0xffffff,0.0,1.4,1.6);kl2.position.set(39.25,1.6,2.5);scene.add(kl2);
-  const leaf=new THREE.Mesh(new THREE.ConeGeometry(0.5,2.2,4),lamb(0x4ba05c));leaf.scale.z=0.2;leaf.rotation.set(0,0,-1.35);leaf.position.set(40.95,2.75,0.4);scene.add(leaf);
-  const p3=palm(scene,41.9,-1.2,1.35,-0.3,2.0);
-  const drops=[];for(let i=0;i<14;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.013,8,6),basic(0x8fd0ee));d.scale.y=1.8;scene.add(d);drops.push({d,ph:i/14,x:40.0+(r()-0.5)*0.1})}
-  const fh=makeFoam(r,140,0.16,{min:0.014,max:0.034,sy:0.6});scene.add(fh);
-  const u=HR.userData;const ff=[];for(const [x,y,z,rad,n] of [[-0.12,0.2,0.2,0.09,60],[0.12,0.2,0.2,0.09,60],[0,0.36,0.2,0.08,50],[0,0.08,0.22,0.07,40],[0,0.24,0.25,0.05,25]]){const f=makeFoam(r,n,rad,{min:0.012,max:0.028});f.position.set(x,y,z);u.head.add(f);ff.push(f)}
-  const spl=[];for(let i=0;i<16;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.025,8,6),basic(0xa9dcf2));scene.add(d);spl.push({d,vx:(r()-0.5)*1.6,vy:0.5+r()*1.2,vz:0.4+r()*0.6})}
-  const sp2=sprk(scene,9,r,{x:40,y:2.15,z:0.3,w:0.9,h:0.6,col:'#fffbd8',size:0.0013});
-  const j1=ln(5,'j1');const CUT=5.7;
-  const ck=chip('무인도 3일째');
+  const j1=ln(5,'j1');const CUT=999;
+  const HL=makeHero({shirt:0xd98c8c,pants:0x55506a});const wHL=lie(HL,-0.85,-0.8,0.55,{});wHL.visible=false;scene.add(wHL);messy(HL);eyesK(HL,0.2);
+  const ck=chip('無人島 3日目');
   const cam=new THREE.PerspectiveCamera(40,W/H,0.1,200);
   return t=>{B.upd(t);
     if(t<CUT){
@@ -394,32 +382,18 @@ S[5]=()=>{
       fly(hat,t2,2.0,hA,0);if(t2>2.35){hat.rotation.set(0,0,0)}
       fly(duck,t2,2.35,hB,0);fly(uke,t2,2.7,hC,0);if(t2>3.05){uke.rotation.set(-Math.PI/2,0,0.4+Math.sin(t*20)*0.04);pC.userData.arms[1].rotation.x=-0.6+Math.sin(t*18)*0.25}
       showB(bA,t2,2.45);showB(bB,t2,2.8);showB(bC,t2,3.1);
-      // 주인공: 가방 뒤에서 잡동사니 보다가(음…) 클렌저 집어 들기
-      standPose(H0);const u0=H0.userData;u0.head.rotation.x=0.35*(1-ease((t2-3.6)/0.3));showB(bH,t2,3.0,3.5);
-      const reach=ease((t2-3.15)/0.25)*(1-ease((t2-3.45)/0.25)*0.35);u0.arms[1].rotation.x=-1.3*reach;u0.arms[1].rotation.z=0.25*reach;
-      const tk=ease((t2-3.4)/0.3);const hand=wp(u0.arms[1].children[1]);
-      const homeT=new THREE.Vector3(0.08,0.29,0.02);tube.position.lerpVectors(homeT,hand.clone().add(new THREE.Vector3(0,-0.12,0.1)),tk);tube.rotation.set(0,0,0);
-      kl.position.copy(tube.position).add(new THREE.Vector3(-0.3,0.45,0.7));kl.visible=open;
+      // 주인공: 가방 뒤에서 잡동사니 보다가(うーん…) 베개를 집어 안고 → 그대로 눕기
+      const tP=j1.t0-0.3,tL=j1.t0+(j1.t1-j1.t0)*0.72;
+      standPose(H0);const u0=H0.userData;u0.head.rotation.x=0.35*(1-ease((t-tP-0.2)/0.3));showB(bH,t2,3.0,3.5);
+      const reach=ease((t-tP+0.3)/0.25)*(1-ease((t-tP)/0.25)*0.35);u0.arms[1].rotation.x=-1.3*reach;u0.arms[1].rotation.z=0.25*reach;
+      const tk=ease((t-tP)/0.3);const hand=wp(u0.arms[1].children[1]);
+      const homeT=new THREE.Vector3(0.08,0.29,0.02);const lying=t>=tL;H0.visible=!lying;wHL.visible=lying;
+      if(!lying){tube.position.lerpVectors(homeT,hand.clone().add(new THREE.Vector3(0,-0.12,0.1)),tk);tube.rotation.set(0,0,0)}
+      else{scene.updateMatrixWorld(true);const hp=wp(HL.userData.head);tube.position.set(hp.x,hp.y-0.1,hp.z);tube.rotation.set(0,0.55,0)}
+      kl.visible=false;
       // 카메라: 바다 위 가방을 따라오다 해변으로
       cam.fov=46;const pz=ease(Math.min(1,t/2.3));const ck2=ease((t2-1.2)/1.2);
       cam.position.set(0.5,4.8-ck2*0.4,6.6-ck2*0.6-(1-pz)*6.5);cam.lookAt(0,0.3,0.15-(1-pz)*7.0);
-      fh.visible=false;
-    }else{
-      const lt=t-CUT;
-      // 세안: 0.15 손 모으기 → 0.5 펌프 → 0.75 거품 → 1.55 얼굴 거품 → 2.25 헹굼(물 튐) → 깨끗
-      const C2=1.55,R=2.25;
-      const hu=ease((lt-0.05)/0.35);u.arms.forEach((a,i)=>{a.rotation.x=-1.5*hu-(lt>=C2&&lt<R?0.45+Math.sin(lt*14+i)*0.12:0);a.rotation.z=(i?-0.42:0.42)*hu});
-      // '얼굴도 하나도 안 당기네?' — 두 손으로 볼을 톡톡
-      {const T2=j1.t0+(j1.t1-j1.t0)*0.42-CUT;const fk2=ease((lt-T2)/0.25);if(fk2>0){u.arms.forEach((a,i)=>{a.rotation.x=-1.5*(1-fk2)-0.2*fk2;a.rotation.z=(i?-0.42:0.42)*(1-fk2)+(i?-0.15:0.15)*fk2});u.head.rotation.z=0.18*fk2*Math.sin(Math.min(1,(lt-T2)/0.6)*Math.PI*1.5);u.hip.position.y=0.8+Math.abs(Math.sin((lt-T2)*7))*0.04*fk2*Math.max(0,1-(lt-T2)/1.2)}}
-      const press=lt>0.45&&lt<0.7?Math.sin((lt-0.45)/0.25*Math.PI):0;tube2.scale.set(0.33*(1+press*0.06),0.33*(1-press*0.05),0.33);
-      fh.visible=lt<C2+0.3;fh.position.set(40,1.62,0.42);foamK(fh,lt<C2?clamp01((lt-0.75)/0.7):1-clamp01((lt-C2)/0.3));
-      const fk=lt<C2?0:lt<R?clamp01((lt-C2)/0.5):1-clamp01((lt-R)/0.15);ff.forEach(f=>foamK(f,fk));
-      const clean=lt>R+0.05;M.hair.visible=!clean;M.dirt.visible=!clean;
-      eyesK(HR,lt<C2?0.35:lt<R?0.12:1);u.mouth.visible=false;u.smile.visible=lt>j1.t0-CUT+0.3;blush(HR,clean?1.5:1);
-      drops.forEach(q=>{const k=((lt*2.2+q.ph)%1);q.d.visible=lt<C2;q.d.position.set(q.x+0.42-k*0.37,2.6-k*0.95,0.6)});
-      spl.forEach(q=>{const s=lt-R;q.d.visible=s>0&&s<0.8;q.d.position.set(40+q.vx*s,2.15+q.vy*s-3*s*s,0.3+q.vz*s)});
-      updSprk(sp2,lt,R+0.4);
-      const ck3=ease(lt/4);cam.fov=40;cam.position.set(39.82,1.9,4.05-ck3*0.08);cam.lookAt(39.8,1.15,0);
     }
     cam.updateProjectionMatrix();chipPop(ck,t,0.05);ck.style.display=t<2.0||t>CUT?'block':'none';
     caption(5,t);{const cp=ui.querySelector('.cap');if(cp)cp.style.top=t>CUT?'370px':'1250px';}renderer.render(scene,cam);
@@ -441,14 +415,14 @@ S[6]=()=>{
   const bg=crowd(r,8);bg.forEach((p,i)=>{const w=lie(p,-4.5+i*1.3,3.6+(i%2)*0.8,r()*6,{star:i%2===0});scene.add(w);const z=textSprite('Zz',70,'#ffffff',0.005);z.position.set(-4.5+i*1.3,0.9,3.6+(i%2)*0.8);scene.add(z)});
   const hc=heli();hc.scale.setScalar(0.85);scene.add(hc);
   const rs_=[];for(let i=0;i<5;i++){const p=rescuer(rng(1200+i));scene.add(p);rs_.push(p)}
-  const kb=bub(rs_[0],'구조대입니다!',{y:2.15,size:0.0034,fs:68,bg:'#ffe0c2',fg:'#7a3a10'});
-  ui.insertAdjacentHTML('beforeend','<div class="gauge"><span class="out">의욕 충전</span><i></i></div>');const ga=ui.querySelector('.gauge'),gi=ga.querySelector('i'),gs=ga.querySelector('span');
+  const kb=bub(rs_[0],'救助隊です！',{y:2.15,size:0.0034,fs:68,bg:'#ffe0c2',fg:'#7a3a10'});
+  ui.insertAdjacentHTML('beforeend','<div class="gauge"><span class="out">やる気チャージ</span><i></i></div>');const ga=ui.querySelector('.gauge'),gi=ga.querySelector('i'),gs=ga.querySelector('span');
   const sp=sprk(scene,10,r,{x:0,y:2.1,z:0.4,w:0.9,h:0.6,col:'#fffbd8',size:0.0013});
   const k1=ln(6,'k1');
   const cam=new THREE.PerspectiveCamera(42,W/H,0.1,300);
   return t=>{B.upd(t);
     // 0~0.75 얼굴 클로즈업 + 게이지
-    const gk=ease((t-0.05)/0.6);gi.style.width=(gk*100)+'%';gs.textContent=`의욕 ${Math.round(gk*100)}%`;ga.style.opacity=t<0.95?1:clamp01(1-(t-0.95)/0.15);
+    const gk=ease((t-0.05)/0.6);gi.style.width=(gk*100)+'%';gs.textContent=`やる気${Math.round(gk*100)}%`;ga.style.opacity=t<0.95?1:clamp01(1-(t-0.95)/0.15);
     ga.style.transform=`scale(${pop(t/0.25)})`;
     if(t<0.8){rs_.forEach(p=>p.visible=false);hc.visible=false;HR.position.set(0,0,0);HR.rotation.y=0;standPose(HR);eyesW(HR,1.4);HR.userData.smile.visible=true;updSprk(sp,t,0);
       cam.fov=34;cam.position.set(0,2.1,2.4);cam.lookAt(0,1.9,0);}
@@ -489,16 +463,16 @@ S[7]=()=>{
   const isf=crowd(r,3);[[-0.35,1.5,0.1],[1.45,1.8,-0.2],[-1.85,1.9,0.3]].forEach(([x,z,y],i)=>{const w=lie(isf[i],x,z,y,{arms:i===1?'head':null});scene.add(w)});
   const dots=[IL,...isf].map((p,i)=>{const b=bub(p,'…',{y:0,size:0.0022,fs:66});p.remove(b);scene.add(b);p.updateMatrixWorld(true);return b});
   scene.updateMatrixWorld(true);[IL,...isf].forEach((p,i)=>{const v=p.userData.head.getWorldPosition(new THREE.Vector3());dots[i].position.copy(v).add(new THREE.Vector3(0,0.45,0))});
-  const ilB=bub(IL,'해먹 어때요…?',{y:0,size:0.0032,fs:64});IL.remove(ilB);scene.add(ilB);ilB.position.copy(dots[0].position).add(new THREE.Vector3(0.3,0.25,0));
+  const ilB=bub(IL,'ハンモックどう…？',{y:0,size:0.0032,fs:64});IL.remove(ilB);scene.add(ilB);ilB.position.copy(dots[0].position).add(new THREE.Vector3(0.3,0.25,0));
   // 구조대 5명
   const rs_=[];for(let i=0;i<5;i++){const p=rescuer(rng(1200+i));scene.add(p);rs_.push(p)}
   const st=[[0.35,0.55],[1.05,0.0],[1.55,0.6],[0.85,1.0],[1.7,-0.5]];
   const Q=[[0.3,-1.0],[0.8,-0.55],[1.25,-0.1],[1.65,0.35]]; // 해먹 대기줄(해먹 오른쪽 끝에서 앞으로)
-  const r0B=bub(rs_[0],'헬기 타실래요…?',{y:2.15,size:0.0032,fs:64,bg:'#ffe0c2',fg:'#7a3a10'});
-  const r0C=bub(rs_[0],'편하다…',{y:0,size:0.0034,fs:64,bg:'#ffe0c2',fg:'#7a3a10'});rs_[0].remove(r0C);scene.add(r0C);r0C.position.set(-0.9,2.6,-1.6);
-  const qL=labelSprite('해먹 대기줄',{bg:'#ffe08a',fg:'#2b2b3a',fs:60,size:0.0036});qL.position.set(1.0,2.45,-0.4);scene.add(qL);scaleBubble(qL,0);
+  const r0B=bub(rs_[0],'ヘリ乗ります……？',{y:2.15,size:0.0032,fs:64,bg:'#ffe0c2',fg:'#7a3a10'});
+  const r0C=bub(rs_[0],'らく…',{y:0,size:0.0034,fs:64,bg:'#ffe0c2',fg:'#7a3a10'});rs_[0].remove(r0C);scene.add(r0C);r0C.position.set(-0.9,2.6,-1.6);
+  const qL=labelSprite('ハンモック待ち',{bg:'#ffe08a',fg:'#2b2b3a',fs:60,size:0.0036});qL.position.set(1.0,2.45,-0.4);scene.add(qL);scaleBubble(qL,0);
   const zz=rs_.map(()=>{const z=textSprite('Zz',70,'#ffffff',0.005);scene.add(z);z.visible=false;return z});
-  ui.insertAdjacentHTML('beforeend','<div class="big" style="top:300px">무인도 인구 <b>47</b>명</div>');const big=ui.querySelector('.big'),bn=big.querySelector('b');
+  ui.insertAdjacentHTML('beforeend','<div class="big" style="top:300px">無人島の人口 <b>47</b>人</div>');const big=ui.querySelector('.big'),bn=big.querySelector('b');
   const r1=ln(7,'r1'),l4=ln(7,'l4'),r2=ln(7,'r2'),n5=ln(7,'n5');
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,300);
   return t=>{B.upd(t);hc.userData.rot.rotation.y=t*2*Math.max(0,1-t/3);
@@ -561,16 +535,16 @@ S[8]=()=>{
   const ph=new THREE.Group();const pb=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.2,0.025),lamb(0x22222a));ph.add(pb);const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.09,0.17),basic(0x34c759));scr.position.z=0.014;ph.add(scr);
   ph.position.set(0,-0.66,0.08);chief.userData.arms[1].add(ph);
   const waves=[];for(let i=0;i<3;i++){const s=textSprite(')',90,'#34c759',0.004);scene.add(s);waves.push(s)}
-  const callB=bub(chief,'2차 구조대 보낼까요?',{y:0,size:0.0019,fs:58,bg:'#fff1b8',fg:'#5a4300'});chief.remove(callB);scene.add(callB);
-  const zz=bub(chief,'…내일 보내자',{y:0,size:0.0024,fs:62});chief.remove(zz);scene.add(zz);
+  const callB=bub(chief,'第二陣、送りますか？',{y:0,size:0.0019,fs:58,bg:'#fff1b8',fg:'#5a4300'});chief.remove(callB);scene.add(callB);
+  const zz=bub(chief,'……あしたにしよう',{y:0,size:0.0019,fs:60});chief.remove(zz);scene.add(zz);
   const Zz=textSprite('Zz',80,'#5a6a8a',0.0024);scene.add(Zz);Zz.visible=false;
-  ui.insertAdjacentHTML('beforeend','<div class="call"><div class="nm">구조 2팀</div><div class="st">전화 왔어요</div><div class="bt"><i class="n"></i><i class="y"></i></div></div>');
+  ui.insertAdjacentHTML('beforeend','<div class="call"><div class="nm">救助2班</div><div class="st">着信中</div><div class="bt"><i class="n"></i><i class="y"></i></div></div>');
   const call=ui.querySelector('.call'),cst=call.querySelector('.st'),cbt=call.querySelector('.bt');
-  const ck=chip('같은 시각 · 구조본부');
+  const ck=chip('同時刻 · 救助本部');
   const y1=ln(8,'y1'),b1=ln(8,'b1');const ANS=1.5,HANG=b1.t1+0.35;
   const dim=document.createElement('div');dim.className='fl';dim.style.background='rgba(10,10,25,0)';dim.style.opacity=1;ui.appendChild(dim);
-  const e1=document.createElement('div');e1.className='end1 out';e1.textContent='다음 만약에는?';ui.appendChild(e1);
-  const e2=document.createElement('div');e2.className='end2 out';e2.textContent='팔로우하고 기다려 주세요';ui.appendChild(e2);const TE=HANG+1.0;
+  const e1=document.createElement('div');e1.className='end1 out';e1.innerHTML='次の無人島編、<br>どのタイプがいい？';ui.appendChild(e1);
+  const e2=document.createElement('div');e2.className='end2 out';e2.textContent='コメントで教えてね';ui.appendChild(e2);const TE=HANG+1.0;
   const cam=new THREE.PerspectiveCamera(42,W/H,0.1,100);
   return t=>{
     const u=chief.userData;
@@ -585,7 +559,7 @@ S[8]=()=>{
     Zz.visible=t>HANG+0.35;{const hp=u.head.getWorldPosition(new THREE.Vector3());Zz.position.set(hp.x-0.25,hp.y+0.45+((t*0.5)%1)*0.2,hp.z)}
     // 통화 UI
     call.style.transform=`scale(${pop((t-0.15)/0.3)})`;call.style.opacity=t<HANG+0.7?1:Math.max(0,1-(t-HANG-0.7)/0.2);
-    if(t<ANS){cst.textContent='전화 왔어요';cbt.style.display='flex'}else if(t<HANG){cst.textContent='통화 중 00:0'+Math.min(9,Math.floor(t-ANS));cbt.style.display='none'}else{cst.textContent='통화 종료';cbt.style.display='none'}
+    if(t<ANS){cst.textContent='着信中';cbt.style.display='flex'}else if(t<HANG){cst.textContent='通話中 00:0'+Math.min(9,Math.floor(t-ANS));cbt.style.display='none'}else{cst.textContent='通話終了';cbt.style.display='none'}
     const k=ease(t/5);cam.position.set(0.95,2.15,3.2-k*0.3);cam.lookAt(0.9,1.05,-1.15);
     dim.style.background=`rgba(10,10,25,${0.55*clamp01((t-TE)/0.3)})`;[[e1,TE],[e2,TE+0.25]].forEach(([e,t0])=>{e.style.opacity=clamp01((t-t0)/0.1);e.style.transform=`scale(${pop((t-t0)/0.35)})`});
     if(t>TE){call.style.opacity=0;ck.style.opacity=0}
@@ -594,6 +568,6 @@ S[8]=()=>{
 };
 
 let curUpd=null,cur=-1;
-window.renderFrame=(si,t)=>{if(si!==cur){ui.innerHTML='';const ss=si===5?2:1;renderer.setPixelRatio(ss);renderer.setSize(W,H,false);curUpd=S[si]();cur=si}curUpd(t)};  // 제품 장면만 2배 슈퍼샘플링
+window.renderFrame=(si,t)=>{if(si!==cur){ui.innerHTML='';const ss=1;renderer.setPixelRatio(ss);renderer.setSize(W,H,false);curUpd=S[si]();cur=si}curUpd(t)};  // 제품 장면만 2배 슈퍼샘플링
 document.fonts.load(`900 60px ${FONT}`).then(()=>document.fonts.load(`500 40px ${FONT}`)).then(()=>document.fonts.load(`500 150px ${FONT}`)).then(()=>document.fonts.load(`700 40px ${FONT}`)).then(()=>document.fonts.load(`300 100px ${FONT}`)).then(()=>{window.ready=true});
 </script></body></html>
