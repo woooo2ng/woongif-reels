@@ -311,3 +311,6 @@ DOM 도파민 게이지(MAX → 60% → MAX → 3% 깜빡임)를 장면을 잇�
 발코니 격자 아파트 동 aptBlock(미닫이·유리 난간·동 번호), 마주 보는 두 동 협곡 + 대사마다 리버스 컷, 3D 외침 글자(야!!!·콜!!!) + DOM 함성 글자, 측면 지그재그 계단 경로(stairs path), 엘리베이터 층수 DOM, 로비 엘리베이터 문 슬라이드, 베란다 종목 애니(화분 역도·철봉·줄넘기·스쿼트), 문 열자 얼굴 색 변화 + 머리 고드름, 비니·고글 장착/고글 올리기, 썰매 감속 정지 + 눈 튐, 입김. 커버는 S[6](cover_ESTP_lockdown.jpg).
 ## [EN] ENFP 좀비편 영어판 (woong.if.en #17, en-sp-enfp-zombie/) — 2026-12-04
 한국판 sp-enfp-zombie 장면 그대로(새 연출 없음). 재난문자 방 → iMessage 풍 Emergency Alert 스레드(Apt 301 답장 폭주), 좀비 잡는 귀요미들 → Zombie Squad, 좀비 단톡방 → 밝은 그룹챗 "uhh lol". 실로폰·행진 BGM은 효과음으로 대체.
+
+## [EN] ESTP 본편 영어판 (woong.if.en #19, en-ep4-estp/) — 2026-12-05
+한국판 ep4-estp 장면 그대로(새 연출 없음, 약 51초·9장면). 화면 글씨·자막·음성만 영어: 'Sat 10:00 AM · 0 people home', 'River Park · packed', 'Trip plan: 0%', 'COFFEE BET FINALS', FITTING 탈의실, 'NO ARGUING · SETTLE IT IN THE RING', 'Reply time: 0.5 sec', 'Rain · Mood: gloomy → Sunny · Mood: best'. 영어 보강: 글꼴 Inter, 한국 시리즈 번호 칩(#004) 제거, 타이틀 크기 축소, 전용 썸네일(thumb.py). 내레이션 Liam 1명, BGM·효과음 없음.
