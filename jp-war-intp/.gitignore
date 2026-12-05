@@ -1,0 +1,7 @@
+node_modules/
+out/
+shots/
+video.mp4
+audio/*.wav
+lines/*.wav
+list.txt
