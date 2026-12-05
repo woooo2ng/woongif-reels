@@ -319,7 +319,7 @@ S[4]=()=>{
     const st=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.75,6),lamb(0x8a6846));st.rotation.x=Math.PI/2;st.position.z=0.33;g.add(st);
     const cl=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.24),new THREE.MeshLambertMaterial({map:flagTex,side:THREE.DoubleSide}));cl.rotation.x=Math.PI/2;cl.position.set(0.18,0,0.58);g.add(cl);
     return g});
-  const kk=ps.map(p=>bub(p,'（ひらひら）',{x:0.0,y:0.4,z:1.0,size:0.0024,fs:60}));for(let i=0;i<8;i++)shell(scene,-1.6+i*0.45,1.4+Math.sin(i*2)*0.3,[0xffb3c6,0xfff0b3,0xb3e6ff][i%3],1.3);
+  const kk=ps.map(p=>bub(p,'ひらひら',{x:0.0,y:0.4,z:1.0,size:0.0017,fs:60}));for(let i=0;i<8;i++)shell(scene,-1.6+i*0.45,1.4+Math.sin(i*2)*0.3,[0xffb3c6,0xfff0b3,0xb3e6ff][i%3],1.3);
   palm(scene,-3.4,-1.5,1.4,0.35,0.8);palm(scene,3.2,-2.2,1.3,-0.3,2.2);
   const pl=plane();scene.add(pl);const cl=[cloud(scene,-6,9,-14,1.2),cloud(scene,5,11,-18,1.4)];
   const ck=chip('無人島 3日目');const CUT=1.7;
