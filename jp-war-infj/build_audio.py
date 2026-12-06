@@ -106,7 +106,7 @@ info = []
 for si, lines in enumerate(SC):
     t = 0; starts = {}; xs = []
     for name, gap in lines:
-        if name[0] == 'n': x = trim(rd(name, 1.0, 1.07))
+        if name[0] == 'n': x = trim(rd(name, 1.0, 1.12))
         elif name == 'a1': x = trim(rd(name, 1.06, 1.06))
         elif name in INNER: x = inner(trim(rd(name, 0.97, 1.06)))
         else: x = trim(rd(name, 1.0, 1.1))

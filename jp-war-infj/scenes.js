@@ -162,7 +162,7 @@ S[1]=()=>{
   div('divl');const L1=div('lab top','建前｜仮面をつけた顔'),L2=div('lab bot','本音｜仮面の下');
   const mem=div('memchip','3年前の国境会議・今も覚えてる');mem.style.top='1450px';mem.style.opacity=0;
   const mid=div('midchip','笑顔 <b>100%</b> · 根に持つ <b>100%</b>');mid.style.opacity=0;
-  const stp=div('stamp2','宣戦布告');stp.style.opacity=0;stp.style.top='420px';stp.style.fontSize='100px';
+  const stp=div('stamp2','宣戦布告');stp.style.opacity=0;stp.style.top='690px';stp.style.fontSize='100px';
   const C=cam(36,W/(H/2));
   return t=>{
     [G,EG].forEach(p=>{sitPose(p);p.userData.head.rotation.set(0,0,0)});
@@ -216,9 +216,9 @@ S[2]=()=>{
   const extras=[];for(let i=0;i<10;i++){const ally=i<5;const p=infjS(r,ally?ALLY:FOE);const x=(i%5<2?-1:1)*(2.6+(i%5)*1.5);p.position.set(x,0,ally?0.3:-2.7);p.rotation.y=ally?Math.PI:0;scene.add(p);wear(p,'tough');maskBelt(p,4+(i%4),20+i);aim(p);extras.push(p)}
   const fx=[];for(let i=0;i<5;i++){const gl=glowSprite('rgba(255,190,120,1)',4);gl.position.set((i-2)*9+r()*3,1.5,-20-r()*8);scene.add(gl);fx.push({gl,ph:r()})}
   const E=EV(2),s1=at(2,'s1'),SW1=E.sw1,SW2=E.sw2,AL=E.all,BW=E.bow,FZ=E.freeze,BL=E.belt,f1=at(2,'f1'),n4=at(2,'n4');
-  const b1=bubS(P,'かかってこい！！',{size:0.003,y:2.2}),b2=bubS(P,'はっ！了解！',{size:0.003,y:2.2}),b3=bubS(P,'昼メシ何〜？',{size:0.003,y:2.2}),b4=bubS(P,'ありがとうございます〜',{size:0.0022,y:2.2});
+  const b1=bubS(P,'かかってこい！！',{size:0.003,y:2.2}),b2=bubS(P,'はっ！了解！',{size:0.003,y:2.2}),b3=bubS(P,'昼メシ何〜？',{size:0.003,y:2.2}),b4=bubS(P,'ありがとうございます〜',{size:0.00115,y:1.85});
   const bg=bubS(G,'…?',{size:0.0026,y:2.2}),bb=bubS(B,'…?',{size:0.003,y:2.25}),b5=bubF(F,'……あ、自分もやってます',{size:0.0019,y:2.25});
-  const ch=chip('仮面の付け替え：1秒に4回');ch.style.opacity=0;const ch2=chip('敵と初めて心が通った瞬間');ch2.style.opacity=0;
+  const ch=chip('仮面の付け替え：1秒に4回');ch.style.opacity=0;const ch2=chip('敵と初めて心が通った瞬間',1440);ch2.style.opacity=0;
   const C=cam(50);const K=['tough','polite','casual'];
   return t=>{
     [P,F,G,B].forEach(p=>{standPose(p);p.userData.hip.rotation.set(0,0,0)});
@@ -386,7 +386,7 @@ S[5]=()=>{
   const b1=bubF(EG,'容赦しませんよ〜！',{size:0.0016,y:2.35}),b2=bubS(G,'こちらこそ〜！',{size:0.0017,y:2.35});
   const wk1=topB(textSprite('ウインク',70,'#ffd84d',0.0011));G.add(wk1);wk1.position.set(0.3,2.15,0.3);const wk2=topB(textSprite('ウインク',70,'#ffd84d',0.0011));EG.add(wk2);wk2.position.set(-0.3,2.15,0.3);
   const ch=chip('戦争3年目・死者：0');ch.style.opacity=0;
-  const dim=div('dim');const e1=div('end1 out','次の戦争編は？'),e2=div('end2 out','どのタイプがいい？コメントで教えてね');e1.style.top='560px';e2.style.top='720px';
+  const dim=div('dim');const e1=div('end1 out','次の戦争編は？'),e2=div('end2 out','どのタイプがいい？<br>コメントで教えてね');e1.style.top='560px';e2.style.top='720px';
   const C=cam(50);
   return t=>{
     const isN=t>NT;

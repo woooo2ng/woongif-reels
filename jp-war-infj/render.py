@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 import threading,http.server,functools
 http.server.SimpleHTTPRequestHandler.log_message=lambda *a:None
 try:
-    srv=http.server.ThreadingHTTPServer(('127.0.0.1',8128),functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.getcwd()));threading.Thread(target=srv.serve_forever,daemon=True).start()
+    srv=http.server.ThreadingHTTPServer(('127.0.0.1',int(os.environ.get('PORT','8128'))),functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.getcwd()));threading.Thread(target=srv.serve_forever,daemon=True).start()
 except OSError: pass
 VOICE = json.load(open('voice.json'))
 LEAD, TAIL = 0.25, 0.45
@@ -15,7 +15,7 @@ os.makedirs('out', exist_ok=True)
 with sync_playwright() as p:
     b = p.chromium.launch(args=ARGS)
     pg = b.new_page(viewport={'width': 1080, 'height': 1920})
-    pg.goto('http://localhost:8128/index.html')
+    pg.goto('http://localhost:'+os.environ.get('PORT','8128')+'/index.html')
     pg.wait_for_function('window.ready===true', timeout=60000)
     pg.evaluate(f'setTiming({LEAD},{json.dumps(VOICE)})')
     for si in scenes:
