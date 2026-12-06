@@ -1,6 +1,6 @@
 # 업로드 전 소리 검사: 장면별 대사 구간 1초 창 RMS, -27dB 이하 2연속이면 실패
 import json,subprocess,numpy as np,sys
-f=sys.argv[1] if len(sys.argv)>1 else 'woongif_INFJ_war_EN.mp4'
+f=sys.argv[1] if len(sys.argv)>1 else 'woongif_JP_019_INFJ_war.mp4'
 raw=subprocess.check_output(['ffmpeg','-v','error','-i',f,'-vn','-ac','1','-ar','16000','-f','s16le','-'])
 a=np.frombuffer(raw,np.int16).astype(float)/32768
 tm=json.load(open('audio/timing.json'));V=json.load(open('voice.json'))
