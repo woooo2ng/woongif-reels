@@ -83,7 +83,7 @@ function acceptsPlace(a, b) { return accepts({ ...a, wants: MBTI }, b); }
 export const looseFits = (a, b) => a.gender !== b.gender && !!a.flex && !!b.flex && acceptsPlace(a, b) && acceptsPlace(b, a);
 // '환불 대신 최대한 비슷한 상대로' (2026-12-07 추가, 둘 다 켰을 때만): MBTI 무시, 나이는 고른 범위 +3살까지, 지역은 같은 권역까지
 const AREA = { 서울: "수도권", 경기: "수도권", 인천: "수도권", 대전: "충청", 세종: "충청", 충북: "충청", 충남: "충청", 광주: "호남", 전북: "호남", 전남: "호남",
-  대구: "대경", 경북: "대경", 부산: "부울경", 울산: "부울경", 경남: "부울경", 강원: "강원", 제주: "제주" };
+  대구: "영남", 경북: "영남", 부산: "영남", 울산: "영남", 경남: "영남",   // 대경·부울경은 합침 (지웅, 2026-12-07) 강원: "강원", 제주: "제주" };
 const NEAR_AGE = 3;
 function acceptsNear(a, b) {
   if (!a.regions.includes(b.region) && !a.regions.some((r) => AREA[r] === AREA[b.region])) return false;
