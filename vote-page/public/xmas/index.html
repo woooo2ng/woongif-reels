@@ -113,7 +113,7 @@ const ageText = (m) => m.ageUp === ANY && m.ageDown === ANY ? "상관없어요" 
 
 function render() {
   app.className = "app" + (["result", "waiting", "mutual", "refund", "closed"].includes(VIEW) ? " dark" : "");
-  ({ main: vMain, apply: vApply, deposit: vDeposit, done: vDone, matching: vMatching, result: vResult, waiting: vWaiting, mutual: vMutual, refund: vRefund, closed: vClosed })[VIEW]();
+  ({ main: vMain, apply: vApply, deposit: vDeposit, expired: vExpired, done: vDone, matching: vMatching, result: vResult, waiting: vWaiting, mutual: vMutual, refund: vRefund, closed: vClosed })[VIEW]();
   window.scrollTo(0, 0);
 }
 function cardHtml(card, sample) {
@@ -148,7 +148,7 @@ function vMain() {
     <li>성인(${C.maxBirth}년생까지)만 신청할 수 있어요.</li>
     <li>서로가 원하는 MBTI, 나이, 지역 조건이 모두 맞을 때만 매칭돼요. 맞는 상대가 없으면 신청할 때 적은 계좌로 전액 돌려드려요.</li>
     <li>결과 공개 후 12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요. 이때는 매칭이 된 것이라 환불되지 않아요.</li>
-    <li>신청 후 ${C.depositHours}시간 안에 입금하지 않으면 신청이 자동 취소돼요.</li>
+    <li>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금해 주세요.</li>
     <li>신청 후에는 12월 17일까지 조건만 수정할 수 있어요.</li>
   </ul></section>${legal}
   <div class="bar">${live ? `<button class="cta" id="go">신청하기</button>` : `<button class="cta" disabled>${C.phase === "open" ? "곧 신청이 열려요" : "신청이 마감됐어요"}</button>`}</div>`;
@@ -200,7 +200,7 @@ function vApply() {
       <input class="inp" id="rholder" value="${esc(F.refundHolder)}" placeholder="예금주 이름 (입금할 때 이름과 같게)" aria-label="예금주 이름">
       <p class="hint">신청 후 이 이름 + 신청번호 4자리로 입금해 주시면 돼요. 이벤트가 끝나면 계좌 정보는 지워요.</p></div>
     ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
-      <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. ${C.depositHours}시간 안에 입금하면 신청 완료!<br>조건 맞는 상대가 없으면 전액 돌려드려요</div>
+      <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금하면 신청 완료!<br>은행 앱을 미리 열어 두세요<br>조건 맞는 상대가 없으면 전액 돌려드려요</div>
       <label class="chk"><input type="checkbox" id="terms" ${F.terms ? "checked" : ""}><span><a href="/terms.html#xmas" target="_blank">이용약관</a>, <a href="/refund.html#xmas" target="_blank">환불정책</a>에 동의하고, 매칭을 위한 <a href="/privacy.html#xmas" target="_blank">개인정보 수집</a>(이벤트 후 삭제)에 동의해요</span></label></div>`}
   </div>
   <div class="bar"><button class="cta" id="submit">${edit ? "수정 저장하기" : "신청하고 입금 계좌 받기"}</button></div>`;
@@ -252,11 +252,13 @@ function kst(t) {
 async function copy(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg); } catch (e) { prompt("복사해 주세요", t); } }
 function vDeposit() {
   const m = C.me, b = C.bank;
-  const expText = kst(m.expiresAt), left = Math.max(0, m.expiresAt - Date.now()), lh = Math.floor(left / 3600e3), lm = Math.floor(left / 60e3) % 60;
+  const expText = kst(m.expiresAt);
   app.innerHTML = `<div class="hero center" style="padding-top:24px">
     <span class="tag" style="background:var(--yel)">입금 대기 중</span>
     <h1 class="ol" style="margin-top:14px;font-size:32px;line-height:1.2;letter-spacing:-1px">입금하면<br>신청 완료!</h1>
-    <p class="lead">아래 계좌로 <b style="color:var(--yel)">${expText}</b>까지 입금해 주세요<br>(${lh ? lh + "시간 " : ""}${lm}분 남았어요 · 시간이 지나면 신청이 자동 취소돼요)</p></div>
+    <p class="lead">아래 계좌로 <b style="color:var(--yel)">${expText}</b>까지 입금해 주세요</p>
+    <div style="display:inline-block;margin-top:12px;padding:8px 18px;border-radius:14px;background:#fff;color:var(--ink);border:2px solid var(--ink);font-size:30px;font-weight:900;font-variant-numeric:tabular-nums" id="timer" role="timer" aria-live="off">--:--</div>
+    <p class="lead" style="margin-top:8px;font-size:13px">시간이 지나면 신청이 자동 취소돼요</p></div>
   <section class="sec"><div style="background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 16px;box-shadow:0 4px 0 var(--ink)">
     ${[["입금 금액", m.amount.toLocaleString() + "원", null], ["은행", b.name, null], ["계좌번호", b.number, b.number.replace(/-/g, "")], ["예금주", b.holder, null], ["입금자명", m.depositor, m.depositor]]
       .map(([k, v, c], i) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;${i ? "border-top:1.5px solid #eee" : ""}">
@@ -275,8 +277,40 @@ function vDeposit() {
     <button class="btn" id="edit" style="margin-top:10px">신청 내용 고치기</button>
     <button class="link" id="drop" style="display:block;margin:14px auto 0;color:var(--sub)">입금 전에 신청 지우기</button></section>${legal}`;
   app.querySelectorAll("[data-copy]").forEach((x) => x.onclick = () => copy(x.dataset.copy, x.dataset.msg));
+  clearInterval(window._tm);
+  const tick = () => { const s = Math.max(0, Math.floor((m.expiresAt - Date.now()) / 1000)); const el = $("#timer"); if (!el) return clearInterval(window._tm);
+    el.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`; el.style.color = s < 60 ? "var(--red)" : "var(--ink)";
+    if (!s) { clearInterval(window._tm); m.status = "expired"; VIEW = "expired"; render(); } };
+  tick(); window._tm = setInterval(tick, 1000);
+  pollPaid();
   $("#edit").onclick = () => { fillForm(m); VIEW = "apply"; ERR = ""; render(); };
   $("#drop").onclick = async () => { try { await api("xmas/drop", {}); C.me = null; VIEW = "main"; render(); toast("신청서를 지웠어요"); } catch (e) { toast(e.message); } };
+}
+
+// 입금 확인되면 화면 자동으로 넘기기 (15초마다 확인)
+function pollPaid() {
+  clearInterval(window._pp);
+  window._pp = setInterval(async () => {
+    if (!["deposit", "expired"].includes(VIEW)) return clearInterval(window._pp);
+    try { const c = await api("xmas/config"); if (c.me && c.me.status === "paid") { clearInterval(window._pp); clearInterval(window._tm); C = c; VIEW = "done"; render(); toast("입금이 확인됐어요! 신청 완료"); } } catch (e) {}
+  }, 15000);
+}
+
+// ---------- 2-2. 입금 기한 지남 ----------
+function vExpired() {
+  const m = C.me, b = C.bank;
+  app.innerHTML = `<div class="hero center" style="padding-top:24px">
+    <span class="tag" style="background:#fff">입금 시간 지남</span>
+    <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25;letter-spacing:-1px">입금 시간이<br>지났어요</h1></div>
+  <section class="sec"><div style="background:#fff;border:2px solid var(--ink);border-radius:20px;padding:16px">
+    <b style="font-size:15px">이미 입금하셨나요?</b>
+    <p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--sub2)">걱정 마세요. 입금자명 <b style="color:var(--red)">${esc(m.depositor)}</b>으로 ${b.name} ${b.number}에 4,900원이 들어온 게 확인되면 웅이프가 신청 완료로 바꿔 드려요. 이 페이지에 다시 들어오면 확인할 수 있어요.</p></div>
+    <div style="background:#fff6cc;border:2px solid var(--ink);border-radius:20px;padding:16px;margin-top:12px">
+    <b style="font-size:15px">아직 입금 안 하셨나요?</b>
+    <p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--sub2)">처음부터 다시 신청하면 새 입금 시간이 생겨요. 적어 둔 내용은 그대로 불러올게요.</p>
+    <button class="btn y" id="again" style="margin-top:12px">다시 신청하기</button></div></section>${legal}`;
+  $("#again").onclick = () => { fillForm(m); F.terms = false; C.me = null; VIEW = "apply"; ERR = ""; render(); };
+  pollPaid();
 }
 
 // ---------- 3. 신청 완료 ----------
@@ -440,6 +474,7 @@ async function boot() {
     try { RES = await api("xmas/result"); VIEW = !RES.partner ? "refund" : RES.mutual ? "mutual" : RES.liked ? "waiting" : "result"; }
     catch (e) { ERR = e.message; VIEW = "closed"; }
   } else if (C.me && C.me.status === "waiting") VIEW = "deposit";
+  else if (C.me && C.me.status === "expired") VIEW = C.phase === "open" ? "expired" : "main";
   else if (C.me && C.me.status === "paid") VIEW = C.phase === "open" ? "done" : "matching";
   else if (C.phase !== "open") VIEW = C.me ? "matching" : "main";
   else VIEW = "main";
