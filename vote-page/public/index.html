@@ -409,7 +409,7 @@ const S = { tab:"vote", vtab:"mbti", town:null, mbti:null, pair:null, sit:null, 
   cf:"all", sf:"all", cMore:false, form:{rel:"커플", a:"ISFJ", b:"ENTP", custom:""}, sform:{type:"INFP", text:""}, sc:{type:"INFP", text:""}, townSort:"res" };
 // 만약에 소개팅(궁합 게임) 입구. 오픈할 때 true로 (그 전엔 주소 뒤에 ?sg=1 붙이면 미리 보임)
 const SOGAETING_OPEN = true;
-const XMAS_OPEN = false;   // 크리스마스 MBTI 소개팅 매칭 입구 (/xmas/, 2026-12)   // 만약에 소개팅 입구 (2026-11-29 오픈)
+const XMAS_OPEN = true;    // 크리스마스 MBTI 소개팅 매칭 입구 (/xmas/, 2026-12)   // 만약에 소개팅 입구 (2026-11-29 오픈)
 const ORDER_OPEN = false;  // 맞춤 영상 주문 입구(배너·우리 버전 주문·푸터 링크). 2026-12-01 주문 잠시 닫음 — 다시 열 땐 true로 (functions/api의 ORDER_CLOSED도 false로)
 const myType = () => S.town?.me?.type || null;
 
