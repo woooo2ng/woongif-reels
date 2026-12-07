@@ -63,7 +63,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
   </div>
 
   <h2>3. 짝 없는 사람 환불 (직접 송금)</h2>
-  <div class="box"><div class="muted">확정하면 짝 없는 사람이 여기 떠요. 토스 앱에서 4,900원을 보내고 '환불 완료'를 눌러요. 누르면 계좌번호는 지워져요.</div><div id="refunds"></div></div>
+  <div class="box"><div class="muted">확정하면 짝 없는 사람이 여기 떠요. 토스 앱에서 그 사람이 낸 금액(표의 금액)을 보내고 '환불 완료'를 눌러요. 누르면 계좌번호는 지워져요.</div><div id="refunds"></div></div>
 
   <h2>4. 결과 알림 메일 (12월 18일 저녁 6시 뒤)</h2>
   <div class="box row"><button class="btn y" id="notify">결과 메일 보내기</button><span class="muted">이메일을 적은 사람에게만 가요. RESEND_API_KEY가 있어야 해요.</span><div class="log" id="nlog" style="width:100%"></div></div>
@@ -109,15 +109,15 @@ async function load() {
   $("#openBtn").textContent = D.state.open ? "신청 닫기" : "신청 열기";
   $("#conf").disabled = D.state.matched; $("#notify").disabled = D.phase !== "reveal" || !s.toNotify;
   const W = D.entries.filter((e) => e.status === "waiting" || e.status === "expired");
-  $("#waiting").innerHTML = W.length ? `<div class="tw"><table><tr><th>입금자명</th><th>금액</th><th>신청</th><th>기한</th><th>나</th><th></th></tr>${W.map((e) => `<tr><td><b style="font-size:15px">${esc(e.depositor)}</b>${e.status === "expired" ? ` <span class="pill">기한 지남</span>` : ""}</td><td>4,900원</td><td>${fmt(e.at)}</td><td>${fmt(e.expiresAt)}</td><td>${e.gender} ${e.mbti} · ${e.birth}</td>
+  $("#waiting").innerHTML = W.length ? `<div class="tw"><table><tr><th>입금자명</th><th>금액</th><th>신청</th><th>기한</th><th>나</th><th></th></tr>${W.map((e) => `<tr><td><b style="font-size:15px">${esc(e.depositor)}</b>${e.status === "expired" ? ` <span class="pill">기한 지남</span>` : ""}</td><td>${e.amount.toLocaleString()}원</td><td>${fmt(e.at)}</td><td>${fmt(e.expiresAt)}</td><td>${e.gender} ${e.mbti} · ${e.birth}</td>
     <td class="row"><button class="btn g" data-dep="${e.id}">입금 확인</button><button class="btn" data-rm="${e.id}">지우기</button></td></tr>`).join("")}</table></div>` : `<div class="muted">입금 기다리는 신청 없음</div>`;
   document.querySelectorAll("[data-dep]").forEach((b) => b.onclick = async () => { try { await api("admin/xmas/deposit", { id: b.dataset.dep }); load(); } catch (e) { alert(e.message); } });
   document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = async () => { if (!confirm("이 신청서를 지울까요? (입금 전 신청만)")) return; await api("admin/xmas/remove", { id: b.dataset.rm }); load(); });
   const F = D.entries.filter((e) => e.status === "refund_due" || e.status === "refunded");
   $("#refunds").innerHTML = F.length ? `<div class="tw"><table><tr><th>상태</th><th>은행</th><th>계좌번호</th><th>예금주</th><th>금액</th><th></th></tr>${F.map((e) => `<tr><td><span class="pill ${e.status === "refunded" ? "paid" : "refunded"}">${e.status === "refunded" ? "환불 완료" : "보낼 차례"}</span></td>
-    <td>${esc(e.refund.bank)}</td><td><b>${esc(e.refund.number)}</b></td><td>${esc(e.refund.holder)}</td><td>4,900원</td>
+    <td>${esc(e.refund.bank)}</td><td><b>${esc(e.refund.number)}</b></td><td>${esc(e.refund.holder)}</td><td><b>${e.amount.toLocaleString()}원</b></td>
     <td>${e.status === "refund_due" ? `<button class="btn r" data-rf="${e.id}">환불 완료</button>` : ""}</td></tr>`).join("")}</table></div>` : "";
-  document.querySelectorAll("[data-rf]").forEach((b) => b.onclick = async () => { if (!confirm("4,900원 보냈나요? 완료로 표시하면 계좌번호가 지워져요.")) return; await api("admin/xmas/refunded", { id: b.dataset.rf }); load(); });
+  document.querySelectorAll("[data-rf]").forEach((b) => b.onclick = async () => { if (!confirm(`${D.entries.find((x) => x.id === b.dataset.rf).amount.toLocaleString()}원 보냈나요? 완료로 표시하면 계좌번호가 지워져요.`)) return; await api("admin/xmas/refunded", { id: b.dataset.rf }); load(); });
   $("#reports").innerHTML = D.reports.length ? `<table><tr><th>시간</th><th>신고한 사람</th><th>신고 대상</th><th>내용</th><th></th></tr>${D.reports.map((r) => `<tr><td>${fmt(r.created_at)}</td><td>${esc(r.from_id)}</td><td>${esc(r.target_id)} (@${esc(D.entries.find((e) => e.id === r.target_id)?.insta)})</td><td>${esc(r.reason)}</td><td>${r.done ? "처리함" : `<button class="btn" data-rp="${r.id}">처리함 표시</button>`}</td></tr>`).join("")}</table>` : `<div class="muted">신고 없음</div>`;
   document.querySelectorAll("[data-undo]").forEach((b) => b.onclick = async () => { if (!confirm("입금 확인을 취소하고 입금 대기로 되돌릴까요?")) return; await api("admin/xmas/deposit", { id: b.dataset.undo, undo: true }); load(); });
   document.querySelectorAll("[data-rp]").forEach((b) => b.onclick = async () => { await api("admin/xmas/report", { id: b.dataset.rp }); load(); });

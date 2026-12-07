@@ -1,6 +1,6 @@
 // 웅이프 크리스마스 MBTI 소개팅 매칭 (2026-12)
 // 규칙 (지웅 결정, 2026-12-07)
-// - 4,900원 계좌이체(토스페이먼츠가 만남주선 업종을 받지 않아서, 2026-12-07), 정원 없음. 카카오 계정 하나당 신청 1번
+// - 참가비 2,900원(장난 신청 막는 용도, 2026-12-07 4,900원에서 내림) 계좌이체(토스페이먼츠가 만남주선 업종을 받지 않아서, 2026-12-07), 정원 없음. 카카오 계정 하나당 신청 1번
 // - 신청 → 입금 안내(입금자명 = 환불 예금주 + 신청번호 끝 4자리) → 관리자가 입금 확인하면 신청 완료. 5분 안에 입금 안 하면 기한 지남(입금했으면 관리자가 확인해서 살릴 수 있음)
 // - 신청 후 직접 취소 버튼 없음 (마감 전까지 조건 수정만). 법적 청약철회는 문의로 처리
 // - 12/17 밤 12시 마감 → 12/18 저녁 6시 공개
@@ -9,7 +9,7 @@
 // 환불: 짝 없는 사람은 신청할 때 받은 환불 계좌로 지웅이 직접 송금 → 관리 페이지에서 '환불 완료'. 메일: Resend (RESEND_API_KEY 있을 때)
 
 export const XM = {
-  price: 4900,
+  price: 2900,                                           // 신청 때 금액이 amount에 저장됨 → 환불은 각자 낸 금액으로
   deadline: Date.parse("2026-12-18T00:00:00+09:00"),     // 12/17 밤 12시 마감
   reveal: Date.parse("2026-12-18T18:00:00+09:00"),       // 12/18 저녁 6시 공개
   likeUntil: Date.parse("2026-12-24T00:00:00+09:00"),    // 12/23까지 좋아요
@@ -347,7 +347,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
         region: r.region, regions: r.regions, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
         fit: fit.get(r.id) || null,
-        at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor,
+        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor,
         refund: r.status === "refund_due" || r.status === "refunded" ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null })),
       reports,
     });
@@ -408,10 +408,10 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   if (path === "admin/xmas/notify" && method === "POST") {
     if (ph !== "reveal") return err("공개 시간(12월 18일 저녁 6시) 뒤에 보낼 수 있어요");
     if (!env.RESEND_API_KEY) return err("RESEND_API_KEY가 없어서 메일을 못 보내요");
-    const list = (await db.prepare("SELECT id, email, status FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded') LIMIT ?").bind(XM.batch).all()).results;
+    const list = (await db.prepare("SELECT id, email, status, amount FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded') LIMIT ?").bind(XM.batch).all()).results;
     let sent = 0;
     for (const e of list) {
-      const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : "이번엔 조건 맞는 상대가 없어서 4,900원은 신청할 때 적은 계좌로 전액 돌려드려요. 대신 웅이프 궁합 카드를 준비했어요.", url.origin));
+      const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : `이번엔 조건 맞는 상대가 없어서 참가비 ${(e.amount || XM.price).toLocaleString()}원은 신청할 때 적은 계좌로 전액 돌려드려요. 대신 웅이프 궁합 카드를 준비했어요.`, url.origin));
       if (ok) { await db.prepare("UPDATE xm_entries SET notified=1 WHERE id=?").bind(e.id).run(); sent++; }
     }
     const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded')").first();

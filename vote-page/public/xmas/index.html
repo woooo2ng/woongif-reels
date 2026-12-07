@@ -199,8 +199,9 @@ function vApply() {
       <input class="inp" id="rnum" inputmode="numeric" value="${esc(F.refundNumber)}" placeholder="계좌번호 (- 없이)" aria-label="환불 받을 계좌번호">
       <input class="inp" id="rholder" value="${esc(F.refundHolder)}" placeholder="예금주 이름 (입금할 때 이름과 같게)" aria-label="예금주 이름">
       <p class="hint">신청 후 이 이름 + 신청번호 4자리로 입금해 주시면 돼요. 이벤트가 끝나면 계좌 정보는 지워요.</p></div>
-    ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
-      <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금하면 신청 완료!<br>은행 앱을 미리 열어 두세요<br>조건 맞는 상대가 없으면 전액 돌려드려요</div>
+    ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭 참가비</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
+      <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금하면 신청 완료!<br>은행 앱을 미리 열어 두세요</div>
+      <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7d6;font-size:12px;line-height:1.55;font-weight:700">참가비는 장난 신청을 막기 위한 거예요.<br>조건 맞는 상대가 없으면 전액 돌려드려요.</div>
       <label class="chk"><input type="checkbox" id="terms" ${F.terms ? "checked" : ""}><span><a href="/terms.html#xmas" target="_blank">이용약관</a>, <a href="/refund.html#xmas" target="_blank">환불정책</a>에 동의하고, 매칭을 위한 <a href="/privacy.html#xmas" target="_blank">개인정보 수집</a>(이벤트 후 삭제)에 동의해요</span></label></div>`}
   </div>
   <div class="bar"><button class="cta" id="submit">${edit ? "수정 저장하기" : "신청하고 입금 계좌 받기"}</button></div>`;
@@ -304,7 +305,7 @@ function vExpired() {
     <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25;letter-spacing:-1px">입금 시간이<br>지났어요</h1></div>
   <section class="sec"><div style="background:#fff;border:2px solid var(--ink);border-radius:20px;padding:16px">
     <b style="font-size:15px">이미 입금하셨나요?</b>
-    <p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--sub2)">걱정 마세요. 입금자명 <b style="color:var(--red)">${esc(m.depositor)}</b>으로 ${b.name} ${b.number}에 4,900원이 들어온 게 확인되면 웅이프가 신청 완료로 바꿔 드려요. 이 페이지에 다시 들어오면 확인할 수 있어요.</p></div>
+    <p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--sub2)">걱정 마세요. 입금자명 <b style="color:var(--red)">${esc(m.depositor)}</b>으로 ${b.name} ${b.number}에 ${(m.amount || C.price).toLocaleString()}원이 들어온 게 확인되면 웅이프가 신청 완료로 바꿔 드려요. 이 페이지에 다시 들어오면 확인할 수 있어요.</p></div>
     <div style="background:#fff6cc;border:2px solid var(--ink);border-radius:20px;padding:16px;margin-top:12px">
     <b style="font-size:15px">아직 입금 안 하셨나요?</b>
     <p style="margin:6px 0 0;font-size:13px;line-height:1.6;color:var(--sub2)">처음부터 다시 신청하면 새 입금 시간이 생겨요. 적어 둔 내용은 그대로 불러올게요.</p>
