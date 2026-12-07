@@ -14,5 +14,5 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8145/index.html');pg.wait_for_function('window.ready===true',timeout=60000)
     pg.evaluate(f"setTiming(0.25,{json.dumps(json.load(open('timing.json')),ensure_ascii=False)});window.noCap=true")
     pg.evaluate('renderFrame(0,1.2)');pg.add_style_tag(content=CSS);pg.evaluate('renderFrame(0,1.2)')
-    pg.screenshot(path='thumb_ENFP_island_JP.jpg',type='jpeg',quality=92)
+    pg.screenshot(path='thumb_ENTJ_island_JP.jpg',type='jpeg',quality=92)
     b.close()
