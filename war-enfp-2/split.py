@@ -38,3 +38,5 @@ for f,L in R.items():
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw/n2b.mp3','-ar','48000','-ac','1','lines/n2.wav'],check=True);print('n2 new')
 # 2026-12-07 지웅 요청: n7 '키읔은 다섯 개 이상'으로 다시 뽑음
 subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw/n7b.mp3','-ar','48000','-ac','1','lines/n7.wav'],check=True);print('n7 new')
+# 2026-12-07 지웅 선택: 적장 대사를 '친한 친구 스토리에 나만 빼놨잖아. 초록색 동그라미… 나만 없었어.'로 교체
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw/e1b.mp3','-ar','48000','-ac','1','lines/e1.wav'],check=True);print('e1 new')

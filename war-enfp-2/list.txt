@@ -1,5 +1,3 @@
 file 'out/scene_0.mp4'
-file 'out/scene_1.mp4'
-file 'out/scene_2.mp4'
-file 'out/scene_3.mp4'
+file 'out/s3.mp4'
 file 'out/scene_4.mp4'

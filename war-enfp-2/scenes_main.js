@@ -62,6 +62,12 @@ function sunSprite(scene,x,y,z,s=14,col='rgba(255,220,150,1)'){const g=glowSprit
 .kphone .un{color:#e8b400}
 .badge{position:absolute;right:70px;top:182px;background:#ff3b5c;color:#fff;font-size:44px;font-weight:900;padding:6px 22px;border-radius:999px}
 .end1{top:330px}.end2{top:480px}
+.cfr{position:absolute;left:50%;top:300px;transform:translateX(-50%);background:rgba(255,255,255,.96);border-radius:40px;padding:24px 40px;text-align:center;box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.cfr small{display:block;font-size:40px;font-weight:800;color:#555;margin-bottom:16px}
+.cfr div{display:flex;gap:22px;justify-content:center}
+.cfr i{width:110px;height:110px;border-radius:50%;border:9px solid #2ecc71;box-shadow:0 0 0 5px #fff inset}
+.cfr i.me{border-color:#cfcfd6;opacity:.75}
+.cfr b{display:block;margin-top:14px;font-size:54px;font-weight:900;color:#e2557a}
 `;document.head.appendChild(st)}
 function titleUI(){ui.insertAdjacentHTML('beforeend',`<div class="tag">ENFP × 전쟁편 2탄</div><div class="title1 out" style="top:320px">온 세상이</div><div class="title2 out" style="color:${C_P};top:455px">ENFP인데</div><div class="title3 out" style="top:640px">전쟁이 또 난다면?</div>`);
   return ['.tag','.title1','.title2','.title3'].map(s=>ui.querySelector(s))}
@@ -294,6 +300,7 @@ S[3]=()=>{
     ring.push({p,b,bl,ph:r()})}
   const C=cam(50);
   const ch=chip('',1140);vis(ch,false);
+  const CF=div('cfr',`<small>친한 친구 스토리</small><div>${['#ffb36b','#8fd8ff','#ffd84d','#b6d97a'].map(c=>`<i style="background:${c}"></i>`).join('')}<i class="me" style="background:#9a8fd0"></i></div><b>나만 없음</b>`);vis(CF,false);
   return t=>{
     waveSea(BS.sea,t*0.6);
     flames.forEach(q=>{q.f.scale.set(1,0.8+0.35*Math.abs(Math.sin(t*9+q.ph)),1);q.f.rotation.y=t*2+q.ph});pl.intensity=5.5+Math.sin(t*13)*0.8;fg.material.opacity=0.8+Math.sin(t*11)*0.15;
@@ -314,6 +321,7 @@ S[3]=()=>{
       const happy=t>=laugh;setFace(AG,happy);setFace(FG,happy);updTears(AG,t,!happy);updTears(FG,t,!happy);
       if(happy){bounce(AG,t,0,0.06,2.6);bounce(FG,t,0.3,0.06,2.6)}}
     mouth(AG,si,['g8','g9'],t);mouth(FG,si,['e1'],t);
+    {const t0=at(si,'e1',4.2),t1=endOf(si,'e1',0.4);vis(CF,t>=t0&&t<t1);if(t>=t0)popX(CF,t,t0);}
     // 링: 서운함 고백 → 웃음
     const conf=at(si,'n6',-0.3);
     ring.forEach((q,i)=>{const ap=pop((t-conf+0.5-i*0.03)/0.3);q.p.visible=ap>0.02;q.p.scale.setScalar(Math.max(0.01,ap));const cry=t>=conf&&t<laugh;updTears(q.p,t+q.ph,cry);setFace(q.p,t>=laugh||t<at(si,'g8'));
