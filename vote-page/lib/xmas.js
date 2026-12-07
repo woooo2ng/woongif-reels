@@ -425,7 +425,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const used = new Set(pairs.flatMap((p) => [p.m.id, p.f.id]));
     const alone = all.filter((e) => !used.has(e.id));
     const row = (e) => ({ id: e.id, gender: e.gender, mbti: e.mbti, birth: e.birth, region: e.region, intro: e.intro });
-    if (method === "GET") return json({ pairs: pairs.map((p) => ({ m: row(p.m), f: row(p.f), score: p.score, loose: p.loose, level: p.level })), alone: alone.map(row), revenue: pairs.length * 2 * XM.price });
+    if (method === "GET") return json({ pairs: pairs.map((p) => ({ m: row(p.m), f: row(p.f), score: p.score, loose: p.loose, level: p.level })), alone: alone.map(row), revenue: pairs.reduce((a, p) => a + (p.m.amount || XM.price) + (p.f.amount || XM.price), 0) });
     if (now < XM.deadline && !body.force) return err("12월 17일 마감 뒤에 확정할 수 있어요");
     if (st.matched) return err("이미 확정했어요");
     const stmts = [];

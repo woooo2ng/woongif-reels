@@ -47,6 +47,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
   <div class="box" id="ratio"></div>
 
   <h2>매칭 가능 / 불가 <span class="muted" style="font-size:13px">지금 매칭을 돌리면 짝이 생기는지 (입금 확인된 사람끼리, 새로고침할 때마다 다시 계산)</span></h2>
+  <div class="muted" id="optN" style="margin:-4px 0 8px;font-weight:700"></div>
   <div class="fitg"><div class="box"><h3>매칭 가능 <span id="canN"></span></h3><div id="can"></div></div><div class="box"><h3>매칭 불가 <span id="cannotN"></span></h3><div id="cannot"></div></div></div>
 
   <h2>입금 확인 <span class="muted" style="font-size:13px">은행 앱 입금 알림의 이름과 '입금자명'을 맞춰 보고 눌러요. 5분이 지난 신청도 3일 동안 여기 남아서 확인할 수 있어요</span></h2>
@@ -102,7 +103,7 @@ async function load() {
   // 매칭 가능 / 불가
   const who = (e) => `<b>${e.gender} ${e.mbti}</b> · ${e.birth} · ${esc(e.region)} <span class="muted">@${esc(e.insta)}</span>`;
   const FE = D.entries.filter((e) => e.fit), can = FE.filter((e) => e.fit.paired), cannot = FE.filter((e) => !e.fit.paired);
-  $("#canN").textContent = `${can.length}명`; $("#cannotN").textContent = `${cannot.length}명`;
+  $("#canN").textContent = `${can.length}명`; $("#optN").textContent = `다른 MBTI OK ${FE.filter((e) => e.flex).length}명 · 근사 매칭 OK ${FE.filter((e) => e.near).length}명 (입금 확인 ${FE.length}명 중)`; $("#cannotN").textContent = `${cannot.length}명`;
   $("#can").innerHTML = can.length ? `<ul>${can.map((e) => `<li>${who(e)} <span class="muted">· 후보 ${e.fit.cand}명</span></li>`).join("")}</ul>` : `<div class="muted">없음</div>`;
   $("#cannot").innerHTML = cannot.length ? `<ul>${cannot.map((e) => `<li>${who(e)}<br><span class="why">${esc(e.fit.why)}</span></li>`).join("")}</ul>` : `<div class="muted">없음</div>`;
   $("#openState").textContent = D.state.open ? "지금 신청 받는 중" : "신청 닫힘";
@@ -115,7 +116,7 @@ async function load() {
   document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = async () => { if (!confirm("이 신청서를 지울까요? (입금 전 신청만)")) return; await api("admin/xmas/remove", { id: b.dataset.rm }); load(); });
   const F = D.entries.filter((e) => e.status === "refund_due" || e.status === "refunded");
   $("#refunds").innerHTML = F.length ? `<div class="tw"><table><tr><th>상태</th><th>신청번호</th><th>사유</th><th>은행</th><th>계좌번호</th><th>예금주</th><th>금액</th><th></th></tr>${F.map((e) => `<tr><td><span class="pill ${e.status === "refunded" ? "paid" : "refunded"}">${e.status === "refunded" ? "환불 완료" : "보낼 차례"}</span></td>
-    <td>${e.id}</td><td>${esc(e.note || "")}</td><td>${esc(e.refund?.bank)}</td><td><b>${esc(e.refund?.number)}</b></td><td>${esc(e.refund?.holder)}</td><td><b>${(e.amount || 4900).toLocaleString()}원</b></td>
+    <td>${e.id}</td><td>${esc(e.note || "")}</td><td>${esc(e.refund?.bank)}</td><td><b>${esc(e.refund?.number)}</b></td><td>${esc(e.refund?.holder)}</td><td><b>${e.amount.toLocaleString()}원</b></td>
     <td>${e.status === "refund_due" ? `<button class="btn r" data-rf="${e.id}">환불 완료</button>` : ""}</td></tr>`).join("")}</table></div>` : "";
   document.querySelectorAll("[data-rf]").forEach((b) => b.onclick = async () => { if (!confirm(`${D.entries.find((x) => x.id === b.dataset.rf).amount.toLocaleString()}원 보냈나요? 완료로 표시하면 계좌번호가 지워져요.`)) return; await api("admin/xmas/refunded", { id: b.dataset.rf }); load(); });
   $("#reports").innerHTML = D.reports.length ? `<table><tr><th>시간</th><th>신고한 사람</th><th>신고 대상</th><th>내용</th><th></th></tr>${D.reports.map((r) => `<tr><td>${fmt(r.created_at)}</td><td>${esc(r.from_id)}</td><td>${esc(r.target_id)} (@${esc(D.entries.find((e) => e.id === r.target_id)?.insta)})</td><td>${esc(r.reason)}</td><td>${r.done ? "처리함" : `<button class="btn" data-rp="${r.id}">처리함 표시</button>`}</td></tr>`).join("")}</table>` : `<div class="muted">신고 없음</div>`;
@@ -133,7 +134,7 @@ $("#openBtn").onclick = async () => { if (!confirm(D.state.open ? "신청을 닫
 $("#prev").onclick = async () => {
   const d = await api("admin/xmas/preview");
   const r = (x) => `${x.mbti} · ${x.birth} · ${esc(x.region)}`;
-  $("#pv").innerHTML = `<div class="log">짝 ${d.pairs.length}쌍 (${d.pairs.length * 2}명) · 혼자 ${d.alone.length}명 (환불 대상) · 입금 대기 ${D.stats.waiting}건은 확정하면 취소돼요 · 남는 매출 ${d.revenue.toLocaleString()}원</div>
+  $("#pv").innerHTML = `<div class="log">짝 ${d.pairs.length}쌍 (${d.pairs.length * 2}명: 조건 딱 맞음 ${d.pairs.filter((p) => p.level === 1).length}쌍 · 다른 MBTI ${d.pairs.filter((p) => p.level === 2).length}쌍 · 근사 매칭 ${d.pairs.filter((p) => p.level === 3).length}쌍) · 혼자 ${d.alone.length}명 (환불 대상) · 입금 대기 ${D.stats.waiting}건은 확정하면 취소돼요 · 남는 매출 ${d.revenue.toLocaleString()}원</div>
     <div class="tw"><table><tr><th>남자</th><th>여자</th><th>궁합</th></tr>${d.pairs.map((p) => `<tr><td>${r(p.m)}<br><span class="muted">${esc(p.m.intro)}</span></td><td>${r(p.f)}<br><span class="muted">${esc(p.f.intro)}</span></td><td>${p.score}점${p.level === 3 ? `<br><span class="pill refunded">근사 매칭</span>` : p.loose ? `<br><span class="pill">다른 MBTI 매칭</span>` : ""}</td></tr>`).join("")}</table></div>
     ${d.alone.length ? `<div class="log">혼자: ${d.alone.map((x) => `${x.gender} ${r(x)}`).join(" / ")}</div>` : ""}`;
 };
