@@ -244,14 +244,19 @@ async function submit(edit) {
 }
 
 // ---------- 2-1. 입금 안내 ----------
+// 한국 시간으로 "12월 8일(화) 오후 5시 57분"
+function kst(t) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("ko-KR", { timeZone: "Asia/Seoul", month: "numeric", day: "numeric", weekday: "short", hour: "numeric", minute: "2-digit", hour12: true }).formatToParts(new Date(t)).map((x) => [x.type, x.value]));
+  return `${p.month}월 ${p.day}일(${p.weekday}) ${p.dayPeriod} ${p.hour}시${p.minute !== "00" ? " " + Number(p.minute) + "분" : ""}`;
+}
 async function copy(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg); } catch (e) { prompt("복사해 주세요", t); } }
 function vDeposit() {
-  const m = C.me, b = C.bank, exp = new Date(m.expiresAt);
-  const expText = `${exp.getMonth() + 1}월 ${exp.getDate()}일 ${exp.getHours()}시 ${String(exp.getMinutes()).padStart(2, "0")}분`;
+  const m = C.me, b = C.bank;
+  const expText = kst(m.expiresAt), left = Math.max(0, m.expiresAt - Date.now()), lh = Math.floor(left / 3600e3), lm = Math.floor(left / 60e3) % 60;
   app.innerHTML = `<div class="hero center" style="padding-top:24px">
     <span class="tag" style="background:var(--yel)">입금 대기 중</span>
     <h1 class="ol" style="margin-top:14px;font-size:32px;line-height:1.2;letter-spacing:-1px">입금하면<br>신청 완료!</h1>
-    <p class="lead">아래 계좌로 ${expText}까지 입금해 주세요.<br>시간 안에 입금이 없으면 신청이 자동 취소돼요</p></div>
+    <p class="lead">아래 계좌로 <b style="color:var(--yel)">${expText}</b>까지 입금해 주세요<br>(${lh ? lh + "시간 " : ""}${lm}분 남았어요 · 시간이 지나면 신청이 자동 취소돼요)</p></div>
   <section class="sec"><div style="background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 16px;box-shadow:0 4px 0 var(--ink)">
     ${[["입금 금액", m.amount.toLocaleString() + "원", null], ["은행", b.name, null], ["계좌번호", b.number, b.number.replace(/-/g, "")], ["예금주", b.holder, null], ["입금자명", m.depositor, m.depositor]]
       .map(([k, v, c], i) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;${i ? "border-top:1.5px solid #eee" : ""}">
