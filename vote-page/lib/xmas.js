@@ -348,7 +348,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
         region: r.region, regions: r.regions, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
         fit: fit.get(r.id) || null,
         amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor,
-        refund: r.status === "refund_due" || r.status === "refunded" ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null })),
+        refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
       reports,
     });
   }
@@ -369,6 +369,15 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       await db.prepare("UPDATE xm_entries SET status='paid', paid_at=?, method='계좌이체' WHERE id=?").bind(now, e.id).run();
       if (e.email) { const job = mail(env, e.email, "크리스마스 매칭 신청이 완료됐어요", mailBox("입금 확인됐어요!", "크리스마스 MBTI 소개팅 신청이 완료됐어요. 결과는 12월 18일 저녁 6시에 공개돼요.", url.origin)); if (waitUntil) waitUntil(job); else await job; }
     }
+    return json({ ok: true });
+  }
+  // 입금한 사람 취소·환불 (본인 요청, 늦은 입금 등) → 환불 목록으로 보냄
+  if (path === "admin/xmas/cancel" && method === "POST") {
+    const e = await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(String(body.id || "")).first();
+    if (!e) return err("신청서를 찾을 수 없어요", 404);
+    if (e.match_id) return err("이미 매칭된 신청이라 취소할 수 없어요");
+    if (!["paid", "waiting", "expired"].includes(e.status)) return err("취소할 수 있는 상태가 아니에요");
+    await db.prepare("UPDATE xm_entries SET status='refund_due', amount=COALESCE(amount, ?), note=?, updated_at=? WHERE id=?").bind(XM.price, String(body.note || "취소 요청").slice(0, 40), now, e.id).run();
     return json({ ok: true });
   }
   if (path === "admin/xmas/remove" && method === "POST") {
