@@ -135,6 +135,7 @@ export function runMatch(entries) {
 // ---------- 표 ----------
 // status: waiting(입금 대기) → paid(입금 확인) → [매칭 확정 뒤 짝 없으면] refund_due(환불할 차례) → refunded(환불 완료)
 //         waiting이 기한 안에 입금 안 되면 expired, 본인이 입금 전에 지우면 dropped
+let xmReady = false;
 export async function xmSetup(db) {
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_entries (
@@ -233,7 +234,7 @@ const mailBox = (title, body, origin) => `<div style="font-family:sans-serif;fon
 // h = 신청소 API 쪽 도우미 {json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, ipHash}
 export async function xmasApi({ path, method, body, url, request, env, db, salt, h, waitUntil }) {
   if (!path.startsWith("xmas/") && !path.startsWith("admin/xmas")) return null;
-  await xmSetup(db);
+  if (!xmReady) { await xmSetup(db); xmReady = true; }   // 표 만들기는 워커가 뜰 때 한 번만 (요청마다 하면 사람 몰릴 때 DB가 막힘)
   const now = Number(env.XMAS_NOW) || Date.now();   // 로컬 테스트용 시간 덮어쓰기
   // 입금 기한이 지난 신청은 자동 취소
   await db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting' AND expires_at<?").bind(now).run();
