@@ -303,11 +303,29 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const byId = new Map(rows.map((r) => [r.id, r]));
     const c = (fn) => rows.filter(fn).length;
     const real = (r) => !["waiting", "expired"].includes(r.status);
+    // 매칭 가능/불가 (입금 확인된 사람끼리, 지금 매칭을 돌리면 짝이 생기나) — 2026-12-07 추가
+    const pool = rows.filter(real), pairOf = new Map();
+    if (st.matched) rows.forEach((r) => r.match_id && pairOf.set(r.id, r.match_id));
+    else for (const p of runMatch(pool.filter((r) => r.status === "paid"))) { pairOf.set(p.m.id, p.f.id); pairOf.set(p.f.id, p.m.id); }
+    const why = (e) => {
+      const opp = pool.filter((o) => o.gender !== e.gender);
+      if (!opp.length) return "반대 성별 신청자가 아직 없음";
+      const mb = opp.filter((o) => e.wants.includes(o.mbti) && o.wants.includes(e.mbti));
+      if (!mb.length) return "서로 원하는 MBTI가 맞는 사람이 없음";
+      const rg = mb.filter((o) => e.regions.includes(o.region) && o.regions.includes(e.region));
+      if (!rg.length) return "MBTI는 맞는데 지역이 안 맞음";
+      const ok = rg.filter((o) => fits(e, o));
+      if (!ok.length) return "MBTI·지역은 맞는데 나이가 안 맞음";
+      return `후보 ${ok.length}명이 모두 다른 사람과 짝이 됨`;
+    };
+    const fit = new Map(pool.map((e) => [e.id, { cand: pool.filter((o) => fits(e, o)).length, paired: pairOf.has(e.id), why: pairOf.has(e.id) ? "" : why(e) }]));
     return json({
       state: st, phase: ph, xm: XM, now,
       stats: {
         waiting: c((r) => r.status === "waiting"), expired: c((r) => r.status === "expired"),
         men: c((r) => real(r) && r.gender === "남"), women: c((r) => real(r) && r.gender === "여"),
+        waitMen: c((r) => r.status === "waiting" && r.gender === "남"), waitWomen: c((r) => r.status === "waiting" && r.gender === "여"),
+        canMatch: [...fit.values()].filter((f) => f.paired).length, cannotMatch: [...fit.values()].filter((f) => !f.paired).length,
         paid: c((r) => r.status === "paid"), refundDue: c((r) => r.status === "refund_due"), refunded: c((r) => r.status === "refunded"),
         revenue: rows.filter((r) => r.status === "paid").reduce((a, r) => a + (r.amount || 0), 0),
         matched: c((r) => r.status === "paid" && r.match_id) / 2,
@@ -316,6 +334,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       },
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
         region: r.region, regions: r.regions, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
+        fit: fit.get(r.id) || null,
         at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor,
         refund: r.status === "refund_due" || r.status === "refunded" ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null })),
       reports,

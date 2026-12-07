@@ -25,6 +25,12 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
 .pill.paid{background:#d6f5e3}.pill.refunded{background:#ffe8ec}
 .log{margin-top:10px;font-weight:700;white-space:pre-wrap}
 #login{max-width:360px;margin:80px auto}
+.bar{display:flex;height:34px;border:2px solid #1a1a1a;border-radius:12px;overflow:hidden;font-weight:800;margin:8px 0}
+.bar div{display:flex;align-items:center;justify-content:center;white-space:nowrap;min-width:0;overflow:hidden}
+.bar .m{background:#cfe3ff}.bar .f{background:#ffd6e0}
+.fitg{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:10px}.fitg .box{margin-top:0}
+.fitg h3{margin:0 0 8px;font-size:15px}.fitg ul{margin:0;padding-left:18px;line-height:1.7}
+.why{color:#a3102e;font-weight:700}
 </style>
 </head>
 <body>
@@ -33,6 +39,12 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
 <div class="wrap" id="app" hidden>
   <div class="row" style="justify-content:space-between"><div><h1>크리스마스 매칭 관리</h1><div class="muted" id="phase"></div></div><a class="btn" href="/xmas/" target="_blank" style="display:flex;align-items:center;text-decoration:none;color:inherit">신청 페이지 보기</a></div>
   <div class="stats" id="stats"></div>
+
+  <h2>성별 비율 <span class="muted" style="font-size:13px">입금 확인된 사람 기준</span></h2>
+  <div class="box" id="ratio"></div>
+
+  <h2>매칭 가능 / 불가 <span class="muted" style="font-size:13px">지금 매칭을 돌리면 짝이 생기는지 (입금 확인된 사람끼리, 새로고침할 때마다 다시 계산)</span></h2>
+  <div class="fitg"><div class="box"><h3>매칭 가능 <span id="canN"></span></h3><div id="can"></div></div><div class="box"><h3>매칭 불가 <span id="cannotN"></span></h3><div id="cannot"></div></div></div>
 
   <h2>입금 확인 <span class="muted" style="font-size:13px">은행 앱 입금 알림의 이름과 '입금자명'을 맞춰 보고 눌러요. 5분이 지난 신청도 3일 동안 여기 남아서 확인할 수 있어요</span></h2>
   <div id="waiting"></div>
@@ -75,6 +87,17 @@ async function load() {
   $("#phase").textContent = `${P[D.phase]} · 지금 ${fmt(D.now)} · 매칭 ${D.state.matched ? "확정됨" : "아직"}`;
   $("#stats").innerHTML = [["입금 대기", s.waiting + (s.expired ? ` (+지남 ${s.expired})` : "")], ["남자 신청", s.men], ["여자 신청", s.women], ["입금 확인", s.paid], ["매출", s.revenue.toLocaleString() + "원"], ["매칭된 쌍", s.matched], ["환불 남음", s.refundDue], ["환불 완료", s.refunded], ["서로 좋아요", s.mutual], ["메일 적은 사람", s.emails], ["메일 남음", s.toNotify]]
     .map(([k, v]) => `<div class="st"><small>${k}</small><b>${v}</b></div>`).join("");
+  // 성별 비율
+  const tot = s.men + s.women, pc = (n) => tot ? Math.round(n / tot * 100) : 0;
+  $("#ratio").innerHTML = tot ? `<div class="bar"><div class="m" style="width:${pc(s.men)}%">${s.men ? `남 ${s.men} · ${pc(s.men)}%` : ""}</div><div class="f" style="width:${100 - pc(s.men)}%">${s.women ? `여 ${s.women} · ${100 - pc(s.men)}%` : ""}</div></div>
+    <div class="muted">남 ${s.men}명 : 여 ${s.women}명${s.men !== s.women ? ` · ${s.men > s.women ? "남자" : "여자"}가 ${Math.abs(s.men - s.women)}명 많음` : " · 딱 맞음"} · 입금 대기 남 ${s.waitMen} · 여 ${s.waitWomen}</div>`
+    : `<div class="muted">아직 입금 확인된 신청 없음 · 입금 대기 남 ${s.waitMen} · 여 ${s.waitWomen}</div>`;
+  // 매칭 가능 / 불가
+  const who = (e) => `<b>${e.gender} ${e.mbti}</b> · ${e.birth} · ${esc(e.region)} <span class="muted">@${esc(e.insta)}</span>`;
+  const FE = D.entries.filter((e) => e.fit), can = FE.filter((e) => e.fit.paired), cannot = FE.filter((e) => !e.fit.paired);
+  $("#canN").textContent = `${can.length}명`; $("#cannotN").textContent = `${cannot.length}명`;
+  $("#can").innerHTML = can.length ? `<ul>${can.map((e) => `<li>${who(e)} <span class="muted">· 후보 ${e.fit.cand}명</span></li>`).join("")}</ul>` : `<div class="muted">없음</div>`;
+  $("#cannot").innerHTML = cannot.length ? `<ul>${cannot.map((e) => `<li>${who(e)}<br><span class="why">${esc(e.fit.why)}</span></li>`).join("")}</ul>` : `<div class="muted">없음</div>`;
   $("#openState").textContent = D.state.open ? "지금 신청 받는 중" : "신청 닫힘";
   $("#openBtn").textContent = D.state.open ? "신청 닫기" : "신청 열기";
   $("#conf").disabled = D.state.matched; $("#notify").disabled = D.phase !== "reveal" || !s.toNotify;
