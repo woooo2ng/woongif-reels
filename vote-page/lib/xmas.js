@@ -457,7 +457,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const list = (await db.prepare("SELECT id, email, status, amount FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded') LIMIT ?").bind(XM.batch).all()).results;
     let sent = 0;
     for (const e of list) {
-      const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : `이번엔 조건 맞는 상대가 없어서 참가비 ${(e.amount || XM.price).toLocaleString()}원은 신청할 때 적은 계좌로 전액 돌려드려요. 대신 웅이프 궁합 카드를 준비했어요.`, url.origin));
+      const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : `이번엔 조건 맞는 상대가 없어서 참가비 ${(e.amount || XM.price).toLocaleString()}원은 신청할 때 적은 계좌로 12월 20일까지 전액 돌려드려요. 대신 웅이프 궁합 카드를 준비했어요.`, url.origin));
       if (ok) { await db.prepare("UPDATE xm_entries SET notified=1 WHERE id=?").bind(e.id).run(); sent++; }
     }
     const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded')").first();

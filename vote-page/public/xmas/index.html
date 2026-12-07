@@ -140,13 +140,13 @@ function vMain() {
   </div>
   <section class="sec"><h2>이렇게 진행돼요</h2><ol class="steps">
     <li><span class="n">1</span><div><b>신청하고 입금해요</b><small>내 MBTI와 원하는 MBTI를 고르고 계좌이체로 신청해요. 12월 17일 밤 12시까지 받아요.</small></div></li>
-    <li><span class="n">2</span><div><b>웅이프가 궁합으로 매칭해요</b><small>서로 원하는 MBTI·나이·지역이 맞는 사람끼리만 1:1로 짝지어요. 조건 맞는 상대가 없으면 전액 돌려드려요.</small></div></li>
+    <li><span class="n">2</span><div><b>웅이프가 궁합으로 매칭해요</b><small>서로 원하는 MBTI·나이·지역이 맞는 사람끼리만 1:1로 짝지어요. 조건 맞는 상대가 없으면 12월 20일까지 전액 돌려드려요.</small></div></li>
     <li><span class="n">3</span><div><b>12월 18일 저녁 6시, 상대 공개</b><small>상대 MBTI·나이대·한 줄 소개를 먼저 보고, 서로 좋아요를 누르면 인스타 아이디가 열려요.</small></div></li>
   </ol></section>
   <section class="sec"><h2>결과와 함께 받는 궁합 카드</h2><div style="margin-top:12px">${cardHtml({ a: "ENFP", b: "INFJ", score: 95, title: "크리스마스 찰떡 궁합", good: ["현실 감각 + 상상력, 서로 안 보이던 걸 보여 줘요"], care: ["약속 시간 5분 전 vs 5분 후 도착"] }, true)}</div></section>
   <section class="sec"><h2>꼭 읽어 주세요</h2><ul class="notes">
     <li>성인(${C.maxBirth}년생까지)만 신청할 수 있어요.</li>
-    <li>서로가 원하는 MBTI, 나이, 지역 조건이 맞는 사람끼리 매칭돼요. 맞는 상대가 없으면 신청할 때 적은 계좌로 전액 돌려드려요. ('다른 MBTI도 괜찮아요'·'최대한 비슷한 상대로'를 고르면 조건과 조금 다른 상대와 매칭될 수 있고, 이때는 환불되지 않아요.)</li>
+    <li>서로가 원하는 MBTI, 나이, 지역 조건이 맞는 사람끼리 매칭돼요. 맞는 상대가 없으면 신청할 때 적은 계좌로 12월 20일까지 전액 돌려드려요. ('다른 MBTI도 괜찮아요'·'최대한 비슷한 상대로'를 고르면 조건과 조금 다른 상대와 매칭될 수 있고, 이때는 환불되지 않아요.)</li>
     <li>결과 공개 후 12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요. 이때는 매칭이 된 것이라 환불되지 않아요.</li>
     <li>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금해 주세요.</li>
     <li>신청 후에는 12월 17일까지 조건만 수정할 수 있어요.</li>
@@ -196,14 +196,14 @@ function vApply() {
       <div id="igbox"></div><small style="display:block;margin-top:4px;font-size:12px;color:var(--sub)">오타가 나면 매칭돼도 상대가 나를 못 찾아요</small></div>
     <div><label class="lbl" for="email">결과 알림 받을 이메일 <small>선택</small></label>
       <input class="inp" id="email" type="email" value="${esc(F.email)}" placeholder="12월 18일 저녁 6시에 결과가 나오면 메일로 알려 드려요" style="font-size:15px"></div>
-    <div><div class="lbl">환불 받을 계좌 <small>조건 맞는 상대가 없을 때 이 계좌로 돌려드려요</small></div>
+    <div><div class="lbl">환불 받을 계좌 <small>조건 맞는 상대가 없을 때 12월 20일까지 이 계좌로 돌려드려요</small></div>
       <select class="inp" id="rbank" aria-label="환불 받을 은행"><option value="">은행 선택</option>${C.banks.map((k) => `<option ${F.refundBank === k ? "selected" : ""}>${k}</option>`).join("")}</select>
       <input class="inp" id="rnum" inputmode="numeric" value="${esc(F.refundNumber)}" placeholder="계좌번호 (- 없이)" aria-label="환불 받을 계좌번호">
       <input class="inp" id="rholder" value="${esc(F.refundHolder)}" placeholder="예금주 이름 (입금할 때 이름과 같게)" aria-label="예금주 이름"></div>
     <label class="chk" style="margin-top:0"><input type="checkbox" id="near" ${F.near ? "checked" : ""}><span><b style="color:var(--ink)">조건에 딱 맞는 상대가 없으면 환불 대신, 최대한 비슷한 상대로 매칭해 주세요</b></span></label>
     ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭 참가비</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
       <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금하면 신청 완료!<br>은행 앱을 미리 열어 두세요</div>
-      <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7d6;font-size:12px;line-height:1.55;font-weight:700">참가비는 장난 신청을 막기 위한 거예요.<br>조건 맞는 상대가 없으면 전액 돌려드려요.</div>
+      <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7d6;font-size:12px;line-height:1.55;font-weight:700">참가비는 장난 신청을 막기 위한 거예요.<br>조건 맞는 상대가 없으면 12월 20일까지 전액 돌려드려요.</div>
       <label class="chk"><input type="checkbox" id="terms" ${F.terms ? "checked" : ""}><span><a href="/terms.html#xmas" target="_blank">이용약관</a>, <a href="/refund.html#xmas" target="_blank">환불정책</a>에 동의하고, 매칭을 위한 <a href="/privacy.html#xmas" target="_blank">개인정보 수집</a>(이벤트 후 삭제)에 동의해요</span></label></div>`}
   </div>
   <div class="bar"><button class="cta" id="submit">${edit ? "수정 저장하기" : "신청하고 입금 계좌 받기"}</button></div>`;
@@ -327,7 +327,7 @@ function vDone() {
   app.innerHTML = `<div class="hero center" style="padding-top:24px">
     <span class="tag" style="background:var(--mint)">신청 완료</span>
     <h1 class="ol" style="margin-top:14px;font-size:32px;line-height:1.2;letter-spacing:-1px">12월 18일 저녁 6시에<br>만나요!</h1>
-    <p class="lead">12월 17일 마감 후 서로 조건이 맞는 상대를 찾아요.<br>상대가 없으면 적어 준 계좌로 전액 돌려드려요</p>
+    <p class="lead">12월 17일 마감 후 서로 조건이 맞는 상대를 찾아요.<br>상대가 없으면 적어 준 계좌로 12월 20일까지 전액 돌려드려요</p>
     <div class="count"><div><b>${d}</b><small>일</small></div><div><b>${hh}</b><small>시간</small></div><div><b>${mm}</b><small>분</small></div><div style="background:var(--yel)"><b style="font-size:17px;line-height:1.2">12/18<br>6PM</b><small>공개</small></div></div>
   </div>
   <section class="sec"><h2>내 신청서</h2>
@@ -432,7 +432,7 @@ function vRefund() {
     <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번엔 조건 맞는<br>상대가 없었어요</h1><p class="lead">원하는 MBTI·나이·지역이 서로 맞는 신청자를 찾지 못했어요</p></div>
     <div style="margin-top:20px;background:#e8f6ec;color:#145c33;border:2px solid var(--ink);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
-      <div><b style="font-size:16px">${refunded ? `${C.price.toLocaleString()}원 전액 환불 완료` : `${C.price.toLocaleString()}원 전액 돌려드려요`}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">${refunded ? "신청할 때 적은 계좌로 보내 드렸어요." : `신청할 때 적은 계좌(${esc(RES.me.refundBank)} ${esc(RES.me.refundNumber)})로 영업일 3일 안에 보내 드려요.`}</small></div></div>
+      <div><b style="font-size:16px">${refunded ? `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 전액 환불 완료` : `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 12월 20일까지 전액 돌려드려요`}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">${refunded ? "신청할 때 적은 계좌로 보내 드렸어요." : `신청할 때 적은 계좌(${esc(RES.me.refundBank)} ${esc(RES.me.refundNumber)})로 영업일 3일 안에 보내 드려요.`}</small></div></div>
     <div class="card" style="margin-top:18px"><div style="font-size:12px;font-weight:800;color:var(--lt2)">대신 받는 웅이프 궁합 카드</div><p style="margin:6px 0 0;font-size:14px;line-height:1.55;font-weight:600">${c.a}와 궁합 제일 좋은 웅이프 캐릭터예요</p>
       <div class="vs"><b class="ol">${c.a}</b><span>♥</span><b class="ol">${c.b}</b></div><div class="score"><b>${c.score}</b><span>점</span></div><div class="ctitle">${esc(c.title)}</div>
       <a class="btn y" href="/sogaeting/" style="margin-top:16px;height:52px">${c.b} 캐릭터랑 소개팅하러 가기</a></div></div>`;
