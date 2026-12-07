@@ -102,16 +102,16 @@ def build(name, items):
 
 COUNT, LABEL = 50, '50명+'
 # 문장 경계 (원본 녹음 기준 초) → 1.1배속으로 자름
-CUTS = [(0, 4.52), (4.52, 8.36), (8.36, 13.48), (13.48, 18.08), (18.08, 22.4)]
+CUTS = [(0, 4.525), (4.525, 8.27), (8.27, 13.395), (13.395, 17.98), (17.98, 22.2)]   # 문장 사이 가장 조용한 지점 (-64~-86dB)
 def sent(a, b):
-    x = load('raw/count_narr.mp3', f'atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,silenceremove=start_periods=1:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_threshold=-45dB,areverse,atempo=1.1')
+    x = load('raw/count_narr.mp3', f'atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS,atempo=1.1')   # 앞뒤를 깎지 않음 (말끝 보존)
     n = int(0.008 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x * 10 ** (-1.0 / 20)
 CLIPS = [sent(a, b) for a, b in CUTS]
 CAPS = [["웅이프 크리스마스 매칭,", "하루 만에 50명 넘게 신청했어요!"], ["다들 올해 크리스마스는,", "혼자 안 보낼 생각인가 봐요."],
         ["원하는 MBTI랑 나이, 지역만 고르면", "궁합 맞는 상대를 찾아 드려요."], ["참가비는 2,900원,", "원하는 상대가 없으면 전액 돌려드려요."],
         ["신청은 12월 17일까지.", "프로필 링크에서 신청하세요!"]]
 SCN = [7, 1, 2, 5, 6]
-GUARD = (15.36 - 13.48) / 1.1          # '원하는' 시작 (참가비 장면 방패 등장)
+GUARD = (15.36 - 13.395) / 1.1          # '원하는' 시작 (참가비 장면 방패 등장)
 
 def render_scene(name, si, parts, v, d, vguard=None):
     out = f'out/{name}.mp4'
