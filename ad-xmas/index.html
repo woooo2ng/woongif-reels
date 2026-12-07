@@ -139,7 +139,7 @@ function stand(p){const u=p.userData;u.legs.forEach(l=>l.rotation.x=0);u.arms.fo
 const MCOL={E:'#ffd9a8',I:'#cfe3ff'};const mb=(t,o={})=>makeBubble(t,{bg:o.bg??(t[0]==='E'?'#ffe1b8':'#d6e6ff'),fg:'#24324a',fs:70,size:o.size??0.0042});
 
 // ---------- 자막 ----------
-const CAPS={0:["원하는 MBTI를 고르면,","크리스마스 전에 궁합 맞는 상대를 찾아 드려요."],1:["올해도 혼자 보낼 예정이라면,"],2:["내 MBTI랑 원하는 MBTI,","나이, 지역만 고르면"],3:["서로 조건이 맞는 사람끼리","1:1로 이어 드려요."],4:["결과는 12월 18일 저녁 6시,","궁합 카드와 함께 공개!"],5:["장난 신청을 막기 위해,","참가비 2,900원만 받을게요.","원하는 상대가 없으면 전액 돌려드려요."],6:["신청은 12월 17일까지.","올해 크리스마스는 혼자 말고, 둘이 어때요?"]};
+const CAPS={0:["원하는 MBTI를 고르면,","크리스마스 전에 궁합 맞는 상대를 찾아 드려요."],1:["올해도 혼자 보낼 예정이라면,"],2:["내 MBTI랑 원하는 MBTI,","나이, 지역만 고르면"],3:["서로 조건이 맞는 사람끼리","1:1로 이어 드려요."],4:["결과는 12월 18일 저녁 6시,","궁합 카드와 함께 공개!"],5:["장난 신청을 막고,","진심인 분들만 모이도록,","참가비 2,900원이 있어요.","원하는 상대가 없으면 전액 돌려드려요."],6:["신청은 12월 17일까지.","올해 크리스마스는 혼자 말고, 둘이 어때요?"]};
 let LEAD=0.25,VOICE=[];const MK={};
 window.setTiming=(lead,voice)=>{LEAD=lead;VOICE=voice};
 function caption(si,t){
@@ -296,7 +296,7 @@ S[5]=()=>{
   const {scene,sf,cam}=treeBack(51);
   ui.innerHTML=`<div class="pcard"><span class="k">참가비</span><div class="pr">2,900<small>원</small></div><div class="why">장난 신청 방지용</div><div class="gd" style="opacity:0"><i>${SHIELD}</i><b>원하는 상대가 없으면<br>전액 환불</b></div></div>`;
   const pc=ui.querySelector('.pcard'),gd=ui.querySelector('.gd');
-  const v=VOICE[5]||6.2;MK.guard=LEAD+v*0.58;   // '원하는 상대가 없으면'에 맞춰 방패 등장
+  const v=VOICE[5]||7.6;MK.guard=LEAD+v*0.69;   // '원하는 상대가 없으면'에 맞춰 방패 등장
   return t=>{
     sf(t);pc.style.transform=`scale(${pop(t/0.4)}) rotate(${-1+Math.sin(t*2)*0.6}deg)`;
     gd.style.opacity=clamp01((t-MK.guard)/0.1);gd.style.transform=`scale(${pop((t-MK.guard)/0.35)}) rotate(-1.5deg)`;

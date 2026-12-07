@@ -59,7 +59,7 @@ for i in range(4):                                              # 하트 선 이
     put(swoosh(0.05, 0.3, 900, 3500), st[3] + 0.35 + i * 0.32); put(pop_(0.13), st[3] + 0.7 + i * 0.32)
 put(sparkle(0.06), st[3] + 2.6)
 put(ping(0.1), st[4] + 0.05); put(pop_(0.22), st[4] + 0.55); put(sparkle(0.08), st[4] + 1.6)   # 카드 + 점수
-put(pop_(0.22), st[5] + 0.05); put(ping(0.12), st[5] + 0.1); put(sparkle(0.06), st[5] + LEAD + V[5] * 0.58)
+put(pop_(0.22), st[5] + 0.05); put(ping(0.12), st[5] + 0.1); put(sparkle(0.06), st[5] + LEAD + V[5] * 0.69)
 put(pop_(0.15), st[6] + 0.2); put(sparkle(0.07), st[6] + LEAD + V[6] * 0.36)
 # ---------- BGM: 징글벨 오르골 + 낮은 썰매 방울, 마지막 장면은 살짝 크게 ----------
 bgm = np.zeros_like(out)
