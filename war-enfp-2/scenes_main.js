@@ -73,6 +73,11 @@ function kmsg(P,who,text,o={}){const row=document.createElement('div');row.class
   P.msgs.appendChild(row);row.style.display='none';return row}
 function showRow(row,t,t0,t1=1e9){const on=t>=t0&&t<t1;row.style.display=on?'flex':'none';if(on){const k=pop((t-t0)/0.25);row.style.transform=`scale(${0.7+0.3*k})`;row.style.transformOrigin=row.classList.contains('me')?'right bottom':'left bottom';row.style.opacity=clamp01((t-t0)/0.08)}}
 
+
+// 말할 때 입모양: 대사 음량 곡선(timing.json env)으로 입을 열고 닫음
+function mouth(p,si,names,t){let k=0;for(const nm of names){const L=TM[si].lines[nm];if(!L)continue;const t0=LEAD+L[0];if(t>=t0&&t<t0+L[1]){const e=TM[si].env[nm]||[];k=e[Math.min(e.length-1,Math.floor((t-t0)*30))]||0}}
+  const u=p.userData;if(!u.mo){const m=new THREE.Mesh(new THREE.SphereGeometry(0.055,20,12),basic(0x6a1f2a));m.position.set(0,0.155,0.235);u.head.add(m);u.mo=m}
+  const open=k>0.06;u.mo.visible=open;if(open){u.mo.scale.set(1,0.25+k*0.85,0.35);u.smile.visible=false;u.flat.visible=false}}
 // ===== 0. 우정 1주년 축제 → 'ㅋ' 하나 → 재개전 =====
 S[0]=()=>{
   const si=0,E=EV(si),r=rng(2101);
@@ -130,6 +135,7 @@ S[0]=()=>{
     const storyOn=t>=E.upload&&t<at(si,'g1',0.15);vis(S1,storyOn);
     if(storyOn){const k=pop((t-E.upload)/0.35);S1.style.transform=`translateX(-50%) scale(${0.6+0.4*k})`;vis(rx,t>=E.react);if(t>=E.react){const k2=pop((t-E.react)/0.3);rx.style.transform=`scale(${k2})`}}
     vis(chK,t>=E.chip&&t<at(si,'g1'));if(t>=E.chip)popX(chK,t,E.chip);
+    mouth(G,si,['g1','g2'],t);
     scaleBubble(kk,t>=at(si,'g1')&&t<DK?pop((t-at(si,'g1'))/0.3)*(1+Math.sin(t*3)*0.03):0);
     red.style.opacity=dark?(0.18+0.14*Math.sin((t-DK)*7))*clamp01((t-DK)/0.2):0;
     // 카메라
@@ -155,7 +161,10 @@ function pout(p,k){const h=p.userData.head;[h.children[3],h.children[5]].forEach
 S[1]=()=>{
   const si=1,E=EV(si),r=rng(2202);
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xd9e6f2,30,100);addLights(scene,{hemi:1.45});
-  setSky('#8fc3ee','#e6f1fb');field(scene,r,{mz:-60});
+  setSky('#8fc3ee','#e6f1fb');ground(scene,0x9cb97a,600);
+  // 탱크가 달리는 길(x -8~12)은 비우고, 나무·언덕은 길 양옆과 먼 곳에만 (카메라가 통과하지 않게)
+  for(let z=30;z>-170;z-=6.5){for(const sx of[-1,1]){const x=sx<0?-11-r()*12:16+r()*12;tree(scene,x,z+r()*3,1.1,0x76a866)}}
+  for(let i=0;i<9;i++){const h=new THREE.Mesh(new THREE.ConeGeometry(12+r()*6,6+r()*5,6),lamb(pick(r,[0x86a874,0x7d9f6c,0x93b07e])));h.position.set((i-4)*16+r()*4,0,-210-r()*15);scene.add(h)}
   const tanks=[];for(let i=0;i<4;i++){const tk=tank(0x7f9b5a);tk.rotation.y=Math.PI;tk.position.set(i%2?2.8:-0.2,0,i*7);scene.add(tk);
     const hb=heartBalloon();hb.position.set(0,1.75,-2.7);tk.add(hb);setHB(hb,0);
     const hb2=heartBalloon();hb2.position.set(0.6,2.2,0.3);tk.add(hb2);setHB(hb2,0);tanks.push({tk,hb:[hb,hb2],z0:i*7})}
@@ -184,6 +193,7 @@ S[1]=()=>{
     if(pk>0)pout(G,pk);else{pout(G,0);setFace(G,t>=at(si,'g3')&&t<E.burst)}
     if(t>=E.msg&&t<at(si,'g3')||t>=E.story&&t<at(si,'g5'))phoneUp(G,1,1);else if(G.userData.phone)G.userData.phone.visible=false;
     if(t>=at(si,'g5'))armUp(G,1,ease((t-at(si,'g5'))/0.2));
+    mouth(G,si,['g3','g4b','g5'],t);
     // 폰·스토리
     const pOn=t>=E.msg&&t<at(si,'g3',0.9);vis(P.el,pOn);showRow(m1,t,E.msg+0.15);if(pOn)P.el.style.transform=`scale(${0.85+0.15*pop((t-E.msg)/0.3)})`;
     const sOn=t>=E.story+0.1&&t<E.burst;vis(ST,sOn);if(sOn)ST.style.transform=`translateX(-50%) scale(${0.6+0.4*pop((t-E.story-0.1)/0.35)})`;
@@ -242,6 +252,7 @@ S[2]=()=>{
         if(t>=E.back&&t<E.back+0.5){G.position.x=-0.6*(1-ease((t-E.back)/0.5))}else G.position.x=t>=E.grab&&t<E.back?-0.5*ease((t-E.grab)/0.3):0}
       if(t>=E.grab&&t<E.back){phoneUp(s1,1,1);const a=s1.userData.arms[1];a.rotation.x=0.7;a.rotation.z=0;s1.rotation.y=0.5+Math.sin(t*10)*0.1}else if(s1.userData.phone)s1.userData.phone.visible=false;
       if(t>=E.grab&&t<E.back){s2.userData.arms.forEach(a=>{a.rotation.x=-1.4;a.rotation.z=0})}
+      mouth(G,si,['g11'],t);
       sw.forEach((d,i)=>{const lt=(t*1.3+i/3)%1;d.visible=t>=R0+0.6;d.position.set(0.22+i*0.03,0.42-lt*0.3,0.12)});
       if(t<at(si,'g11')+LN(si,'g11')[1]+0.2)setCam(C,[0,2.4,4.0],[0,2.0,-0.9],46);
       else setCam(C,[-0.5,2.2,3.4],[-0.3,2.75,-0.9],50);
@@ -302,6 +313,7 @@ S[3]=()=>{
       for(const [P,s] of[[AG,1],[FG,-1]]){const u=P.userData;u.arms.forEach(a=>{a.rotation.x=-1.5*k;a.rotation.z=0});u.head.rotation.x=0}
       const happy=t>=laugh;setFace(AG,happy);setFace(FG,happy);updTears(AG,t,!happy);updTears(FG,t,!happy);
       if(happy){bounce(AG,t,0,0.06,2.6);bounce(FG,t,0.3,0.06,2.6)}}
+    mouth(AG,si,['g8','g9'],t);mouth(FG,si,['e1'],t);
     // 링: 서운함 고백 → 웃음
     const conf=at(si,'n6',-0.3);
     ring.forEach((q,i)=>{const ap=pop((t-conf+0.5-i*0.03)/0.3);q.p.visible=ap>0.02;q.p.scale.setScalar(Math.max(0.01,ap));const cry=t>=conf&&t<laugh;updTears(q.p,t+q.ph,cry);setFace(q.p,t>=laugh||t<at(si,'g8'));
