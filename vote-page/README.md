@@ -75,3 +75,12 @@ woong.if.en 프로필 링크용. 한국판과 데이터·API가 완전히 분리
 - **Google 로그인**(2026-12-04): Cloudflare Pages 환경 변수 `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`(Secret)를 넣으면 켜짐 → 글·답글·주제 쓰기에 로그인 필요(보기·❤️·신고는 로그인 없이). 없으면 예전처럼 기기 기준. Google Cloud OAuth 클라이언트(웹)의 승인된 리디렉션 URI = `https://woongif.pages.dev/api/en/auth/google/callback`. 로그인하면 그 기기로 쓴 글·유형이 계정으로 옮겨짐. 닉네임 직접 설정·로그아웃·계정 삭제는 오른쪽 위 계정 메뉴. 인스타 앱 안 브라우저에선 Google이 로그인을 막아서 "외부 브라우저로 열기" 안내가 뜸. 관리 페이지 '로그인·유형' 탭에 날짜별 로그인 시도/성공/실패
 - 관리: `/en/admin.html` (비밀번호 = 한국판 ADMIN_PASSWORD). 주제 숨기기·다시 보이기·제작 중/나옴+릴스 주소(나옴이면 카드에 ▶ Watch), 게시판 글·답글 숨기기, 기기 차단(한국판 blocks 테이블에 추가 → 양쪽 다 막힘)
 - (2026-12-04) 소개팅 게임 영어판(/en/date/)은 지웅 결정으로 뺌. 한국판 /sogaeting/은 그대로.
+
+## 크리스마스 MBTI 소개팅 매칭 `/xmas/` (2026-12)
+
+- 4,900원, 정원 없음, 카카오 계정당 1번. 12/17 밤 12시 마감 → 12/18 저녁 6시 공개. 서로 원하는 MBTI·나이·지역이 모두 맞을 때만 1:1 매칭, 상대가 없으면 결제 전액 자동 취소. 12/23까지 서로 좋아요면 인스타 아이디 공개.
+- 서버 로직은 `lib/xmas.js` (날짜·가격은 맨 위 `XM`), 화면 `public/xmas/index.html`, 관리 `public/xmas/admin.html` (비밀번호 = ADMIN_PASSWORD).
+- 신청 받기는 관리 페이지 '신청 열기'로 켬 (기본 꺼짐). 신청소 투표 탭 배너는 `public/index.html`의 `XMAS_OPEN`.
+- 12/18 순서: 관리 페이지 → 매칭 미리보기 → 확정 → 환불 진행(짝 없는 사람 자동 결제 취소) → 저녁 6시 뒤 결과 메일 보내기.
+- 결과·좋아요 알림 메일은 `RESEND_API_KEY`가 있을 때만 가요. 로컬 테스트에서 시간을 바꾸려면 `.dev.vars`에 `XMAS_NOW=밀리초`.
+- 디자인 원본: Claude Design '웅이프 크리스마스 MBTI 소개팅 화면'.

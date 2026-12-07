@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>크리스마스 MBTI 소개팅 · 웅이프</title>
+<meta name="description" content="원하는 MBTI를 고르면 궁합 맞는 상대를 찾아 드려요. 12월 18일 저녁 6시 공개! 상대가 없으면 전액 자동 환불.">
+<meta property="og:title" content="올해 크리스마스엔 MBTI 궁합으로 만나 볼래요? · 웅이프">
+<meta property="og:description" content="원하는 MBTI·나이·지역이 서로 맞는 사람끼리 1:1 매칭. 상대가 없으면 전액 자동 환불.">
+<meta property="og:image" content="/xmas/og.jpg">
+<meta property="og:url" content="/xmas/">
+<meta name="theme-color" content="#1d5a3c">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--ink:#1a1a1a;--g:#1d5a3c;--g2:#144630;--red:#e0474f;--yel:#ffd84d;--mint:#9df2c8;--cream:#fbf4e6;--sub:#55606a;--sub2:#3b4650;--lt:#e6f4ea;--lt2:#cfe8d6}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:#0f3322;color:var(--ink);font-family:Pretendard,-apple-system,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+.app{max-width:480px;margin:0 auto;min-height:100vh;background:var(--cream);position:relative;padding-bottom:calc(110px + env(safe-area-inset-bottom))}
+.app.dark{background:var(--g);color:#fff}
+.ol{color:#fff;-webkit-text-stroke:6px var(--ink);paint-order:stroke fill;font-weight:900;margin:0;word-break:keep-all}
+.hero{background:var(--g);padding:6px 20px 24px;border-bottom:2px solid var(--ink);border-radius:0 0 32px 32px;color:#fff}
+.top{display:flex;align-items:center;justify-content:space-between;height:52px}
+.brand{display:flex;align-items:baseline;gap:6px;text-decoration:none;color:#fff}.brand b{font-size:18px;font-weight:900}.brand span{font-size:12px;font-weight:600;color:var(--lt2)}
+.pill{height:30px;padding:0 12px;border-radius:15px;border:2px solid var(--ink);background:#fff;color:var(--ink);display:flex;align-items:center;font-size:12px;font-weight:800;text-decoration:none}
+.tag{display:inline-block;border:2px solid var(--ink);border-radius:8px;padding:3px 10px;font-size:12px;font-weight:800;color:var(--ink)}
+.lead{margin:12px 0 0;font-size:14px;line-height:1.55;font-weight:600;color:var(--lt)}
+.heroimg{display:block;width:100%;height:270px;object-fit:cover;margin-top:16px;border:2px solid var(--ink);border-radius:22px}
+.guard{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--mint);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink);transform:rotate(-1deg);color:var(--ink)}
+.guard i{flex:none;display:flex;width:44px;height:44px;border-radius:22px;background:#fff;border:2px solid var(--ink);align-items:center;justify-content:center}
+.sec{padding:26px 20px 0}.sec h2{margin:0;font-size:17px;font-weight:900}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.steps li{display:flex;gap:12px;align-items:flex-start;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:14px}
+.steps .n{flex:none;display:flex;width:28px;height:28px;border-radius:14px;border:2px solid var(--ink);background:var(--yel);align-items:center;justify-content:center;font-size:13px;font-weight:900}
+.steps b{font-size:15px}.steps small{display:block;margin-top:3px;font-size:13px;line-height:1.45;color:var(--sub)}
+.card{background:var(--g2);color:#fff;border:2px solid var(--ink);border-radius:22px;padding:18px}
+.card.sh{box-shadow:0 4px 0 var(--ink)}
+.vs{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:12px}.vs b{font-size:30px}.vs span{font-size:22px;color:#ff9aa8}
+.score{text-align:center;margin-top:6px;color:var(--yel)}.score b{font-size:46px;font-weight:900}.score span{font-size:16px;font-weight:800}
+.ctitle{text-align:center;font-size:15px;font-weight:900}
+.lines{margin-top:14px;background:rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.65}
+.lines b.g{color:var(--mint)}.lines b.c{color:#ff9aa8}
+.notes{margin:10px 0 0;padding:16px 16px 16px 32px;background:#fff;border:2px solid var(--ink);border-radius:18px;font-size:13px;line-height:1.65;color:var(--sub2)}
+.legal{display:flex;justify-content:center;gap:14px;padding:18px 20px 0;font-size:12px;font-weight:700}.legal a{color:var(--sub)}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:14px 20px calc(18px + env(safe-area-inset-bottom));background:var(--cream);border-top:2px solid var(--ink);z-index:5}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:56px;border-radius:18px;border:2px solid var(--ink);background:var(--red);color:#fff;font-size:17px;font-weight:900;box-shadow:0 3px 0 var(--ink);text-decoration:none}
+.cta:disabled{background:#c9c9c9;color:#555;box-shadow:none;cursor:default}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;height:50px;border-radius:14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font-size:15px;font-weight:900;text-decoration:none}
+.btn.y{background:var(--yel);box-shadow:0 3px 0 var(--ink)}
+.head{display:flex;align-items:center;gap:10px;height:56px;padding:0 16px;background:var(--g);border-bottom:2px solid var(--ink);color:#fff}
+.head button{display:flex;width:44px;height:44px;align-items:center;justify-content:center;border:none;background:none;color:#fff}
+.form{padding:18px 20px 0;display:flex;flex-direction:column;gap:22px}
+.lbl{font-size:15px;font-weight:900}.lbl small{font-size:12px;font-weight:700;color:var(--sub)}
+.row2{display:flex;align-items:baseline;justify-content:space-between}
+.link{border:none;background:none;font-size:13px;font-weight:800;text-decoration:underline;padding:4px}
+.grid{display:grid;gap:6px;margin-top:8px}.g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.chip{height:44px;border:2px solid var(--ink);border-radius:12px;font-size:14px;font-weight:900;padding:0;background:#fff}
+.chip.on{background:var(--g);color:#fff;box-shadow:0 3px 0 var(--ink)}.chip.want.on{background:var(--red)}.chip.big{height:50px;font-size:16px}.chip.big.on{background:var(--yel);color:var(--ink)}
+.inp{display:block;width:100%;height:50px;margin-top:8px;border-radius:14px;border:2px solid var(--ink);padding:0 14px;font-size:16px;background:#fff;outline:none}
+.inp:focus{box-shadow:0 0 0 3px rgba(255,216,77,.8)}
+.chk{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:13px;font-weight:700;line-height:1.45;color:var(--sub2)}.chk input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--ink)}
+.hint{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--sub)}
+.tip{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff6cc;border:2px solid var(--ink);font-size:13px;font-weight:800;line-height:1.45}
+.ages{margin-top:8px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:6px 14px}
+.age{display:flex;align-items:center;justify-content:space-between;padding:10px 0}.age+.age{border-top:1.5px solid #eee}.ages.off .age{opacity:.35}
+.step{width:44px;height:44px;border-radius:22px;border:2px solid var(--ink);background:#fff;font-size:22px;font-weight:900;line-height:1}.step.p{background:var(--yel)}
+.rng{margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--g);color:#fff;font-size:14px;font-weight:800;text-align:center}
+.iglink{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px;padding:10px 14px;border-radius:12px;background:#fff;border:2px dashed var(--ink);font-size:13px;font-weight:800;text-decoration:none;word-break:break-all}
+.pay{background:#fff;border:2px solid var(--ink);border-radius:18px;padding:16px}
+.err{margin:12px 20px 0;padding:12px 14px;border-radius:14px;background:#ffe8ec;border:2px solid #d4163b;color:#a3102e;font-size:14px;font-weight:800}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
+.count div{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:14px;padding:10px 0;text-align:center}.count b{display:block;font-size:24px;font-weight:900}.count small{font-size:11px;font-weight:800;color:var(--sub)}
+dl.mine{margin:12px 0 0;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:6px 16px;font-size:14px}
+dl.mine div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1.5px solid #eee}dl.mine div:last-child{border:none;display:block}
+dl.mine dt{flex:none;color:var(--sub);font-weight:700}dl.mine dd{margin:0;font-weight:800;text-align:right}dl.mine div:last-child dd{text-align:left;margin-top:4px;line-height:1.5}
+.dk{padding:24px 20px 30px}
+.white{background:#fff;color:var(--ink);border:2px solid var(--ink);border-radius:24px;padding:22px 18px;box-shadow:0 5px 0 var(--ink)}
+.chips{display:flex;justify-content:center;gap:6px;margin-top:4px}.chips span{background:#f1f3f6;border-radius:99px;padding:5px 12px;font-size:13px;font-weight:800}
+.box2{margin-top:16px;background:var(--g2);border:2px solid var(--ink);border-radius:20px;padding:16px}.box2 p{margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--lt)}
+.center{text-align:center}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center;z-index:20}
+.sheet{width:100%;max-width:480px;background:#fff;border-radius:24px 24px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}
+.toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:700;z-index:30}
+.load{padding:120px 20px;text-align:center;font-weight:800;color:var(--sub)}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="load">불러오는 중…</div></div>
+<script>
+const $ = (s, r = document) => r.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let voter = null;
+try { voter = localStorage.getItem("wf_voter"); if (!voter) { voter = crypto.randomUUID(); localStorage.setItem("wf_voter", voter); } } catch (e) { voter = crypto.randomUUID(); }
+async function api(path, body) {
+  const r = await fetch("/api/" + path + (body ? "" : (path.includes("?") ? "&" : "?") + "voter=" + encodeURIComponent(voter)),
+    body ? { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ ...body, voter }) } : {});
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw Object.assign(new Error(d.error || "잠시 후 다시 해 주세요"), { status: r.status });
+  return d;
+}
+function toast(t) { const el = document.createElement("div"); el.className = "toast"; el.textContent = t; document.body.appendChild(el); setTimeout(() => el.remove(), 2200); }
+const MBTI = ["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+const ANY = 99;
+const SHIELD = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
+const HEART = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.5-9.2C1 8.3 3.4 5 6.8 5c2 0 3.6 1.1 5.2 3 1.6-1.9 3.2-3 5.2-3 3.4 0 5.8 3.3 4.3 6.8C19.5 16.4 12 21 12 21z"/></svg>';
+const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+
+let C = null, VIEW = "main", RES = null, ERR = "";
+const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", terms: false };
+const app = $("#app");
+const dday = () => Math.max(0, Math.ceil((C.deadline - Date.now()) / 86400e3));
+const ageText = (m) => m.ageUp === ANY && m.ageDown === ANY ? "상관없어요" : `${m.ageUp === ANY ? "~" : m.birth - m.ageUp}~${m.ageDown === ANY ? "" : Math.min(C.maxBirth, m.birth + m.ageDown)}년생`;
+
+function render() {
+  app.className = "app" + (["result", "waiting", "mutual", "refund", "closed"].includes(VIEW) ? " dark" : "");
+  ({ main: vMain, apply: vApply, done: vDone, matching: vMatching, result: vResult, waiting: vWaiting, mutual: vMutual, refund: vRefund, closed: vClosed })[VIEW]();
+  window.scrollTo(0, 0);
+}
+function cardHtml(card, sample) {
+  return `<div class="card sh">
+    <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;font-weight:800;color:var(--lt2)">웅이프 궁합 카드${sample ? " · 예시" : ""}</span>
+    <span class="tag" style="background:var(--yel);font-size:11px;padding:2px 8px">서로 원한 조합 ♥</span></div>
+    <div class="vs"><b class="ol">${card.a}</b><span>♥</span><b class="ol">${card.b}</b></div>
+    <div class="score"><b>${card.score}</b><span>점</span></div><div class="ctitle">${esc(card.title)}</div>
+    <div class="lines">${card.good.map((g) => `<div><b class="g">잘 맞는 점</b> ${esc(g)}</div>`).join("")}${card.care.map((c) => `<div style="margin-top:4px"><b class="c">조심할 점</b> ${esc(c)}</div>`).join("")}</div>
+  </div>`;
+}
+const legal = `<nav class="legal" aria-label="약관"><a href="/terms.html#xmas">이용약관</a><a href="/refund.html#xmas">환불정책</a><a href="/privacy.html#xmas">개인정보처리방침</a></nav>`;
+
+// ---------- 1. 첫 화면 ----------
+function vMain() {
+  const live = C.open && C.phase === "open";
+  app.innerHTML = `<div class="hero">
+    <div class="top"><a class="brand" href="/"><b>웅이프</b><span>만약에 신청소</span></a>${C.kakao && !C.loggedIn ? `<a class="pill" href="${loginUrl()}">카카오 로그인</a>` : ""}</div>
+    <div style="display:flex;gap:6px;margin-top:6px"><span class="tag" style="background:var(--yel);transform:rotate(-2deg)">크리스마스 이벤트</span>${C.phase === "open" ? `<span class="tag" style="background:var(--red);color:#fff">신청 마감 D-${dday()}</span>` : ""}</div>
+    <h1 class="ol" style="margin-top:14px;font-size:40px;line-height:1.15;letter-spacing:-1px">올해 크리스마스엔<br>MBTI 궁합으로<br>만나 볼래요?</h1>
+    <p class="lead">원하는 MBTI를 고르면 웅이프가 궁합 제일 좋은 상대를 찾아 드려요. 결과는 크리스마스 전 <b style="color:var(--yel)">12월 18일 저녁 6시</b>에 공개!</p>
+    <img class="heroimg" src="/xmas/hero.jpg" alt="눈 오는 밤, 크리스마스 트리 옆 벤치에 혼자 앉아 손을 든 웅이">
+    <div class="guard"><i>${SHIELD}</i><div><b style="display:block;font-size:18px;font-weight:900;line-height:1.3">원하는 MBTI 상대가 없으면<br>전액 자동 환불</b><small style="display:block;margin-top:2px;font-size:12px;font-weight:800;color:#145c33">손해 볼 일 없이 신청하세요</small></div></div>
+  </div>
+  <section class="sec"><h2>이렇게 진행돼요</h2><ol class="steps">
+    <li><span class="n">1</span><div><b>신청하고 결제해요</b><small>내 MBTI와 원하는 MBTI를 골라요. 12월 17일 밤 12시까지 받아요.</small></div></li>
+    <li><span class="n">2</span><div><b>웅이프가 궁합으로 매칭해요</b><small>서로 원하는 MBTI·나이·지역이 맞는 사람끼리만 1:1로 짝지어요. 조건 맞는 상대가 없으면 12월 18일에 전액 자동 환불돼요.</small></div></li>
+    <li><span class="n">3</span><div><b>12월 18일 저녁 6시, 상대 공개</b><small>상대 MBTI·나이대·한 줄 소개를 먼저 보고, 서로 좋아요를 누르면 인스타 아이디가 열려요.</small></div></li>
+  </ol></section>
+  <section class="sec"><h2>결과와 함께 받는 궁합 카드</h2><div style="margin-top:12px">${cardHtml({ a: "ENFP", b: "INFJ", score: 95, title: "크리스마스 찰떡 궁합", good: ["현실 감각 + 상상력, 서로 안 보이던 걸 보여 줘요"], care: ["약속 시간 5분 전 vs 5분 후 도착"] }, true)}</div></section>
+  <section class="sec"><h2>꼭 읽어 주세요</h2><ul class="notes">
+    <li>성인(${C.maxBirth}년생까지)만 신청할 수 있어요.</li>
+    <li>서로가 원하는 MBTI, 나이, 지역 조건이 모두 맞을 때만 매칭돼요. 맞는 상대가 없으면 12월 18일에 결제가 전액 자동 취소돼요.</li>
+    <li>결과 공개 후 12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요. 이때는 매칭이 된 것이라 환불되지 않아요.</li>
+    <li>신청 후에는 12월 17일까지 조건만 수정할 수 있어요.</li>
+  </ul></section>${legal}
+  <div class="bar">${live ? `<button class="cta" id="go">신청하기</button>` : `<button class="cta" disabled>${C.phase === "open" ? "곧 신청이 열려요" : "신청이 마감됐어요"}</button>`}</div>`;
+  if (live) $("#go").onclick = startApply;
+}
+function loginUrl() { return "/api/auth/kakao?voter=" + encodeURIComponent(voter) + "&next=/xmas/"; }
+function startApply() {
+  if (C.kakao && !C.loggedIn) { location.href = loginUrl(); return; }
+  VIEW = "apply"; ERR = ""; render();
+}
+
+// ---------- 2. 신청서 (+ 수정) ----------
+let widgets = null, widgetOn = false;
+function vApply() {
+  const edit = !!C.me;
+  const years = []; for (let y = C.maxBirth; y >= C.minBirth; y--) years.push(y);
+  const b = Number(F.birth) || 2000;
+  const range = F.anyAge ? "나이 상관없이 매칭해요" : `${F.ageUp >= 10 ? "~" + (b - 10) : b - F.ageUp}년생부터 ${F.ageDown >= 10 ? C.maxBirth : Math.min(C.maxBirth, b + F.ageDown)}년생까지 만나요`;
+  const av = (v) => v === 0 ? "안 돼요" : v >= 10 ? "10살+" : "~" + v + "살";
+  app.innerHTML = `<div class="head"><button id="back" aria-label="뒤로">${BACK}</button><b style="font-size:17px;font-weight:900">${edit ? "조건 수정" : "크리스마스 매칭 신청"}</b></div>
+  ${ERR ? `<div class="err" role="alert">${esc(ERR)}</div>` : ""}
+  <div class="form">
+    <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>MBTI·나이·지역 조건을 넓힐수록 매칭 확률이 올라가요</div>
+    <div><div class="lbl">성별</div><div class="grid g2">${["남", "여"].map((g) => `<button class="chip big ${F.gender === g ? "on" : ""}" data-g="${g}">${g === "남" ? "남자" : "여자"}</button>`).join("")}</div></div>
+    <div><label class="lbl" for="birth">출생연도</label>
+      <select class="inp" id="birth"><option value="">골라 주세요</option>${years.map((y) => `<option value="${y}" ${String(F.birth) === String(y) ? "selected" : ""}>${y}년생</option>`).join("")}</select>
+      ${edit ? "" : `<label class="chk"><input type="checkbox" id="adult" ${F.adult ? "checked" : ""}>만 19세 이상 성인이에요</label>`}</div>
+    <div><div class="lbl">내 MBTI</div><div class="grid g4">${MBTI.map((t) => `<button class="chip ${F.mbti === t ? "on" : ""}" data-me="${t}">${t}</button>`).join("")}</div></div>
+    <div><div class="row2"><div class="lbl">만나고 싶은 MBTI <small>여러 개 OK</small></div><button class="link" id="allW">상관없어요</button></div>
+      <div class="grid g4">${MBTI.map((t) => `<button class="chip want ${F.wants.includes(t) ? "on" : ""}" data-w="${t}" aria-pressed="${F.wants.includes(t)}">${t}</button>`).join("")}</div>
+      <p class="hint">상대도 내 MBTI를 원해야 매칭돼요. 많이 고를수록 매칭 확률이 올라가요.</p></div>
+    <div><div class="row2"><div class="lbl">만나고 싶은 나이</div><button class="link" id="anyAge" style="color:${F.anyAge ? "var(--red)" : "var(--ink)"}">나이 상관없어요</button></div>
+      <div class="ages ${F.anyAge ? "off" : ""}">${[["ageUp", "연상", "나보다 나이 많은 쪽"], ["ageDown", "연하", "나보다 나이 적은 쪽"]].map(([k, l, s]) => `<div class="age"><div><b style="font-size:15px">${l}</b><small style="display:block;font-size:12px;font-weight:700;color:var(--sub)">${s}</small></div>
+        <div style="display:flex;align-items:center;gap:8px"><button class="step" data-a="${k}" data-d="-1" aria-label="${l} 줄이기">−</button><b style="min-width:54px;text-align:center;font-size:18px;font-weight:900">${av(F[k])}</b><button class="step p" data-a="${k}" data-d="1" aria-label="${l} 늘리기">+</button></div></div>`).join("")}</div>
+      <div class="rng">${F.birth ? range : "출생연도를 고르면 범위가 보여요"}</div></div>
+    <div><label class="lbl" for="region">사는 지역</label><select class="inp" id="region"><option value="">골라 주세요</option>${C.regions.map((r) => `<option ${F.region === r ? "selected" : ""}>${r}</option>`).join("")}</select></div>
+    <div><div class="row2"><div class="lbl">만나고 싶은 지역 <small>여러 개 OK</small></div><button class="link" id="allR">지역 상관없어요</button></div>
+      <div class="grid g4">${C.regions.map((r) => `<button class="chip ${F.regions.includes(r) ? "on" : ""}" style="height:40px" data-r="${r}" aria-pressed="${F.regions.includes(r)}">${r}</button>`).join("")}</div></div>
+    <div><label class="lbl" for="intro">한 줄 소개 <small>상대에게 먼저 보여요</small></label>
+      <input class="inp" id="intro" maxlength="40" value="${esc(F.intro)}" placeholder="예: 주말엔 카페 투어, 평일엔 러닝해요" style="font-size:15px">
+      <div style="text-align:right;margin-top:4px;font-size:12px;color:var(--sub)"><span id="ilen">${F.intro.length}</span>/40 · 연락처·아이디는 못 적어요</div></div>
+    <div><label class="lbl" for="insta">인스타그램 아이디 <small>서로 좋아요일 때만 공개</small></label>
+      <input class="inp" id="insta" value="${esc(F.insta)}" placeholder="@아이디" autocapitalize="off" autocomplete="off" spellcheck="false">
+      <div id="igbox"></div><small style="display:block;margin-top:4px;font-size:12px;color:var(--sub)">오타가 나면 매칭돼도 상대가 나를 못 찾아요</small></div>
+    <div><label class="lbl" for="email">결과 알림 받을 이메일 <small>선택</small></label>
+      <input class="inp" id="email" type="email" value="${esc(F.email)}" placeholder="12월 18일 저녁 6시에 결과가 나오면 메일로 알려 드려요" style="font-size:15px"></div>
+    ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
+      <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드<br>조건 맞는 상대가 없으면 12월 18일 전액 자동 환불</div>
+      ${C.test ? `<div style="margin-top:8px;font-size:12px;font-weight:800;color:#a3102e">테스트 결제 모드 (실제 돈이 나가지 않아요)</div>` : ""}
+      <div id="payment-method" style="margin-top:10px"></div><div id="agreement"></div>
+      <label class="chk"><input type="checkbox" id="terms" ${F.terms ? "checked" : ""}><span><a href="/terms.html#xmas" target="_blank">이용약관</a>, <a href="/refund.html#xmas" target="_blank">환불정책</a>에 동의하고, 매칭을 위한 <a href="/privacy.html#xmas" target="_blank">개인정보 수집</a>(이벤트 후 삭제)에 동의해요</span></label></div>`}
+  </div>
+  <div class="bar"><button class="cta" id="submit">${edit ? "수정 저장하기" : C.price.toLocaleString() + "원 결제하기"}</button></div>`;
+  bindApply(edit);
+  if (!edit) mountToss();
+}
+function igPreview() {
+  const v = F.insta.replace(/^@+/, "").trim();
+  $("#igbox").innerHTML = /^[A-Za-z0-9._]{1,30}$/.test(v) ? `<a class="iglink" href="https://www.instagram.com/${encodeURIComponent(v)}/" target="_blank" rel="noopener"><span>instagram.com/${esc(v)} 맞나요?</span><span style="flex:none;color:var(--red)">눌러서 확인 →</span></a>` : "";
+}
+function bindApply(edit) {
+  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.email = $("#email").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#terms")) F.terms = $("#terms").checked; };
+  const re = () => { keep(); const y = window.scrollY; vApply(); window.scrollTo(0, y); };
+  $("#back").onclick = () => { keep(); VIEW = edit ? "done" : "main"; render(); };
+  app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { F.gender = b.dataset.g; re(); });
+  app.querySelectorAll("[data-me]").forEach((b) => b.onclick = () => { F.mbti = b.dataset.me; re(); });
+  app.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => { const t = b.dataset.w; F.wants = F.wants.includes(t) ? F.wants.filter((x) => x !== t) : [...F.wants, t]; re(); });
+  app.querySelectorAll("[data-r]").forEach((b) => b.onclick = () => { const t = b.dataset.r; F.regions = F.regions.includes(t) ? F.regions.filter((x) => x !== t) : [...F.regions, t]; re(); });
+  app.querySelectorAll("[data-a]").forEach((b) => b.onclick = () => { const k = b.dataset.a; F[k] = Math.max(0, Math.min(10, F[k] + Number(b.dataset.d))); F.anyAge = false; re(); });
+  $("#allW").onclick = () => { F.wants = F.wants.length === 16 ? [] : [...MBTI]; re(); };
+  $("#allR").onclick = () => { F.regions = F.regions.length === C.regions.length ? [] : [...C.regions]; re(); };
+  $("#anyAge").onclick = () => { F.anyAge = !F.anyAge; re(); };
+  $("#birth").onchange = (e) => { F.birth = e.target.value; re(); };
+  $("#region").onchange = (e) => { F.region = e.target.value; keep(); };
+  $("#intro").oninput = (e) => { $("#ilen").textContent = e.target.value.length; };
+  $("#insta").oninput = (e) => { F.insta = e.target.value; igPreview(); };
+  igPreview();
+  $("#submit").onclick = () => { keep(); submit(edit); };
+}
+function payload() {
+  return { gender: F.gender, birth: Number(F.birth), adult: F.adult, mbti: F.mbti, wants: F.wants, ageUp: F.anyAge ? ANY : F.ageUp, ageDown: F.anyAge ? ANY : F.ageDown,
+    region: F.region, regions: F.regions, intro: F.intro, insta: F.insta, email: F.email, terms: F.terms };
+}
+function loadToss() {
+  return new Promise((ok, no) => { if (window.TossPayments) return ok();
+    const s = document.createElement("script"); s.src = "https://js.tosspayments.com/v2/standard"; s.onload = ok; s.onerror = () => no(new Error("결제창을 불러오지 못했어요. 새로고침해 주세요")); document.head.appendChild(s); });
+}
+async function mountToss() {
+  try {
+    await loadToss();
+    if (!widgets) widgets = TossPayments(C.clientKey).widgets({ customerKey: TossPayments.ANONYMOUS });
+    await widgets.setAmount({ currency: "KRW", value: C.price });
+    await Promise.all([widgets.renderPaymentMethods({ selector: "#payment-method", variantKey: "DEFAULT" }), widgets.renderAgreement({ selector: "#agreement", variantKey: "AGREEMENT" })]);
+    widgetOn = true;
+  } catch (e) { $("#payment-method").innerHTML = `<div class="hint">${esc(e.message || "결제창을 불러오지 못했어요")}</div>`; }
+}
+async function submit(edit) {
+  const btn = $("#submit"); btn.disabled = true;
+  try {
+    if (edit) {
+      const d = await api("xmas/update", payload());
+      C.me = d.me; VIEW = "done"; ERR = ""; render(); toast("조건을 바꿨어요");
+      return;
+    }
+    if (!widgetOn) throw new Error("결제창이 아직 준비 중이에요. 잠시 후 다시 눌러 주세요");
+    const o = await api("xmas/create", payload());
+    await widgets.requestPayment({ orderId: o.orderId, orderName: o.orderName, successUrl: location.origin + "/xmas/?pay=success", failUrl: location.origin + "/xmas/?pay=fail", customerName: "웅이프 매칭" });
+  } catch (e) {
+    btn.disabled = false;
+    if (e.code === "USER_CANCEL") return;
+    ERR = e.message || "다시 시도해 주세요"; const y = window.scrollY; vApply(); window.scrollTo(0, 0); void y;
+  }
+}
+
+// ---------- 3. 신청 완료 ----------
+function countdown() {
+  let s = Math.max(0, Math.floor((C.reveal - Date.now()) / 1000));
+  const d = Math.floor(s / 86400); s -= d * 86400; const h = Math.floor(s / 3600); s -= h * 3600; const m = Math.floor(s / 60);
+  return [d, String(h).padStart(2, "0"), String(m).padStart(2, "0")];
+}
+function vDone() {
+  const m = C.me, [d, hh, mm] = countdown(), canEdit = C.phase === "open";
+  app.innerHTML = `<div class="hero center" style="padding-top:24px">
+    <span class="tag" style="background:var(--mint)">신청 완료</span>
+    <h1 class="ol" style="margin-top:14px;font-size:32px;line-height:1.2;letter-spacing:-1px">12월 18일 저녁 6시에<br>만나요!</h1>
+    <p class="lead">12월 17일 마감 후 서로 조건이 맞는 상대를 찾아요.<br>상대가 없으면 18일에 전액 자동 환불돼요</p>
+    <div class="count"><div><b>${d}</b><small>일</small></div><div><b>${hh}</b><small>시간</small></div><div><b>${mm}</b><small>분</small></div><div style="background:var(--yel)"><b style="font-size:17px;line-height:1.2">12/18<br>6PM</b><small>공개</small></div></div>
+  </div>
+  <section class="sec"><h2>내 신청서</h2>
+    <dl class="mine">
+      <div><dt>나</dt><dd>${m.gender === "남" ? "남자" : "여자"} · ${m.mbti} · ${m.birth}년생 · ${esc(m.region)}</dd></div>
+      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}</dd></div>
+      <div><dt>원하는 나이</dt><dd>${ageText(m)}</dd></div>
+      <div><dt>원하는 지역</dt><dd>${m.regions.length === C.regions.length ? "상관없어요" : m.regions.join(" · ")}</dd></div>
+      <div><dt>한 줄 소개</dt><dd>${esc(m.intro)}</dd></div>
+    </dl>
+    ${canEdit ? `<button class="btn" id="edit" style="margin-top:10px">조건 수정하기 <small style="margin-left:6px;font-size:12px;font-weight:700;color:var(--sub)">12월 17일까지</small></button><p class="hint">조건을 넓힐수록 매칭 확률이 올라가요</p>` : `<p class="hint">마감돼서 지금은 매칭을 준비하고 있어요.</p>`}
+  </section>
+  <section class="sec"><div style="background:#fff6cc;border:2px solid var(--ink);border-radius:18px;padding:16px">
+    <b style="font-size:15px">기다리는 동안</b><p style="margin:6px 0 0;font-size:13px;line-height:1.55;color:var(--sub2)">웅이프 MBTI 캐릭터들과 소개팅 게임으로 미리 연습해 볼래요?</p>
+    <a class="btn y" href="/sogaeting/" style="margin-top:12px">만약에 소개팅 하러 가기</a></div></section>
+  <section class="sec"><button class="btn" id="share">친구한테 같이 신청하자고 공유하기</button></section>${legal}`;
+  if (canEdit) $("#edit").onclick = () => { fillForm(m); VIEW = "apply"; ERR = ""; render(); };
+  $("#share").onclick = shareLink;
+}
+function fillForm(m) {
+  Object.assign(F, { gender: m.gender, birth: String(m.birth), adult: true, mbti: m.mbti, wants: [...m.wants], ageUp: m.ageUp === ANY ? 3 : m.ageUp, ageDown: m.ageDown === ANY ? 3 : m.ageDown,
+    anyAge: m.ageUp === ANY && m.ageDown === ANY, region: m.region, regions: [...m.regions], intro: m.intro, insta: m.insta, email: m.email, terms: true });
+}
+async function shareLink() {
+  const url = location.origin + "/xmas/", text = "웅이프 크리스마스 MBTI 소개팅 같이 신청하자! 원하는 MBTI 상대 없으면 전액 환불이래";
+  try { if (navigator.share) { await navigator.share({ title: "크리스마스 MBTI 소개팅", text, url }); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(text + " " + url); toast("링크를 복사했어요"); } catch (e) { prompt("이 링크를 복사해 주세요", url); }
+}
+function vMatching() {
+  app.innerHTML = `<div class="hero center" style="padding:40px 20px 30px"><span class="tag" style="background:var(--yel)">매칭 중</span>
+    <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">곧 결과가 나와요</h1>
+    <p class="lead">${C.me ? "12월 18일 저녁 6시에 이 페이지에서 확인해 주세요" : "이번 크리스마스 매칭 신청은 마감됐어요"}</p></div>${legal}`;
+}
+
+// ---------- 4. 결과 / 4-1. 기다림 / 5. 성공 / 6. 환불 ----------
+function vResult() {
+  const p = RES.partner;
+  app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:var(--red);color:#fff">12월 18일 저녁 6시 · 크리스마스 전에 만나요</span>
+    <h1 class="ol" style="margin-top:12px;font-size:32px;line-height:1.2;letter-spacing:-1px">당신의 크리스마스<br>매칭 상대</h1></div>
+    <div class="white" style="margin-top:20px"><div style="display:flex;justify-content:center"><span class="tag" style="background:var(--yel)">서로 원한 조합 ♥</span></div>
+      <div class="center" style="margin-top:14px"><b style="font-size:54px;font-weight:900;letter-spacing:-1px;color:var(--g)">${p.mbti}</b></div>
+      <div class="chips"><span>${esc(p.age)}</span><span>${esc(p.region)}</span></div>
+      <div style="margin-top:16px;background:var(--cream);border-radius:16px;padding:14px 16px"><small style="font-size:12px;font-weight:800;color:var(--sub)">한 줄 소개</small><p style="margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.5">"${esc(p.intro)}"</p></div>
+      <div style="margin-top:14px;display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px dashed #b8bec4;border-radius:14px;font-size:13px;font-weight:700;color:var(--sub)">인스타 아이디는 서로 좋아요를 누르면 열려요</div></div>
+    <div style="margin-top:18px">${cardHtml(RES.card)}<button class="btn" id="save" style="margin-top:10px">궁합 카드 저장해서 스토리에 올리기</button></div>
+    <div style="margin-top:22px">${RES.likeClosed ? `<div class="box2"><b>좋아요 기한이 지났어요</b><p>12월 23일까지 서로 좋아요가 되지 않아 매칭이 끝났어요.</p></div>` :
+      `<button class="cta" id="like" style="height:60px;font-size:18px">${HEART} 좋아요 보내기</button>
+      <p class="center" style="margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--lt2)">상대가 좋아요를 눌렀는지는 서로 누르기 전까진 안 보여요.<br>12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요.</p>`}</div></div>`;
+  $("#save").onclick = () => saveCard(RES.card);
+  if ($("#like")) $("#like").onclick = sendLike;
+}
+async function sendLike() {
+  const b = $("#like"); if (b) b.disabled = true;
+  try { const d = await api("xmas/like", {}); RES.liked = true; if (d.mutual) { RES.mutual = true; RES.partner.insta = d.insta; VIEW = "mutual"; } else VIEW = "waiting"; render(); }
+  catch (e) { toast(e.message); if (b) b.disabled = false; }
+}
+function vWaiting() {
+  app.innerHTML = `<div class="dk"><div class="center">
+    <div style="display:inline-flex;width:72px;height:72px;border-radius:36px;background:#fff;border:2px solid var(--ink);align-items:center;justify-content:center;box-shadow:0 4px 0 var(--ink);color:var(--red)">${HEART}</div>
+    <h1 class="ol" style="margin-top:16px;font-size:32px;line-height:1.2">좋아요 보냈어요!</h1><p class="lead">상대도 좋아요를 누르면 서로의<br>인스타 아이디가 열려요</p></div>
+    <div class="white" style="margin-top:22px;padding:18px"><div style="display:flex;align-items:center;justify-content:space-between"><b style="font-size:15px">상대 응답 기다리는 중</b><span class="tag" style="background:#fff6cc;font-size:12px;padding:2px 8px">12월 23일까지</span></div>
+      <div style="display:flex;align-items:center;gap:10px;margin-top:14px">
+        <div style="flex:1;text-align:center;padding:12px 0;border-radius:14px;background:#ffe8ec;border:2px solid var(--ink)"><small style="display:block;font-size:11px;font-weight:800;color:#a3102e">나</small><b style="font-size:20px">${RES.me.mbti}</b><small style="display:block;font-size:12px;font-weight:800;color:#a3102e">좋아요 ♥</small></div>
+        <span style="font-size:20px;font-weight:900;color:#b8bec4">···</span>
+        <div style="flex:1;text-align:center;padding:12px 0;border-radius:14px;background:#f1f3f6;border:2px dashed #b8bec4"><small style="display:block;font-size:11px;font-weight:800;color:var(--sub)">상대</small><b style="font-size:20px">${RES.partner.mbti}</b><small style="display:block;font-size:12px;font-weight:800;color:var(--sub)">아직 몰라요</small></div></div>
+      <p style="margin:14px 0 0;font-size:13px;line-height:1.55;color:var(--sub2)">12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요. 매칭은 이미 된 것이라 이때는 환불되지 않아요.</p></div>
+    <div class="box2"><b>${RES.me.email ? "상대가 누르면 메일로 알려 드려요" : "가끔 이 페이지에 들러 주세요"}</b><p>${RES.me.email ? "신청할 때 적은 이메일로 바로 알림이 가요. 이 페이지에서도 확인할 수 있어요." : "상대가 좋아요를 누르면 이 페이지에서 인스타 아이디가 열려요."}</p></div>
+    <button class="btn y" id="again" style="margin-top:20px">궁합 카드 다시 보기</button></div>`;
+  $("#again").onclick = () => { VIEW = "result"; render(); };
+}
+function vMutual() {
+  const p = RES.partner, ig = p.insta;
+  app.innerHTML = `<div class="dk"><div class="center">
+    <div style="display:inline-flex;width:72px;height:72px;border-radius:36px;background:var(--red);border:2px solid var(--ink);align-items:center;justify-content:center;box-shadow:0 4px 0 var(--ink);color:#fff">${HEART}</div>
+    <h1 class="ol" style="margin-top:16px;font-size:34px;line-height:1.2">서로 좋아요!<br>매칭 성공</h1><p class="lead">이제 인스타로 먼저 인사해 보세요</p></div>
+    <div class="white center" style="margin-top:22px"><small style="font-size:12px;font-weight:800;color:var(--sub)">${p.mbti} · ${esc(p.age)} · ${esc(p.region)}</small>
+      <div style="margin-top:8px;font-size:26px;font-weight:900;word-break:break-all">@${esc(ig)}</div>
+      <a class="btn y" href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener" style="margin-top:16px;height:52px">인스타에서 프로필 보기</a>
+      <button class="btn" id="copy" style="margin-top:8px;height:44px">아이디 복사</button></div>
+    <div class="box2"><b>첫 메시지가 고민이라면</b><p>"웅이프 크리스마스 매칭으로 왔어요! 궁합 ${RES.card.score}점이래요"처럼 궁합 카드 얘기로 시작해 보세요.</p></div>
+    <div class="box2"><b>안전하게 만나요</b><ul style="margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--lt)"><li>첫 만남은 사람 많은 곳에서, 낮 시간에</li><li>불쾌한 연락을 받으면 아래에서 신고해 주세요</li></ul>
+      <button class="link" id="report" style="margin-top:6px;color:#ff9aa8;padding:6px 0">이 상대 신고하기</button></div>
+    <button class="btn" id="save" style="margin-top:16px">궁합 카드 저장해서 스토리에 올리기</button></div>`;
+  $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(ig); toast("아이디를 복사했어요"); } catch (e) { prompt("아이디를 복사해 주세요", ig); } };
+  $("#report").onclick = openReport;
+  $("#save").onclick = () => saveCard(RES.card);
+}
+function openReport() {
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="sheet" role="dialog" aria-label="신고하기"><b style="font-size:17px">신고하기</b><p class="hint" style="margin-top:6px">어떤 일이 있었는지 적어 주세요. 확인 후 조치해요.</p>
+    <textarea id="rs" maxlength="300" style="width:100%;height:110px;margin-top:10px;border:2px solid var(--ink);border-radius:14px;padding:12px;font:inherit;font-size:15px"></textarea>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="rc">닫기</button><button class="btn y" id="rg">신고 보내기</button></div></div>`;
+  document.body.appendChild(m);
+  m.onclick = (e) => { if (e.target === m) m.remove(); };
+  $("#rc", m).onclick = () => m.remove();
+  $("#rg", m).onclick = async () => { try { await api("xmas/report", { reason: $("#rs", m).value }); m.remove(); toast("신고가 접수됐어요"); } catch (e) { toast(e.message); } };
+}
+function vRefund() {
+  const c = RES.card, refunded = RES.refunded;
+  app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:#fff">12월 18일 저녁 6시 매칭 결과</span>
+    <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번엔 조건 맞는<br>상대가 없었어요</h1><p class="lead">원하는 MBTI·나이·지역이 서로 맞는 신청자를 찾지 못했어요</p></div>
+    <div style="margin-top:20px;background:#e8f6ec;color:#145c33;border:2px solid var(--ink);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
+      <div><b style="font-size:16px">${refunded ? `${C.price.toLocaleString()}원 전액 환불 완료` : "전액 환불을 진행하고 있어요"}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">결제 수단으로 자동 취소돼요. 카드사에 따라 반영까지 며칠 걸릴 수 있어요.</small></div></div>
+    <div class="card" style="margin-top:18px"><div style="font-size:12px;font-weight:800;color:var(--lt2)">대신 받는 웅이프 궁합 카드</div><p style="margin:6px 0 0;font-size:14px;line-height:1.55;font-weight:600">${c.a}와 궁합 제일 좋은 웅이프 캐릭터예요</p>
+      <div class="vs"><b class="ol">${c.a}</b><span>♥</span><b class="ol">${c.b}</b></div><div class="score"><b>${c.score}</b><span>점</span></div><div class="ctitle">${esc(c.title)}</div>
+      <a class="btn y" href="/sogaeting/" style="margin-top:16px;height:52px">${c.b} 캐릭터랑 소개팅하러 가기</a></div></div>`;
+}
+function vClosed() {
+  app.innerHTML = `<div class="dk center" style="padding-top:60px"><h1 class="ol" style="font-size:30px;line-height:1.25">결과를 불러오지 못했어요</h1><p class="lead">${esc(ERR)}</p><a class="btn y" href="/xmas/" style="margin-top:20px">다시 불러오기</a></div>`;
+}
+
+// ---------- 궁합 카드 이미지 (스토리 1080×1920) ----------
+async function saveCard(card) {
+  const cv = document.createElement("canvas"); cv.width = 1080; cv.height = 1920; const x = cv.getContext("2d");
+  await document.fonts.load("900 60px Pretendard").catch(() => {});
+  const F = (w, s) => `${w} ${s}px Pretendard, sans-serif`;
+  x.fillStyle = "#1d5a3c"; x.fillRect(0, 0, 1080, 1920);
+  for (let i = 0; i < 90; i++) { x.fillStyle = "rgba(255,255,255," + (0.3 + Math.random() * 0.5) + ")"; x.beginPath(); x.arc(Math.random() * 1080, Math.random() * 1920, 3 + Math.random() * 6, 0, 7); x.fill(); }
+  const rr = (X, Y, W, H, R) => { x.beginPath(); x.roundRect(X, Y, W, H, R); };
+  const out = (t, X, Y, s, col) => { x.font = F(900, s); x.lineJoin = "round"; x.lineWidth = s * 0.16; x.strokeStyle = "#1a1a1a"; x.strokeText(t, X, Y); x.fillStyle = col || "#fff"; x.fillText(t, X, Y); };
+  x.textAlign = "center"; x.textBaseline = "middle";
+  rr(330, 230, 420, 74, 18); x.fillStyle = "#ffd84d"; x.fill(); x.lineWidth = 5; x.strokeStyle = "#1a1a1a"; x.stroke();
+  x.font = F(800, 38); x.fillStyle = "#1a1a1a"; x.fillText("웅이프 크리스마스 매칭", 540, 268);
+  out("우리 궁합은?", 540, 420, 100);
+  rr(90, 540, 900, 1010, 56); x.fillStyle = "#144630"; x.fill(); x.lineWidth = 6; x.strokeStyle = "#1a1a1a"; x.stroke();
+  out(card.a, 330, 700, 120); out(card.b, 750, 700, 120); x.font = F(900, 80); x.fillStyle = "#ff9aa8"; x.fillText("♥", 540, 700);
+  x.font = F(900, 220); x.fillStyle = "#ffd84d"; x.fillText(String(card.score), 510, 900); x.font = F(800, 70); x.fillText("점", 700, 930);
+  x.font = F(900, 60); x.fillStyle = "#fff"; x.fillText(card.title, 540, 1060);
+  x.textAlign = "left"; x.font = F(700, 40);
+  const lines = [...card.good.map((g) => ["잘 맞는 점", g, "#9df2c8"]), ...card.care.map((c) => ["조심할 점", c, "#ff9aa8"])];
+  let y = 1170; for (const [k, t, col] of lines) { x.fillStyle = col; x.font = F(900, 38); x.fillText(k, 150, y); x.fillStyle = "#e6f4ea"; x.font = F(600, 36);
+    const words = t.split(" "); let ln = "", yy = y + 50; for (const w of words) { const test = ln ? ln + " " + w : w; if (x.measureText(test).width > 780) { x.fillText(ln, 150, yy); ln = w; yy += 46; } else ln = test; } x.fillText(ln, 150, yy); y = yy + 70; }
+  x.textAlign = "center"; x.font = F(800, 40); x.fillStyle = "#fff"; x.fillText("@woong.if · woongif.pages.dev/xmas", 540, 1700);
+  const blob = await new Promise((ok) => cv.toBlob(ok, "image/png"));
+  const file = new File([blob], `woongif-xmas-${card.a}-${card.b}.png`, { type: "image/png" });
+  try { if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: "웅이프 궁합 카드" }); return; } } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; document.body.appendChild(a); a.click(); a.remove(); toast("이미지를 저장했어요");
+}
+
+// ---------- 시작 ----------
+async function boot() {
+  const q = new URLSearchParams(location.search);
+  try { C = await api("xmas/config"); } catch (e) { ERR = e.message; VIEW = "closed"; render(); return; }
+  if (q.get("pay") === "success") {
+    try { const d = await api("xmas/confirm", { orderId: q.get("orderId"), paymentKey: q.get("paymentKey"), amount: Number(q.get("amount")) }); C.me = d.me; history.replaceState(null, "", "/xmas/"); VIEW = "done"; render(); toast("신청이 완료됐어요!"); return; }
+    catch (e) { history.replaceState(null, "", "/xmas/"); ERR = e.message; }
+  }
+  if (q.get("pay") === "fail") { history.replaceState(null, "", "/xmas/"); ERR = q.get("message") || "결제가 취소됐어요"; }
+  if (C.phase === "reveal" && C.me) {
+    try { RES = await api("xmas/result"); VIEW = !RES.partner ? "refund" : RES.mutual ? "mutual" : RES.liked ? "waiting" : "result"; }
+    catch (e) { ERR = e.message; VIEW = "closed"; }
+  } else if (C.me && C.me.status === "paid") VIEW = C.phase === "open" ? "done" : "matching";
+  else if (C.phase !== "open") VIEW = C.me ? "matching" : "main";
+  else if (ERR) VIEW = "apply";
+  else VIEW = "main";
+  render();
+}
+boot();
+</script>
+</body>
+</html>

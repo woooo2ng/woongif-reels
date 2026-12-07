@@ -1,4 +1,5 @@
 // 웅이프 만약에 신청소 — API (Cloudflare Pages Functions + D1)
+import { xmasApi } from "../../lib/xmas.js";
 // 바인딩: DB (D1), 환경변수: ADMIN_PASSWORD
 
 const MBTI = [
@@ -457,6 +458,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
   const body = method === "POST" ? await request.json().catch(() => ({})) : {};
   const url = new URL(request.url);
   const salt = env.ADMIN_PASSWORD || "woongif";
+  const xmH = () => ({ json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, toss, tossKeys, ipHash });
 
   // 차단된 기기·인터넷은 글쓰기·하트 막기 (보기는 가능)
   if (method === "POST" && !path.startsWith("admin/") && path !== "visit" && !path.startsWith("auth/")) {
@@ -714,10 +716,13 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const v = url.searchParams.get("voter") || "";
     const state = crypto.randomUUID() + "." + (validVoter(v) ? v : "");
     const q = new URLSearchParams({ client_id: env.KAKAO_REST_KEY, redirect_uri: url.origin + "/api/auth/kakao/callback", response_type: "code", state });
-    return new Response(null, { status: 302, headers: {
-      location: "https://kauth.kakao.com/oauth/authorize?" + q,
-      "set-cookie": `wf_st=${encodeURIComponent(state)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`,
-    } });
+    const nx = url.searchParams.get("next") || "";
+    const okNext = /^\/[a-z0-9\-\/]*$/.test(nx) && !nx.startsWith("//");
+    return new Response(null, { status: 302, headers: [
+      ["location", "https://kauth.kakao.com/oauth/authorize?" + q],
+      ["set-cookie", `wf_st=${encodeURIComponent(state)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax`],
+      ["set-cookie", okNext ? `wf_nx=${encodeURIComponent(nx)}; Path=/; Max-Age=600; HttpOnly; Secure; SameSite=Lax` : "wf_nx=; Path=/; Max-Age=0"],
+    ] });
   }
   if (path === "auth/kakao/callback" && method === "GET") {
     const back = (msg) => new Response(null, { status: 302, headers: { location: "/#town" + (msg ? "?login=" + encodeURIComponent(msg) : ""), "set-cookie": "wf_st=; Path=/; Max-Age=0" } });
@@ -748,8 +753,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
         }
       }
       const tok = await makeSession(env, uid);
+      const nx = decodeURIComponent(getCookie(request, "wf_nx") || "");
       return new Response(null, { status: 302, headers: [
-        ["location", "/#town"],
+        ["location", /^\/[a-z0-9\-\/]*$/.test(nx) && !nx.startsWith("//") ? nx : "/#town"],
+        ["set-cookie", "wf_nx=; Path=/; Max-Age=0"],
         ["set-cookie", `wf_s=${tok}; Path=/; Max-Age=${180 * 86400}; HttpOnly; Secure; SameSite=Lax`],
         ["set-cookie", "wf_st=; Path=/; Max-Age=0"],
       ] });
@@ -1074,6 +1081,12 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const mail = notifyOrder(env, o, "cancel", url.origin);
     if (waitUntil) waitUntil(mail); else await mail;
     return json({ ok: true });
+  }
+
+  // ---------- 크리스마스 MBTI 소개팅 매칭 (lib/xmas.js) ----------
+  if (path.startsWith("xmas/")) {
+    const r = await xmasApi({ path, method, body, url, request, env, db, salt, h: xmH(), waitUntil });
+    if (r) return r;
   }
 
   // ---------- 내 정보: 내가 하트 누른 것 + 내가 쓴 글 ----------
@@ -1529,6 +1542,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
         .bind(st, body.link !== undefined ? clean(body.link, 300) || null : o.link, body.script !== undefined ? clean(body.script, 300) || null : o.script_link,
           body.note !== undefined ? String(body.note).slice(0, 1000) : o.note, o.id).run();
       return json({ ok: true });
+    }
+    if (path.startsWith("admin/xmas")) {
+      const r = await xmasApi({ path, method, body, url, request, env, db, salt, h: xmH(), waitUntil });
+      if (r) return r;
     }
     if (path === "admin/check") return json({ ok: true });
   }

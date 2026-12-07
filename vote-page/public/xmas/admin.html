@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>크리스마스 매칭 관리</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#1a1a1a;font-family:Pretendard,system-ui,sans-serif;font-size:14px}
+button,input{font:inherit}button{cursor:pointer}
+.wrap{max-width:1100px;margin:0 auto;padding:20px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}
+.muted{color:#55606a}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.st{background:#fff;border:2px solid #1a1a1a;border-radius:14px;padding:12px}.st b{display:block;font-size:24px}.st small{color:#55606a;font-weight:700}
+.box{background:#fff;border:2px solid #1a1a1a;border-radius:16px;padding:16px;margin-top:10px}
+.btn{height:40px;padding:0 16px;border-radius:12px;border:2px solid #1a1a1a;background:#fff;font-weight:800}
+.btn.y{background:#ffd84d}.btn.r{background:#e0474f;color:#fff}.btn.g{background:#1d5a3c;color:#fff}
+.btn:disabled{opacity:.4;cursor:default}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tw{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{border:1px solid #dde4e0;padding:6px 8px;text-align:left;vertical-align:top}th{background:#eef3f0;white-space:nowrap}
+.pill{display:inline-block;padding:1px 8px;border-radius:99px;font-size:12px;font-weight:800;background:#eee}
+.pill.paid{background:#d6f5e3}.pill.refunded{background:#ffe8ec}
+.log{margin-top:10px;font-weight:700;white-space:pre-wrap}
+#login{max-width:360px;margin:80px auto}
+</style>
+</head>
+<body>
+<div id="login" class="box"><h1>크리스마스 매칭 관리</h1><p class="muted">신청소 관리자 비밀번호를 넣어 주세요</p>
+  <form id="lf" class="row"><input id="pw" type="password" autocomplete="current-password" aria-label="비밀번호" style="flex:1;height:40px;border:2px solid #1a1a1a;border-radius:12px;padding:0 12px"><button class="btn y">들어가기</button></form><div id="lerr" class="log" style="color:#a3102e"></div></div>
+<div class="wrap" id="app" hidden>
+  <div class="row" style="justify-content:space-between"><div><h1>크리스마스 매칭 관리</h1><div class="muted" id="phase"></div></div><a class="btn" href="/xmas/" target="_blank" style="display:flex;align-items:center;text-decoration:none;color:inherit">신청 페이지 보기</a></div>
+  <div class="stats" id="stats"></div>
+
+  <h2>1. 신청 받기</h2>
+  <div class="box row"><span id="openState" style="font-weight:800"></span><button class="btn g" id="openBtn"></button>
+    <span class="muted">켜면 신청·결제가 열려요. 신청소 첫 화면 배너는 public/index.html의 XMAS_OPEN으로 따로 켜요.</span></div>
+
+  <h2>2. 매칭 (12월 18일, 마감 뒤)</h2>
+  <div class="box">
+    <div class="row"><button class="btn" id="prev">매칭 미리보기</button><button class="btn r" id="conf">이 결과로 확정</button><span class="muted">확정은 되돌릴 수 없어요. 미리보기로 먼저 확인하세요.</span></div>
+    <div id="pv"></div>
+  </div>
+
+  <h2>3. 짝 없는 사람 자동 환불</h2>
+  <div class="box row"><button class="btn r" id="refund">환불 진행</button><span class="muted">확정 뒤에 눌러요. 한 번에 40명씩 끝날 때까지 자동으로 이어서 해요.</span><div class="log" id="rlog" style="width:100%"></div></div>
+
+  <h2>4. 결과 알림 메일 (12월 18일 저녁 6시 뒤)</h2>
+  <div class="box row"><button class="btn y" id="notify">결과 메일 보내기</button><span class="muted">이메일을 적은 사람에게만 가요. RESEND_API_KEY가 있어야 해요.</span><div class="log" id="nlog" style="width:100%"></div></div>
+
+  <h2>신고</h2><div id="reports"></div>
+  <h2>신청 목록</h2><div class="tw" id="list"></div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let key = ""; try { key = sessionStorage.getItem("wf_admin") || ""; } catch (e) {}
+async function api(path, body) {
+  const r = await fetch("/api/" + path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json", "x-admin-key": encodeURIComponent(key.trim()) }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "오류");
+  return d;
+}
+const fmt = (t) => t ? new Date(t).toLocaleString("ko-KR", { month: "numeric", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
+const age = (u, d) => u === 99 && d === 99 ? "상관없음" : `연상 ${u === 99 ? "무관" : "~" + u}, 연하 ${d === 99 ? "무관" : "~" + d}`;
+let D = null;
+async function load() {
+  D = await api("admin/xmas");
+  const s = D.stats, P = { open: "신청 받는 중", matching: "마감 · 매칭 준비", reveal: "결과 공개 중" };
+  $("#phase").textContent = `${P[D.phase]} · 지금 ${fmt(D.now)} · 매칭 ${D.state.matched ? "확정됨" : "아직"}`;
+  $("#stats").innerHTML = [["남자 신청", s.men], ["여자 신청", s.women], ["결제 유지", s.paid], ["매출", s.revenue.toLocaleString() + "원"], ["매칭된 쌍", s.matched], ["환불 남음", s.toRefund], ["환불됨", s.refunded], ["서로 좋아요", s.mutual], ["메일 적은 사람", s.emails], ["메일 남음", s.toNotify]]
+    .map(([k, v]) => `<div class="st"><small>${k}</small><b>${v}</b></div>`).join("");
+  $("#openState").textContent = D.state.open ? "지금 신청 받는 중" : "신청 닫힘";
+  $("#openBtn").textContent = D.state.open ? "신청 닫기" : "신청 열기";
+  $("#conf").disabled = D.state.matched; $("#refund").disabled = !D.state.matched || !s.toRefund; $("#notify").disabled = D.phase !== "reveal" || !s.toNotify;
+  $("#reports").innerHTML = D.reports.length ? `<table><tr><th>시간</th><th>신고한 사람</th><th>신고 대상</th><th>내용</th><th></th></tr>${D.reports.map((r) => `<tr><td>${fmt(r.created_at)}</td><td>${esc(r.from_id)}</td><td>${esc(r.target_id)} (@${esc(D.entries.find((e) => e.id === r.target_id)?.insta)})</td><td>${esc(r.reason)}</td><td>${r.done ? "처리함" : `<button class="btn" data-rp="${r.id}">처리함 표시</button>`}</td></tr>`).join("")}</table>` : `<div class="muted">신고 없음</div>`;
+  document.querySelectorAll("[data-rp]").forEach((b) => b.onclick = async () => { await api("admin/xmas/report", { id: b.dataset.rp }); load(); });
+  $("#list").innerHTML = `<table><tr><th>신청번호</th><th>상태</th><th>성별</th><th>나</th><th>원하는 MBTI</th><th>나이</th><th>원하는 지역</th><th>한 줄 소개</th><th>인스타</th><th>메일</th><th>매칭</th><th>좋아요</th><th>결제</th></tr>
+    ${D.entries.map((e) => `<tr><td>${e.id}</td><td><span class="pill ${e.status}">${e.status === "paid" ? "결제" : "환불"}${e.note ? " · " + esc(e.note) : ""}</span></td><td>${e.gender}</td><td>${e.mbti} · ${e.birth} · ${esc(e.region)}</td>
+      <td>${e.wants.length === 16 ? "상관없음" : e.wants.join(" ")}</td><td>${age(e.ageUp, e.ageDown)}</td><td>${e.regions.length === 17 ? "상관없음" : e.regions.join(" ")}</td><td>${esc(e.intro)}</td>
+      <td><a href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" target="_blank" rel="noopener">@${esc(e.insta)}</a></td><td>${e.email ? "O" : ""}</td><td>${e.match || ""}</td><td>${e.liked ? "♥" : ""}</td><td>${fmt(e.paidAt)} ${esc(e.method || "")}</td></tr>`).join("")}</table>`;
+}
+$("#lf").onsubmit = async (e) => { e.preventDefault(); key = $("#pw").value; try { await api("admin/check"); try { sessionStorage.setItem("wf_admin", key); } catch (e) {} start(); } catch (er) { $("#lerr").textContent = er.message; } };
+async function start() { $("#login").hidden = true; $("#app").hidden = false; await load(); }
+$("#openBtn").onclick = async () => { if (!confirm(D.state.open ? "신청을 닫을까요?" : "신청을 열까요? 열면 바로 결제를 받을 수 있어요")) return; await api("admin/xmas/open", { open: !D.state.open }); load(); };
+$("#prev").onclick = async () => {
+  const d = await api("admin/xmas/preview");
+  const r = (x) => `${x.mbti} · ${x.birth} · ${esc(x.region)}`;
+  $("#pv").innerHTML = `<div class="log">짝 ${d.pairs.length}쌍 (${d.pairs.length * 2}명) · 혼자 ${d.alone.length}명 (환불 대상) · 남는 매출 ${d.revenue.toLocaleString()}원</div>
+    <div class="tw"><table><tr><th>남자</th><th>여자</th><th>궁합</th></tr>${d.pairs.map((p) => `<tr><td>${r(p.m)}<br><span class="muted">${esc(p.m.intro)}</span></td><td>${r(p.f)}<br><span class="muted">${esc(p.f.intro)}</span></td><td>${p.score}점</td></tr>`).join("")}</table></div>
+    ${d.alone.length ? `<div class="log">혼자: ${d.alone.map((x) => `${x.gender} ${r(x)}`).join(" / ")}</div>` : ""}`;
+};
+$("#conf").onclick = async () => {
+  if (!confirm("이 결과로 매칭을 확정할까요? 되돌릴 수 없어요.")) return;
+  try { const d = await api("admin/xmas/confirm", {}); alert(`확정: ${d.pairs}쌍, 혼자 ${d.alone}명. 이제 환불을 진행하세요.`); load(); } catch (e) { alert(e.message); }
+};
+$("#refund").onclick = async () => {
+  if (!confirm("짝 없는 사람의 결제를 전부 취소(환불)할까요?")) return;
+  $("#refund").disabled = true; let total = 0;
+  try { for (;;) { const d = await api("admin/xmas/refund", {}); total += d.done; $("#rlog").textContent = `환불 ${total}명 완료 · 남음 ${d.left}명` + (d.failed.length ? `\n실패: ${d.failed.map((f) => f.id + " " + f.msg).join(", ")}` : ""); if (!d.left || !d.done) break; } }
+  catch (e) { $("#rlog").textContent += "\n" + e.message; }
+  load();
+};
+$("#notify").onclick = async () => {
+  $("#notify").disabled = true; let total = 0;
+  try { for (;;) { const d = await api("admin/xmas/notify", {}); total += d.sent; $("#nlog").textContent = `메일 ${total}통 보냄 · 남음 ${d.left}`; if (!d.left || !d.sent) break; } }
+  catch (e) { $("#nlog").textContent += "\n" + e.message; }
+  load();
+};
+if (key) api("admin/check").then(start).catch(() => {});
+</script>
+</body>
+</html>

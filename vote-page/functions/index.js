@@ -2,9 +2,11 @@
 export async function onRequest({ request, next }) {
   const res = await next();
   if (!(res.headers.get("content-type") || "").includes("text/html")) return res;
-  const origin = new URL(request.url).origin;
+  const u = new URL(request.url), origin = u.origin;
+  // 크리스마스 매칭 페이지(/xmas)는 자기 공유 이미지
+  const xmas = u.pathname.startsWith("/xmas");
   return new HTMLRewriter()
-    .on('meta[property="og:image"]', { element(e) { e.setAttribute("content", origin + "/og.png"); } })
-    .on('meta[property="og:url"]', { element(e) { e.setAttribute("content", origin + "/"); } })
+    .on('meta[property="og:image"]', { element(e) { e.setAttribute("content", origin + (xmas ? "/xmas/og.jpg" : "/og.png")); } })
+    .on('meta[property="og:url"]', { element(e) { e.setAttribute("content", origin + (xmas ? "/xmas/" : "/")); } })
     .transform(res);
 }
