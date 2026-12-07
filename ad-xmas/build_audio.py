@@ -9,7 +9,7 @@ def put(x, t, g=1.0, buf=None):
     b = out if buf is None else buf; i = int(t * SR); j = min(len(b), i + len(x))
     if 0 <= i < len(b): b[i:j] += x[:j - i] * g
 def vcut(a, b):   # 문장 경계(가장 조용한 지점)에서 정확히 자름 — 앞뒤 여유 없음
-    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', 'raw/narr.mp3', '-af', f'atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
+    raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', 'raw/narr_v2.wav', '-af', f'atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
     x = np.frombuffer(raw, np.float32).copy(); n = int(0.008 * SR); x[:n] *= np.linspace(0, 1, n); x[-n:] *= np.linspace(1, 0, n); return x
 CLIPS = [vcut(a, b) for a, b in VS]
 for si, x in enumerate(CLIPS):
@@ -59,7 +59,7 @@ for i in range(4):                                              # 하트 선 이
     put(swoosh(0.05, 0.3, 900, 3500), st[3] + 0.35 + i * 0.32); put(pop_(0.13), st[3] + 0.7 + i * 0.32)
 put(sparkle(0.06), st[3] + 2.6)
 put(ping(0.1), st[4] + 0.05); put(pop_(0.22), st[4] + 0.55); put(sparkle(0.08), st[4] + 1.6)   # 카드 + 점수
-put(pop_(0.22), st[5] + 0.05); put(ping(0.12), st[5] + 0.1); put(sparkle(0.06), st[5] + LEAD + V[5] * 0.34)
+put(pop_(0.22), st[5] + 0.05); put(ping(0.12), st[5] + 0.1); put(sparkle(0.06), st[5] + LEAD + V[5] * 0.58)
 put(pop_(0.15), st[6] + 0.2); put(sparkle(0.07), st[6] + LEAD + V[6] * 0.36)
 # ---------- BGM: 징글벨 오르골 + 낮은 썰매 방울, 마지막 장면은 살짝 크게 ----------
 bgm = np.zeros_like(out)
