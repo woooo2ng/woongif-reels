@@ -1,0 +1,333 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Noto Sans CJK KR',sans-serif;}
+#bg{position:absolute;inset:0}
+#c{position:absolute;inset:0;width:1080px;height:1920px}
+#ui{position:absolute;inset:0;overflow:hidden}
+.out{color:#fff;font-weight:900;
+  text-shadow:0 0 2px #111,
+   5px 0 0 #111,-5px 0 0 #111,0 5px 0 #111,0 -5px 0 #111,
+   4px 4px 0 #111,-4px 4px 0 #111,4px -4px 0 #111,-4px -4px 0 #111,
+   0 10px 14px rgba(0,0,0,.35);}
+.cap{position:absolute;left:70px;right:70px;top:1250px;text-align:center;font-size:62px;line-height:1.32;letter-spacing:-1px;word-break:keep-all}
+.tag{position:absolute;left:50%;transform:translateX(-50%);top:250px;background:#ffd84d;color:#3a2a00;font-weight:900;font-size:50px;padding:6px 26px;border-radius:16px;white-space:nowrap}
+.title1{position:absolute;left:0;right:0;top:330px;text-align:center;font-size:96px;letter-spacing:-3px}
+.title2{position:absolute;left:0;right:0;top:450px;text-align:center;font-size:104px;line-height:1.12;letter-spacing:-3px;color:#ffd84d}
+.clock{white-space:nowrap;position:absolute;left:50%;transform:translateX(-50%);top:150px;background:rgba(255,255,255,.95);color:#333;font-weight:900;font-size:52px;padding:10px 34px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.clock b{color:#e2557a}
+.phone{position:absolute;left:50%;top:270px;transform:translateX(-50%);width:622px;height:960px;border-radius:70px;background:#1b1b22;padding:20px;box-sizing:border-box;box-shadow:0 30px 70px rgba(40,60,90,.35)}
+.phone img{display:block;width:582px;height:920px;border-radius:52px;object-fit:cover;object-position:top}
+.card{position:absolute;left:110px;right:110px;top:230px;background:#fff6cc;border:8px solid #1a1a1a;border-radius:56px;box-shadow:0 16px 0 #1a1a1a;padding:50px 40px 54px;text-align:center}
+.card .k{display:inline-block;background:#ff3b5c;color:#fff;font-weight:900;font-size:46px;padding:6px 26px;border-radius:18px;border:5px solid #1a1a1a;transform:rotate(-2deg)}
+.card .big{margin-top:26px;font-size:104px;font-weight:900;letter-spacing:-3px;line-height:1.15;color:#1a1a1a}
+.card .big em{font-style:normal;color:#e2264d}
+.card .who{margin-top:24px;display:inline-block;background:#fff;border:4px solid #1a1a1a;border-radius:999px;padding:8px 28px;font-size:44px;font-weight:900;color:#1a1a1a}
+.card .sm{margin-top:22px;font-size:50px;font-weight:900;color:#3b4650}
+.end1{position:absolute;left:0;right:0;top:760px;text-align:center;font-size:84px;line-height:1.25;letter-spacing:-2px}
+.ph{position:absolute;left:50%;top:340px;transform:translateX(-50%);width:760px;height:870px;border-radius:72px;background:#1b1b22;padding:20px;box-sizing:border-box;box-shadow:0 30px 70px rgba(10,40,25,.45)}
+.scr{position:relative;width:100%;height:100%;border-radius:54px;background:#fbf4e6;overflow:hidden;font-family:'Noto Sans CJK KR',sans-serif}
+.scr .hd{height:110px;background:#1d5a3c;color:#fff;font-weight:900;font-size:36px;display:flex;align-items:center;padding:30px 36px 0;box-sizing:border-box;border-bottom:4px solid #1a1a1a}
+.scr .vp{position:absolute;left:0;right:0;top:110px;bottom:0;overflow:hidden}.scr .body{padding:6px 30px 400px}
+.scr .lb{font-size:34px;font-weight:900;color:#1a1a1a;margin:22px 0 12px}
+.scr .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.scr .ch{height:72px;border:4px solid #1a1a1a;border-radius:18px;background:#fff;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;color:#1a1a1a}
+.scr .ch.on{background:#1d5a3c;color:#fff;box-shadow:0 5px 0 #1a1a1a}.scr .ch.w.on{background:#e0474f}
+.scr .ag{display:flex;justify-content:space-between;align-items:center;background:#fff;border:4px solid #1a1a1a;border-radius:24px;padding:16px 24px;font-size:28px;font-weight:900}
+.tapfx{position:absolute;width:90px;height:90px;margin:-45px 0 0 -45px;border-radius:50%;background:rgba(255,216,77,.55);border:5px solid rgba(26,26,26,.7);pointer-events:none}
+.ccard{position:absolute;left:120px;right:120px;top:230px;background:#144630;border:8px solid #1a1a1a;border-radius:56px;box-shadow:0 16px 0 #1a1a1a;padding:44px 40px 46px;text-align:center;color:#fff}
+.ccard .t{font-size:34px;font-weight:800;color:#cfe8d6;text-align:left}
+.ccard .vs{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:22px;font-size:92px}
+.ccard .vs span{color:#ff9aa8;font-size:70px}
+.ccard .sc{margin-top:6px;color:#ffd84d;font-size:180px;font-weight:900;line-height:1}.ccard .sc small{font-size:60px}
+.ccard .ti{font-size:52px;font-weight:900;margin-top:10px}
+.ccard .bd{display:inline-block;background:#ffd84d;color:#1a1a1a;border:5px solid #1a1a1a;border-radius:16px;padding:4px 18px;font-size:34px;font-weight:900;margin-top:14px}
+.pcard{position:absolute;left:110px;right:110px;top:220px;background:#fff6cc;border:8px solid #1a1a1a;border-radius:56px;box-shadow:0 16px 0 #1a1a1a;padding:44px 40px 50px;text-align:center}
+.pcard .k{display:inline-block;background:#e0474f;color:#fff;font-weight:900;font-size:46px;padding:6px 26px;border-radius:18px;border:5px solid #1a1a1a;transform:rotate(-2deg)}
+.pcard .pr{margin-top:18px;font-size:150px;font-weight:900;letter-spacing:-5px;color:#1a1a1a;line-height:1.05}.pcard .pr small{font-size:80px;letter-spacing:0}
+.pcard .gd{margin-top:28px;display:flex;align-items:center;gap:22px;background:#9df2c8;border:6px solid #1a1a1a;border-radius:30px;padding:22px 26px;text-align:left;box-shadow:0 8px 0 #1a1a1a}
+.pcard .gd i{flex:none;width:92px;height:92px;border-radius:46px;background:#fff;border:5px solid #1a1a1a;display:flex;align-items:center;justify-content:center}
+.pcard .gd b{font-size:52px;font-weight:900;line-height:1.2;color:#1a1a1a}
+.end2{position:absolute;left:90px;right:90px;top:1520px;text-align:center;font-size:44px;font-weight:900;color:#1a1a1a;background:#ffd84d;border:6px solid #1a1a1a;border-radius:28px;padding:16px 10px;box-shadow:0 8px 0 #1a1a1a}
+</style>
+<script type="importmap">{"imports":{"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js":"./node_modules/three/build/three.module.js"}}</script>
+</head>
+<body>
+<div id="bg"></div>
+<canvas id="c" width="1080" height="1920"></canvas>
+<div id="ui"></div>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js';
+import { person } from './char3d.js';
+const W=1080,H=1920;
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(1);renderer.setSize(W,H,false);renderer.outputColorSpace=THREE.SRGBColorSpace;
+const bgEl=document.getElementById('bg'),ui=document.getElementById('ui');
+const FONT='"Noto Sans CJK KR"';
+const clamp01=x=>Math.max(0,Math.min(1,x));
+const ease=x=>{x=clamp01(x);return x*x*(3-2*x)};
+const pop=x=>{x=clamp01(x);if(x>=1)return 1;const c=1.70158*1.3;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const matCache={};
+function lamb(c){return matCache[c]||(matCache[c]=new THREE.MeshLambertMaterial({color:c,flatShading:true}))}
+function basic(c){return new THREE.MeshBasicMaterial({color:c})}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+const texCache={};
+function bubbleTex(text,bg,fg,fs){
+  const key=text+bg+fg+fs; if(texCache[key])return texCache[key];
+  const c=document.createElement('canvas'),ctx=c.getContext('2d');
+  ctx.font=`900 ${fs}px ${FONT}`;const tw=ctx.measureText(text).width;
+  const pad=fs*0.55,h=fs*1.55,tail=fs*0.32;
+  c.width=Math.ceil(tw+pad*2)+8;c.height=Math.ceil(h+tail)+8;
+  ctx.translate(4,4);
+  ctx.fillStyle='rgba(0,0,0,0.18)';rr(ctx,0,4,c.width-8,h,h/2);ctx.fill();
+  ctx.fillStyle=bg;rr(ctx,0,0,c.width-8,h,h/2);ctx.fill();
+  ctx.beginPath();const cx=(c.width-8)/2;ctx.moveTo(cx-tail*0.8,h-2);ctx.lineTo(cx,h+tail);ctx.lineTo(cx+tail*0.8,h-2);ctx.fill();
+  ctx.font=`900 ${fs}px ${FONT}`;ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.fillText(text,cx,h/2+fs*0.06);
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;
+  return texCache[key]={t,w:c.width,h:c.height};
+}
+function makeBubble(text,o={}){const {t,w,h}=bubbleTex(text,o.bg||'#ffffff',o.fg||'#2b2b3a',o.fs||72);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false,depthTest:false}));s.renderOrder=10;
+  const k=o.size||0.0068;s.scale.set(w*k,h*k,1);s.center.set(0.5,0);s.userData.base=[w*k,h*k];return s}
+function scaleBubble(s,k){const b=s.userData.base;s.scale.set(b[0]*k,b[1]*k,1);s.visible=k>0.01}
+function textSprite(text,fs,col,size){const c=document.createElement('canvas'),ctx=c.getContext('2d');ctx.font=`900 ${fs}px ${FONT}`;const w=ctx.measureText(text).width+20;c.width=w;c.height=fs*1.4;ctx.font=`900 ${fs}px ${FONT}`;ctx.fillStyle=col;ctx.textAlign='center';ctx.textBaseline='middle';ctx.lineWidth=fs*0.12;ctx.strokeStyle='rgba(40,40,60,0.9)';ctx.strokeText(text,w/2,c.height/2);ctx.fillText(text,w/2,c.height/2);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.scale.set(w*size,c.height*size,1);s.userData.base=[w*size,c.height*size];return s}
+function windowTexture(cols,rows,wall,win,lit,r){
+  const c=document.createElement('canvas');c.width=cols*32;c.height=rows*40;const x=c.getContext('2d');
+  x.fillStyle=wall;x.fillRect(0,0,c.width,c.height);
+  for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){x.fillStyle=r()<lit?'#ffe9a8':win;x.fillRect(i*32+7,j*40+8,18,22);x.fillStyle='rgba(255,255,255,0.25)';x.fillRect(i*32+7,j*40+8,18,3)}
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;
+}
+const WALLS=['#c9b8c9','#b9c4d6','#d3c2b2','#aebccc','#c8b4a4','#bfcabf'];
+function makeBuilding(r,w,h,d){
+  const wall=WALLS[Math.floor(r()*WALLS.length)];const rows=Math.max(2,Math.round(h/1.4));
+  const side=new THREE.MeshLambertMaterial({map:windowTexture(Math.max(2,Math.round(w/1.1)),rows,wall,'#5d6f8a',0.35,r)});
+  const sideD=new THREE.MeshLambertMaterial({map:windowTexture(Math.max(2,Math.round(d/1.1)),rows,wall,'#5d6f8a',0.35,r)});
+  const top=new THREE.MeshLambertMaterial({color:new THREE.Color(wall).multiplyScalar(0.8)});
+  const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),[sideD,sideD,top,top,side,side]);m.position.y=h/2;return m;
+}
+// ---------- 겨울 무대 ----------
+const LIGHT=(scene,o={})=>{scene.add(new THREE.HemisphereLight(o.sky??0xe6ecff,o.gr??0x7a7090,o.k??1.5));const d=new THREE.DirectionalLight(o.sun??0xfff0e0,1.25);d.position.set(-4,10,8);scene.add(d)};
+function glowTex(col){const c=document.createElement('canvas');c.width=c.height=128;const x=c.getContext('2d');const g=x.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,col);g.addColorStop(0.3,col.replace('1)','0.55)'));g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t}
+const GW=glowTex('rgba(255,255,255,1)'),GY=glowTex('rgba(255,225,150,1)');
+function glow(tex,s){const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex,transparent:true,depthWrite:false}));sp.scale.set(s,s,1);return sp}
+function snowStreet(scene,r,o={}){
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(160,160),lamb(0xf3f1fb));g.rotation.x=-Math.PI/2;g.position.y=-0.01;scene.add(g);
+  for(let i=0;i<34;i++){const m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.3+r()*0.7,0),lamb(0xf7f5ff));m.scale.y=0.35;const s=r()<0.5?-1:1;m.position.set(s*(2.4+r()*1.2),0,4-r()*40);scene.add(m)}
+  for(const s of[-1,1]){let z=6;while(z>-60){const w=3+r()*2.5,h=5+r()*9,d=4;const b=makeBuilding(r,d,h,w);b.position.set(s*(3.8+d/2),b.position.y,z-w/2);scene.add(b);
+    const roof=new THREE.Mesh(new THREE.BoxGeometry(d+0.2,0.25,w+0.2),lamb(0xffffff));roof.position.set(b.position.x,h+0.12,b.position.z);scene.add(roof);z-=w+0.3}}
+  for(const [x,z] of o.lamps??[[-2.9,-2],[2.9,-8],[-2.9,-14]]){const p=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.06,3.2,6),lamb(0x3a3f4a));p.position.set(x,1.6,z);scene.add(p);
+    const l=new THREE.Mesh(new THREE.SphereGeometry(0.18,10,8),basic(0xfff1c4));l.position.set(x,3.25,z);scene.add(l);const gl=glow(GY,2.2);gl.position.set(x,3.25,z);scene.add(gl)}
+}
+function snowfall(scene,n,r,area=[14,16]){const fl=[];for(let i=0;i<n;i++){const sp=glow(GW,0.08+r()*0.12);sp.material.opacity=0.6+r()*0.4;sp.userData=[(r()-0.5)*area[0],r()*8,(r()-0.5)*area[1]-3,r()];scene.add(sp);fl.push(sp)}
+  return t=>fl.forEach(sp=>{const [x,y0,z,k]=sp.userData;sp.position.set(x+Math.sin(t*0.8+k*9)*0.3,((y0-t*(0.6+k*0.5))%8+8)%8,z)})}
+function xtree(scene,x,z,s=1){const tr=new THREE.Group();tr.position.set(x,0,z);tr.scale.setScalar(s);scene.add(tr);
+  const tk=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.25,0.6,8),lamb(0x7a5a3c));tk.position.y=0.3;tr.add(tk);
+  for(const [rad,h,y] of [[1.7,1.6,1.1],[1.35,1.4,2.0],[1.0,1.2,2.8],[0.65,1.0,3.5]]){const c=new THREE.Mesh(new THREE.ConeGeometry(rad,h,9),lamb(0x3f8f5e));c.position.y=y;tr.add(c);const sn=new THREE.Mesh(new THREE.ConeGeometry(rad*0.55,h*0.35,9),lamb(0xffffff));sn.position.y=y+h*0.33;tr.add(sn)}
+  const sh=new THREE.Shape();for(let i=0;i<10;i++){const a=Math.PI/2+i*Math.PI/5,q=i%2?0.15:0.36;i?sh.lineTo(Math.cos(a)*q,Math.sin(a)*q):sh.moveTo(Math.cos(a)*q,Math.sin(a)*q)}
+  const st=new THREE.Mesh(new THREE.ExtrudeGeometry(sh,{depth:0.08,bevelEnabled:false}),basic(0xffd84d));st.position.y=4.3;tr.add(st);const sg=glow(GY,2.2);sg.position.y=4.35;tr.add(sg);
+  const r=rng(5);const cols=[0xff6b7a,0xffd84d,0x7fd3ff,0xc59bff,0x9df2c8];const bulbs=[];
+  for(let i=0;i<40;i++){const y=0.8+r()*3.1,rad=Math.max(0.15,(1-(y-0.6)/3.6)*1.5),a=r()*Math.PI*2,c=cols[i%5];const b=new THREE.Mesh(new THREE.SphereGeometry(0.075,10,8),basic(c));b.position.set(Math.cos(a)*rad,y,Math.sin(a)*rad);tr.add(b);bulbs.push(b)}
+  return tr}
+// 사람 꾸미기 (주문서와 같은 캐릭터 규칙)
+const HAIRS={여:['long','tied','short'],남:['dandy','basic','spiky']};
+function guy(g,i,o={}){return person({g,hair:o.hair??HAIRS[g][i%3],hc:o.hc??(i%3),skin:o.skin??(i%2),cl:o.cl??(i%8),gl:o.gl??(i%4===1),top:o.top??(['hood','tee','shirt'][i%3]),bottom:o.bottom??(g==='여'?(i%2?'skirt':'pants'):'pants'),bc:o.bc??(i%6),hat:o.hat??(i%3===0?'beanie':'none'),scarf:o.scarf??(i%2===0)})}
+function walkPose(p,ph,amp=0.5){const u=p.userData,s=Math.sin(ph);u.legs[0].rotation.x=s*amp;u.legs[1].rotation.x=-s*amp;u.arms[0].rotation.x=-s*amp*0.7;u.arms[1].rotation.x=s*amp*0.7;u.hip.position.y=0.8+Math.abs(Math.cos(ph))*0.04}
+function stand(p){const u=p.userData;u.legs.forEach(l=>l.rotation.x=0);u.arms.forEach(a=>{a.rotation.x=0;a.rotation.z=0});u.hip.position.y=0.8}
+const MCOL={E:'#ffd9a8',I:'#cfe3ff'};const mb=(t,o={})=>makeBubble(t,{bg:o.bg??(t[0]==='E'?'#ffe1b8':'#d6e6ff'),fg:'#24324a',fs:70,size:o.size??0.0042});
+
+// ---------- 자막 ----------
+const CAPS={0:["원하는 MBTI를 고르면,","크리스마스 전에 궁합 맞는 상대를 찾아 드려요."],1:["올해도 혼자 보낼 예정이라면,"],2:["내 MBTI랑 원하는 MBTI,","나이, 지역만 고르면"],3:["서로 조건이 맞는 사람끼리","1:1로 이어 드려요."],4:["결과는 12월 18일 저녁 6시,","궁합 카드와 함께 공개!"],5:["참가비는 4,900원,","원하는 상대가 없으면 전액 돌려드려요."],6:["신청은 12월 17일까지.","올해 크리스마스는 혼자 말고, 둘이 어때요?"]};
+let LEAD=0.25,VOICE=[];const MK={};
+window.setTiming=(lead,voice)=>{LEAD=lead;VOICE=voice};
+function caption(si,t){
+  const parts=CAPS[si];if(!parts)return;
+  let el=ui.querySelector('.cap');if(!el){el=document.createElement('div');el.className='cap out';ui.appendChild(el)}
+  if(t<LEAD-0.1){el.style.opacity=0;return}
+  const L=parts.map(p=>p.length);const v=VOICE[si]||3,tot=L.reduce((a,b)=>a+b,0);
+  let acc=LEAD,idx=0;for(let i=0;i<parts.length;i++){const len=v*L[i]/tot;if(t>=acc-0.05)idx=i;acc+=len}
+  if(el.dataset.i!=idx){el.dataset.i=idx;el.textContent=parts[idx]}
+  const st=LEAD+v*L.slice(0,idx).reduce((a,b)=>a+b,0)/tot;
+  const k=pop((t-st+0.05)/0.18);el.style.transform=`scale(${0.85+0.15*k})`;el.style.opacity=clamp01((t-st+0.1)/0.1);
+}
+const S=[];
+// ---------- 0: 타이틀 — MBTI 고르면 하트 팡, 둘이 마주 섬 ----------
+S[0]=()=>{
+  bgEl.style.background='linear-gradient(#1f2350 0%,#3b3f7d 40%,#8a6fa8 70%,#f2b8c6 100%)';
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xb9a9cf,14,55);LIGHT(scene);
+  const r=rng(12);snowStreet(scene,r);const sf=snowfall(scene,180,r);xtree(scene,0,-9,1.1);
+  const A=guy('여',0,{hat:'beanie',scarf:true,cl:0}),B=guy('남',1,{scarf:true,cl:3});A.position.set(-1.6,0,0.4);B.position.set(1.6,0,0.4);A.rotation.y=Math.PI/2;B.rotation.y=-Math.PI/2;scene.add(A,B);
+  const ba=mb('ENFP'),bb=mb('INFJ');ba.position.y=2.05;bb.position.y=2.05;A.add(ba);B.add(bb);
+  const hb=makeBubble('♥',{bg:'#ff9aa8',fg:'#ffffff',fs:80,size:0.006});hb.position.set(0,2.6,0.4);scene.add(hb);
+  const cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);
+  ui.innerHTML='<div class="tag" style="background:#e0474f;color:#fff">웅이프 크리스마스 매칭</div><div class="title1 out">원하는 MBTI랑</div><div class="title2 out">크리스마스 전에<br>매칭!</div>';
+  const tag=ui.querySelector('.tag'),t1=ui.querySelector('.title1'),t2=ui.querySelector('.title2');
+  const MEET=1.6;MK.heart=MEET+0.9;
+  return t=>{
+    sf(t);
+    const k=ease((t-0.5)/(MEET+0.8-0.5));A.position.x=-1.6+k*1.15;B.position.x=1.6-k*1.15;
+    const walking=t>0.5&&t<MEET+0.8;[A,B].forEach((p,i)=>walking?walkPose(p,t*9+i,0.45):stand(p));
+    const turn=ease((t-MEET-0.8)/0.3);A.rotation.y=Math.PI/2-turn*(Math.PI/2-0.45);B.rotation.y=-Math.PI/2+turn*(Math.PI/2-0.45);
+    scaleBubble(ba,pop((t-0.15)/0.3));scaleBubble(bb,pop((t-0.3)/0.3));
+    scaleBubble(hb,pop((t-MK.heart)/0.35));hb.position.y=2.6+Math.sin(t*4)*0.04;
+    cam.position.set(0,2.0,10.2-t*0.18);cam.lookAt(0,2.9,-2);
+    tag.style.transform=`translateX(-50%) scale(${pop(t/0.3)})`;
+    t1.style.transform=`scale(${pop((t-0.1)/0.35)})`;t1.style.opacity=clamp01((t-0.1)/0.1);
+    t2.style.transform=`scale(${pop((t-0.35)/0.4)})`;t2.style.opacity=clamp01((t-0.35)/0.1);
+    caption(0,t);renderer.render(scene,cam);
+  };
+};
+// ---------- 1: 전부 커플인데 나만 혼자 ----------
+S[1]=()=>{
+  bgEl.style.background='linear-gradient(#2a2e62 0%,#4b4f8d 45%,#a58bbd 75%,#f4c6cf 100%)';
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xb9a9cf,12,48);LIGHT(scene);
+  const r=rng(21);snowStreet(scene,r);const sf=snowfall(scene,160,r);
+  const pairs=[];
+  [[-1.6,-2.5],[1.7,-4.5],[-1.4,-8],[1.5,-11],[-0.2,-14]].forEach(([x,z],i)=>{const g=new THREE.Group();g.position.set(x,0,z);scene.add(g);
+    const a=guy('여',i+2),b=guy('남',i+3);a.position.x=-0.33;b.position.x=0.33;g.add(a,b);a.userData.arms[1].rotation.z=0.35;b.userData.arms[0].rotation.z=-0.35;
+    const h=makeBubble('♥',{bg:'#ff9aa8',fg:'#fff',fs:70,size:0.004});h.position.set(0,2.05,0);g.add(h);pairs.push({g,a,b,h,z,i})});
+  const me=guy('남',0,{hat:'beanie',scarf:true,cl:1,hair:'basic'});me.position.set(0,0,1.6);scene.add(me);
+  me.userData.arms.forEach(a=>{a.rotation.x=-0.9});
+  const cups=[-1,1].map(s=>{const c=new THREE.Mesh(new THREE.CylinderGeometry(0.08,0.065,0.2,10),lamb(0xffffff));scene.add(c);return c});
+  const q=makeBubble('…?',{bg:'#ffffff',fg:'#24324a',fs:70,size:0.0042});q.position.y=2.05;me.add(q);
+  const cam=new THREE.PerspectiveCamera(44,W/H,0.1,200);const _w=new THREE.Vector3();
+  return t=>{
+    sf(t);
+    pairs.forEach(p=>{p.g.position.z=p.z+t*0.5;walkPose(p.a,t*7+p.i,0.4);walkPose(p.b,t*7+p.i,0.4);p.a.userData.arms[1].rotation.z=0.35;p.b.userData.arms[0].rotation.z=-0.35;scaleBubble(p.h,pop((t-0.15-p.i*0.08)/0.3))});
+    me.userData.head.rotation.y=Math.sin(t*2.2)*0.45;
+    me.updateMatrixWorld(true);cups.forEach((c,i)=>{me.userData.arms[i].children[1].getWorldPosition(_w);c.position.copy(_w);c.position.y+=0.12});
+    scaleBubble(q,pop((t-0.7)/0.3));
+    cam.position.set(0,2.1,8.4-t*0.35);cam.lookAt(0,2.6,-3);
+    caption(1,t);renderer.render(scene,cam);
+  };
+};
+// ---------- 2: 신청서 화면 (휴대폰) ----------
+const MB=["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
+const RG=["서울","경기","인천","부산","대구","광주","대전","울산","세종","강원","충북","충남","전북","전남","경북","경남"];
+S[2]=()=>{
+  bgEl.style.background='linear-gradient(#1d5a3c,#2e7a54 60%,#3d8f63)';
+  renderer.domElement.style.visibility='hidden';
+  ui.innerHTML=`<div class="clock">신청 · <b>12/17까지</b></div><div class="ph"><div class="scr"><div class="hd">크리스마스 매칭 신청</div><div class="vp"><div class="body" id="bd">
+    <div class="lb">내 MBTI</div><div class="gr">${MB.map(m=>`<div class="ch" data-me="${m}">${m}</div>`).join('')}</div>
+    <div class="lb">만나고 싶은 MBTI <span style="font-size:22px;color:#55606a">여러 개 OK</span></div><div class="gr">${MB.map(m=>`<div class="ch w" data-w="${m}">${m}</div>`).join('')}</div>
+    <div class="lb">만나고 싶은 나이</div><div class="ag"><span>연상</span><span id="au">~1살</span></div><div class="ag" style="margin-top:10px"><span>연하</span><span id="ad">~1살</span></div>
+    <div class="lb">만나고 싶은 지역</div><div class="gr">${RG.map(m=>`<div class="ch" data-r="${m}" style="height:56px;font-size:24px">${m}</div>`).join('')}</div>
+  </div></div></div></div>`;
+  const bd=ui.querySelector('#bd'),scr=ui.querySelector('.scr');
+  const v=VOICE[2]||4.5;
+  // [시각, 할 일]
+  const steps=[[0.5,'me','ENFP'],[1.35,'w','INFJ'],[1.75,'w','INTJ'],[2.1,'w','ENTP'],[2.8,'au','~3살'],[3.2,'ad','~2살'],[3.9,'r','부산'],[4.2,'r','경남'],[4.5,'r','울산']];
+  MK.taps=steps.map(s=>s[0]);
+  const fx=[];
+  return t=>{
+    const cl=ui.querySelector('.clock');cl.style.transform=`translateX(-50%) scale(${pop(t/0.3)})`;
+    const ph=ui.querySelector('.ph');ph.style.transform=`translateX(-50%) translateY(${(1-ease(t/0.4))*80}px)`;
+    // 스크롤: MBTI(0) → 원하는(1.2s) → 나이·지역(2.6s)
+    const L=bd.querySelectorAll('.lb');const sy=ease((t-1.0)/0.4)*(L[1].offsetTop-6)+ease((t-2.45)/0.4)*(L[2].offsetTop-L[1].offsetTop)+ease((t-3.55)/0.4)*(L[3].offsetTop-L[2].offsetTop);bd.style.transform=`translateY(${-sy}px)`;
+    for(const [at,k,val] of steps){const on=t>=at;
+      if(k==='me'){const e=bd.querySelector(`[data-me="${val}"]`);e.classList.toggle('on',on)}
+      else if(k==='w'){bd.querySelector(`[data-w="${val}"]`).classList.toggle('on',on)}
+      else if(k==='r'){bd.querySelector(`[data-r="${val}"]`).classList.toggle('on',on)}
+      else{ui.querySelector('#'+k).textContent=on?val:'~1살'}}
+    // 탭 효과
+    ui.querySelectorAll('.tapfx').forEach(e=>e.remove());
+    for(const [at,k,val] of steps){const dt=t-at+0.12;if(dt<0||dt>0.5)continue;
+      const el=k==='au'||k==='ad'?ui.querySelector('#'+k):bd.querySelector(`[data-${k==='me'?'me':k}="${val}"]`);const rc=el.getBoundingClientRect();
+      const d=document.createElement('div');d.className='tapfx';d.style.left=(rc.left+rc.width/2)+'px';d.style.top=(rc.top+rc.height/2)+'px';d.style.transform=`scale(${0.4+dt*2})`;d.style.opacity=1-dt/0.5;ui.appendChild(d)}
+    caption(2,t);
+  };
+};
+// ---------- 3: 사람들 사이를 하트 선이 이어 줌 ----------
+S[3]=()=>{
+  bgEl.style.background='linear-gradient(#2a2e62 0%,#4b4f8d 40%,#a58bbd 75%,#f4c6cf 100%)';
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xb9a9cf,14,50);LIGHT(scene);
+  const r=rng(31);snowStreet(scene,r,{lamps:[[-2.9,-6],[2.9,-6]]});const sf=snowfall(scene,140,r);xtree(scene,0,-8,0.9);
+  const P=[['ENFP','여',-1.7,1.2],['INFJ','남',1.5,-0.6],['ISTP','남',-1.0,-1.4],['ESFJ','여',1.8,1.4],['INTJ','여',0.3,0.5],['ENTP','남',-1.9,-2.2],['ISFP','여',0.9,-2.6],['ENFJ','남',-0.4,2.2]];
+  const pairs=[[0,1],[2,3],[4,5],[6,7]];
+  const ppl=P.map(([m,g,x,z],i)=>{const p=guy(g,i);p.position.set(x,0,z);p.rotation.y=(r()-0.5)*1.2;scene.add(p);const b=mb(m,{size:0.0034});b.position.y=2.12;p.add(b);return {p,b,x,z}});
+  const mids=[{x:-1.5,z:1.0},{x:1.5,z:0.6},{x:-1.1,z:-1.8},{x:1.2,z:-2.2}];
+  // 하트 선 (두 사람 사이에 점점 그어짐)
+  const lines=pairs.map(()=>{const geo=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(),new THREE.Vector3()]);const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0xff6b8a,transparent:true,depthTest:false}));l.renderOrder=5;scene.add(l);return l});
+  const hearts=pairs.map(()=>{const h=makeBubble('♥',{bg:'#ff9aa8',fg:'#fff',fs:70,size:0.0036});scene.add(h);return h});
+  const cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);const v=VOICE[3]||3.45;
+  const LT=pairs.map((_,i)=>0.35+i*0.32),MV=pairs.map((_,i)=>1.6+i*0.25);MK.links=LT;MK.pairs=MV;
+  return t=>{
+    sf(t);
+    pairs.forEach(([a,b],i)=>{
+      const A=ppl[a],B=ppl[b],m=mids[i],k=ease((t-MV[i])/0.8);
+      const ax=A.x+(m.x-0.34-A.x)*k,az=A.z+(m.z-A.z)*k,bx=B.x+(m.x+0.34-B.x)*k,bz=B.z+(m.z-B.z)*k;
+      A.p.position.set(ax,0,az);B.p.position.set(bx,0,bz);
+      const mv=t>MV[i]&&t<MV[i]+0.8;mv?walkPose(A.p,t*9,0.4):stand(A.p);mv?walkPose(B.p,t*9+1,0.4):stand(B.p);
+      const look=Math.atan2(bx-ax,bz-az);A.p.rotation.y=k>0.95?0.5:look;B.p.rotation.y=k>0.95?-0.5:look+Math.PI;
+      if(k>0.95){A.p.userData.arms[1].rotation.z=0.35;B.p.userData.arms[0].rotation.z=-0.35}
+      const lk=ease((t-LT[i])/0.4),fade=1-ease((t-MV[i]-0.6)/0.3);
+      const p1=new THREE.Vector3(ax,1.7,az),p2=new THREE.Vector3(bx,1.7,bz);const pe=p1.clone().lerp(p2,lk);
+      lines[i].geometry.setFromPoints([p1,pe]);lines[i].material.opacity=fade;lines[i].visible=lk>0.01&&fade>0.01;
+      hearts[i].position.set((ax+bx)/2,k>0.95?2.25:1.85,(az+bz)/2);scaleBubble(hearts[i],pop((t-LT[i]-0.35)/0.3)*(k>0.95?1:0.8));
+      scaleBubble(A.b,k>0.95?0:1);scaleBubble(B.b,k>0.95?0:1);
+    });
+    cam.position.set(0,4.6,11.8-t*0.25);cam.lookAt(0,1.9,-0.5);
+    caption(3,t);renderer.render(scene,cam);
+  };
+};
+// 트리 앞 배경 (카드 장면 공통)
+function treeBack(seed){const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xb9a9cf,14,50);LIGHT(scene);const r=rng(seed);snowStreet(scene,r,{lamps:[[-2.9,-3],[2.9,-3]]});const sf=snowfall(scene,180,r);const tr=xtree(scene,0,-5,0.95);
+  const cam=new THREE.PerspectiveCamera(46,W/H,0.1,200);return {scene,sf,cam}}
+// ---------- 4: 궁합 카드 공개 ----------
+S[4]=()=>{
+  bgEl.style.background='linear-gradient(#1f2350 0%,#3b3f7d 45%,#8a6fa8 75%,#f2b8c6 100%)';
+  const {scene,sf,cam}=treeBack(41);
+  ui.innerHTML=`<div class="clock">12/18 <b>저녁 6시</b> 공개</div><div class="ccard"><div class="t">웅이프 궁합 카드</div><div class="vs"><b class="out">ENFP</b><span>♥</span><b class="out">INFJ</b></div><div class="sc">95<small>점</small></div><div class="ti">크리스마스 찰떡 궁합</div><div class="bd">서로 원한 조합 ♥</div></div>`;
+  const cl=ui.querySelector('.clock'),cd=ui.querySelector('.ccard'),sc=ui.querySelector('.sc');MK.card=0.55;
+  return t=>{
+    sf(t);cl.style.transform=`translateX(-50%) scale(${pop(t/0.3)})`;
+    cd.style.transform=`scale(${pop((t-MK.card)/0.45)}) rotate(${Math.sin(t*1.6)*0.8}deg)`;cd.style.opacity=clamp01((t-MK.card)/0.1);
+    const n=Math.round(95*ease((t-MK.card-0.2)/0.9));sc.innerHTML=`${n}<small>점</small>`;
+    cam.position.set(Math.sin(t*0.3)*0.4,2.4,8.6-t*0.2);cam.lookAt(0,2.9,-2.5);
+    caption(4,t);renderer.render(scene,cam);
+  };
+};
+// ---------- 5: 참가비 + 환불 ----------
+const SHIELD='<svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.2-8 9-4.6-.8-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>';
+S[5]=()=>{
+  bgEl.style.background='linear-gradient(#1f2350 0%,#3b3f7d 45%,#8a6fa8 75%,#f2b8c6 100%)';
+  const {scene,sf,cam}=treeBack(51);
+  ui.innerHTML=`<div class="pcard"><span class="k">참가비</span><div class="pr">4,900<small>원</small></div><div class="gd" style="opacity:0"><i>${SHIELD}</i><b>원하는 상대가 없으면<br>전액 환불</b></div></div>`;
+  const pc=ui.querySelector('.pcard'),gd=ui.querySelector('.gd');
+  const v=VOICE[5]||4.6;MK.guard=LEAD+v*0.34;
+  return t=>{
+    sf(t);pc.style.transform=`scale(${pop(t/0.4)}) rotate(${-1+Math.sin(t*2)*0.6}deg)`;
+    gd.style.opacity=clamp01((t-MK.guard)/0.1);gd.style.transform=`scale(${pop((t-MK.guard)/0.35)}) rotate(-1.5deg)`;
+    cam.position.set(Math.sin(t*0.3)*0.4,2.4,8.6-t*0.2);cam.lookAt(0,2.9,-2.5);
+    caption(5,t);renderer.render(scene,cam);
+  };
+};
+// ---------- 6: 질문 장면 — 밤 동네, 별, 손 흔드는 커플들 ----------
+S[6]=()=>{
+  bgEl.style.background='linear-gradient(#0f1636 0%,#1f2a5c 55%,#3a4a86 100%)';
+  const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x2a3466,16,60);
+  scene.add(new THREE.HemisphereLight(0xb8c4ff,0x4a4060,1.3));const d=new THREE.DirectionalLight(0xfff0d8,1.0);d.position.set(-4,10,8);scene.add(d);
+  const r=rng(61);snowStreet(scene,r,{lamps:[[-2.9,-2],[2.9,-2]]});const sf=snowfall(scene,140,r);xtree(scene,0,-6,1.0);
+  for(let i=0;i<70;i++){const s=glow(GW,0.15+r()*0.2);s.position.set((r()-0.5)*50,14+r()*14,-35);scene.add(s)}
+  const ppl=[guy('여',0,{hat:'beanie',scarf:true,cl:0}),guy('남',1,{scarf:true,cl:3}),guy('여',4,{cl:4}),guy('남',5,{hat:'beanie',cl:6})];
+  [[-1.25,0.6],[-0.6,0.6],[0.6,0.2],[1.25,0.2]].forEach(([x,z],i)=>{ppl[i].position.set(x,0,z);ppl[i].rotation.y=x<0?0.25:-0.25;scene.add(ppl[i])});
+  const hs=[0,1].map(i=>{const h=makeBubble('♥',{bg:'#ff9aa8',fg:'#fff',fs:70,size:0.0042});h.position.set(i?0.93:-0.93,2.25,i?0.2:0.6);scene.add(h);return h});
+  const cam=new THREE.PerspectiveCamera(42,W/H,0.1,200);
+  ui.innerHTML=`<div class="end1 out" style="top:330px">올해 크리스마스는<br>혼자 말고, <span style="color:#ff9aa8">둘이?</span></div><div class="end2" style="opacity:0">프로필 링크 → 크리스마스 매칭<br><span style="color:#e0474f">12월 17일 마감</span></div>`;
+  const e1=ui.querySelector('.end1'),e2=ui.querySelector('.end2');const v=VOICE[6]||5.6;MK.q=LEAD+v*0.36;
+  return t=>{
+    sf(t);
+    ppl.forEach((p,i)=>{const u=p.userData,a=u.arms[i%2?1:0],sg=i%2?1:-1;a.rotation.z=sg*(1.7+Math.sin(t*7+i)*0.35);u.hip.position.y=0.8+Math.abs(Math.sin(t*4+i))*0.04});
+    hs.forEach((h,i)=>{scaleBubble(h,pop((t-0.3-i*0.15)/0.3));h.position.y=2.25+Math.sin(t*3+i)*0.04});
+    e1.style.opacity=clamp01((t-MK.q)/0.12);e1.style.transform=`scale(${pop((t-MK.q)/0.35)})`;
+    e2.style.opacity=clamp01((t-0.2)/0.12);e2.style.transform=`scale(${pop((t-0.2)/0.35)})`;
+    cam.position.set(0,2.0,8.8-t*0.12);cam.lookAt(0,2.5,0);
+    caption(6,t);renderer.render(scene,cam);
+  };
+};
+let curUpd=null,cur=-1;
+window.MK=MK;
+window.renderFrame=async(si,t)=>{if(si!==cur){ui.innerHTML='';renderer.domElement.style.visibility='visible';curUpd=S[si]();cur=si}await curUpd(t)};
+document.fonts.load(`900 60px ${FONT}`).then(()=>document.fonts.load(`500 40px ${FONT}`)).then(()=>{window.ready=true});
+</script></body></html>
