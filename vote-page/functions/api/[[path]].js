@@ -458,7 +458,7 @@ export async function onRequest({ request, env, params, waitUntil }) {
   const body = method === "POST" ? await request.json().catch(() => ({})) : {};
   const url = new URL(request.url);
   const salt = env.ADMIN_PASSWORD || "woongif";
-  const xmH = () => ({ json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, toss, tossKeys, ipHash });
+  const xmH = () => ({ json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, ipHash });
 
   // 차단된 기기·인터넷은 글쓰기·하트 막기 (보기는 가능)
   if (method === "POST" && !path.startsWith("admin/") && path !== "visit" && !path.startsWith("auth/")) {

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>크리스마스 MBTI 소개팅 · 웅이프</title>
-<meta name="description" content="원하는 MBTI를 고르면 궁합 맞는 상대를 찾아 드려요. 12월 18일 저녁 6시 공개! 상대가 없으면 전액 자동 환불.">
+<meta name="description" content="원하는 MBTI를 고르면 궁합 맞는 상대를 찾아 드려요. 12월 18일 저녁 6시 공개! 상대가 없으면 전액 환불.">
 <meta property="og:title" content="올해 크리스마스엔 MBTI 궁합으로 만나 볼래요? · 웅이프">
-<meta property="og:description" content="원하는 MBTI·나이·지역이 서로 맞는 사람끼리 1:1 매칭. 상대가 없으면 전액 자동 환불.">
+<meta property="og:description" content="원하는 MBTI·나이·지역이 서로 맞는 사람끼리 1:1 매칭. 상대가 없으면 전액 환불.">
 <meta property="og:image" content="/xmas/og.jpg">
 <meta property="og:url" content="/xmas/">
 <meta name="theme-color" content="#1d5a3c">
@@ -106,14 +106,14 @@ const HEART = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColo
 const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
 
 let C = null, VIEW = "main", RES = null, ERR = "";
-const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", terms: false };
+const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", refundBank: "", refundNumber: "", refundHolder: "", terms: false };
 const app = $("#app");
 const dday = () => Math.max(0, Math.ceil((C.deadline - Date.now()) / 86400e3));
 const ageText = (m) => m.ageUp === ANY && m.ageDown === ANY ? "상관없어요" : `${m.ageUp === ANY ? "~" : m.birth - m.ageUp}~${m.ageDown === ANY ? "" : Math.min(C.maxBirth, m.birth + m.ageDown)}년생`;
 
 function render() {
   app.className = "app" + (["result", "waiting", "mutual", "refund", "closed"].includes(VIEW) ? " dark" : "");
-  ({ main: vMain, apply: vApply, done: vDone, matching: vMatching, result: vResult, waiting: vWaiting, mutual: vMutual, refund: vRefund, closed: vClosed })[VIEW]();
+  ({ main: vMain, apply: vApply, deposit: vDeposit, done: vDone, matching: vMatching, result: vResult, waiting: vWaiting, mutual: vMutual, refund: vRefund, closed: vClosed })[VIEW]();
   window.scrollTo(0, 0);
 }
 function cardHtml(card, sample) {
@@ -136,18 +136,19 @@ function vMain() {
     <h1 class="ol" style="margin-top:14px;font-size:40px;line-height:1.15;letter-spacing:-1px">올해 크리스마스엔<br>MBTI 궁합으로<br>만나 볼래요?</h1>
     <p class="lead">원하는 MBTI를 고르면 웅이프가 궁합 제일 좋은 상대를 찾아 드려요. 결과는 크리스마스 전 <b style="color:var(--yel)">12월 18일 저녁 6시</b>에 공개!</p>
     <img class="heroimg" src="/xmas/hero.jpg" alt="눈 오는 밤, 크리스마스 트리 옆 벤치에 혼자 앉아 손을 든 웅이">
-    <div class="guard"><i>${SHIELD}</i><div><b style="display:block;font-size:18px;font-weight:900;line-height:1.3">원하는 MBTI 상대가 없으면<br>전액 자동 환불</b><small style="display:block;margin-top:2px;font-size:12px;font-weight:800;color:#145c33">손해 볼 일 없이 신청하세요</small></div></div>
+    <div class="guard"><i>${SHIELD}</i><div><b style="display:block;font-size:18px;font-weight:900;line-height:1.3">원하는 MBTI 상대가 없으면<br>전액 환불</b><small style="display:block;margin-top:2px;font-size:12px;font-weight:800;color:#145c33">손해 볼 일 없이 신청하세요</small></div></div>
   </div>
   <section class="sec"><h2>이렇게 진행돼요</h2><ol class="steps">
-    <li><span class="n">1</span><div><b>신청하고 결제해요</b><small>내 MBTI와 원하는 MBTI를 골라요. 12월 17일 밤 12시까지 받아요.</small></div></li>
-    <li><span class="n">2</span><div><b>웅이프가 궁합으로 매칭해요</b><small>서로 원하는 MBTI·나이·지역이 맞는 사람끼리만 1:1로 짝지어요. 조건 맞는 상대가 없으면 12월 18일에 전액 자동 환불돼요.</small></div></li>
+    <li><span class="n">1</span><div><b>신청하고 입금해요</b><small>내 MBTI와 원하는 MBTI를 고르고 계좌이체로 신청해요. 12월 17일 밤 12시까지 받아요.</small></div></li>
+    <li><span class="n">2</span><div><b>웅이프가 궁합으로 매칭해요</b><small>서로 원하는 MBTI·나이·지역이 맞는 사람끼리만 1:1로 짝지어요. 조건 맞는 상대가 없으면 전액 돌려드려요.</small></div></li>
     <li><span class="n">3</span><div><b>12월 18일 저녁 6시, 상대 공개</b><small>상대 MBTI·나이대·한 줄 소개를 먼저 보고, 서로 좋아요를 누르면 인스타 아이디가 열려요.</small></div></li>
   </ol></section>
   <section class="sec"><h2>결과와 함께 받는 궁합 카드</h2><div style="margin-top:12px">${cardHtml({ a: "ENFP", b: "INFJ", score: 95, title: "크리스마스 찰떡 궁합", good: ["현실 감각 + 상상력, 서로 안 보이던 걸 보여 줘요"], care: ["약속 시간 5분 전 vs 5분 후 도착"] }, true)}</div></section>
   <section class="sec"><h2>꼭 읽어 주세요</h2><ul class="notes">
     <li>성인(${C.maxBirth}년생까지)만 신청할 수 있어요.</li>
-    <li>서로가 원하는 MBTI, 나이, 지역 조건이 모두 맞을 때만 매칭돼요. 맞는 상대가 없으면 12월 18일에 결제가 전액 자동 취소돼요.</li>
+    <li>서로가 원하는 MBTI, 나이, 지역 조건이 모두 맞을 때만 매칭돼요. 맞는 상대가 없으면 신청할 때 적은 계좌로 전액 돌려드려요.</li>
     <li>결과 공개 후 12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요. 이때는 매칭이 된 것이라 환불되지 않아요.</li>
+    <li>신청 후 ${C.depositHours}시간 안에 입금하지 않으면 신청이 자동 취소돼요.</li>
     <li>신청 후에는 12월 17일까지 조건만 수정할 수 있어요.</li>
   </ul></section>${legal}
   <div class="bar">${live ? `<button class="cta" id="go">신청하기</button>` : `<button class="cta" disabled>${C.phase === "open" ? "곧 신청이 열려요" : "신청이 마감됐어요"}</button>`}</div>`;
@@ -160,7 +161,6 @@ function startApply() {
 }
 
 // ---------- 2. 신청서 (+ 수정) ----------
-let widgets = null, widgetOn = false;
 function vApply() {
   const edit = !!C.me;
   const years = []; for (let y = C.maxBirth; y >= C.minBirth; y--) years.push(y);
@@ -194,24 +194,26 @@ function vApply() {
       <div id="igbox"></div><small style="display:block;margin-top:4px;font-size:12px;color:var(--sub)">오타가 나면 매칭돼도 상대가 나를 못 찾아요</small></div>
     <div><label class="lbl" for="email">결과 알림 받을 이메일 <small>선택</small></label>
       <input class="inp" id="email" type="email" value="${esc(F.email)}" placeholder="12월 18일 저녁 6시에 결과가 나오면 메일로 알려 드려요" style="font-size:15px"></div>
+    <div><div class="lbl">환불 받을 계좌 <small>조건 맞는 상대가 없을 때 이 계좌로 돌려드려요</small></div>
+      <select class="inp" id="rbank" aria-label="환불 받을 은행"><option value="">은행 선택</option>${C.banks.map((k) => `<option ${F.refundBank === k ? "selected" : ""}>${k}</option>`).join("")}</select>
+      <input class="inp" id="rnum" inputmode="numeric" value="${esc(F.refundNumber)}" placeholder="계좌번호 (- 없이)" aria-label="환불 받을 계좌번호">
+      <input class="inp" id="rholder" value="${esc(F.refundHolder)}" placeholder="예금주 이름 (입금할 때 이름과 같게)" aria-label="예금주 이름">
+      <p class="hint">신청 후 이 이름 + 신청번호 4자리로 입금해 주시면 돼요. 이벤트가 끝나면 계좌 정보는 지워요.</p></div>
     ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
-      <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드<br>조건 맞는 상대가 없으면 12월 18일 전액 자동 환불</div>
-      ${C.test ? `<div style="margin-top:8px;font-size:12px;font-weight:800;color:#a3102e">테스트 결제 모드 (실제 돈이 나가지 않아요)</div>` : ""}
-      <div id="payment-method" style="margin-top:10px"></div><div id="agreement"></div>
+      <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. ${C.depositHours}시간 안에 입금하면 신청 완료!<br>조건 맞는 상대가 없으면 전액 돌려드려요</div>
       <label class="chk"><input type="checkbox" id="terms" ${F.terms ? "checked" : ""}><span><a href="/terms.html#xmas" target="_blank">이용약관</a>, <a href="/refund.html#xmas" target="_blank">환불정책</a>에 동의하고, 매칭을 위한 <a href="/privacy.html#xmas" target="_blank">개인정보 수집</a>(이벤트 후 삭제)에 동의해요</span></label></div>`}
   </div>
-  <div class="bar"><button class="cta" id="submit">${edit ? "수정 저장하기" : C.price.toLocaleString() + "원 결제하기"}</button></div>`;
+  <div class="bar"><button class="cta" id="submit">${edit ? "수정 저장하기" : "신청하고 입금 계좌 받기"}</button></div>`;
   bindApply(edit);
-  if (!edit) mountToss();
 }
 function igPreview() {
   const v = F.insta.replace(/^@+/, "").trim();
   $("#igbox").innerHTML = /^[A-Za-z0-9._]{1,30}$/.test(v) ? `<a class="iglink" href="https://www.instagram.com/${encodeURIComponent(v)}/" target="_blank" rel="noopener"><span>instagram.com/${esc(v)} 맞나요?</span><span style="flex:none;color:var(--red)">눌러서 확인 →</span></a>` : "";
 }
 function bindApply(edit) {
-  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.email = $("#email").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#terms")) F.terms = $("#terms").checked; };
+  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.email = $("#email").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#terms")) F.terms = $("#terms").checked; };
   const re = () => { keep(); const y = window.scrollY; vApply(); window.scrollTo(0, y); };
-  $("#back").onclick = () => { keep(); VIEW = edit ? "done" : "main"; render(); };
+  $("#back").onclick = () => { keep(); VIEW = edit ? (C.me.status === "waiting" ? "deposit" : "done") : "main"; render(); };
   app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { F.gender = b.dataset.g; re(); });
   app.querySelectorAll("[data-me]").forEach((b) => b.onclick = () => { F.mbti = b.dataset.me; re(); });
   app.querySelectorAll("[data-w]").forEach((b) => b.onclick = () => { const t = b.dataset.w; F.wants = F.wants.includes(t) ? F.wants.filter((x) => x !== t) : [...F.wants, t]; re(); });
@@ -229,37 +231,47 @@ function bindApply(edit) {
 }
 function payload() {
   return { gender: F.gender, birth: Number(F.birth), adult: F.adult, mbti: F.mbti, wants: F.wants, ageUp: F.anyAge ? ANY : F.ageUp, ageDown: F.anyAge ? ANY : F.ageDown,
-    region: F.region, regions: F.regions, intro: F.intro, insta: F.insta, email: F.email, terms: F.terms };
-}
-function loadToss() {
-  return new Promise((ok, no) => { if (window.TossPayments) return ok();
-    const s = document.createElement("script"); s.src = "https://js.tosspayments.com/v2/standard"; s.onload = ok; s.onerror = () => no(new Error("결제창을 불러오지 못했어요. 새로고침해 주세요")); document.head.appendChild(s); });
-}
-async function mountToss() {
-  try {
-    await loadToss();
-    if (!widgets) widgets = TossPayments(C.clientKey).widgets({ customerKey: TossPayments.ANONYMOUS });
-    await widgets.setAmount({ currency: "KRW", value: C.price });
-    await Promise.all([widgets.renderPaymentMethods({ selector: "#payment-method", variantKey: "DEFAULT" }), widgets.renderAgreement({ selector: "#agreement", variantKey: "AGREEMENT" })]);
-    widgetOn = true;
-  } catch (e) { $("#payment-method").innerHTML = `<div class="hint">${esc(e.message || "결제창을 불러오지 못했어요")}</div>`; }
+    region: F.region, regions: F.regions, intro: F.intro, insta: F.insta, email: F.email, refundBank: F.refundBank, refundNumber: F.refundNumber, refundHolder: F.refundHolder, terms: F.terms };
 }
 async function submit(edit) {
   const btn = $("#submit"); btn.disabled = true;
   try {
-    if (edit) {
-      const d = await api("xmas/update", payload());
-      C.me = d.me; VIEW = "done"; ERR = ""; render(); toast("조건을 바꿨어요");
-      return;
-    }
-    if (!widgetOn) throw new Error("결제창이 아직 준비 중이에요. 잠시 후 다시 눌러 주세요");
-    const o = await api("xmas/create", payload());
-    await widgets.requestPayment({ orderId: o.orderId, orderName: o.orderName, successUrl: location.origin + "/xmas/?pay=success", failUrl: location.origin + "/xmas/?pay=fail", customerName: "웅이프 매칭" });
+    const d = await api(edit ? "xmas/update" : "xmas/create", payload());
+    C.me = d.me; ERR = ""; VIEW = C.me.status === "waiting" ? "deposit" : "done"; render(); toast(edit ? "조건을 바꿨어요" : "신청서를 받았어요. 입금하면 완료돼요!");
   } catch (e) {
-    btn.disabled = false;
-    if (e.code === "USER_CANCEL") return;
-    ERR = e.message || "다시 시도해 주세요"; const y = window.scrollY; vApply(); window.scrollTo(0, 0); void y;
+    btn.disabled = false; ERR = e.message || "다시 시도해 주세요"; vApply(); window.scrollTo(0, 0);
   }
+}
+
+// ---------- 2-1. 입금 안내 ----------
+async function copy(t, msg) { try { await navigator.clipboard.writeText(t); toast(msg); } catch (e) { prompt("복사해 주세요", t); } }
+function vDeposit() {
+  const m = C.me, b = C.bank, exp = new Date(m.expiresAt);
+  const expText = `${exp.getMonth() + 1}월 ${exp.getDate()}일 ${exp.getHours()}시 ${String(exp.getMinutes()).padStart(2, "0")}분`;
+  app.innerHTML = `<div class="hero center" style="padding-top:24px">
+    <span class="tag" style="background:var(--yel)">입금 대기 중</span>
+    <h1 class="ol" style="margin-top:14px;font-size:32px;line-height:1.2;letter-spacing:-1px">입금하면<br>신청 완료!</h1>
+    <p class="lead">아래 계좌로 ${expText}까지 입금해 주세요.<br>시간 안에 입금이 없으면 신청이 자동 취소돼요</p></div>
+  <section class="sec"><div style="background:#fff;border:2px solid var(--ink);border-radius:20px;padding:6px 16px;box-shadow:0 4px 0 var(--ink)">
+    ${[["입금 금액", m.amount.toLocaleString() + "원", null], ["은행", b.name, null], ["계좌번호", b.number, b.number.replace(/-/g, "")], ["예금주", b.holder, null], ["입금자명", m.depositor, m.depositor]]
+      .map(([k, v, c], i) => `<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;${i ? "border-top:1.5px solid #eee" : ""}">
+        <span style="color:var(--sub);font-weight:700;font-size:14px">${k}</span><span style="display:flex;align-items:center;gap:8px"><b style="font-size:${k === "입금자명" || k === "계좌번호" ? 19 : 16}px;font-weight:900;${k === "입금자명" ? "color:var(--red)" : ""}">${esc(v)}</b>
+        ${c ? `<button class="pill" data-copy="${esc(c)}" data-msg="${k} 복사했어요" style="height:34px">복사</button>` : ""}</span></div>`).join("")}
+  </div>
+  <div class="tip" style="margin-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+    <span>입금자명을 꼭 <b style="color:var(--red)">${esc(m.depositor)}</b>로 바꿔서 보내 주세요. 그래야 누가 보냈는지 바로 확인할 수 있어요.</span></div>
+  <p class="hint">입금하면 웅이프가 확인하고 신청 완료로 바꿔 드려요. 보통 몇 시간 안에 확인돼요${m.email ? ". 완료되면 메일로도 알려 드려요" : ""}.</p></section>
+  <section class="sec"><dl class="mine">
+      <div><dt>신청번호</dt><dd>${m.id}</dd></div>
+      <div><dt>나</dt><dd>${m.gender === "남" ? "남자" : "여자"} · ${m.mbti} · ${m.birth}년생 · ${esc(m.region)}</dd></div>
+      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}</dd></div>
+      <div><dt>환불 계좌</dt><dd>${esc(m.refundBank)} ${esc(m.refundNumber)} (${esc(m.refundHolder)})</dd></div>
+    </dl>
+    <button class="btn" id="edit" style="margin-top:10px">신청 내용 고치기</button>
+    <button class="link" id="drop" style="display:block;margin:14px auto 0;color:var(--sub)">입금 전에 신청 지우기</button></section>${legal}`;
+  app.querySelectorAll("[data-copy]").forEach((x) => x.onclick = () => copy(x.dataset.copy, x.dataset.msg));
+  $("#edit").onclick = () => { fillForm(m); VIEW = "apply"; ERR = ""; render(); };
+  $("#drop").onclick = async () => { try { await api("xmas/drop", {}); C.me = null; VIEW = "main"; render(); toast("신청서를 지웠어요"); } catch (e) { toast(e.message); } };
 }
 
 // ---------- 3. 신청 완료 ----------
@@ -273,7 +285,7 @@ function vDone() {
   app.innerHTML = `<div class="hero center" style="padding-top:24px">
     <span class="tag" style="background:var(--mint)">신청 완료</span>
     <h1 class="ol" style="margin-top:14px;font-size:32px;line-height:1.2;letter-spacing:-1px">12월 18일 저녁 6시에<br>만나요!</h1>
-    <p class="lead">12월 17일 마감 후 서로 조건이 맞는 상대를 찾아요.<br>상대가 없으면 18일에 전액 자동 환불돼요</p>
+    <p class="lead">12월 17일 마감 후 서로 조건이 맞는 상대를 찾아요.<br>상대가 없으면 적어 준 계좌로 전액 돌려드려요</p>
     <div class="count"><div><b>${d}</b><small>일</small></div><div><b>${hh}</b><small>시간</small></div><div><b>${mm}</b><small>분</small></div><div style="background:var(--yel)"><b style="font-size:17px;line-height:1.2">12/18<br>6PM</b><small>공개</small></div></div>
   </div>
   <section class="sec"><h2>내 신청서</h2>
@@ -295,7 +307,8 @@ function vDone() {
 }
 function fillForm(m) {
   Object.assign(F, { gender: m.gender, birth: String(m.birth), adult: true, mbti: m.mbti, wants: [...m.wants], ageUp: m.ageUp === ANY ? 3 : m.ageUp, ageDown: m.ageDown === ANY ? 3 : m.ageDown,
-    anyAge: m.ageUp === ANY && m.ageDown === ANY, region: m.region, regions: [...m.regions], intro: m.intro, insta: m.insta, email: m.email, terms: true });
+    anyAge: m.ageUp === ANY && m.ageDown === ANY, region: m.region, regions: [...m.regions], intro: m.intro, insta: m.insta, email: m.email,
+    refundBank: m.refundBank, refundNumber: m.refundNumber, refundHolder: m.refundHolder, terms: true });
 }
 async function shareLink() {
   const url = location.origin + "/xmas/", text = "웅이프 크리스마스 MBTI 소개팅 같이 신청하자! 원하는 MBTI 상대 없으면 전액 환불이래";
@@ -377,7 +390,7 @@ function vRefund() {
     <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번엔 조건 맞는<br>상대가 없었어요</h1><p class="lead">원하는 MBTI·나이·지역이 서로 맞는 신청자를 찾지 못했어요</p></div>
     <div style="margin-top:20px;background:#e8f6ec;color:#145c33;border:2px solid var(--ink);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
-      <div><b style="font-size:16px">${refunded ? `${C.price.toLocaleString()}원 전액 환불 완료` : "전액 환불을 진행하고 있어요"}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">결제 수단으로 자동 취소돼요. 카드사에 따라 반영까지 며칠 걸릴 수 있어요.</small></div></div>
+      <div><b style="font-size:16px">${refunded ? `${C.price.toLocaleString()}원 전액 환불 완료` : `${C.price.toLocaleString()}원 전액 돌려드려요`}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">${refunded ? "신청할 때 적은 계좌로 보내 드렸어요." : `신청할 때 적은 계좌(${esc(RES.me.refundBank)} ${esc(RES.me.refundNumber)})로 영업일 3일 안에 보내 드려요.`}</small></div></div>
     <div class="card" style="margin-top:18px"><div style="font-size:12px;font-weight:800;color:var(--lt2)">대신 받는 웅이프 궁합 카드</div><p style="margin:6px 0 0;font-size:14px;line-height:1.55;font-weight:600">${c.a}와 궁합 제일 좋은 웅이프 캐릭터예요</p>
       <div class="vs"><b class="ol">${c.a}</b><span>♥</span><b class="ol">${c.b}</b></div><div class="score"><b>${c.score}</b><span>점</span></div><div class="ctitle">${esc(c.title)}</div>
       <a class="btn y" href="/sogaeting/" style="margin-top:16px;height:52px">${c.b} 캐릭터랑 소개팅하러 가기</a></div></div>`;
@@ -418,17 +431,12 @@ async function saveCard(card) {
 async function boot() {
   const q = new URLSearchParams(location.search);
   try { C = await api("xmas/config"); } catch (e) { ERR = e.message; VIEW = "closed"; render(); return; }
-  if (q.get("pay") === "success") {
-    try { const d = await api("xmas/confirm", { orderId: q.get("orderId"), paymentKey: q.get("paymentKey"), amount: Number(q.get("amount")) }); C.me = d.me; history.replaceState(null, "", "/xmas/"); VIEW = "done"; render(); toast("신청이 완료됐어요!"); return; }
-    catch (e) { history.replaceState(null, "", "/xmas/"); ERR = e.message; }
-  }
-  if (q.get("pay") === "fail") { history.replaceState(null, "", "/xmas/"); ERR = q.get("message") || "결제가 취소됐어요"; }
   if (C.phase === "reveal" && C.me) {
     try { RES = await api("xmas/result"); VIEW = !RES.partner ? "refund" : RES.mutual ? "mutual" : RES.liked ? "waiting" : "result"; }
     catch (e) { ERR = e.message; VIEW = "closed"; }
-  } else if (C.me && C.me.status === "paid") VIEW = C.phase === "open" ? "done" : "matching";
+  } else if (C.me && C.me.status === "waiting") VIEW = "deposit";
+  else if (C.me && C.me.status === "paid") VIEW = C.phase === "open" ? "done" : "matching";
   else if (C.phase !== "open") VIEW = C.me ? "matching" : "main";
-  else if (ERR) VIEW = "apply";
   else VIEW = "main";
   render();
 }

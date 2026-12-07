@@ -1,11 +1,12 @@
 // 웅이프 크리스마스 MBTI 소개팅 매칭 (2026-12)
 // 규칙 (지웅 결정, 2026-12-07)
-// - 4,900원, 정원 없음. 카카오 계정 하나당 신청 1번
+// - 4,900원 계좌이체(토스페이먼츠가 만남주선 업종을 받지 않아서, 2026-12-07), 정원 없음. 카카오 계정 하나당 신청 1번
+// - 신청 → 입금 안내(입금자명 = 환불 예금주 + 신청번호 끝 4자리) → 관리자가 입금 확인하면 신청 완료. 24시간 안에 입금 없으면 자동 취소
 // - 신청 후 직접 취소 버튼 없음 (마감 전까지 조건 수정만). 법적 청약철회는 문의로 처리
 // - 12/17 밤 12시 마감 → 12/18 저녁 6시 공개
 // - 서로 원하는 MBTI·나이·지역이 모두 맞을 때만 1:1 매칭. 상대가 없으면 결제 전액 자동 취소
 // - 결과: 상대 MBTI·나이대·지역·한 줄 소개 + 궁합 카드 → 12/23까지 서로 좋아요면 인스타 공개 (안 되면 매칭 종료, 환불 없음)
-// 결제: 토스페이먼츠 (맞춤 영상 주문과 같은 키). 메일: Resend (RESEND_API_KEY 있을 때)
+// 환불: 짝 없는 사람은 신청할 때 받은 환불 계좌로 지웅이 직접 송금 → 관리 페이지에서 '환불 완료'. 메일: Resend (RESEND_API_KEY 있을 때)
 
 export const XM = {
   price: 4900,
@@ -13,8 +14,11 @@ export const XM = {
   reveal: Date.parse("2026-12-18T18:00:00+09:00"),       // 12/18 저녁 6시 공개
   likeUntil: Date.parse("2026-12-24T00:00:00+09:00"),    // 12/23까지 좋아요
   minBirth: 1970, maxBirth: 2007,                        // 2026년 기준 성인(연 나이 19세 이상)
-  batch: 40,                                             // 환불·메일 한 번에 처리할 수 (요청당 외부 호출 제한)
+  batch: 40,                                             // 메일 한 번에 보낼 수 (요청당 외부 호출 제한)
+  depositHours: 24,                                      // 입금 기다리는 시간
+  bank: { name: "토스뱅크", number: "1002-8918-2631", holder: "현지웅" },   // 입금 계좌
 };
+export const BANKS = ["토스뱅크","카카오뱅크","KB국민","신한","우리","하나","NH농협","IBK기업","SC제일","케이뱅크","부산","경남","대구","광주","전북","제주","새마을금고","신협","우체국","수협","씨티"];
 export const MBTI = ["ISTJ","ISFJ","INFJ","INTJ","ISTP","ISFP","INFP","INTP","ESTP","ESFP","ENFP","ENTP","ESTJ","ESFJ","ENFJ","ENTJ"];
 export const REGIONS = ["서울","경기","인천","부산","대구","광주","대전","울산","세종","강원","충북","충남","전북","전남","경북","경남","제주"];
 const ANY = 99;   // 나이 상관없음
@@ -95,6 +99,8 @@ export function runMatch(entries) {
 }
 
 // ---------- 표 ----------
+// status: waiting(입금 대기) → paid(입금 확인) → [매칭 확정 뒤 짝 없으면] refund_due(환불할 차례) → refunded(환불 완료)
+//         waiting이 기한 안에 입금 안 되면 expired, 본인이 입금 전에 지우면 dropped
 export async function xmSetup(db) {
   await db.batch([
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_entries (
@@ -108,6 +114,10 @@ export async function xmSetup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_state (k TEXT PRIMARY KEY, v TEXT)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
+  // 계좌이체용 칸 (2026-12-07 추가)
+  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER"]) {
+    try { await db.prepare(`ALTER TABLE xm_entries ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
+  }
 }
 async function getState(db) {
   const r = (await db.prepare("SELECT k, v FROM xm_state").all()).results;
@@ -125,10 +135,14 @@ function phase(now, st) {
   if (now < XM.reveal || !st.matched) return "matching";
   return "reveal";
 }
+// 입금 기한: 신청 후 24시간. 마감 직전 신청은 마감 6시간 뒤까지 (확인할 시간)
+const expiresOf = (now) => Math.min(now + XM.depositHours * 3600e3, Math.max(XM.deadline + 6 * 3600e3, now));
 const parse = (e) => e && { ...e, wants: JSON.parse(e.wants || "[]"), regions: JSON.parse(e.regions || "[]") };
 const mine = (e) => e && {
   id: e.id, status: e.status, gender: e.gender, birth: e.birth, mbti: e.mbti, wants: e.wants, ageUp: e.age_up, ageDown: e.age_down,
   region: e.region, regions: e.regions, intro: e.intro, insta: e.insta, email: e.email || "", paidAt: e.paid_at,
+  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount,
+  refundBank: e.refund_bank || "", refundNumber: e.refund_number || "", refundHolder: e.refund_holder || "",
 };
 
 // 신청서 확인 (만들기·수정 공통)
@@ -154,7 +168,13 @@ function readForm(body, h) {
   if (!insta) return { error: "인스타그램 아이디를 확인해 주세요" };
   const email = h.clean(body.email, 80);
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return { error: "이메일을 확인해 주세요 (비워 둬도 돼요)" };
-  return { gender, birth, mbti: body.mbti, wants, ageUp, ageDown, region: body.region, regions, intro, insta, email };
+  const refundBank = BANKS.includes(body.refundBank) ? body.refundBank : null;
+  if (!refundBank) return { error: "환불 받을 은행을 골라 주세요" };
+  const refundNumber = String(body.refundNumber ?? "").replace(/[^0-9-]/g, "").slice(0, 20);
+  if (refundNumber.replace(/-/g, "").length < 8) return { error: "환불 받을 계좌번호를 확인해 주세요" };
+  const refundHolder = h.clean(body.refundHolder, 10).replace(/\s/g, "");
+  if (refundHolder.length < 2) return { error: "예금주(입금자) 이름을 적어 주세요" };
+  return { gender, birth, mbti: body.mbti, wants, ageUp, ageDown, region: body.region, regions, intro, insta, email, refundBank, refundNumber, refundHolder };
 }
 
 // ---------- 메일 ----------
@@ -171,26 +191,28 @@ async function mail(env, to, subject, html) {
 }
 const mailBox = (title, body, origin) => `<div style="font-family:sans-serif;font-size:15px;line-height:1.6;max-width:480px">
   <h2 style="margin:0 0 10px">${title}</h2><p>${body}</p>
-  <p><a href="${origin}/xmas/" style="display:inline-block;padding:12px 20px;border-radius:12px;background:#e0474f;color:#fff;font-weight:700;text-decoration:none">결과 보러 가기</a></p>
+  <p><a href="${origin}/xmas/" style="display:inline-block;padding:12px 20px;border-radius:12px;background:#e0474f;color:#fff;font-weight:700;text-decoration:none">확인하러 가기</a></p>
   <p style="color:#888;font-size:12px">웅이프 크리스마스 MBTI 소개팅 · 신청할 때 적은 이메일로 보내 드렸어요</p></div>`;
 
 // ---------- API ----------
-// h = 신청소 API 쪽 도우미 {json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, toss, tossKeys, ipHash}
+// h = 신청소 API 쪽 도우미 {json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, ipHash}
 export async function xmasApi({ path, method, body, url, request, env, db, salt, h, waitUntil }) {
   if (!path.startsWith("xmas/") && !path.startsWith("admin/xmas")) return null;
   await xmSetup(db);
   const now = Number(env.XMAS_NOW) || Date.now();   // 로컬 테스트용 시간 덮어쓰기
+  // 입금 기한이 지난 신청은 자동 취소
+  await db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting' AND expires_at<?").bind(now).run();
   const st = await getState(db), { json, err } = h, ph = phase(now, st);
   const voter = body.voter || url.searchParams.get("voter") || "";
   const uid = await h.whoAmI(request, env, voter);
-  const myEntry = async () => uid ? parse(await db.prepare("SELECT * FROM xm_entries WHERE uid=? AND status IN ('paid','refunded') ORDER BY CASE status WHEN 'paid' THEN 0 ELSE 1 END, created_at DESC LIMIT 1").bind(uid).first()) : null;
+  const myEntry = async () => uid ? parse(await db.prepare(`SELECT * FROM xm_entries WHERE uid=? AND status IN ('waiting','paid','refund_due','refunded')
+    ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'refund_due' THEN 1 WHEN 'refunded' THEN 2 ELSE 3 END, created_at DESC LIMIT 1`).bind(uid).first()) : null;
 
   if (path === "xmas/config" && method === "GET") {
-    const ck = h.tossKeys(env).ck;
     return json({
       open: st.open, phase: ph, price: XM.price, deadline: XM.deadline, reveal: XM.reveal, likeUntil: XM.likeUntil, now,
-      regions: REGIONS, minBirth: XM.minBirth, maxBirth: XM.maxBirth,
-      clientKey: ck, test: ck.startsWith("test_"), kakao: h.kakaoOn(env), loggedIn: !!(await h.readSession(request, env)), me: mine(await myEntry()),
+      regions: REGIONS, banks: BANKS, bank: XM.bank, depositHours: XM.depositHours, minBirth: XM.minBirth, maxBirth: XM.maxBirth,
+      kakao: h.kakaoOn(env), loggedIn: !!(await h.readSession(request, env)), me: mine(await myEntry()),
     });
   }
 
@@ -198,58 +220,48 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (!st.open) return err("아직 신청을 받지 않아요. 조금만 기다려 주세요!");
     if (now >= XM.deadline) return err("신청이 마감됐어요");
     if (!uid) return err(h.kakaoOn(env) ? "먼저 카카오로 로그인해 주세요" : "다시 시도해 주세요", 401);
-    if ((await myEntry())?.status === "paid") return err("이미 신청했어요. 조건은 신청 완료 화면에서 고칠 수 있어요", 409);
+    const had = await myEntry();
+    if (had && had.status !== "refunded") return err("이미 신청했어요. 신청 화면에서 확인해 주세요", 409);
     const f = readForm(body, h);
     if (f.error) return err(f.error);
     if (!body.terms) return err("이용약관·환불정책·개인정보 수집에 동의해 주세요");
     const ip = await h.ipHash(request, salt);
     const n = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE ip=? AND created_at>?").bind(ip, now - 86400e3).first();
     if (n.n >= 20) return err("오늘은 신청서를 너무 많이 만들었어요. 내일 다시 해 주세요", 429);
-    await db.prepare("UPDATE xm_entries SET status='dropped' WHERE uid=? AND status='pending'").bind(uid).run();
-    const id = newId();
-    await db.prepare(`INSERT INTO xm_entries (id, uid, voter, gender, birth, mbti, wants, age_up, age_down, region, regions, intro, insta, email, status, amount, ip, created_at)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'pending',?,?,?)`)
-      .bind(id, uid, h.validVoter(voter) ? voter : null, f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions), f.intro, f.insta, f.email || null, XM.price, ip, now).run();
-    return json({ orderId: id, amount: XM.price, orderName: "웅이프 크리스마스 MBTI 소개팅" });
-  }
-
-  if (path === "xmas/confirm" && method === "POST") {
-    const e = await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(String(body.orderId || "")).first();
-    if (!e) return err("신청서를 찾을 수 없어요", 404);
-    if (e.status !== "pending") {
-      if (e.payment_key && e.payment_key === body.paymentKey) return json({ me: mine(parse(e)) });
-      return err("이미 처리된 신청이에요", 409);
-    }
-    if (Number(body.amount) !== e.amount) return err("결제 금액이 달라요. 다시 신청해 주세요");
-    const r = await h.toss(env, "payments/confirm", { paymentKey: String(body.paymentKey || ""), orderId: e.id, amount: e.amount }, "xm-confirm-" + e.id);
-    if (!r.ok) return err(r.data.message || "결제 승인에 실패했어요");
-    // 결제창에 있는 사이 마감됐거나, 같은 계정으로 이미 결제된 신청이 있으면 바로 결제 취소
-    const dup = await db.prepare("SELECT 1 x FROM xm_entries WHERE uid=? AND status='paid' AND id<>?").bind(e.uid, e.id).first();
-    if (dup || now >= XM.deadline + 10 * 60e3) {
-      await h.toss(env, `payments/${encodeURIComponent(r.data.paymentKey)}/cancel`, { cancelReason: dup ? "중복 신청 자동 취소" : "마감 후 결제 자동 취소" }, "xm-void-" + e.id);
-      await db.prepare("UPDATE xm_entries SET status='refunded', payment_key=?, refunded_at=?, note=? WHERE id=?").bind(r.data.paymentKey, now, dup ? "중복" : "마감 후", e.id).run();
-      return err(dup ? "이미 신청한 계정이에요. 방금 결제는 바로 취소됐어요" : "신청이 마감돼서 방금 결제는 바로 취소됐어요", 409);
-    }
-    const m2 = r.data.easyPay?.provider ? `${r.data.method} · ${r.data.easyPay.provider}` : r.data.method || "";
-    await db.prepare("UPDATE xm_entries SET status='paid', payment_key=?, method=?, paid_at=? WHERE id=? AND status='pending'").bind(r.data.paymentKey, m2, now, e.id).run();
-    return json({ me: mine(parse({ ...e, status: "paid", paid_at: now })) });
+    const id = newId(), depositor = (f.refundHolder + id.slice(-4)).slice(0, 10);
+    await db.prepare(`INSERT INTO xm_entries (id, uid, voter, gender, birth, mbti, wants, age_up, age_down, region, regions, intro, insta, email, status, amount, ip, created_at,
+      refund_bank, refund_number, refund_holder, depositor, expires_at)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?,?,?,?,?,?)`)
+      .bind(id, uid, h.validVoter(voter) ? voter : null, f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions),
+        f.intro, f.insta, f.email || null, XM.price, ip, now, f.refundBank, f.refundNumber, f.refundHolder, depositor, expiresOf(now)).run();
+    return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(id).first())) });
   }
 
   if (path === "xmas/update" && method === "POST") {
     if (now >= XM.deadline) return err("마감돼서 조건을 바꿀 수 없어요");
     const e = await myEntry();
-    if (!e || e.status !== "paid") return err("신청 내역이 없어요", 404);
+    if (!e || !["waiting", "paid"].includes(e.status)) return err("신청 내역이 없어요", 404);
     const f = readForm({ ...body, adult: true }, h);
     if (f.error) return err(f.error);
-    await db.prepare("UPDATE xm_entries SET gender=?, birth=?, mbti=?, wants=?, age_up=?, age_down=?, region=?, regions=?, intro=?, insta=?, email=?, updated_at=? WHERE id=?")
-      .bind(f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions), f.intro, f.insta, f.email || null, now, e.id).run();
+    await db.prepare(`UPDATE xm_entries SET gender=?, birth=?, mbti=?, wants=?, age_up=?, age_down=?, region=?, regions=?, intro=?, insta=?, email=?,
+      refund_bank=?, refund_number=?, refund_holder=?, updated_at=? WHERE id=?`)
+      .bind(f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions), f.intro, f.insta, f.email || null,
+        f.refundBank, f.refundNumber, f.refundHolder, now, e.id).run();
     return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(e.id).first())) });
+  }
+
+  // 입금 전에만 본인이 신청서를 지울 수 있음 (돈이 오가기 전)
+  if (path === "xmas/drop" && method === "POST") {
+    const e = await myEntry();
+    if (!e || e.status !== "waiting") return err("입금 전 신청서만 지울 수 있어요");
+    await db.prepare("UPDATE xm_entries SET status='dropped' WHERE id=?").bind(e.id).run();
+    return json({ ok: true });
   }
 
   if (path === "xmas/result" && method === "GET") {
     if (ph !== "reveal") return err("결과는 12월 18일 저녁 6시에 공개돼요!", 403);
     const e = await myEntry();
-    if (!e || (e.status === "refunded" && e.note !== "미매칭")) return err("신청 내역이 없어요", 404);
+    if (!e || !["paid", "refund_due", "refunded"].includes(e.status)) return err("신청 내역이 없어요", 404);
     const p = e.match_id ? parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(e.match_id).first()) : null;
     if (!p) { const c = bestChar(e.mbti, e.gender); return json({ me: mine(e), refunded: e.status === "refunded", partner: null, char: c, card: compatCard(e.mbti, c.type) }); }
     const mutual = !!(e.liked && p.liked);
@@ -286,28 +298,50 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
 
   // ---------- 관리 (비밀번호 확인은 신청소 관리자 API에서 먼저 함) ----------
   if (path === "admin/xmas" && method === "GET") {
-    const rows = (await db.prepare("SELECT * FROM xm_entries WHERE status IN ('paid','refunded') ORDER BY created_at DESC").all()).results.map(parse);
+    const rows = (await db.prepare("SELECT * FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded') ORDER BY created_at DESC").all()).results.map(parse);
     const reports = (await db.prepare("SELECT * FROM xm_reports ORDER BY created_at DESC").all()).results;
     const byId = new Map(rows.map((r) => [r.id, r]));
     const c = (fn) => rows.filter(fn).length;
-    const real = (r) => r.status === "paid" || r.note === "미매칭";   // 실제로 참가한 신청 (중복·마감 후 자동 취소 제외)
+    const real = (r) => r.status !== "waiting";
     return json({
       state: st, phase: ph, xm: XM, now,
       stats: {
+        waiting: c((r) => r.status === "waiting"),
         men: c((r) => real(r) && r.gender === "남"), women: c((r) => real(r) && r.gender === "여"),
-        paid: c((r) => r.status === "paid"), refunded: c((r) => r.note === "미매칭"),
+        paid: c((r) => r.status === "paid"), refundDue: c((r) => r.status === "refund_due"), refunded: c((r) => r.status === "refunded"),
         revenue: rows.filter((r) => r.status === "paid").reduce((a, r) => a + (r.amount || 0), 0),
-        matched: c((r) => r.status === "paid" && r.match_id) / 2, toRefund: st.matched ? c((r) => r.status === "paid" && !r.match_id) : 0,
+        matched: c((r) => r.status === "paid" && r.match_id) / 2,
         mutual: c((r) => r.gender === "남" && r.liked && byId.get(r.match_id)?.liked),
         emails: c((r) => real(r) && r.email), toNotify: c((r) => real(r) && r.email && !r.notified),
       },
-      entries: rows.map((r) => ({ id: r.id, status: r.status, note: r.note, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
-        region: r.region, regions: r.regions, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked, paidAt: r.paid_at, method: r.method })),
+      entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
+        region: r.region, regions: r.regions, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
+        at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor,
+        refund: r.status === "refund_due" || r.status === "refunded" ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null })),
       reports,
     });
   }
   if (path === "admin/xmas/open" && method === "POST") {
     await setState(db, "open", body.open ? "1" : "0");
+    return json({ ok: true });
+  }
+  // 입금 확인 / 입금 대기로 되돌리기 / 신청서 지우기
+  if (path === "admin/xmas/deposit" && method === "POST") {
+    if (st.matched) return err("매칭을 확정한 뒤라 바꿀 수 없어요");
+    const e = await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(String(body.id || "")).first();
+    if (!e) return err("신청서를 찾을 수 없어요", 404);
+    const dup = await db.prepare("SELECT 1 x FROM xm_entries WHERE uid=? AND status='paid' AND id<>?").bind(e.uid, e.id).first();
+    if (body.undo) await db.prepare("UPDATE xm_entries SET status='waiting', paid_at=NULL, expires_at=? WHERE id=? AND status='paid'").bind(Math.max(e.expires_at || 0, now + 3600e3), e.id).run();
+    else {
+      if (dup) return err("같은 계정으로 이미 입금 확인된 신청이 있어요");
+      if (!["waiting", "expired"].includes(e.status)) return err("입금 대기 중인 신청이 아니에요");
+      await db.prepare("UPDATE xm_entries SET status='paid', paid_at=?, method='계좌이체' WHERE id=?").bind(now, e.id).run();
+      if (e.email) { const job = mail(env, e.email, "크리스마스 매칭 신청이 완료됐어요", mailBox("입금 확인됐어요!", "크리스마스 MBTI 소개팅 신청이 완료됐어요. 결과는 12월 18일 저녁 6시에 공개돼요.", url.origin)); if (waitUntil) waitUntil(job); else await job; }
+    }
+    return json({ ok: true });
+  }
+  if (path === "admin/xmas/remove" && method === "POST") {
+    await db.prepare("UPDATE xm_entries SET status='dropped', note='관리자 삭제' WHERE id=? AND status='waiting'").bind(String(body.id || "")).run();
     return json({ ok: true });
   }
   if ((path === "admin/xmas/preview" && method === "GET") || (path === "admin/xmas/confirm" && method === "POST")) {
@@ -321,37 +355,35 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (st.matched) return err("이미 확정했어요");
     const stmts = [];
     for (const p of pairs) {
-      stmts.push(db.prepare("UPDATE xm_entries SET match_id=? WHERE id=?").bind(p.f.id, p.m.id));
-      stmts.push(db.prepare("UPDATE xm_entries SET match_id=? WHERE id=?").bind(p.m.id, p.f.id));
+      // 짝이 된 사람은 환불할 일이 없으니 환불 계좌를 바로 지움
+      stmts.push(db.prepare("UPDATE xm_entries SET match_id=?, refund_bank=NULL, refund_number=NULL WHERE id=?").bind(p.f.id, p.m.id));
+      stmts.push(db.prepare("UPDATE xm_entries SET match_id=?, refund_bank=NULL, refund_number=NULL WHERE id=?").bind(p.m.id, p.f.id));
     }
-    if (stmts.length) await db.batch(stmts);
+    for (const e of alone) stmts.push(db.prepare("UPDATE xm_entries SET status='refund_due', note='미매칭' WHERE id=?").bind(e.id));
+    stmts.push(db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting'"));   // 확정 때까지 입금 확인 안 된 신청은 정리
+    await db.batch(stmts);
     await setState(db, "matched", "1");
     return json({ pairs: pairs.length, alone: alone.length });
   }
-  // 짝이 안 된 사람 결제 자동 취소 (한 번에 XM.batch명씩, 다 될 때까지 반복 호출)
-  if (path === "admin/xmas/refund" && method === "POST") {
-    if (!st.matched) return err("매칭을 먼저 확정해 주세요");
-    const list = (await db.prepare("SELECT * FROM xm_entries WHERE status='paid' AND match_id IS NULL LIMIT ?").bind(XM.batch).all()).results;
-    let done = 0; const failed = [];
-    for (const e of list) {
-      const r = await h.toss(env, `payments/${encodeURIComponent(e.payment_key)}/cancel`, { cancelReason: "크리스마스 매칭: 조건 맞는 상대 없음 (전액 자동 환불)" }, "xm-refund-" + e.id);
-      if (r.ok || r.data?.code === "ALREADY_CANCELED_PAYMENT") { await db.prepare("UPDATE xm_entries SET status='refunded', refunded_at=?, note='미매칭' WHERE id=?").bind(now, e.id).run(); done++; }
-      else failed.push({ id: e.id, msg: r.data?.message || "실패" });
-    }
-    const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE status='paid' AND match_id IS NULL").first();
-    return json({ done, failed, left: left.n });
+  // 환불 송금 끝냈다고 표시 (지웅이 직접 계좌이체한 뒤)
+  if (path === "admin/xmas/refunded" && method === "POST") {
+    // 환불 완료하면 계좌번호는 지우고 '은행 ****1234'만 남김 (되돌리기 대비)
+    const id = String(body.id || "");
+    if (body.undo) await db.prepare("UPDATE xm_entries SET status='refund_due', refunded_at=NULL WHERE id=? AND status='refunded'").bind(id).run();
+    else await db.prepare("UPDATE xm_entries SET status='refunded', refunded_at=?, refund_number='****'||substr(replace(refund_number,'-',''),-4) WHERE id=? AND status='refund_due'").bind(now, id).run();
+    return json({ ok: true });
   }
   // 결과 알림 메일 (공개 뒤, 한 번에 XM.batch명씩)
   if (path === "admin/xmas/notify" && method === "POST") {
     if (ph !== "reveal") return err("공개 시간(12월 18일 저녁 6시) 뒤에 보낼 수 있어요");
     if (!env.RESEND_API_KEY) return err("RESEND_API_KEY가 없어서 메일을 못 보내요");
-    const list = (await db.prepare("SELECT id, email, status FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND (status='paid' OR note='미매칭') LIMIT ?").bind(XM.batch).all()).results;
+    const list = (await db.prepare("SELECT id, email, status FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded') LIMIT ?").bind(XM.batch).all()).results;
     let sent = 0;
     for (const e of list) {
-      const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : "이번엔 조건 맞는 상대가 없어서 결제는 전액 취소됐어요. 대신 웅이프 궁합 카드를 준비했어요.", url.origin));
+      const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : "이번엔 조건 맞는 상대가 없어서 4,900원은 신청할 때 적은 계좌로 전액 돌려드려요. 대신 웅이프 궁합 카드를 준비했어요.", url.origin));
       if (ok) { await db.prepare("UPDATE xm_entries SET notified=1 WHERE id=?").bind(e.id).run(); sent++; }
     }
-    const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND (status='paid' OR note='미매칭')").first();
+    const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded')").first();
     return json({ sent, left: left.n });
   }
   if (path === "admin/xmas/report" && method === "POST") {
