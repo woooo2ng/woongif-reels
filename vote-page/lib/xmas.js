@@ -349,7 +349,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     // 매칭 가능/불가 (입금 확인된 사람끼리, 지금 매칭을 돌리면 짝이 생기나) — 2026-12-07 추가
     const pool = rows.filter(real), pairOf = new Map();
     if (st.matched) rows.forEach((r) => r.match_id && pairOf.set(r.id, r.match_id));
-    else for (const p of runMatch(pool.filter((r) => r.status === "paid"))) { pairOf.set(p.m.id, p.f.id); pairOf.set(p.f.id, p.m.id); }
+    else for (const p of runMatch(pool.filter((r) => r.status === "paid").sort((x, y) => x.created_at - y.created_at || (x.id < y.id ? -1 : 1)))) { pairOf.set(p.m.id, p.f.id); pairOf.set(p.f.id, p.m.id); }
     const why = (e) => {
       if (pool.some((o) => nearFits(e, o))) return "근사 매칭 후보가 다른 사람과 짝이 됨";
       const opp = pool.filter((o) => o.gender !== e.gender);
@@ -422,7 +422,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     return json({ ok: true });
   }
   if ((path === "admin/xmas/preview" && method === "GET") || (path === "admin/xmas/confirm" && method === "POST")) {
-    const all = (await db.prepare("SELECT * FROM xm_entries WHERE status='paid'").all()).results.map(parse);
+    const all = (await db.prepare("SELECT * FROM xm_entries WHERE status='paid' ORDER BY created_at, id").all()).results.map(parse);   // 순서 고정: 미리보기와 확정 결과가 똑같이 나오게
     const pairs = runMatch(all);
     const used = new Set(pairs.flatMap((p) => [p.m.id, p.f.id]));
     const alone = all.filter((e) => !used.has(e.id));
