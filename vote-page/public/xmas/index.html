@@ -106,7 +106,7 @@ const HEART = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColo
 const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
 
 let C = null, VIEW = "main", RES = null, ERR = "";
-const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], flex: true, ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", refundBank: "", refundNumber: "", refundHolder: "", terms: false };
+const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], flex: true, near: false, ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", refundBank: "", refundNumber: "", refundHolder: "", terms: false };
 const app = $("#app");
 const dday = () => Math.max(0, Math.ceil((C.deadline - Date.now()) / 86400e3));
 const ageText = (m) => m.ageUp === ANY && m.ageDown === ANY ? "상관없어요" : `${m.ageUp === ANY ? "~" : m.birth - m.ageUp}~${m.ageDown === ANY ? "" : Math.min(C.maxBirth, m.birth + m.ageDown)}년생`;
@@ -200,6 +200,7 @@ function vApply() {
       <input class="inp" id="rnum" inputmode="numeric" value="${esc(F.refundNumber)}" placeholder="계좌번호 (- 없이)" aria-label="환불 받을 계좌번호">
       <input class="inp" id="rholder" value="${esc(F.refundHolder)}" placeholder="예금주 이름 (입금할 때 이름과 같게)" aria-label="예금주 이름">
       <p class="hint">신청 후 이 이름 + 신청번호 4자리로 입금해 주시면 돼요. 이벤트가 끝나면 계좌 정보는 지워요.</p></div>
+    <label class="chk" style="margin-top:0"><input type="checkbox" id="near" ${F.near ? "checked" : ""}><span><b style="color:var(--ink)">조건에 딱 맞는 상대가 없으면 환불 대신, 최대한 비슷한 상대로 매칭해 주세요</b></span></label>
     ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭 참가비</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
       <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금하면 신청 완료!<br>은행 앱을 미리 열어 두세요</div>
       <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7d6;font-size:12px;line-height:1.55;font-weight:700">참가비는 장난 신청을 막기 위한 거예요.<br>조건 맞는 상대가 없으면 전액 돌려드려요.</div>
@@ -213,7 +214,7 @@ function igPreview() {
   $("#igbox").innerHTML = /^[A-Za-z0-9._]{1,30}$/.test(v) ? `<a class="iglink" href="https://www.instagram.com/${encodeURIComponent(v)}/" target="_blank" rel="noopener"><span>instagram.com/${esc(v)} 맞나요?</span><span style="flex:none;color:var(--red)">눌러서 확인 →</span></a>` : "";
 }
 function bindApply(edit) {
-  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.email = $("#email").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#flex")) F.flex = $("#flex").checked; if ($("#terms")) F.terms = $("#terms").checked; };
+  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.email = $("#email").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#flex")) F.flex = $("#flex").checked; if ($("#near")) F.near = $("#near").checked; if ($("#terms")) F.terms = $("#terms").checked; };
   const re = () => { keep(); const y = window.scrollY; vApply(); window.scrollTo(0, y); };
   $("#back").onclick = () => { keep(); VIEW = edit ? (C.me.status === "waiting" ? "deposit" : "done") : "main"; render(); };
   app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { F.gender = b.dataset.g; re(); });
@@ -232,7 +233,7 @@ function bindApply(edit) {
   $("#submit").onclick = () => { keep(); submit(edit); };
 }
 function payload() {
-  return { gender: F.gender, birth: Number(F.birth), adult: F.adult, mbti: F.mbti, wants: F.wants, flex: F.flex, ageUp: F.anyAge ? ANY : F.ageUp, ageDown: F.anyAge ? ANY : F.ageDown,
+  return { gender: F.gender, birth: Number(F.birth), adult: F.adult, mbti: F.mbti, wants: F.wants, flex: F.flex, near: F.near, ageUp: F.anyAge ? ANY : F.ageUp, ageDown: F.anyAge ? ANY : F.ageDown,
     region: F.region, regions: F.regions, intro: F.intro, insta: F.insta, email: F.email, refundBank: F.refundBank, refundNumber: F.refundNumber, refundHolder: F.refundHolder, terms: F.terms };
 }
 async function submit(edit) {
@@ -273,7 +274,7 @@ function vDeposit() {
   <section class="sec"><dl class="mine">
       <div><dt>신청번호</dt><dd>${m.id}</dd></div>
       <div><dt>나</dt><dd>${m.gender === "남" ? "남자" : "여자"} · ${m.mbti} · ${m.birth}년생 · ${esc(m.region)}</dd></div>
-      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}${m.flex && m.wants.length < 16 ? "<br><small style=\"color:var(--sub)\">없으면 궁합 좋은 다른 MBTI도 OK</small>" : ""}</dd></div>
+      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}${m.flex && m.wants.length < 16 ? "<br><small style=\"color:var(--sub)\">없으면 궁합 좋은 다른 MBTI도 OK</small>" : ""}${m.near ? "<br><small style=\"color:var(--sub)\">딱 맞는 상대가 없으면 환불 대신 비슷한 상대로</small>" : ""}</dd></div>
       <div><dt>환불 계좌</dt><dd>${esc(m.refundBank)} ${esc(m.refundNumber)} (${esc(m.refundHolder)})</dd></div>
     </dl>
     <button class="btn" id="edit" style="margin-top:10px">신청 내용 고치기</button>
@@ -332,7 +333,7 @@ function vDone() {
   <section class="sec"><h2>내 신청서</h2>
     <dl class="mine">
       <div><dt>나</dt><dd>${m.gender === "남" ? "남자" : "여자"} · ${m.mbti} · ${m.birth}년생 · ${esc(m.region)}</dd></div>
-      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}${m.flex && m.wants.length < 16 ? "<br><small style=\"color:var(--sub)\">없으면 궁합 좋은 다른 MBTI도 OK</small>" : ""}</dd></div>
+      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}${m.flex && m.wants.length < 16 ? "<br><small style=\"color:var(--sub)\">없으면 궁합 좋은 다른 MBTI도 OK</small>" : ""}${m.near ? "<br><small style=\"color:var(--sub)\">딱 맞는 상대가 없으면 환불 대신 비슷한 상대로</small>" : ""}</dd></div>
       <div><dt>원하는 나이</dt><dd>${ageText(m)}</dd></div>
       <div><dt>원하는 지역</dt><dd>${m.regions.length === C.regions.length ? "상관없어요" : m.regions.join(" · ")}</dd></div>
       <div><dt>한 줄 소개</dt><dd>${esc(m.intro)}</dd></div>
@@ -347,7 +348,7 @@ function vDone() {
   $("#share").onclick = shareLink;
 }
 function fillForm(m) {
-  Object.assign(F, { gender: m.gender, birth: String(m.birth), adult: true, mbti: m.mbti, wants: [...m.wants], flex: !!m.flex, ageUp: m.ageUp === ANY ? 3 : m.ageUp, ageDown: m.ageDown === ANY ? 3 : m.ageDown,
+  Object.assign(F, { gender: m.gender, birth: String(m.birth), adult: true, mbti: m.mbti, wants: [...m.wants], flex: !!m.flex, near: !!m.near, ageUp: m.ageUp === ANY ? 3 : m.ageUp, ageDown: m.ageDown === ANY ? 3 : m.ageDown,
     anyAge: m.ageUp === ANY && m.ageDown === ANY, region: m.region, regions: [...m.regions], intro: m.intro, insta: m.insta, email: m.email,
     refundBank: m.refundBank, refundNumber: m.refundNumber, refundHolder: m.refundHolder, terms: true });
 }
@@ -367,7 +368,7 @@ function vResult() {
   const p = RES.partner;
   app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:var(--red);color:#fff">12월 18일 저녁 6시 · 크리스마스 전에 만나요</span>
     <h1 class="ol" style="margin-top:12px;font-size:32px;line-height:1.2;letter-spacing:-1px">당신의 크리스마스<br>매칭 상대</h1></div>
-    <div class="white" style="margin-top:20px"><div style="display:flex;justify-content:center"><span class="tag" style="background:var(--yel)">${RES.loose ? "궁합 좋은 조합 ♥" : "서로 원한 조합 ♥"}</span></div>${RES.loose ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">원하던 MBTI는 아니지만, 궁합 ${RES.card.score}점이라 이어 드렸어요</p>` : ""}
+    <div class="white" style="margin-top:20px"><div style="display:flex;justify-content:center"><span class="tag" style="background:var(--yel)">${RES.level === 3 ? "가장 가까운 조합 ♥" : RES.loose ? "궁합 좋은 조합 ♥" : "서로 원한 조합 ♥"}</span></div>${RES.level === 3 ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">조건에 딱 맞는 상대가 없어서, 가장 비슷한 상대로 이어 드렸어요${RES.gaps && RES.gaps.length ? `<br>원하던 조건과 다른 점: ${RES.gaps.map(esc).join(" · ")}` : ""}</p>` : RES.loose ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">원하던 MBTI는 아니지만, 궁합 ${RES.card.score}점이라 이어 드렸어요</p>` : ""}
       <div class="center" style="margin-top:14px"><b style="font-size:54px;font-weight:900;letter-spacing:-1px;color:var(--g)">${p.mbti}</b></div>
       <div class="chips"><span>${esc(p.age)}</span><span>${esc(p.region)}</span></div>
       <div style="margin-top:16px;background:var(--cream);border-radius:16px;padding:14px 16px"><small style="font-size:12px;font-weight:800;color:var(--sub)">한 줄 소개</small><p style="margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.5">"${esc(p.intro)}"</p></div>
