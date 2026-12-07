@@ -58,6 +58,8 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .chip.on{background:var(--g);color:#fff;box-shadow:0 3px 0 var(--ink)}.chip.want.on{background:var(--red)}.chip.big{height:50px;font-size:16px}.chip.big.on{background:var(--yel);color:var(--ink)}
 .inp{display:block;width:100%;height:50px;margin-top:8px;border-radius:14px;border:2px solid var(--ink);padding:0 14px;font-size:16px;background:#fff;outline:none}
 .inp:focus{box-shadow:0 0 0 3px rgba(255,216,77,.8)}
+.applied{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);font-size:14px;font-weight:800;color:#fff}.applied b{color:var(--yel)}
+.barnote{text-align:center;font-size:12px;font-weight:800;color:var(--sub);margin:0 0 8px}
 .chk{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:13px;font-weight:700;line-height:1.45;color:var(--sub2)}.chk input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--ink)}
 .hint{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--sub)}
 .tip{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff6cc;border:2px solid var(--ink);font-size:13px;font-weight:800;line-height:1.45}
@@ -133,6 +135,7 @@ function vMain() {
   app.innerHTML = `<div class="hero">
     <div class="top"><a class="brand" href="/"><b>웅이프</b><span>만약에 신청소</span></a>${C.kakao && !C.loggedIn ? `<a class="pill" href="${loginUrl()}">카카오 로그인</a>` : ""}</div>
     <div style="display:flex;gap:6px;margin-top:6px"><span class="tag" style="background:var(--yel);transform:rotate(-2deg)">크리스마스 이벤트</span>${C.phase === "open" ? `<span class="tag" style="background:var(--red);color:#fff">신청 마감 D-${dday()}</span>` : ""}</div>
+    ${C.applied ? `<div class="applied">🎄 지금까지 <b>${C.applied.toLocaleString()}명</b>이 신청했어요</div>` : ""}
     <h1 class="ol" style="margin-top:14px;font-size:40px;line-height:1.15;letter-spacing:-1px">올해 크리스마스엔<br>MBTI 궁합으로<br>만나 볼래요?</h1>
     <p class="lead">원하는 MBTI를 고르면 웅이프가 궁합 제일 좋은 상대를 찾아 드려요. 결과는 크리스마스 전 <b style="color:var(--yel)">12월 18일 저녁 6시</b>에 공개!</p>
     <img class="heroimg" src="/xmas/hero.jpg" alt="눈 오는 밤, 크리스마스 트리 옆 벤치에 혼자 앉아 손을 든 웅이">
@@ -152,7 +155,7 @@ function vMain() {
     <li>신청 후에는 12월 17일까지 조건만 수정할 수 있어요.</li>
     <li><b>웅이프는 매칭까지만 도와드려요.</b> 매칭 이후의 연락과 만남은 본인의 판단과 책임으로 해 주세요. 첫 만남은 사람이 많은 곳에서 해 주세요.</li>
   </ul></section>${legal}
-  <div class="bar">${live ? `<button class="cta" id="go">신청하기</button>` : `<button class="cta" disabled>${C.phase === "open" ? "곧 신청이 열려요" : "신청이 마감됐어요"}</button>`}</div>`;
+  <div class="bar">${live && C.applied ? `<div class="barnote">지금까지 ${C.applied.toLocaleString()}명 신청 · 마감 D-${dday()}</div>` : ""}${live ? `<button class="cta" id="go">신청하기</button>` : `<button class="cta" disabled>${C.phase === "open" ? "곧 신청이 열려요" : "신청이 마감됐어요"}</button>`}</div>`;
   if (live) $("#go").onclick = startApply;
 }
 function loginUrl() { return "/api/auth/kakao?voter=" + encodeURIComponent(voter) + "&next=/xmas/"; }

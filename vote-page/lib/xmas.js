@@ -256,6 +256,8 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       open: st.open, phase: ph, price: XM.price, deadline: XM.deadline, reveal: XM.reveal, likeUntil: XM.likeUntil, now,
       regions: REGIONS, banks: BANKS, bank: XM.bank, depositMinutes: XM.depositMinutes, minBirth: XM.minBirth, maxBirth: XM.maxBirth,
       kakao: h.kakaoOn(env), loggedIn: !!(await h.readSession(request, env)), me: mine(await myEntry()),
+      // 지금까지 신청(입금 확인)한 사람 수 — 전체 숫자만 공개 (MBTI별·성별은 공개 안 함, 2026-12-07)
+      applied: (await db.prepare(`SELECT COUNT(*) n FROM xm_entries WHERE status ${st.matched ? "IN ('paid','refund_due','refunded')" : "= 'paid'"}`).first()).n,
     });
   }
 
