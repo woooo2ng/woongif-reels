@@ -345,6 +345,8 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   if (path === "admin/xmas" && method === "GET") {
     const rows = (await db.prepare("SELECT * FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded') OR (status='expired' AND created_at>?) ORDER BY created_at DESC").bind(now - 3 * 86400e3).all()).results.map(parse);
     const reports = (await db.prepare("SELECT * FROM xm_reports ORDER BY created_at DESC").all()).results;
+    // 최근 3일 지워진 신청 — 입금했는데 지워진 경우 되살리기용 (2026-12-08)
+    const dropped = (await db.prepare("SELECT id, gender, mbti, birth, region, depositor, note, created_at FROM xm_entries WHERE status='dropped' AND created_at>? ORDER BY created_at DESC").bind(now - 3 * 86400e3).all()).results;
     const byId = new Map(rows.map((r) => [r.id, r]));
     const c = (fn) => rows.filter(fn).length;
     const real = (r) => !["waiting", "expired"].includes(r.status);
@@ -370,7 +372,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const vDays = (await db.prepare("SELECT day, COUNT(*) u, SUM(n) v FROM xm_visits GROUP BY day ORDER BY day DESC LIMIT 14").all()).results;
     const applied = (await db.prepare("SELECT COUNT(DISTINCT uid) n FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded','expired')").first()).n;
     return json({
-      state: st, phase: ph, xm: XM, now,
+      dropped, state: st, phase: ph, xm: XM, now,
       visits: { today: vDays.find((d) => d.day === today) || { day: today, u: 0, v: 0 }, uniq: vAll.u, views: vAll.v, days: vDays, applied },
       stats: {
         waiting: c((r) => r.status === "waiting"), expired: c((r) => r.status === "expired"),
@@ -417,6 +419,16 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (e.match_id) return err("이미 매칭된 신청이라 취소할 수 없어요");
     if (!["paid", "waiting", "expired"].includes(e.status)) return err("취소할 수 있는 상태가 아니에요");
     await db.prepare("UPDATE xm_entries SET status='refund_due', amount=COALESCE(amount, ?), note=?, updated_at=? WHERE id=?").bind(XM.price, String(body.note || "취소 요청").slice(0, 40), now, e.id).run();
+    return json({ ok: true });
+  }
+  // 지워진 신청 되살리기 = 입금 확인 처리 (본인 실수·관리자 실수로 지워졌는데 입금은 들어온 경우, 2026-12-08)
+  if (path === "admin/xmas/restore" && method === "POST") {
+    if (st.matched) return err("매칭을 확정한 뒤에는 되살릴 수 없어요");
+    const e = await db.prepare("SELECT * FROM xm_entries WHERE id=? AND status='dropped'").bind(String(body.id || "")).first();
+    if (!e) return err("지워진 신청을 찾을 수 없어요");
+    const other = await db.prepare("SELECT id FROM xm_entries WHERE uid=? AND id<>? AND status IN ('waiting','paid')").bind(e.uid, e.id).first();
+    if (other) return err(`이 사람은 다른 신청(${other.id})이 있어요. 그쪽에서 입금 확인해 주세요`);
+    await db.prepare("UPDATE xm_entries SET status='paid', paid_at=?, note=TRIM(COALESCE(note,'') || ' / 지워진 신청 되살림(입금 확인)'), updated_at=? WHERE id=?").bind(now, now, e.id).run();
     return json({ ok: true });
   }
   if (path === "admin/xmas/remove" && method === "POST") {

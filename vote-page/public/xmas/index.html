@@ -281,7 +281,7 @@ function vDeposit() {
       <div><dt>환불 계좌</dt><dd>${esc(m.refundBank)} ${esc(m.refundNumber)} (${esc(m.refundHolder)})</dd></div>
     </dl>
     <button class="btn" id="edit" style="margin-top:10px">신청 내용 고치기</button>
-    <button class="link" id="drop" style="display:block;margin:14px auto 0;color:var(--sub)">입금 전에 신청 지우기</button></section>${legal}`;
+    </section>${legal}`;
   app.querySelectorAll("[data-copy]").forEach((x) => x.onclick = () => copy(x.dataset.copy, x.dataset.msg));
   clearInterval(window._tm);
   const tick = () => { const s = Math.max(0, Math.floor((m.expiresAt - Date.now()) / 1000)); const el = $("#timer"); if (!el) return clearInterval(window._tm);
@@ -290,7 +290,6 @@ function vDeposit() {
   tick(); window._tm = setInterval(tick, 1000);
   pollPaid();
   $("#edit").onclick = () => { fillForm(m); VIEW = "apply"; ERR = ""; render(); };
-  $("#drop").onclick = async () => { try { await api("xmas/drop", {}); C.me = null; VIEW = "main"; render(); toast("신청서를 지웠어요"); } catch (e) { toast(e.message); } };
 }
 
 // 입금 확인되면 화면 자동으로 넘기기 (15초마다 확인)
