@@ -143,10 +143,10 @@ const CAPS={0:["원하는 MBTI를 고르면,","크리스마스 전에 궁합 맞
 let LEAD=0.25,VOICE=[];const MK={};
 window.setTiming=(lead,voice)=>{LEAD=lead;VOICE=voice};
 function caption(si,t){
-  const parts=CAPS[si];if(!parts)return;
+  const parts=(window.HOOK&&window.HOOK.parts)||CAPS[si];if(!parts)return;   // HOOK: 파일럿 버전 첫 장면 자막 (variants.py)
   let el=ui.querySelector('.cap');if(!el){el=document.createElement('div');el.className='cap out';ui.appendChild(el)}
   if(t<LEAD-0.1){el.style.opacity=0;return}
-  const L=parts.map(p=>p.length);const v=VOICE[si]||3,tot=L.reduce((a,b)=>a+b,0);
+  const L=parts.map(p=>p.length);const v=(window.HOOK&&window.HOOK.v)||VOICE[si]||3,tot=L.reduce((a,b)=>a+b,0);
   let acc=LEAD,idx=0;for(let i=0;i<parts.length;i++){const len=v*L[i]/tot;if(t>=acc-0.05)idx=i;acc+=len}
   if(el.dataset.i!=idx){el.dataset.i=idx;el.textContent=parts[idx]}
   const st=LEAD+v*L.slice(0,idx).reduce((a,b)=>a+b,0)/tot;
@@ -280,7 +280,7 @@ S[4]=()=>{
   bgEl.style.background='linear-gradient(#1f2350 0%,#3b3f7d 45%,#8a6fa8 75%,#f2b8c6 100%)';
   const {scene,sf,cam}=treeBack(41);
   ui.innerHTML=`<div class="clock">12/18 <b>저녁 6시</b> 공개</div><div class="ccard"><div class="t">웅이프 궁합 카드</div><div class="vs"><b class="out">ENFP</b><span>♥</span><b class="out">INFJ</b></div><div class="sc">95<small>점</small></div><div class="ti">크리스마스 찰떡 궁합</div><div class="bd">서로 원한 조합 ♥</div></div>`;
-  const cl=ui.querySelector('.clock'),cd=ui.querySelector('.ccard'),sc=ui.querySelector('.sc');MK.card=0.55;
+  const cl=ui.querySelector('.clock'),cd=ui.querySelector('.ccard'),sc=ui.querySelector('.sc');MK.card=window.HOOK?0.15:0.55;if(window.HOOK)cl.style.display='none';
   return t=>{
     sf(t);cl.style.transform=`translateX(-50%) scale(${pop(t/0.3)})`;
     cd.style.transform=`scale(${pop((t-MK.card)/0.45)}) rotate(${Math.sin(t*1.6)*0.8}deg)`;cd.style.opacity=clamp01((t-MK.card)/0.1);
