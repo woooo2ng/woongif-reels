@@ -146,10 +146,11 @@ function vMain() {
   <section class="sec"><h2>결과와 함께 받는 궁합 카드</h2><div style="margin-top:12px">${cardHtml({ a: "ENFP", b: "INFJ", score: 95, title: "크리스마스 찰떡 궁합", good: ["현실 감각 + 상상력, 서로 안 보이던 걸 보여 줘요"], care: ["약속 시간 5분 전 vs 5분 후 도착"] }, true)}</div></section>
   <section class="sec"><h2>꼭 읽어 주세요</h2><ul class="notes">
     <li>성인(${C.maxBirth}년생까지)만 신청할 수 있어요.</li>
-    <li>서로가 원하는 MBTI, 나이, 지역 조건이 모두 맞을 때만 매칭돼요. 맞는 상대가 없으면 신청할 때 적은 계좌로 전액 돌려드려요.</li>
+    <li>서로가 원하는 MBTI, 나이, 지역 조건이 맞는 사람끼리 매칭돼요. 맞는 상대가 없으면 신청할 때 적은 계좌로 전액 돌려드려요. ('다른 MBTI도 괜찮아요'·'최대한 비슷한 상대로'를 고르면 조건과 조금 다른 상대와 매칭될 수 있고, 이때는 환불되지 않아요.)</li>
     <li>결과 공개 후 12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요. 이때는 매칭이 된 것이라 환불되지 않아요.</li>
     <li>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금해 주세요.</li>
     <li>신청 후에는 12월 17일까지 조건만 수정할 수 있어요.</li>
+    <li><b>웅이프는 매칭까지만 도와드려요.</b> 매칭 이후의 연락과 만남은 본인의 판단과 책임으로 해 주세요. 첫 만남은 사람이 많은 곳에서 해 주세요.</li>
   </ul></section>${legal}
   <div class="bar">${live ? `<button class="cta" id="go">신청하기</button>` : `<button class="cta" disabled>${C.phase === "open" ? "곧 신청이 열려요" : "신청이 마감됐어요"}</button>`}</div>`;
   if (live) $("#go").onclick = startApply;
