@@ -24,7 +24,7 @@ function growPoly(gs,k){const n=gs.length;gs.forEach((g,i)=>growDash(g,clamp01(k
 function pathAt(pts,k){// 꺾은선 위 위치(0~1)
   let tot=0;const L=[];for(let i=0;i<pts.length-1;i++){const l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);L.push(l);tot+=l}
   let d=clamp01(k)*tot;for(let i=0;i<L.length;i++){if(d<=L[i]||i==L.length-1){const u=L[i]?Math.min(1,d/L[i]):0;return [pts[i][0]+(pts[i+1][0]-pts[i][0])*u,pts[i][1]+(pts[i+1][1]-pts[i][1])*u,pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]]}d-=L[i]}}
-function titleEls(){ui.insertAdjacentHTML('beforeend',`<div class="tag" style="background:#a9b6ff;color:#1e2650">INTJ × 좀비편</div><div class="title1 out">온 세상이</div><div class="title2 out" style="color:${C_T}">INTJ인데</div><div class="title3 out">좀비 사태가 터진다면?</div>`);
+function titleEls(){ui.insertAdjacentHTML('beforeend',`<div class="tag" style="background:#a9b6ff;color:#1e2650">INTJ × ゾンビ編</div><div class="title1 out">もし世界中が</div><div class="title2 out" style="color:${C_T}">INTJで、</div><div class="title3 out">ゾンビが襲ってきたら？</div>`);
   const E=['.tag','.title1','.title2','.title3'].map(s=>ui.querySelector(s));
   return (t,TA)=>{const T0=0.05,out=clamp01((t-TA+0.25)/0.25),os=1-out;const [tag,t1,t2,t3]=E;
     tag.style.transform=`translateX(-50%) scale(${pop((t-T0)/0.3)*os})`;tag.style.opacity=os;
@@ -54,7 +54,7 @@ function mall(sc,r){
     const hr=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.08,L+0.4),lamb(0x1c1c24));hr.position.set(s*0.82,0.9,0);es.add(hr)}
   const under=new THREE.Mesh(new THREE.BoxGeometry(1.7,0.6,L),lamb(0xc8c2d4));under.position.y=-0.4;es.add(under);
   // 1층 매장
-  const shops=[['카페','#ffd9a8',-9,-2],['서점','#c9e6ff',-9,4],['SALE','#ffc9d9',9,-2],['신발','#d9f2c9',9,4]];
+  const shops=[['カフェ','#ffd9a8',-9,-2],['本屋','#c9e6ff',-9,4],['全品半額','#ffc9d9',9,-2],['靴','#d9f2c9',9,4]];
   for(const [n,c,x,z] of shops){const b=new THREE.Mesh(new THREE.BoxGeometry(0.4,3.6,5),lamb(0xe9e4f0));b.position.set(x,1.8,z);sc.add(b);
     const f=new THREE.Mesh(new THREE.PlaneGeometry(4.4,2.6),basic(new THREE.Color(c).getHex()));f.position.set(x-Math.sign(x)*0.21,1.4,z);f.rotation.y=-Math.sign(x)*Math.PI/2;sc.add(f);
     signPlane(sc,n,'#2a2f55','#ffffff',x-Math.sign(x)*0.22,3.2,z,2.4,0.7,-Math.sign(x)*Math.PI/2,90)}
@@ -69,7 +69,7 @@ function gate(sc,r){// 1층 정문
   const gl=new THREE.Mesh(new THREE.PlaneGeometry(6,3.4),new THREE.MeshBasicMaterial({color:0x1b2240}));gl.position.set(0,1.7,-3.98);sc.add(gl);
   const doors=[];for(const s of[-1,1]){const dd=new THREE.Mesh(new THREE.PlaneGeometry(1.45,3.1),new THREE.MeshBasicMaterial({color:0xa8d8ff,transparent:true,opacity:0.35}));dd.position.set(s*0.75,1.6,-3.9);sc.add(dd);doors.push(dd)}
   for(const x of[-3.1,3.1,0]){const pl=new THREE.Mesh(new THREE.BoxGeometry(0.14,3.5,0.2),lamb(0x8a8f9a));pl.position.set(x,1.75,-3.9);sc.add(pl)}
-  const s=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.0),new THREE.MeshBasicMaterial({map:signTex('1층 정문 · EXIT','#1f8a4c','#ffffff',1024,220,124)}));s.position.set(0,4.1,-3.95);sc.add(s);
+  const s=new THREE.Mesh(new THREE.PlaneGeometry(4.6,1.0),new THREE.MeshBasicMaterial({map:signTex('1階 正面玄関','#1f8a4c','#ffffff',1024,220,124)}));s.position.set(0,4.1,-3.95);sc.add(s);
   const arrowM=new THREE.Mesh(new THREE.PlaneGeometry(1.2,1.2),new THREE.MeshBasicMaterial({map:signTex('▲','#00000000','#7fe0a0',256,256,220),transparent:true}));arrowM.rotation.x=-Math.PI/2;arrowM.position.set(0,0.02,-1.4);sc.add(arrowM);
   // 바깥 밤거리 불빛
   for(let i=0;i<6;i++){const g=glowSprite('rgba(255,214,150,1)',0.5);g.position.set(-2.4+i*1,1.2+(i%2)*0.6,-4.5);sc.add(g)}
@@ -128,7 +128,7 @@ function aptSection(r){// 아파트 단면: 집집마다 책상 앞 INTJ
     const g=glowSprite('rgba(255,226,170,1)',0.7);g.position.set(x-0.4,y+1.05,-0.8);sc.add(g);
     const p=intj(r,{glasses:(c+rr)%2==0});sitPose(p);p.position.set(x,y-0.3,-1.2);p.rotation.y=0;sc.add(p);
     const bkk=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.05,0.31),lamb(pick(r,[0x4a55a8,0x8a3a3a,0x2f6f4f])));bkk.position.set(x,y+0.8,-0.65);sc.add(bkk);
-    const b=topB(makeBubble('…막히는데',{bg:'#ffffff',fg:'#2a3570',fs:60,size:0.0046}));b.position.set(x,y+1.55,-0.4);sc.add(b);scaleBubble(b,0);
+    const b=topB(makeBubble('……つまるでしょ',{bg:'#ffffff',fg:'#2a3570',fs:60,size:0.0046}));b.position.set(x,y+1.55,-0.4);sc.add(b);scaleBubble(b,0);
     const route=routes[(c*5+rr*3)%routes.length];
     rooms.push({p,b,x,y,route,c,rr,k:(c*7+rr*3)%5})}
   // 경로 점선(정면 xy 평면)
@@ -151,15 +151,15 @@ function gateJam(r){const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(
   const zs=[];for(let i=0;i<16;i++){const z=zm(r);z.position.set(-2.4+(i%6)*0.95+(r()-0.5)*0.3,0,-4.3-Math.floor(i/6)*0.55);z.rotation.y=0;sc.add(z);zs.push(z)}
   const lit=new THREE.PointLight(0x9fe0a0,6,8,1.4);lit.position.set(0,2.5,-5.5);sc.add(lit);return {sc,G,zs}}
 
-// ===== 0. 밤 아파트: 책 읽는 INTJ(타이틀) → 아파트 방송 '1층 정문으로 대피' → 현관문 쾅쾅 '으어어어!!' → 책 탁 → 단면 '…막히는데' → 집집마다 다른 탈출 경로 → 좀비만 낀 1층 정문 =====
+// ===== 0. 밤 아파트: 책 읽는 INTJ(타이틀) → 아파트 방송 '1층 정문으로 대피' → 현관문 쾅쾅 '으어어어!!' → 책 탁 → 단면 '……つまるでしょ' → 집집마다 다른 탈출 경로 → 좀비만 낀 1층 정문 =====
 S[0]=()=>{
   const E=EV(0);const r=rng(901);
   const R=aptRoom(r),X=aptSection(r),J=gateJam(r);
   const c1=cam(50),c2=cam(50),c3=cam(50);
   const title=titleEls();
   const vig=div('vig');const fl=div('flash');
-  const c1a=div('chip2','비명: <b>0회</b>');c1a.style.top='300px';const c1b=div('chip2','각자 계산한 탈출 경로: <b>312개</b>');c1b.style.top='400px';
-  const c2c=div('chip2','지시 따른 사람: <b>0명</b>');c2c.style.top='300px';
+  const c1a=div('chip2','悲鳴：<b>0回</b>');c1a.style.top='300px';const c1b=div('chip2','計算した脱出ルート：<b>312通り</b>');c1b.style.top='400px';
+  const c2c=div('chip2','指示に従った人：<b>0人</b>');c2c.style.top='300px';
   return t=>{
     const TB=E.bang,TC=E.close,TK=E.think,TS=E.esc,TG=E.gate,TA=at(0,'a2');
     bgEl.style.background='linear-gradient(#141228,#2c2648)';
@@ -212,12 +212,12 @@ S[1]=()=>{
   const sc=new THREE.Scene();sc.add(new THREE.HemisphereLight(0xfff6ee,0x6a6080,1.8));const dl=new THREE.DirectionalLight(0xffffff,0.6);dl.position.set(4,8,6);sc.add(dl);
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(40,40),lamb(0xe3d9cc));fl.rotation.x=-Math.PI/2;sc.add(fl);
   const bw=new THREE.Mesh(new THREE.PlaneGeometry(40,8),lamb(0xf0dfe6));bw.position.set(0,4,-5.5);sc.add(bw);
-  signPlane(sc,'SALE 50%','#e2557a','#ffffff',-1.0,3.0,-5.4,2.6,0.8,0,100);
+  signPlane(sc,'半額セール','#e2557a','#ffffff',-3.0,3.0,-5.4,2.4,0.8,0,92);
   rack(sc,-2.6,-3.6,r,0.1);rack(sc,1.8,-3.4,r,-0.2);rack(sc,-5.2,-2.0,r,0.6);
   const mq=[mannequin(sc,-1.35,1.25,0.6),mannequin(sc,-3.6,0.8,1.0),mannequin(sc,-0.7,-1.8,-0.4)];
   const pil=new THREE.Mesh(new THREE.BoxGeometry(0.8,6,0.8),lamb(0xd8d0e2));pil.position.set(0.1,3,0.9);sc.add(pil);
   const H=hero();H.position.set(0.75,0,0.9);H.rotation.y=-Math.PI/2;sc.add(H);
-  const hb1=bubI(H,'(속마음) …동선 왜 저래.',{fs:56,size:0.0022,y:2.35,bg:'#ffffff'});
+  const hb1=bubI(H,'（心の声）……なんだ、あの動線。',{fs:56,size:0.0022,y:2.35,bg:'#ffffff'});
   const Z=zm(r,{shirt:0x9a8a78});sc.add(Z);
   // 지그재그 경로: 마네킹에 부딪히고, 같은 길로 다시 돌아감
   const zig=[[-3.4,-2.2],[-2.0,2.05],[-1.7,1.7],[-2.7,-0.6],[-1.0,-1.7],[-2.9,0.1],[-1.2,1.0],[-2.6,-0.9]];
@@ -225,9 +225,9 @@ S[1]=()=>{
   const dsh=polyDash(sc,shortcut,0x7d8cff,0.16);growPoly(dsh,0);
   const cam1=cam(50);
   const vig=div('vig');const flash=div('flash');
-  const cnt=div('chip2','무능함 참는 중: <b>1초</b>');cnt.style.top='300px';
-  const ch=div('chip2','좀비 효율 <b>+12%</b>');ch.style.top='300px';
-  const lbl=topB(labelSprite('3초 단축',{fs:64,bg:'#7d8cff',fg:'#fff',size:0.0035}));lbl.position.set(-1.0,1.7,2.2);sc.add(lbl);
+  const cnt=div('chip2','ムダな動きを我慢中：<b>1秒</b>');cnt.style.top='300px';
+  const ch=div('chip2','ゾンビの効率 <b>+12%</b>');ch.style.top='300px';
+  const lbl=topB(labelSprite('3秒短縮',{fs:64,bg:'#7d8cff',fg:'#fff',size:0.0035}));lbl.position.set(-1.0,1.7,2.2);sc.add(lbl);
   return t=>{
     const TL=E.lean,TT=E.turnL,TA=E.arrive,TR=E.run,Tc=E.cnt;
     // 좀비
@@ -253,13 +253,13 @@ S[1]=()=>{
     if(t>=TA&&t<TA+0.25){cam1.position.x+=Math.sin(t*80)*0.03}
     cut(flash,t,t>=TA?TA:-9);
     vig.style.opacity=t<TL?(0.2+0.6*beatPulse(1,t)):(t>=TA&&t<TR+0.5?0.55:0);
-    if(t>=Tc&&t<TL){const n=1+Math.min(2,Math.floor((t-Tc)/0.5));cnt.innerHTML=`무능함 참는 중: <b>${n}초…</b>`;cnt.style.opacity=1;cnt.style.transform=`translateX(-50%) scale(${0.9+0.1*pop(((t-Tc)%0.5)/0.15)})`}else cnt.style.opacity=0;
+    if(t>=Tc&&t<TL){const n=1+Math.min(2,Math.floor((t-Tc)/0.5));cnt.innerHTML=`ムダな動きを我慢中：<b>${n}秒…</b>`;cnt.style.opacity=1;cnt.style.transform=`translateX(-50%) scale(${0.9+0.1*pop(((t-Tc)%0.5)/0.15)})`}else cnt.style.opacity=0;
     chipPop(ch,t,E.chip);if(t<E.chip)ch.style.opacity=0;
     caption(1,t);renderer.render(sc,cam1);
   };
 };
 
-// ===== 2. '3일 후' 창문 쪽지 → 대형 맞춘 행군(효율 +N%) → 문이 '딸깍' 당겨져 열림 → "…저거, 내가 알려 준 건데." =====
+// ===== 2. '3日後' 창문 쪽지 → 대형 맞춘 행군(효율 +N%) → 문이 '딸깍' 당겨져 열림 → "…저거, 내가 알려 준 건데." =====
 S[2]=()=>{
   const E=EV(2);const r=rng(921);
   // A: 밤 아파트 + 쪽지 보는 좀비들
@@ -281,11 +281,11 @@ S[2]=()=>{
   const zc=[];for(let i=0;i<6;i++){const z=zm(r);z.position.set(0.05+(i%3)*0.35,0,-3.6-Math.floor(i/3)*0.7);scC.add(z);zc.push(z)}
   const H=hero();H.position.set(-1.4,0,-0.2);H.rotation.y=0.9;scC.add(H);
   const lampG=glowSprite('rgba(255,214,150,1)',1.8);lampG.position.set(-2.2,1.2,-1.5);scC.add(lampG);
-  const hb=bubI(H,'(속마음) …저거, 내가 알려 준 건데.',{fs:52,size:0.0026,y:2.3,bg:'#ffffff'});
+  const hb=bubI(H,'（心の声）……あの動き、俺が教えたやつだ。',{fs:52,size:0.0026,y:2.3,bg:'#ffffff'});
   const cA=cam(50),cB=cam(55),cC=cam(48);
-  const yr=card('3일 후');const flash=div('flash');const vig=div('vig');
-  const notes=[['문은 미는 게 아니라<br>당기세요',90,330,-5],['한 줄로 오면<br>막혀요',470,560,4],['뛸 때 팔은<br>앞으로',150,790,-3]].map(([tx,x,y,rot])=>{const n=div('note',tx);n.style.left=x+'px';n.style.top=y+'px';n.dataset.rot=rot;return n});
-  const ch=div('chip2','좀비 효율 <b>+12%</b>');ch.style.top='260px';
+  const yr=card('3日後');const flash=div('flash');const vig=div('vig');
+  const notes=[['ドアは押さずに、<br>引いてください',90,330,-5],['一列で来ると、<br>渋滞します',470,560,4],['走るときは、<br>腕を前に',150,790,-3]].map(([tx,x,y,rot])=>{const n=div('note',tx);n.style.left=x+'px';n.style.top=y+'px';n.dataset.rot=rot;return n});
+  const ch=div('chip2','ゾンビの効率 <b>+12%</b>');ch.style.top='260px';
   return t=>{
     const TM2=E.march,TD=E.door;
     yr.style.opacity=t<0.45?1:clamp01(1-(t-0.45)/0.1);
@@ -303,7 +303,7 @@ S[2]=()=>{
       const kc=ease((t-TD)/3);C.position.set(-2.6+kc*0.6,2.2,4.2-kc*0.6);C.lookAt(-0.3,1.5,-2.2)}
     notes.forEach((n,i)=>{const t0=[E.n1,E.n2,E.n3][i];const k=pop((t-t0)/0.25);n.style.transform=`rotate(${n.dataset.rot}deg) scale(${t>=t0?k:0})`;n.style.opacity=(t>=t0&&t<TM2)?1:0});
     const st=[[E.c1,'+12%'],[E.c2,'+340%'],[E.c3,'+2,700%']];let cur=null;st.forEach(([tt,v])=>{if(t>=tt)cur=[tt,v]});
-    if(cur&&t<TD){ch.innerHTML=`좀비 효율 <b>${cur[1]}</b>`;chipPop(ch,t,cur[0])}else if(t>=TD+0.3&&t>=at(2,'n5')){ch.innerHTML='좀비 효율 <b>+2,700%</b>';ch.style.opacity=1;ch.style.transform='translateX(-50%) scale(1)'}else ch.style.opacity=0;
+    if(cur&&t<TD){ch.innerHTML=`ゾンビの効率 <b>${cur[1]}</b>`;chipPop(ch,t,cur[0])}else if(t>=TD+0.3&&t>=at(2,'n5')){ch.innerHTML='ゾンビの効率 <b>+2,700%</b>';ch.style.opacity=1;ch.style.transform='translateX(-50%) scale(1)'}else ch.style.opacity=0;
     scaleBubble(hb,0);
     cut(flash,t,[TM2,TD].filter(x=>t>=x).pop()??-9);
     vig.style.opacity=t>TD?(0.2+0.6*beatPulse(2,t)):0;
@@ -324,12 +324,12 @@ S[3]=()=>{
     Z.push({z,row,col,docM,sp})}
   const lead=Z[1].z;
   // 주인공 손의 계획표
-  const docTex=canvasTex(320,420,(c,w,h)=>{c.fillStyle='#f6f3ea';c.fillRect(0,0,w,h);c.fillStyle='#4a55a8';c.fillRect(0,0,26,h);c.fillStyle='#23284a';c.textAlign='center';c.font=`900 44px ${FONT}`;c.fillText('좀비',w/2+12,120);c.fillText('10개년',w/2+12,180);c.fillText('계획표',w/2+12,240);c.font=`800 28px ${FONT}`;c.fillStyle='#6a6f99';c.fillText('2027~2036',w/2+12,300)});
+  const docTex=canvasTex(320,420,(c,w,h)=>{c.fillStyle='#f6f3ea';c.fillRect(0,0,w,h);c.fillStyle='#4a55a8';c.fillRect(0,0,26,h);c.fillStyle='#23284a';c.textAlign='center';c.font=`900 44px ${FONT}`;c.fillText('ゾンビ',w/2+12,120);c.fillText('10カ年',w/2+12,180);c.fillText('計画表',w/2+12,240);c.font=`800 28px ${FONT}`;c.fillStyle='#6a6f99';c.fillText('2027〜2036',w/2+12,300)});
   const hd=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.56,0.12),[lamb(0xe8e3d6),lamb(0xe8e3d6),lamb(0xe8e3d6),lamb(0xe8e3d6),new THREE.MeshLambertMaterial({map:docTex}),lamb(0xe8e3d6)]);hd.position.set(0,0.5,0.4);H.userData.hip.add(hd);hd.visible=false;
   const c1=cam(48);const vig=div('vig');const flash=div('flash');
-  const goal=div('chip2','좀비 인생 목표: <b>없음</b>');goal.style.top='300px';
-  const pr=div('chip2','INTJ한테 칭찬 들은 횟수: <b>인생 첫 1회</b>');pr.style.top='300px';
-  const docEl=div('doc','<h2>2027 ~ 2036</h2><h1>좀비<br>10개년 계획표</h1><ul><li>1년차 · 동선 최적화</li><li>3년차 · 대형 완성</li><li>10년차 · 인생 목표 달성</li></ul><div class="thick"></div>');
+  const goal=div('chip2','ゾンビの人生の目標：<b>なし</b>');goal.style.top='300px';
+  const pr=div('chip2','褒められた回数：<b>人生初の1回</b>');pr.style.top='300px';
+  const docEl=div('doc','<h2>2027〜2036</h2><h1>ゾンビ<br>10カ年計画表</h1><ul><li>1年目・動線の最適化</li><li>3年目・隊列の完成</li><li>10年目・人生の目標達成</li></ul><div class="thick"></div>');
   return t=>{
     const TC=E.cut,TDoc=E.doc,TH=E.hand,TRd=E.read,TLk=E.look,TSp=E.spark;
     Z.forEach((q,i)=>{const z=q.z;const adv=ease(clamp01(t/1.0));z.position.x=-0.9+q.row*1.15+(1-adv)*1.8;z.visible=!(i==2&&t>=TC&&t<TDoc);zPose(z,t,t<1.0?1:0);
@@ -364,7 +364,7 @@ function desk(sc,x,z,r,post){const g=new THREE.Group();const tp=new THREE.Mesh(n
   const scr=new THREE.Mesh(new THREE.PlaneGeometry(0.68,0.41),basic(0x9fd0ff));scr.position.set(0,1.16,-0.194);g.add(scr);
   const st=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.18,0.06),lamb(0x2a2d36));st.position.set(0,0.88,-0.22);g.add(st);
   const kb=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.03,0.16),lamb(0xe6e6ea));kb.position.set(0,0.835,0.1);g.add(kb);
-  let pm=null;if(post){pm=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.44),new THREE.MeshBasicMaterial({map:canvasTex(280,200,(c,w,h)=>{c.fillStyle='#fff3a6';c.fillRect(0,0,w,h);c.fillStyle='#3a3220';c.textAlign='center';c.font=`900 40px ${FONT}`;c.fillText('목표:',w/2,72);c.fillText('칭찬 1회 더',w/2,138)})}));pm.position.set(0.5,1.3,-0.18);pm.rotation.z=-0.08;g.add(pm)}
+  let pm=null;if(post){pm=new THREE.Mesh(new THREE.PlaneGeometry(0.62,0.44),new THREE.MeshBasicMaterial({map:canvasTex(280,200,(c,w,h)=>{c.fillStyle='#fff3a6';c.fillRect(0,0,w,h);c.fillStyle='#3a3220';c.textAlign='center';c.font=`900 36px ${FONT}`;c.fillText('目標：',w/2,52);c.fillText('もう1回',w/2,106);c.fillText('褒められる',w/2,160)})}));pm.position.set(0.5,1.3,-0.18);pm.rotation.z=-0.08;g.add(pm)}
   const chair=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.08,0.5),lamb(0x3a3f55));chair.position.set(0,0.46,0.65);g.add(chair);
   g.position.set(x,0,z);sc.add(g);g.userData={scr,pm};return g}
 function suit(z){const u=z.userData;u.hip.children[0].material=lamb(0x2c3352);u.arms.forEach(a=>a.children[0].material=lamb(0x2c3352));
@@ -397,11 +397,11 @@ S[4]=()=>{
   stars(scB,120,r,{w:120,y0:20,h:40,z:-60});
   const moon=glowSprite('rgba(255,246,214,1)',6);moon.position.set(12,32,-50);scB.add(moon);
   const c1=cam(50),cB=cam(50);
-  const yr=card('1년 후');const flash=div('flash');
-  const clk=div('clock','PM 5:59');
-  const fin=div('chip2','좀비 사태 1년째 · 물린 사람 <b>0명</b>');fin.style.top='300px';
-  const fin2=div('chip2','칭찬 들은 횟수: <b>아직 1회</b>');fin2.style.top='400px';
-  const e1=div('endt1 out','다음 좀비편은?'),e2=div('endt2 out','팔로우하고 기다려 주세요');
+  const yr=card('1年後');const flash=div('flash');
+  const clk=div('clock','17:59');
+  const fin=div('chip2','ゾンビ発生から1年・噛まれた人 <b>0人</b>');fin.style.top='300px';
+  const fin2=div('chip2','褒められた回数：<b>まだ1回</b>');fin2.style.top='400px';
+  const e1=div('endt1 out','次のゾンビ編は？'),e2=div('endt2 out','コメントで教えてね');
   return t=>{
     const T6=E.six,TLv=E.leave,TO=E.out,TN=E.night,TF=E.folder,TP=E.pull;
     yr.style.opacity=t<0.45?1:clamp01(1-(t-0.45)/0.1);
@@ -426,7 +426,7 @@ S[4]=()=>{
     else if(t<TF+0.5){const k=ease(clamp01((t-TN)/(TF+0.5-TN)));c1.position.set(-1.5,3.0-k*0.2,8.6-k*0.4);c1.lookAt(-1.5,1.0,2.2)}
     else if(t<TP){const k=ease(clamp01((t-TF-0.5)/0.8));c1.position.set(-1.5-k*0.8,2.8-k*0.9,8.2-k*3.9);c1.lookAt(-1.5-k*1.0,1.0+k*0.25,2.2-k*0.2)}
     else{S2=scB;C=cB;bgEl.style.background='linear-gradient(#0e0d1e,#2a2550)';const k=ease((t-TP)/2.4);cB.position.set(0,8+k*4,18+k*18);cB.lookAt(0,11,-2)}
-    clk.textContent=t<T6?'PM 5:59':(night?'PM 11:00 · 야근 중':'PM 6:00');clk.style.opacity=(t>0.5&&t<TP)?1:0;clk.style.transform=`translateX(-50%) scale(${(t>=T6&&t<T6+0.3)||(t>=TN&&t<TN+0.3)?1.12:1})`;
+    clk.textContent=t<T6?'17:59':(night?'23:00・残業中':'18:00・定時退社');clk.style.opacity=(t>0.5&&t<TP)?1:0;clk.style.transform=`translateX(-50%) scale(${(t>=T6&&t<T6+0.3)||(t>=TN&&t<TN+0.3)?1.12:1})`;
     cut(flash,t,[TN,TP].filter(x=>t>=x).pop()??-9);
     chipPop(fin,t,E.chip);chipPop(fin2,t,E.chip+0.3);if(t<E.chip){fin.style.opacity=0;fin2.style.opacity=0}
     const eo=t>=E.end;[fin,fin2].forEach(x=>{if(eo)x.style.opacity=0});

@@ -11,5 +11,5 @@ R = {
 }
 for f, d in R.items():
     for k, (a, b) in d.items():
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', f, '-ar', '48000', '-ac', '1', f'lines/{k}.wav'], check=True)
+        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-ss', f'{a:.3f}', '-t', f'{b - a:.3f}', '-i', f, '-af', 'volume=6dB' if k == 'h3' else 'anull', '-ar', '48000', '-ac', '1', f'lines/{k}.wav'], check=True)
 print('ok')

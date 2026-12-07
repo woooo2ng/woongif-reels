@@ -8,15 +8,15 @@ T=float(sys.argv[1]) if len(sys.argv)>1 else None
 CSS='''.clock,.cap,.chip2{display:none!important}
 .tag{top:230px!important;font-size:60px!important;opacity:1!important;transform:translateX(-50%)!important}
 .title1,.title2,.title3{opacity:1!important;transform:none!important}
-.title1{top:320px!important;font-size:150px!important;letter-spacing:-4px}
+.title1{top:320px!important;font-size:140px!important;letter-spacing:-3px}
 .title2{top:475px!important;font-size:215px!important;letter-spacing:-7px!important}
-.title3{top:735px!important;font-size:88px!important;letter-spacing:-3px!important}'''
+.title3{top:735px!important;font-size:84px!important;letter-spacing:-2px!important}'''
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS);pg=b.new_page(viewport={'width':1080,'height':1920})
     pg.goto('http://localhost:8134/index.html');pg.wait_for_function('window.ready===true',timeout=60000)
     pg.evaluate(f"setTiming(0.25,{json.dumps(json.load(open('voice.json')))});window.noCap=true")
     if T is None: T=1.6
     pg.evaluate(f'renderFrame(0,{T})');pg.add_style_tag(content=CSS);pg.evaluate(f'renderFrame(0,{T})')
-    pg.evaluate('''()=>{const u=document.getElementById('ui');if(!u.querySelector('.title1'))u.insertAdjacentHTML('beforeend',`<div class="tag">INTJ × ZOMBIES</div><div class="title1 out">If everyone</div><div class="title2 out" style="color:#a9b6ff">was INTJ</div><div class="title3 out">and zombies attacked?</div>`)}''')
-    pg.screenshot(path='cover_INTJ_zombie_EN.jpg',type='jpeg',quality=92)
+    pg.evaluate('''()=>{const u=document.getElementById('ui');if(!u.querySelector('.title1'))u.insertAdjacentHTML('beforeend',`<div class="tag">INTJ × ゾンビ編</div><div class="title1 out">もし世界中が</div><div class="title2 out" style="color:#a9b6ff">INTJで、</div><div class="title3 out">ゾンビが襲ってきたら？</div>`)}''')
+    pg.screenshot(path='thumb_INTJ_zombie_JP.jpg',type='jpeg',quality=92)
     b.close()

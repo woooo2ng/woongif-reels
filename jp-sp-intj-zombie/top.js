@@ -2,11 +2,11 @@
 const C_T='#a9b6ff';
 const TM=await (await fetch('audio/timing.json')).json();
 const TXT={
- n1:[''],a2:['좀비 사태가 일어났으니,','1층 정문으로 대피해 주십시오!'],z1:['으어어어!!'],a1:['모든 고객께서는','1층 정문으로 대피해 주십시오!'],k1:['(속마음) …다 거기로 가면 막히는데.'],n2:['이 나라 사람들은,','비명 지를 시간에 계산을 했습니다.'],
- z2:['으어…?'],h1:['(속마음) …동선 왜 저래.'],h2:[['…저기요.',0],['거기서 왼쪽으로 돌면 3초 빨라요.',0.72]],z3:['…으어?'],h3:['…아.'],n3:['이 나라 사람들은 좀비보다,','비효율을 더 못 참았습니다.'],
- n4:['그 뒤로 전 국민이,','참지 못하고 피드백을 했습니다.'],h4:['(속마음) …저거, 내가 알려 준 건데.'],n5:['좀비는 매일,','더 유능해졌습니다.'],
- h5:['물기 전에 하나만 물을게요.'],h6:['…물어서, 뭐 하실 건데요?','목표가 뭐예요?'],h7:['목표가 없으니까','동선이 그 모양이죠.'],h8:['…괜찮네요.'],z4:['으어어…!'],
- n6:['좀비 사태 1년째.','물린 사람은 0명입니다.'],n7:['좀비들은 칭찬 한 번 더 들으려고,','오늘도 야근 중입니다.'],
+ n1:[''],a2:['ゾンビが発生しました。','落ち着いて、一階の正面玄関へ\n避難してください。'],z1:['うああぁぁ！！'],a1:[''],k1:['（心の声）\n……みんなそっち行ったら、\nつまるでしょ。'],n2:['この世界の人たちは、\n悲鳴をあげる時間で、','計算をしていました。'],
+ z2:['うぁ……？'],h1:['（心の声）\n……なんだ、あの動線。'],h2:[['……あの。',0],['そこ、左に曲がると\n三秒早く着きますよ。',1.05]],z3:['……うぁ？'],h3:['……あ。'],n3:['彼らは、ゾンビよりも、\nムダな動きが許せませんでした。'],
+ n4:['それから人類全員が、\n我慢できずに、','ゾンビにダメ出しを始めました。'],h4:['（心の声）\n……あの動き、\n俺が教えたやつだ。'],n5:['ゾンビは日に日に、\n有能になっていきました。'],
+ h5:['噛む前に、ひとつだけ\n聞いてもいいですか？'],h6:['……噛んで、どうするんですか？','ゴールはなんですか？'],h7:['ゴールがないから、\n動線がバラバラなんですよ。'],h8:['……悪くないですね。'],z4:['うあぁ……！'],
+ n6:['ゾンビ発生から一年。','噛まれた人は、\nひとりもいません。'],n7:['ゾンビたちは、もう一度\n「悪くないですね」と\n言われたくて、','今日も残業中です。'],
 };
 const CAPL={};
 TM.forEach((sc,si)=>{const L=[];for(const [nm,[st,d]] of Object.entries(sc.lines)){const parts=TXT[nm]||[''];
@@ -34,9 +34,9 @@ const at=(si,nm,k=0)=>LEAD+LN(si,nm)[0]+k; // 줄 시작(장면 시간)
 const endOf=(si,nm,k=0)=>LEAD+LN(si,nm)[0]+LN(si,nm)[1]+k;
 {const st=document.createElement('style');st.textContent=`
 .tag{top:250px;background:#ffb84d;color:#4a2a00}
-.title1{top:320px;font-size:118px}
+.title1{top:320px;font-size:112px}
 .title2{top:450px;font-size:156px;letter-spacing:-4px}
-.title3{position:absolute;left:0;right:0;text-align:center;top:640px;font-size:96px;letter-spacing:-4px}
+.title3{position:absolute;left:0;right:0;text-align:center;top:640px;font-size:82px;letter-spacing:-2px}
 .flash{position:absolute;inset:0;pointer-events:none}
 .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,rgba(0,0,0,0) 45%,rgba(70,0,0,.8) 100%)}
 .alertb{position:absolute;left:44px;right:44px;top:40px;background:rgba(250,250,252,.97);border-radius:30px;padding:22px 30px;box-shadow:0 12px 30px rgba(0,0,0,.35);color:#222}
@@ -104,10 +104,10 @@ const endOf=(si,nm,k=0)=>LEAD+LN(si,nm)[0]+LN(si,nm)[1]+k;
 .mbot b.red{background:#e2332d}
 .yr{position:absolute;inset:0;background:#111;display:flex;align-items:center;justify-content:center;font-size:140px}
 
-.note{position:absolute;width:520px;padding:40px 36px 44px;background:#fff3a6;color:#3a3220;font-size:54px;font-weight:900;line-height:1.25;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);border-radius:6px;word-break:keep-all}
+.note{position:absolute;width:520px;padding:40px 36px 44px;background:#fff3a6;color:#3a3220;font-size:54px;font-weight:900;line-height:1.25;text-align:center;box-shadow:0 18px 40px rgba(0,0,0,.35);border-radius:6px;word-break:keep-all;white-space:normal}
 .note:before{content:'';position:absolute;left:50%;top:-22px;width:170px;height:46px;margin-left:-85px;background:rgba(220,220,235,.75);transform:rotate(-3deg)}
 .doc{position:absolute;left:190px;top:300px;width:700px;height:860px;background:#f6f3ea;border-radius:14px;box-shadow:0 30px 70px rgba(0,0,0,.45);color:#23284a;text-align:center;box-sizing:border-box;padding:70px 50px;border-left:28px solid #4a55a8}
-.doc h1{margin:40px 0 20px;font-size:84px;font-weight:900;line-height:1.2}
+.doc h1{margin:40px 0 20px;font-size:74px;font-weight:900;line-height:1.2}
 .doc h2{margin:0;font-size:56px;font-weight:800;color:#6a6f99}
 .doc ul{list-style:none;padding:0;margin:60px 0 0;text-align:left;font-size:42px;font-weight:800;line-height:1.9;color:#3a3f66}
 .doc .thick{position:absolute;left:-28px;right:0;bottom:-26px;height:26px;background:repeating-linear-gradient(#e8e3d6 0 5px,#cfc8b6 5px 7px);border-radius:0 0 10px 10px}
