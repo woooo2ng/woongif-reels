@@ -141,6 +141,8 @@ const TXT={
  n2:['1년 만에 전쟁이 다시 났습니다.','이유는, ㅋ 한 개였습니다.'],
  g3:[['아 뭐야~ 괜찮아!!',0],['전군 정지!',2.05]],g4:[['…잠깐.',0],['다른 나라 스토리엔',0.7],['하트를 눌렀어?',1.6]],g5:['전군, 다시 돌격!!'],
  n3:['ENFP의 전쟁은, 하루에도','일곱 번 시작되고','일곱 번 끝났습니다.'],
+ g4b:[['…운전 중이었다며.',0],['나 빼고… 여행 간 거야?',1.6]],n3b:['ENFP가 제일 못 참는 건,','공격이 아니었습니다.','나만 빼고 노는 거였죠.'],
+ g11:['화난 걸 보여 줘야 한다.','작전명, 읽씹!'],n8:['읽씹 작전은,','3분을 못 버텼습니다.'],
  g6:['…적장 위치 확인.','전군, 바다로!'],s1:[['…와.',0],['바다다!!',1.0]],
  n4:['적장을 잡으러 간 바다에서,','전군이 바다에 잡혔습니다.'],
  g7:[['적장, 체포한다!',0],['…아 잠깐, 사진 한 장만.',1.05]],
@@ -575,7 +577,9 @@ S[0]=()=>{
   };
 };
 
-// ===== 1. 진짜 출전 → 사과 문자 → 정지 → 하트 → 다시 돌격 (×7) =====
+// ===== 1. 진짜 출전 → 사과 문자 → 하트 → 적장 '여행 가는 길' 스토리 → 나만 빼고?! → 재돌격 =====
+const NB={shirt:0xffb36b,pants:0xc8782a,cap:0xe08a3a};
+function pout(p,k){const h=p.userData.head;[h.children[3],h.children[5]].forEach(c=>{if(c){c.scale.set(1+1.4*k,1+2.2*k,1)}});setFace(p,false)}
 S[1]=()=>{
   const si=1,E=EV(si),r=rng(2202);
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xd9e6f2,30,100);addLights(scene,{hemi:1.45});
@@ -584,208 +588,103 @@ S[1]=()=>{
     const hb=heartBalloon();hb.position.set(0,1.75,-2.7);tk.add(hb);setHB(hb,0);
     const hb2=heartBalloon();hb2.position.set(0.6,2.2,0.3);tk.add(hb2);setHB(hb2,0);tanks.push({tk,hb:[hb,hb2],z0:i*7})}
   const G=aG(r);G.position.set(0,1.98,-0.2);tanks[0].tk.add(G);G.rotation.y=0;
-  const sol=[];for(let i=0;i<14;i++){const p=aS(r);p.rotation.y=Math.PI;scene.add(p);sol.push({p,x:-3.5+(i%7)*1.3+ (i>6?5.5:0)*0,z0:4+Math.floor(i/7)*2.2+ (i%2)*0.3,xo:(i%7)*1.25-4.6})}
+  const sol=[];const PT=['흥!','나만 빼고…','흥!!','여행…?','삐짐'];
+  for(let i=0;i<14;i++){const p=aS(r);p.rotation.y=Math.PI;scene.add(p);const b=i%3===0?bubS(p,PT[(i/3)%5],{bg:'#ffe0ec',fg:'#7a1a4a',size:0.003,y:2.3}):null;
+    sol.push({p,b,z0:4+Math.floor(i/7)*2.2+(i%2)*0.3,xo:(i%7)*1.25-4.6})}
   const C=cam(50);
   const P=kphone('적장 ♥','',{top:170});const m1=kmsg(P,'적장','헐 미안ㅠㅠㅠ 운전 중이었어ㅋㅋㅋㅋㅋㅋㅋㅋㅋㅋ',{av:'#9a8fd0',ini:'적',tm:'방금'});vis(P.el,false);
-  const BN=div('banner',`<b></b><div><small>인스타그램 · 방금</small>적장님이 <b style="display:inline;width:auto;height:auto;background:none;color:#222">'옆 나라 장군'</b>님의 스토리를 좋아합니다 ♥</div>`);vis(BN,false);
-  const BD=div('board','');vis(BD,false);
-  const ch=chip('',1140);vis(ch,false);
-  // 위치 적분 (정지/출발)
-  const speed=t=>{if(t<E.stop)return 5;if(t<E.go2)return 5*clamp01(1-(t-E.stop)/0.35);
-    if(t<E.flip)return 6*clamp01((t-E.go2)/0.4);const k=Math.floor((t-E.flip)/0.42);return k%2?0.4:6.5};
+  const ST=div('story',`<div class="sc" style="background:linear-gradient(180deg,#9ad7ff,#ffe9b0 52%,#5fb6d9 53%,#3f8fbf)"><div class="bar"><i></i></div><div class="who"><b style="background:#9a8fd0"></b>적장 · 방금</div><div class="txt" style="top:200px">여행 가는 길~ ㅋㅋ</div><div class="heads" style="top:430px"><i style="background:#9a8fd0"></i><i style="background:#ffb36b"></i></div><div class="loc" style="top:640px">with 옆 나라 장군</div></div>`);vis(ST,false);
+  const ch=chip('서운함: MAX',1140);vis(ch,false);
+  const speed=t=>{if(t<E.stop)return 5;if(t<E.go2)return 5*clamp01(1-(t-E.stop)/0.35);return 6.5*clamp01((t-E.go2)/0.4)};
   const DT=1/30;let lastT=-1,dist=0;
   const distAt=t=>{if(t<lastT){dist=0;lastT=0}for(let x=Math.max(lastT,0);x<t;x+=DT)dist+=speed(x)*DT;lastT=t;return dist};
   return t=>{
     const d=distAt(t);
-    const hearts=(t>=E.hearts&&t<E.burst)||(t>=E.flip&&Math.floor((t-E.flip)/0.42)%2===1);
-    const hk=t>=E.flip?(hearts?1:0):(t<E.burst?pop((t-E.hearts)/0.3):clamp01(1-(t-E.burst)/0.12));
-    tanks.forEach((q,i)=>{q.tk.position.z=q.z0-d;q.tk.position.y=Math.abs(Math.sin(t*14+i))*0.03*(speed(t)>1?1:0);q.hb.forEach((hb,j)=>{setHB(hb,hk);hb.rotation.z=Math.sin(t*2+i+j)*0.15})});
-    sol.forEach((q,i)=>{q.p.position.set(q.xo+(i>6?0:0),0,q.z0+4-d);const mv=speed(t)>1;if(mv)runPose(q.p,t*9+i);else{standPose(q.p);q.p.userData.hip.rotation.x=0}setFace(q.p,hearts||t<E.msg);});
+    const hk=t<E.burst?pop((t-E.hearts)/0.3):clamp01(1-(t-E.burst)/0.12);
+    tanks.forEach((q,i)=>{q.tk.position.z=q.z0-d;q.tk.position.y=Math.abs(Math.sin(t*14+i))*0.03*(speed(t)>1?1:0);q.hb.forEach((hb,j)=>{setHB(hb,t>=E.hearts?hk:0);hb.rotation.z=Math.sin(t*2+i+j)*0.15})});
+    const pk=t>=E.pout?ease((t-E.pout)/0.25):0;
+    sol.forEach((q,i)=>{q.p.position.set(q.xo,0,q.z0+4-d);const mv=speed(t)>1;if(mv)runPose(q.p,t*9+i);else{standPose(q.p);q.p.userData.hip.rotation.x=0}
+      if(t>=E.story+0.2&&t<E.pout)phoneUp(q.p,1,1);else if(q.p.userData.phone)q.p.userData.phone.visible=false;
+      if(pk>0)pout(q.p,pk);else{pout(q.p,0);setFace(q.p,t>=E.stop&&t<E.burst||t<E.msg)}
+      if(q.b)show(q.b,t,E.pout+0.1+(i%4)*0.08,1e9)});
     // 장군
-    const happy=t>=at(si,'g3')&&t<at(si,'g4',0.3)||hearts;setFace(G,happy);standPose(G);
-    if(t>=at(si,'g5')&&t<at(si,'n3'))armUp(G,1,ease((t-at(si,'g5'))/0.2));
-    if(t>=E.msg&&t<at(si,'g3')){phoneUp(G,1,1)}else if(G.userData.phone)G.userData.phone.visible=false;
-    if(t>=E.like&&t<at(si,'g4',0.5)){phoneUp(G,1,1)}
-    // 폰·배너·전광판
+    standPose(G);
+    if(pk>0)pout(G,pk);else{pout(G,0);setFace(G,t>=at(si,'g3')&&t<E.burst)}
+    if(t>=E.msg&&t<at(si,'g3')||t>=E.story&&t<at(si,'g5'))phoneUp(G,1,1);else if(G.userData.phone)G.userData.phone.visible=false;
+    if(t>=at(si,'g5'))armUp(G,1,ease((t-at(si,'g5'))/0.2));
+    // 폰·스토리
     const pOn=t>=E.msg&&t<at(si,'g3',0.9);vis(P.el,pOn);showRow(m1,t,E.msg+0.15);if(pOn)P.el.style.transform=`scale(${0.85+0.15*pop((t-E.msg)/0.3)})`;
-    const bOn=t>=E.like&&t<E.burst+0.3;vis(BN,bOn);if(bOn)BN.style.transform=`translateY(${(1-ease((t-E.like)/0.25))*-200}px)`;
-    vis(BD,t>=E.flip);if(t>=E.flip){const k=Math.floor((t-E.flip)/0.42);const war=k%2===0;BD.textContent=war?'전쟁':'평화';BD.style.color=war?'#ff4a4a':'#ff8fc8';BD.style.borderColor=war?'#ff4a4a':'#ff8fc8'}
-    vis(ch,t>=E.chip);if(t>=E.chip){const k=Math.min(7,Math.floor((t-E.flip)/0.42/2)+1+3);ch.textContent=`오늘 선전포고 ${k}회 · 화해 ${k}회`;popX(ch,t,E.chip)}
-    // 카메라: 선두 탱크 옆 → 장군 → 와이드
+    const sOn=t>=E.story+0.1&&t<E.burst;vis(ST,sOn);if(sOn)ST.style.transform=`translateX(-50%) scale(${0.6+0.4*pop((t-E.story-0.1)/0.35)})`;
+    vis(ch,t>=E.pout);if(t>=E.pout)popX(ch,t,E.pout+0.2);
+    // 카메라
     const lead=tanks[0].tk.position;
     if(t<at(si,'g3',0.9))setCam(C,[lead.x+6.5,3.4,lead.z-4.5],[lead.x,2.2,lead.z-1.5],52);
-    else if(t<E.flip)setCam(C,[lead.x+2.0,3.55,lead.z-4.6],[lead.x,3.3,lead.z],48);
-    else{const k=ease((t-E.flip)/3);setCam(C,[lead.x+9-k*2,7,lead.z-10],[lead.x+1,1.5,lead.z+3],52)}
+    else if(t<E.pout)setCam(C,[lead.x+2.0,3.55,lead.z-4.6],[lead.x,3.3,lead.z],48);
+    else if(t<at(si,'n3b')){const k=ease((t-E.pout)/1.2);setCam(C,lerp3([lead.x+2.6,2.3,lead.z+1.6],[lead.x+2.2,2.5,lead.z+1.2],k),[lead.x-1.2,1.7,lead.z+8],50)}
+    else{const k=ease((t-at(si,'n3b'))/4);setCam(C,[lead.x+9-k*2,7,lead.z-10],[lead.x+1,1.5,lead.z+3],52)}
     caption(si,t);renderer.render(scene,C);
   };
 };
 
-// ===== 2. 적장 스토리로 위치 들킴 → 바다 → 전군이 바다에 잡힘 =====
+// ===== 2. 읽씹 작전 → 3분을 못 버팀 → '노을해변 와 줄 수 있어?' → 출발 =====
 S[2]=()=>{
   const si=2,E=EV(si),r=rng(2303);
-  // --- 작전 텐트 ---
-  const A=new THREE.Scene();addLights(A,{hemi:1.3,sun:0xfff0d8});
+  const A=new THREE.Scene();addLights(A,{hemi:1.3,sun:0xfff0d8});setSky('#cfe0c0','#eef2e2');
   const fl=new THREE.Mesh(new THREE.PlaneGeometry(30,30),lamb(0xb8a27a));fl.rotation.x=-Math.PI/2;A.add(fl);
   const wl=new THREE.Mesh(new THREE.PlaneGeometry(30,12),lamb(0x8a9a64));wl.position.set(0,6,-4);A.add(wl);
-  table(A,0,0,3.2,2.2,0x8a6a4a);
-  const mapC=document.createElement('canvas');mapC.width=1024;mapC.height=700;const mapT=new THREE.CanvasTexture(mapC);mapT.colorSpace=THREE.SRGBColorSpace;mapT.anisotropy=8;
-  const mx=mapC.getContext('2d');
-  function drawMap(q){mx.fillStyle='#cfe6a8';mx.fillRect(0,0,1024,700);mx.fillStyle='#7cc4e8';mx.beginPath();mx.moveTo(700,0);mx.bezierCurveTo(640,200,760,420,660,700);mx.lineTo(1024,700);mx.lineTo(1024,0);mx.fill();
-    mx.fillStyle='#f3dca6';mx.beginPath();mx.moveTo(700,0);mx.bezierCurveTo(640,200,760,420,660,700);mx.lineTo(620,700);mx.bezierCurveTo(720,420,600,200,660,0);mx.fill();
-    mx.strokeStyle='#8a6a4a';mx.setLineDash([18,14]);mx.lineWidth=8;mx.beginPath();mx.moveTo(60,350);mx.lineTo(560,350);mx.stroke();mx.setLineDash([]);
-    mx.font=`900 44px ${FONT}`;mx.fillStyle='#4a6a2a';mx.fillText('아군 진지',70,300);mx.fillStyle='#2a5a7a';mx.fillText('노을해변',770,360);
-    if(q>0){mx.globalAlpha=q;mx.fillStyle='#e23b3b';mx.font=`900 300px ${FONT}`;mx.textAlign='center';mx.fillText('?',420,470);mx.textAlign='left';mx.globalAlpha=1}
-    mapT.needsUpdate=true}
-  drawMap(1);let mapQ=1;
-  const mp=new THREE.Mesh(new THREE.PlaneGeometry(2.9,2.0),new THREE.MeshBasicMaterial({map:mapT}));mp.rotation.x=-Math.PI/2;mp.position.set(0,0.91,0);A.add(mp);
-  const pin=new THREE.Group();const pc=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.3,10),lamb(0xe23b3b));pc.rotation.x=Math.PI;pc.position.y=0.15;pin.add(pc);const ps=new THREE.Mesh(new THREE.SphereGeometry(0.1,12,10),smooth(0xe23b3b));ps.position.y=0.33;pin.add(ps);pin.position.set(0.95,0.92,-0.05);A.add(pin);
-  const GA=aG(r);GA.position.set(0,0,-1.55);GA.rotation.y=0;A.add(GA);
-  const sA=[aS(r),aS(r)];sA[0].position.set(-1.9,0,0.2);sA[0].rotation.y=Math.PI/2;sA[1].position.set(1.9,0,0.4);sA[1].rotation.y=-Math.PI/2;sA.forEach(p=>{setFace(p,false);A.add(p)});
-  // --- 해변 ---
-  const B=new THREE.Scene();B.fog=new THREE.Fog(0xffc9a8,30,120);addLights(B,{hemi:1.35,sun:0xffd2a8,sky:0xffe2c8,ground:0xa88a70});
-  const BS=beachSet(B);sunSprite(B,6,3,-90,26);
-  const FG=fG(r);FG.position.set(0,0,-0.6);FG.rotation.y=Math.PI;B.add(FG);sitPose(FG);
-  const AG=aG(r);AG.position.set(-1.2,0,7.5);AG.rotation.y=Math.PI;B.add(AG);
-  const sq=[];for(let i=0;i<18;i++){const p=aS(r);p.rotation.y=Math.PI;B.add(p);const col=i%6,row=Math.floor(i/6);
-    sq.push({p,x0:-6+col*2.2+(row%2)*0.6,z0:9+row*1.6,ph:r()})}
-  const lead=sq[5];
-  const helm=lead.p.userData.head.children.find(c=>c.geometry&&c.geometry.type==='SphereGeometry'&&c.geometry.parameters.radius>0.28);
-  const flyH=new THREE.Mesh(new THREE.SphereGeometry(0.29,24,12,0,Math.PI*2,0,Math.PI*0.5),smooth(ALLY.helm));flyH.visible=false;B.add(flyH);
-  const bW=bubS(lead.p,'…와.',{bg:AB2.bg,fg:AB2.fg,size:0.0026,y:2.3});
-  const bW2=bubS(lead.p,'바다다!!',{bg:'#fff6a8',fg:'#5a3a00',size:0.0032,y:2.3});
-  const bShh=bubS(AG,'쉿…',{bg:AB2.bg,fg:AB2.fg,size:0.0028,y:2.5});
-  const spl=[];for(let i=0;i<40;i++){const s=textSprite('✦',80,'#ffffff',0.004);B.add(s);s.visible=false;spl.push({s,ph:r(),i})}
+  const bdT=canvasTex(700,260,(x,w,h)=>{x.fillStyle='#fbfbf7';x.fillRect(0,0,w,h);x.fillStyle='#e23b3b';x.font=`900 110px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('작전명: 읽씹',w/2,h/2+6)});
+  const bd=new THREE.Mesh(new THREE.PlaneGeometry(3.2,1.2),new THREE.MeshBasicMaterial({map:bdT}));bd.position.set(0,3.4,-3.9);A.add(bd);
+  table(A,0,0.4,3.0,1.6,0x8a6a4a);
+  const G=aG(r);G.position.set(0,0,-0.9);A.add(G);
+  const s1=aS(r),s2=aS(r);s1.position.set(-1.7,0,-0.6);s1.rotation.y=0.5;s2.position.set(1.7,0,-0.6);s2.rotation.y=-0.5;A.add(s1);A.add(s2);
+  const sw=[];for(let i=0;i<3;i++){const d=new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8),basic(0x8fd8ff));G.userData.head.add(d);d.visible=false;sw.push(d)}
+  // 출발 (노을 들판)
+  const B=new THREE.Scene();B.fog=new THREE.Fog(0xffb38a,20,90);addLights(B,{hemi:1.2,sun:0xffb080,sky:0xffd2a8,ground:0x8a7060});
+  field(B,r,{mz:-60,g:0xa8a870});sunSprite(B,0,4,-80,26);
+  const tk=tank(0x7f9b5a);tk.rotation.y=Math.PI;B.add(tk);const G2=aG(r);G2.position.set(0,1.98,-0.2);tk.add(G2);
   const C=cam(50);
-  const ch=chip('적장 위치: 파악 불가');
-  const ST=div('story',`<div class="sc" style="background:linear-gradient(180deg,#7d6bd1,#ff9e7a 48%,#ffd9a0 60%,#5fb6d9 61%,#3f8fbf)"><div class="bar"><i></i></div><div class="who"><b style="background:#9a8fd0"></b>적장 · 방금</div><div class="txt" style="top:240px">바다 왔다~<br>노을 미쳤음</div><div class="loc">📍 노을해변</div></div>`);
-  ST.querySelector('.loc').textContent='위치: 노을해변';vis(ST,false);
-  const ch2=chip('포위 인원: 3,000명',1140);vis(ch2,false);
+  const P=kphone('적장 ♥','',{top:110});P.el.style.transformOrigin='center top';
+  const rows=[kmsg(P,'적장','헐 왜 읽고 답장 안 해ㅠㅠ',{av:'#9a8fd0',ini:'적',tm:'2:00'}),kmsg(P,'적장','혹시 화났어…?',{av:'#9a8fd0',ini:'적',tm:'2:01'}),kmsg(P,'적장','나 진짜 미안해ㅠㅠㅠ',{av:'#9a8fd0',ini:'적',tm:'2:02'})];
+  const mine=kmsg(P,'','…우리 얘기 좀 해.',{me:true,tm:'2:02'});
+  const rep=kmsg(P,'적장','나 지금 노을해변 ㅠㅠ<br>와 줄 수 있어?',{av:'#9a8fd0',ini:'적',tm:'2:03'});
+  const loc=kmsg(P,'적장','<div style="width:400px;height:200px;border-radius:18px;background:linear-gradient(90deg,#cfe6a8 55%,#f3dca6 55% 62%,#7cc4e8 62%);position:relative"><div style="position:absolute;left:300px;top:50px;width:40px;height:40px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#e23b3b"></div></div><div style="margin-top:8px;font-weight:800">위치 공유 · 노을해변</div>',{av:'#9a8fd0',ini:'적',tm:'2:03'});
+  vis(P.el,false);
+  const ch=chip('',1000);vis(ch,false);
+  const R0=E.r0;
   return t=>{
-    if(t<E.beach){
-      const q=t>=E.pin?clamp01(1-(t-E.pin)/0.3):1;if(Math.abs(q-mapQ)>0.01){drawMap(q);mapQ=q}
-      const pk=t>=E.pin?ease((t-E.pin)/0.25):0;pin.visible=t>=E.pin;pin.position.y=0.92+(1-pk)*1.2;
-      setFace(GA,t>=E.story+0.4);standPose(GA);
-      if(t>=E.story&&t<at(si,'g6'))phoneUp(GA,1,1);else if(GA.userData.phone)GA.userData.phone.visible=false;
-      if(t>=E.pin-0.2&&t<E.pin+0.5)point(GA,1,1.2);
-      if(t>=at(si,'g6',1.3))armUp(GA,1,ease((t-at(si,'g6',1.3))/0.2));
-      sA.forEach(p=>{setFace(p,t>=E.pin)});
-      const sOn=t>=E.story&&t<at(si,'g6',0.35);vis(ST,sOn);if(sOn)ST.style.transform=`translateX(-50%) scale(${0.6+0.4*pop((t-E.story)/0.35)})`;
-      vis(ch,true);popX(ch,t,0.15);ch.textContent=t>=E.pin?'적장 위치: 노을해변 ✔':'적장 위치: 파악 불가';
-      vis(ch2,false);
-      setCam(C,[0,3.9,3.4],[0,1.15,-0.6],48);
+    const panel=t>=R0&&t<E.go;vis(P.el,panel);
+    if(panel){P.el.style.transform=`scale(${0.7*(0.85+0.15*pop((t-R0)/0.3))})`}
+    rows.forEach((row,i)=>showRow(row,t,E.m[i]));showRow(mine,t,E.send);showRow(rep,t,E.reply);showRow(loc,t,E.reply+0.35);
+    const typing=t>=E.type&&t<E.send;P.box.textContent=typing?'…우리 얘기 좀 해.'.slice(0,Math.ceil(10*clamp01((t-E.type)/0.75))):'';
+    // 칩: 읽씹 경과
+    vis(ch,t>=R0&&t<E.go);if(t>=R0){const e=t-R0;ch.textContent=e<1.2?'읽씹 0분 경과':e<2.4?'읽씹 1분 경과':e<3.3?'읽씹 2분 경과':'읽씹 2분 59초…';ch.style.color=e>=3.3?'#e23b3b':'#333';popX(ch,t,R0)}
+    if(t<E.go){
+      standPose(G);standPose(s1);standPose(s2);setFace(s1,false);setFace(s2,false);
+      const hasPhone=t<E.grab||t>=E.back;
+      if(t<at(si,'g11',0.2)){setFace(G,false);armUp(G,1,0);G.userData.arms[1].rotation.x=-1.2;}
+      else if(t<at(si,'g11')+LN(si,'g11')[1]){setFace(G,false);armUp(G,1,ease((t-at(si,'g11',1.6))/0.2))}
+      else{setFace(G,false);
+        const shake=clamp01((t-R0)/1.4);
+        if(hasPhone){phoneUp(G,1,0.7);const a=G.userData.arms[1];a.rotation.z+=Math.sin(t*46)*0.12*shake}
+        else{if(G.userData.phone)G.userData.phone.visible=false;G.userData.arms.forEach((a,j)=>{a.rotation.x=-1.5;a.rotation.z=(j?0.6:-0.6)+Math.sin(t*30+j)*0.1});G.rotation.y=Math.sin(t*12)*0.15}
+        if(t>=E.back&&t<E.back+0.5){G.position.x=-0.6*(1-ease((t-E.back)/0.5))}else G.position.x=t>=E.grab&&t<E.back?-0.5*ease((t-E.grab)/0.3):0}
+      if(t>=E.grab&&t<E.back){phoneUp(s1,1,1);const a=s1.userData.arms[1];a.rotation.x=0.7;a.rotation.z=0;s1.rotation.y=0.5+Math.sin(t*10)*0.1}else if(s1.userData.phone)s1.userData.phone.visible=false;
+      if(t>=E.grab&&t<E.back){s2.userData.arms.forEach(a=>{a.rotation.x=-1.4;a.rotation.z=0})}
+      sw.forEach((d,i)=>{const lt=(t*1.3+i/3)%1;d.visible=t>=R0+0.6;d.position.set(0.22+i*0.03,0.42-lt*0.3,0.12)});
+      if(t<at(si,'g11')+LN(si,'g11')[1]+0.2)setCam(C,[0,2.4,4.0],[0,2.0,-0.9],46);
+      else setCam(C,[-0.5,2.2,3.4],[-0.3,2.75,-0.9],50);
       caption(si,t);renderer.render(A,C);return}
-    vis(ch,false);vis(ST,false);
-    const tb=t-E.beach;waveSea(BS.sea,t);
-    setSky('#7d6bd1','#ffb38a');bgEl.style.background='linear-gradient(#7d6bd1,#ff9e7a 45%,#ffd9a0)';
-    const sneak=ease(tb/2.4);
-    // 포위 접근 (살금살금)
-    sq.forEach((q,i)=>{const jumpT=E.jump+0.15+(q===lead?0:0.12+(i%9)*0.07);
-      if(t<jumpT){const z=q.z0-sneak*5.5;q.p.position.set(q.x0*0.8,0,z);walkPose(q.p,t*4+q.ph*6,0.3*(1-clamp01((tb-2.4)/0.3)));crouch(q.p,1);q.p.rotation.y=Math.PI;setFace(q.p,true)}
-      else{const k=t-jumpT;const z=q.z0-5.5-k*4.2;const x=q.x0*0.8;q.p.rotation.y=Math.PI;crouch(q.p,0);runPose(q.p,t*10+i);armUp(q.p,1,1);armUp(q.p,0,1);
-        const wet=clamp01((-(z+1.9))/1.2);q.p.position.set(x,-wet*0.75,Math.max(z,-7-(i%4)));setFace(q.p,true)}});
-    // 리드 병사: 멈춰서 바다 봄
-    if(t>=E.look&&t<E.jump+0.15){standPose(lead.p);lead.p.userData.hip.rotation.x=0;lead.p.userData.head.rotation.x=-0.1}
-    show(bW,t,E.look+0.05,at(si,'s1',0.95));show(bW2,t,at(si,'s1',1.0),E.jump+1.2);
-    if(helm){const hk=t>=E.jump;helm.visible=!hk;flyH.visible=hk&&t<E.jump+1.6;if(hk){const k=t-E.jump;const hp=headPos(lead.p,0.3);flyH.position.set(lead.p.position.x+1.2*k,2.2+3.5*k-4.9*k*k,lead.p.position.z+0.2-0.5*k);flyH.rotation.set(k*8,k*5,0)}}
-    // 장군 (혼자 남음)
-    AG.position.set(-1.2,0,7.5-sneak*3.2);walkPose(AG,t*4,0.3*(1-clamp01((tb-2.4)/0.3)));crouch(AG,t<E.jump?1:0);
-    if(t<E.look){const a=AG.userData.arms[1];a.rotation.x=-2.3;a.rotation.z=-0.3}
-    show(bShh,t,E.beach+0.6,E.look);setFace(AG,t<E.jump);
-    if(t>E.jump+0.6){AG.userData.head.rotation.y=Math.sin((t-E.jump)*2.2)*0.6}
-    // 물보라
-    spl.forEach(q=>{const st=E.jump+0.45+q.i*0.06;const lt=(t-st)%0.6;q.s.visible=t>st&&t<T_END(si);if(q.s.visible){q.s.position.set(-6+q.ph*12,-0.1+lt*1.8,-2.2-(q.i%5)*0.8);const k=Math.sin(lt/0.6*Math.PI);q.s.scale.set(q.s.userData.base[0]*k,q.s.userData.base[1]*k,1)}});
-    // 적장: 노을 보며 앉아 있음
-    FG.userData.head.rotation.z=Math.sin(t*0.8)*0.08;
-    vis(ch2,t>=E.chip);if(t>=E.chip){const k=ease((t-E.chip)/0.8);ch2.textContent=`포위 인원: ${k<1?'3,000명':'3,000명 → 1명'}`;popX(ch2,t,E.chip)}
-    // 카메라
-    if(t<E.look){const k=ease(tb/2.6);setCam(C,lerp3([2.5,2.4,12.5],[1.5,3.2,10.5],k),[0,1.2,0],50)}
-    else if(t<E.jump+0.4){const lp=lead.p.position;setCam(C,[lp.x+2.4,2.9,lp.z+4.2],[lp.x-0.4,1.9,lp.z-1.5],48)}
-    else{const k=ease((t-E.jump-0.4)/2.5);setCam(C,lerp3([1,4.5,11],[0,6.5,13],k),[0,0.6,-1.5],52)}
+    // 노을 출발
+    const tg=t-E.go;bgEl.style.background=`linear-gradient(${lerpCol('#ff9e7a','#4a3a7a',tg/3)},${lerpCol('#ffd9a0','#ff9e7a',tg/3)})`;
+    tk.position.z=-tg*tg*1.5-tg*2;standPose(G2);setFace(G2,false);
+    setCam(C,[2.2,2.6,6],[0,2.0,tk.position.z-2],48);
     caption(si,t);renderer.render(B,C);
   };
 };
-const T_END=si=>VOICE[si]+0.7;
 
-// ===== 3. 적장 체포 인증샷 → 적군이 구하러 오지 않고 놀러 옴 =====
+// ===== 3. 노을해변 밤 모닥불 — 옆 나라 장군 퇴장 → 1년 치 서운함 =====
 S[3]=()=>{
-  const si=3,E=EV(si),r=rng(2404);
-  const B=new THREE.Scene();B.fog=new THREE.Fog(0xffc9a8,30,120);addLights(B,{hemi:1.35,sun:0xffd2a8,sky:0xffe2c8,ground:0xa88a70});
-  const BS=beachSet(B);sunSprite(B,-8,2.4,-90,26);
-  const FG=fG(r);FG.position.set(0.55,0,0);B.add(FG);
-  const towel=new THREE.Group();{const a=new THREE.Mesh(new THREE.BoxGeometry(0.6,0.1,0.38),lamb(0xffb3d1));a.position.y=0.66;towel.add(a);for(const x of[-0.14,0.14]){const b=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.42,0.04),lamb(0xffb3d1));b.position.set(x,0.44,0.18);towel.add(b)}}FG.userData.hip.add(towel);
-  const AG=aG(r);B.add(AG);
-  const bAr=bubS(AG,'체포!',{bg:AB2.bg,fg:AB2.fg,size:0.0026,y:2.6});
-  // 바닷물에 노는 아군 (멀리)
-  const sw=[];for(let i=0;i<10;i++){const p=aS(r);p.position.set(-7+i*1.6,-0.7,-4-(i%3)*1.2);p.rotation.y=(r()-0.5)*2;B.add(p);armUp(p,i%2,1);sw.push({p,ph:r()})}
-  // 적국 본부
-  const H=new THREE.Scene();addLights(H,{hemi:1.4});setSky('#a9c9ef','#efe6fb');
-  ground(H,0xb8c98a,200);
-  for(const x of[-5,5]){tent(H,x,-5,0x9a8fd0,1.3)}flag(H,0,-7,0x9a8fd0,5);
-  const hq=[];const TCOL=[0xff8fb3,0xffd84d,0x8fd8ff,0xb6ff8f,0xffb36b,0xc9a8ff];
-  for(let i=0;i<9;i++){const p=fS(r);p.position.set(-3.2+(i%5)*1.6,0,-0.2+Math.floor(i/5)*-1.7);B&&H.add(p);const tb=tube(TCOL[i%6]);tb.position.y=0.18;p.userData.hip.add(tb);tb.visible=false;hq.push({p,tb,ph:r()})}
-  const bH=bubF(hq[2].p,'!!',{bg:FB2.bg,fg:FB2.fg,size:0.003,y:2.4});
-  // 언덕 너머 몰려오는 적군 (해변 반대편)
-  const R=new THREE.Scene();R.fog=new THREE.Fog(0xffc9a8,30,90);addLights(R,{hemi:1.35,sun:0xffd2a8,sky:0xffe2c8,ground:0xa88a70});
-  const sand2=new THREE.Mesh(new THREE.PlaneGeometry(200,200),lamb(0xf3dca6));sand2.rotation.x=-Math.PI/2;R.add(sand2);
-  const dune=new THREE.Mesh(new THREE.SphereGeometry(30,24,12,0,Math.PI*2,0,Math.PI*0.5),lamb(0xe9cf94));dune.scale.y=0.12;dune.position.set(0,0,36);R.add(dune);
-  for(let i=0;i<8;i++){const tr=tree(R,-24+i*7+r()*2,48+r()*4,1.4,0x7aa86a)}
-  const run=[];for(let i=0;i<60;i++){const p=fS(r);const tb=tube(TCOL[i%6]);tb.position.y=0.18;p.userData.hip.add(tb);p.rotation.y=Math.PI;R.add(p);
-    run.push({p,x:(r()-0.5)*22,d:i*0.03+r()*0.25,sp:6.5+r()*1.8,ph:r()})}
-  const AG2=aG(r);AG2.position.set(-0.9,0,-2);AG2.rotation.y=Math.PI;R.add(AG2);const FG2=fG(r);FG2.position.set(0.5,0,-2.2);FG2.rotation.y=Math.PI;R.add(FG2);
-  const tw2=towel.clone();FG2.userData.hip.add(tw2);
-  const bQ=bubS(AG2,'…?',{bg:AB2.bg,fg:AB2.fg,size:0.003,y:2.6});
-  const C=cam(50);
-  const fw=div('flashw');fw.style.opacity=0;
-  const ST=div('story',`<div class="sc" style="background:linear-gradient(180deg,#ff9e7a,#ffd9a0 58%,#5fb6d9 59%,#3f8fbf)"><div class="bar"><i></i></div><div class="who"><b style="background:#7f9b5a"></b>아군 장군 · 방금</div><div class="txt" style="top:220px">적장 잡음ㅋㅋㅋ</div><div class="heads" style="top:470px"><i style="background:#7f9b5a"></i><i style="background:#9a8fd0"></i></div><div class="loc" style="top:700px">위치: 노을해변</div></div>`);vis(ST,false);
-  const sb=div('statbox','<div><small>구출 작전 참가</small><b style="color:#888">0명</b></div><div><small>놀러 온 사람</small><b>3,000명</b></div>');vis(sb,false);
-  return t=>{
-    vis(fw,t>=E.snap&&t<E.snap+0.4);fw.style.opacity=t>=E.snap?clamp01(1-(t-E.snap)/0.35):0;
-    const sOn=t>=E.upload&&t<E.hq;vis(ST,sOn);if(sOn)ST.style.transform=`translateX(-50%) scale(${0.6+0.4*pop((t-E.upload)/0.35)})`;
-    if(t<E.hq){
-      waveSea(BS.sea,t);bgEl.style.background='linear-gradient(#7d6bd1,#ff9e7a 45%,#ffd9a0)';
-      const a0=at(si,'g7'),ph=at(si,'g7',1.05);
-      // 다가가서 체포 → 사진
-      const k=ease((t-0.1)/(a0-0.1+0.3));
-      if(t<ph){AG.position.set(-0.6,0,3.2-k*2.4);AG.rotation.y=Math.PI;walkPose(AG,t*6,0.4*(1-k));setFace(AG,false);
-        if(t>=a0){point(AG,1,1.5)}
-        FG.rotation.y=0;setFace(FG,true);if(t>=a0+0.4){const u=FG.userData;u.arms.forEach((a,j)=>{a.rotation.x=-1.4;a.rotation.z=(j?-0.15:0.15)})}else standPose(FG)}
-      else{const kk=ease((t-ph)/0.4);AG.position.set(-0.6+kk*0.05,0,0.8);AG.rotation.y=Math.PI*(1-kk);standPose(AG);setFace(AG,true);
-        FG.rotation.y=0;standPose(FG);setFace(FG,true);
-        if(kk>0.5){phoneUp(AG,1,1);vSign(FG,1,1)}
-        if(t>=E.snap-0.1){vSign(AG,0,1)}}
-      show(bAr,t,a0,ph);
-      sw.forEach((q,i)=>{q.p.position.y=-0.7+Math.sin(t*3+q.ph*6)*0.06;armUp(q.p,i%2,0.8+Math.sin(t*4+i)*0.2)});
-      if(t<ph)setCam(C,[2.6,2.4,4.6],[0,1.5,0.6],48);else setCam(C,[0,2.0,4.4],[0,1.75,0.8],46);
-      caption(si,t);renderer.render(B,C);return}
-    if(t<E.hill){
-      setSky('#a9c9ef','#efe6fb');
-      const serious=t>=at(si,'f1')&&t<at(si,'f1',1.2);
-      hq.forEach((q,i)=>{standPose(q.p);setFace(q.p,!serious&&t>=at(si,'f1',1.2));
-        if(t<at(si,'f1',0.1))phoneUp(q.p,1,1);else if(q.p.userData.phone)q.p.userData.phone.visible=false;
-        q.p.rotation.y=0;
-        const gt=E.grab+i*0.06;q.tb.visible=t>=gt;if(t>=gt){q.tb.scale.setScalar(pop((t-gt)/0.25));bounce(q.p,t,q.ph,0.12,2.4)}
-        if(t>=at(si,'f1',2.6))armUp(q.p,i%2,1)});
-      show(bH,t,E.notif+0.1,at(si,'f1',1.2));
-      const k=ease((t-E.hq)/4);setCam(C,lerp3([0,3.0,7.5],[0,2.6,6.4],k),[0,1.5,-1],50);
-      caption(si,t);renderer.render(H,C);return}
-    // 언덕 너머 3,000명
-    bgEl.style.background='linear-gradient(#7d6bd1,#ff9e7a 45%,#ffd9a0)';
-    const th=t-E.hill;
-    run.forEach((q,i)=>{const k=Math.max(0,th-q.d);const z=34-k*q.sp;const onDune=z>24?((z-24)/12):0;
-      q.p.visible=th>q.d-0.2;q.p.position.set(q.x*(0.6+0.4*clamp01((34-z)/30)),Math.max(0,3.6*Math.sin(Math.min(1,clamp01((40-z)/14))*Math.PI*0.5)*clamp01((z-6)/10)),Math.max(z,1.5+(i%6)*1.3));
-      runPose(q.p,t*10+i);armUp(q.p,i%2,1);setFace(q.p,true)});
-    AG2.rotation.y=Math.PI*(1-ease((th-0.2)/0.5));FG2.rotation.y=Math.PI-(Math.PI-0.3)*ease((th-0.5)/0.5);setFace(AG2,false);setFace(FG2,true);
-    if(th>0.8)wave(FG2,t,1);
-    show(bQ,t,E.hill+0.8,1e9);
-    vis(sb,t>=E.chip);if(t>=E.chip){popX(sb,t,E.chip)}
-    const k=ease(th/3.5);setCam(C,lerp3([0,2.4,-7.5],[0,3.6,-9.5],k),[0,2.2,10],52);
-    caption(si,t);renderer.render(R,C);
-  };
-};
-
-// ===== 4. 밤 모닥불 — 1년 치 서운함 =====
-S[4]=()=>{
-  const si=4,E=EV(si),r=rng(2505);
+  const si=3,E=EV(si),r=rng(2505);
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x1e2140,18,70);addLights(scene,{hemi:0.95,sun:0x9aa8e8,dir:0.7,sky:0x9a9ae0,ground:0x4a4050});
   setSky('#141836','#3a3466');stars(scene,160,r,{y0:6,h:30,z:-30,w:90});
   const BS=beachSet(scene,{sand:0x9a8a74,sea:0x2a3d66,foam:0x8aa0c8});
@@ -799,6 +698,10 @@ S[4]=()=>{
   for(const x of[-1.0,1.0]){const lg=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,1.2,8),lamb(0x7a5a3c));lg.rotation.x=Math.PI/2;lg.position.set(x,0.2,0);scene.add(lg)}
   const AG=aG(r);AG.position.set(-1.0,-0.14,0);AG.rotation.y=Math.PI/2;scene.add(AG);tearsFor(AG);
   const FG=fG(r);FG.position.set(1.0,-0.14,0);FG.rotation.y=-Math.PI/2;scene.add(FG);tearsFor(FG);
+  const NG=general(r,NB);setFace(NG,false);NG.position.set(1.0,-0.14,0.75);NG.rotation.y=-Math.PI/2;scene.add(NG);
+  {const lg=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.2,0.7,8),lamb(0x7a5a3c));lg.rotation.x=Math.PI/2;lg.position.set(1.0,0.2,0.85);scene.add(lg)}
+  const bN=sb(scene,'…저 먼저 가 볼게요',0.35,2.55,0.75,{c:{bg:'#ffe6cc',fg:'#6a3a10'},size:0.002});
+  const bQ=bubS(FG,'…',{bg:FB2.bg,fg:FB2.fg,size:0.0026,y:2.2});
   // 둘러앉은 병사들
   const ring=[];const LINES=['나 생일 축하 늦게 했잖아','단톡 읽씹했잖아','나만 사진 이상하게 나왔잖아','내 스토리만 안 봤잖아','맨날 나만 먼저 연락하잖아','이모티콘 하나로 끝냈잖아'];
   for(let i=0;i<16;i++){const a=Math.PI*0.15+i/16*Math.PI*1.7+Math.PI*0.5;const p=i%2?aS(r):fS(r);const R=3.4+(i%3)*0.5;
@@ -813,7 +716,14 @@ S[4]=()=>{
     flames.forEach(q=>{q.f.scale.set(1,0.8+0.35*Math.abs(Math.sin(t*9+q.ph)),1);q.f.rotation.y=t*2+q.ph});pl.intensity=5.5+Math.sin(t*13)*0.8;fg.material.opacity=0.8+Math.sin(t*11)*0.15;
     const hugT=E.hug,laugh=E.laugh;
     // 두 장군
-    if(t<hugT){sitPose(AG);sitPose(FG);AG.position.x=-1.0;FG.position.x=1.0;AG.position.y=FG.position.y=-0.14;
+    // 도착 → 앉기 / 옆 나라 장군 퇴장
+    if(t<E.sit){const k=ease((t-E.arrive)/1.2);standPose(AG);walkPose(AG,t*6,0.4);AG.position.set(-1.0,0,3.6-k*3.6);AG.rotation.y=Math.PI;setFace(AG,false)}
+    else if(t<E.sit+0.3){AG.rotation.y=Math.PI/2}
+    {const lt=t-E.leave;if(lt<0){sitPose(NG);NG.position.set(1.0,-0.14,0.75)}
+      else{standPose(NG);const k=clamp01((lt-0.9)/1.6);NG.position.set(1.0+k*1.5,0,0.75+k*4.2);NG.rotation.y=lt<0.9?-Math.PI/2:0.3;if(lt>0.9)walkPose(NG,t*6,0.4);NG.visible=k<0.98}}
+    show(bN,t,E.leave,E.leave+1.6);show(bQ,t,E.sit,at(si,'g8'));
+    if(t<E.sit){sitPose(FG);setFace(FG,false);updTears(FG,t,false);updTears(AG,t,false)}
+    else if(t<hugT){sitPose(AG);sitPose(FG);AG.position.x=-1.0;FG.position.x=1.0;AG.position.z=0;AG.rotation.y=Math.PI/2;AG.position.y=FG.position.y=-0.14;
       AG.userData.head.rotation.x=t<at(si,'e1')?0.25:0;setFace(AG,false);setFace(FG,false);
       updTears(AG,t,t>=at(si,'g9'));updTears(FG,t,t>=at(si,'e1',0.8))}
     else{const k=ease((t-hugT)/0.6);standPose(AG);standPose(FG);AG.position.set(-1.0+k*0.62,0,0.15*k);FG.position.set(1.0-k*0.62,0,0.15*k);
@@ -822,22 +732,23 @@ S[4]=()=>{
       if(happy){bounce(AG,t,0,0.06,2.6);bounce(FG,t,0.3,0.06,2.6)}}
     // 링: 서운함 고백 → 웃음
     const conf=at(si,'n6',-0.3);
-    ring.forEach((q,i)=>{const cry=t>=conf&&t<laugh;updTears(q.p,t+q.ph,cry);setFace(q.p,t>=laugh||t<at(si,'g8'));
+    ring.forEach((q,i)=>{const ap=pop((t-conf+0.5-i*0.03)/0.3);q.p.visible=ap>0.02;q.p.scale.setScalar(Math.max(0.01,ap));const cry=t>=conf&&t<laugh;updTears(q.p,t+q.ph,cry);setFace(q.p,t>=laugh||t<at(si,'g8'));
       if(q.b)show(q.b,t,conf+i*0.12,laugh);show(q.bl,t,laugh+(i%5)*0.08,1e9);
       if(t>=laugh){q.p.userData.hip.position.y=0.56+Math.abs(Math.sin((t+q.ph)*Math.PI*2.5))*0.06}});
     // 칩
     vis(ch,t>=E.chip);if(t>=E.chip){const n=Math.min(1204,Math.round(1204*ease((t-E.chip)/2.2)));ch.textContent=t>=laugh+0.3?'서운함 1,204건 · 해소까지 3분':`1년 치 서운함 공개: ${fmt(n)}건`;popX(ch,t,E.chip)}
     // 카메라
-    if(t<hugT)setCam(C,[0,2.0,5.6],[0,1.25,0],50);
+    if(t<E.sit+0.2)setCam(C,[0,2.6,7.2],[0,1.2,0.4],50);
+    else if(t<hugT)setCam(C,[0,2.0,5.6],[0,1.25,0],50);
     else if(t<conf){setCam(C,[0,2.1,5.2],[0,1.5,0],48)}
     else{const k=ease((t-conf)/3);setCam(C,lerp3([0,2.4,6.5],[0,5.2,9.5],k),[0,1.0,-0.4],50)}
     caption(si,t);renderer.render(scene,C);
   };
 };
 
-// ===== 5. 평화 협정 → 단톡방 ㅋㅋㅋ → 바다에서 노는 양군 =====
-S[5]=()=>{
-  const si=5,E=EV(si),r=rng(2606);
+// ===== 4. 평화 협정 → 단톡방 ㅋㅋㅋ → 바다에서 노는 양군 =====
+S[4]=()=>{
+  const si=4,E=EV(si),r=rng(2606);
   const scene=new THREE.Scene();scene.fog=new THREE.Fog(0xe6f4ff,30,120);addLights(scene,{hemi:1.5});
   const BS=beachSet(scene);
   const banT=canvasTex(1024,150,(x,w,h)=>{x.fillStyle='#ffd1e6';rr(x,0,0,w,h,30);x.fill();x.fillStyle='#c2367a';x.font=`900 88px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('평화 협정 체결 ♥',w/2,h/2+6)});

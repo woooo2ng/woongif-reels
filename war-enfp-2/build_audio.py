@@ -1,15 +1,15 @@
 # ENFP 전쟁편 2탄 — 장면별 음성(v{i}.wav) + 효과음(x{i}.wav, BGM 없음) + audio/timing.json
 from audiolib import *
-SC = [
+SC = [  # v2(지웅): 바다·체포 빼고 '나 빼고 여행' → 읽씹 작전 → 노을해변 모닥불 → 협정
     [('n1', 0.6), ('g1', 2.2), ('g2', 1.0), ('n2', 0.5)],
-    [('g3', 2.0), ('g4', 1.7), ('g5', 0.3), ('n3', 1.0)],
-    [('g6', 1.9), ('s1', 3.3), ('n4', 1.7)],
-    [('g7', 1.1), ('f1', 2.3), ('n5', 2.0)],
-    [('g8', 1.1), ('e1', 0.45), ('g9', 0.35), ('n6', 1.5)],
+    [('g3', 2.0), ('g4b', 2.0), ('g5', 0.45), ('n3b', 0.7)],
+    [('g11', 0.9), ('n8', 5.4)],
+    [('g8', 3.3), ('e1', 0.45), ('g9', 0.35), ('n6', 1.5)],
     [('g10', 2.1), ('e2', 0.2), ('n7', 2.3)],
 ]
-POST = {0: 0.4, 1: 0.4, 2: 0.5, 3: 0.4, 4: 0.6, 5: 2.4}
-SPEED = {'n1': 1.0, 'n3': 1.0, 'n2': 1.1, 'n4': 1.1, 'n5': 1.1, 'n6': 1.1, 'n7': 1.05, 'g1': 1.08, 'g8': 1.08, 'g9': 1.05, 'e1': 1.08}
+KEY = ['fest', 'tank', 'read', 'fire', 'deal']
+POST = {0: 0.4, 1: 0.4, 2: 3.2, 3: 0.6, 4: 2.4}
+SPEED = {'n1': 1.0, 'n3': 1.0, 'n3b': 1.0, 'n8': 1.1, 'g4b': 1.08, 'n2': 1.1, 'n4': 1.1, 'n5': 1.1, 'n6': 1.1, 'n7': 1.05, 'g1': 1.08, 'g8': 1.08, 'g9': 1.05, 'e1': 1.08}
 def loadv(name):
     sp = SPEED.get(name, 1.15)
     raw = subprocess.check_output(['ffmpeg', '-loglevel', 'error', '-i', f'lines/{name}.wav', '-af', f'atempo={sp}' if sp != 1 else 'anull', '-f', 'f32le', '-ac', '1', '-ar', str(SR), '-'])
@@ -95,8 +95,8 @@ LEAD = 0.25
 def sfx(si, ev):
     T = info[si]['len'] + 0.7 + (0.3 if si == len(SC) - 1 else 0)
     L = info[si]['lines']; vt = lambda n, k=0: LEAD + L[n][0] + k; end = lambda n, k=0: LEAD + L[n][0] + L[n][1] + k
-    b = np.zeros(int(T * SR))
-    if si == 0:
+    b = np.zeros(int(T * SR)); k = KEY[si]
+    if k == 'fest':
         ev['dark'] = round(end('g1', 0.3), 3)
         place(b, murmur(ev['dark'], 0.05), 0); place(b, chirp(0.05), 0.4); place(b, chirp(0.04), 2.6)
         ev['upload'] = round(end('n1', 0.25), 3); place(b, whoosh(0.4, 0.1), ev['upload']); place(b, ping(0.1), ev['upload'] + 0.35)
@@ -108,48 +108,38 @@ def sfx(si, ev):
         ev['tank'] = round(ev['dark'] + 0.5, 3); place(b, engine(T - ev['tank'], 0.08), ev['tank'])
         ev['shout'] = round(end('g2', 0.05), 3); place(b, crowd('g2', 0.2), ev['shout'])
         for tb in [end('g2', 1.0), end('g2', 2.6), vt('n2', 3.5)]: place(b, filt(boom(0.22), 'lowpass', 600), tb)
-    elif si == 1:
+    elif k == 'tank':
         place(b, engine(vt('g3', 0.3), 0.1), 0); place(b, steps(vt('g3', 0.2), 0.12, 0.08), 0.1)
         ev['msg'] = round(vt('g3', -1.1), 3); place(b, notif(0.16), ev['msg'])
         ev['stop'] = round(end('g3', -0.05), 3); place(b, scratch(0.25), ev['stop'] - 0.1)
         ev['hearts'] = round(ev['stop'] + 0.25, 3)
-        for k in range(5): place(b, popk(0.1), ev['hearts'] + k * 0.09)
-        ev['like'] = round(vt('g4', -1.0), 3); place(b, notif(0.15), ev['like'])
-        ev['burst'] = round(end('g4', 0.05), 3)
-        for k in range(5): place(b, pop(0.25), ev['burst'] + k * 0.05)
+        for q in range(5): place(b, popk(0.1), ev['hearts'] + q * 0.09)
+        ev['story'] = round(vt('g4b', -1.55), 3); place(b, notif(0.15), ev['story'])
+        ev['burst'] = round(vt('g4b', 0.95), 3)
+        for q in range(5): place(b, pop(0.25), ev['burst'] + q * 0.05)
+        ev['pout'] = round(end('g4b', 0.1), 3); place(b, whoosh(0.3, 0.08), ev['pout'])
         ev['go2'] = round(vt('g5', 0.0), 3); place(b, engine(T - ev['go2'], 0.1), ev['go2']); place(b, crowd('g5', 0.16), end('g5'))
-        ev['flip'] = round(vt('n3', -0.4), 3)
-        for k in range(10): place(b, (tick if False else tap)(0.3), ev['flip'] + k * 0.42)
-        ev['chip'] = round(vt('n3', 0.6), 3); place(b, ping(0.12), ev['chip'])
-    elif si == 2:
-        place(b, wind(vt('g6', 0) + 1.0, 0.012), 0)
-        ev['story'] = round(vt('g6', -1.0), 3); place(b, notif(0.15), ev['story'])
-        ev['pin'] = round(vt('g6', 1.0), 3); place(b, tap(0.4), ev['pin']); place(b, thud(0.15), ev['pin'])
-        ev['beach'] = round(end('g6', 0.4), 3); place(b, whoosh(0.6, 0.12), ev['beach'] - 0.3)
-        place(b, waves(T - ev['beach'], 0.05), ev['beach']); place(b, gull(0.05), ev['beach'] + 0.6); place(b, gull(0.04), ev['beach'] + 2.8)
-        place(b, steps(1.6, 0.25, 0.05), ev['beach'] + 0.1)
-        ev['look'] = round(vt('s1', -0.1), 3)
-        ev['jump'] = round(end('s1', 0.05), 3); place(b, crowd('s1', 0.14, 0.5), ev['jump'])
-        for k in range(12): place(b, splash(0.16 + 0.06 * rs.random()), ev['jump'] + 0.35 + k * 0.17 + rs.random() * 0.08)
-        ev['chip'] = round(vt('n4', 0.3), 3); place(b, ping(0.12), ev['chip'])
-    elif si == 3:
-        ev['hq'] = round(end('g7', 1.35), 3); ev['hill'] = round(end('f1', 0.35), 3)
-        place(b, waves(ev['hq'], 0.045), 0); place(b, gull(0.04), 0.5)
-        ev['snap'] = round(end('g7', 0.2), 3); place(b, shutter(0.3), ev['snap'])
-        ev['upload'] = round(ev['snap'] + 0.45, 3); place(b, whoosh(0.4, 0.1), ev['upload']); place(b, ping(0.1), ev['upload'] + 0.3)
-        place(b, hum(1, 0.0) if False else np.zeros(1), 0)
-        ev['notif'] = round(ev['hq'] + 0.2, 3); place(b, notif(0.15), ev['notif'])
-        ev['grab'] = round(vt('f1', 1.6), 3)
-        for k in range(4): place(b, whoosh(0.25, 0.06), ev['grab'] + k * 0.2)
-        place(b, waves(T - ev['hill'], 0.045), ev['hill']); place(b, cheer(T - ev['hill'], 0.09), ev['hill'] + 0.2)
-        place(b, steps(T - ev['hill'] - 0.2, 0.08, 0.07), ev['hill'] + 0.2)
-        ev['chip'] = round(ev['hill'] + 0.8, 3); place(b, ping(0.12), ev['chip'])
-    elif si == 4:
+        place(b, steps(T - ev['go2'], 0.1, 0.08), ev['go2'] + 0.2)
+    elif k == 'read':
+        place(b, wind(T, 0.012), 0)
+        ev['r0'] = round(end('g11', 0.25), 3); r0 = ev['r0']
+        ev['m'] = [round(r0 + x, 3) for x in (0.25, 1.25, 2.25)]
+        for x in ev['m']: place(b, notif(0.14), x)
+        ev['grab'] = round(r0 + 1.65, 3); place(b, whoosh(0.3, 0.1), ev['grab'])
+        ev['back'] = round(r0 + 3.45, 3); place(b, whoosh(0.3, 0.12), ev['back']); place(b, thud(0.12), ev['back'] + 0.1)
+        ev['type'] = round(r0 + 3.75, 3); place(b, typing(0.8, 0.07), ev['type'])
+        ev['send'] = round(r0 + 4.6, 3); place(b, ping(0.12, 1320), ev['send'])
+        ev['reply'] = round(end('n8', 0.25), 3); place(b, notif(0.16), ev['reply'])
+        ev['go'] = round(ev['reply'] + 1.35, 3); place(b, engine(T - ev['go'], 0.09), ev['go'])
+    elif k == 'fire':
         place(b, crackle(T, 0.04), 0); place(b, waves(T, 0.025, 4.0), 0)
+        ev['arrive'] = 0.2; place(b, steps(1.2, 0.3, 0.05), 0.2)
+        ev['sit'] = 1.5; place(b, thud(0.08), 1.55)
+        ev['leave'] = 1.9; place(b, steps(1.2, 0.3, 0.04), 2.2)
         ev['hug'] = round(end('g9', 0.15), 3); place(b, thud(0.1), ev['hug'] + 0.4)
         ev['chip'] = round(vt('n6', 0.1), 3); place(b, ping(0.12), ev['chip'])
         ev['laugh'] = round(vt('n6', 3.0), 3); place(b, cheer(T - ev['laugh'], 0.1), ev['laugh'])
-    elif si == 5:
+    elif k == 'deal':
         place(b, waves(T, 0.035), 0); place(b, gull(0.04), 0.4); place(b, gull(0.035), T - 3.5)
         ev['type1'] = 0.5; place(b, typing(1.2, 0.07), 0.5)
         ev['type2'] = round(vt('g10', -0.5) + 0.0, 3)
