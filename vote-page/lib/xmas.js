@@ -78,24 +78,35 @@ function accepts(a, b) {
   return true;
 }
 export const fits = (a, b) => a.gender !== b.gender && accepts(a, b) && accepts(b, a);
+// 둘 다 '다른 MBTI도 괜찮아요'를 켰으면 MBTI는 빼고 지역·나이만 서로 맞으면 됨 (2026-12-07 추가)
+function acceptsPlace(a, b) { return accepts({ ...a, wants: MBTI }, b); }
+export const looseFits = (a, b) => a.gender !== b.gender && !!a.flex && !!b.flex && acceptsPlace(a, b) && acceptsPlace(b, a);
+export const canPair = (a, b) => fits(a, b) || looseFits(a, b);
 // 서로 조건이 맞는 쌍 중에서 최대한 많은 사람이 짝이 되게 (증가 경로 매칭), 같은 수면 궁합 높은 쪽 우선
+// 1단계: 서로 원하는 MBTI끼리. 2단계: 남은 사람 중 둘 다 '다른 MBTI도 괜찮아요'면 지역·나이만 맞춰 궁합 높은 순 (1단계 짝은 안 건드림)
 export function runMatch(entries) {
   const men = entries.filter((e) => e.gender === "남"), women = entries.filter((e) => e.gender === "여");
-  const adj = new Map(men.map((m) => [m.id, women.filter((f) => fits(m, f)).sort((x, y) => compat(m.mbti, y.mbti) - compat(m.mbti, x.mbti))]));
   const wOf = new Map();   // 여자 id → 남자
-  const order = [...men].sort((x, y) => adj.get(x.id).length - adj.get(y.id).length);
-  function aug(m, seen) {
-    for (const f of adj.get(m.id)) {
-      if (seen.has(f.id)) continue;
-      seen.add(f.id);
-      const cur = wOf.get(f.id);
-      if (!cur || aug(cur, seen)) { wOf.set(f.id, m); return true; }
+  function stage(ok) {
+    const taken = new Set([...wOf.values()].map((m) => m.id)), done = new Set(wOf.keys());
+    const ms = men.filter((m) => !taken.has(m.id)), ws = women.filter((f) => !done.has(f.id)), local = new Map();
+    const adj = new Map(ms.map((m) => [m.id, ws.filter((f) => ok(m, f)).sort((x, y) => compat(m.mbti, y.mbti) - compat(m.mbti, x.mbti))]));
+    function aug(m, seen) {
+      for (const f of adj.get(m.id)) {
+        if (seen.has(f.id)) continue;
+        seen.add(f.id);
+        const cur = local.get(f.id);
+        if (!cur || aug(cur, seen)) { local.set(f.id, m); return true; }
+      }
+      return false;
     }
-    return false;
+    for (const m of [...ms].sort((x, y) => adj.get(x.id).length - adj.get(y.id).length)) aug(m, new Set());
+    for (const [fid, m] of local) wOf.set(fid, m);
   }
-  for (const m of order) aug(m, new Set());
+  stage(fits);
+  stage(looseFits);
   const byId = new Map(women.map((f) => [f.id, f]));
-  return [...wOf.entries()].map(([fid, m]) => ({ m, f: byId.get(fid), score: compat(m.mbti, byId.get(fid).mbti) }));
+  return [...wOf.entries()].map(([fid, m]) => { const f = byId.get(fid); return { m, f, score: compat(m.mbti, f.mbti), loose: !fits(m, f) }; });
 }
 
 // ---------- 표 ----------
@@ -116,7 +127,7 @@ export async function xmSetup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
-  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER"]) {
+  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0"]) {
     try { await db.prepare(`ALTER TABLE xm_entries ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
   }
 }
@@ -142,7 +153,7 @@ const parse = (e) => e && { ...e, wants: JSON.parse(e.wants || "[]"), regions: J
 const mine = (e) => e && {
   id: e.id, status: e.status, gender: e.gender, birth: e.birth, mbti: e.mbti, wants: e.wants, ageUp: e.age_up, ageDown: e.age_down,
   region: e.region, regions: e.regions, intro: e.intro, insta: e.insta, email: e.email || "", paidAt: e.paid_at,
-  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount,
+  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount, flex: !!e.flex,
   refundBank: e.refund_bank || "", refundNumber: e.refund_number || "", refundHolder: e.refund_holder || "",
 };
 
@@ -175,7 +186,7 @@ function readForm(body, h) {
   if (refundNumber.replace(/-/g, "").length < 8) return { error: "환불 받을 계좌번호를 확인해 주세요" };
   const refundHolder = h.clean(body.refundHolder, 10).replace(/\s/g, "");
   if (refundHolder.length < 2) return { error: "예금주(입금자) 이름을 적어 주세요" };
-  return { gender, birth, mbti: body.mbti, wants, ageUp, ageDown, region: body.region, regions, intro, insta, email, refundBank, refundNumber, refundHolder };
+  return { gender, birth, mbti: body.mbti, wants, flex: body.flex ? 1 : 0, ageUp, ageDown, region: body.region, regions, intro, insta, email, refundBank, refundNumber, refundHolder };
 }
 
 // ---------- 메일 ----------
@@ -237,10 +248,10 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (n.n >= 20) return err("오늘은 신청서를 너무 많이 만들었어요. 내일 다시 해 주세요", 429);
     const id = newId(), depositor = (f.refundHolder + id.slice(-4)).slice(0, 10);
     await db.prepare(`INSERT INTO xm_entries (id, uid, voter, gender, birth, mbti, wants, age_up, age_down, region, regions, intro, insta, email, status, amount, ip, created_at,
-      refund_bank, refund_number, refund_holder, depositor, expires_at)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?,?,?,?,?,?)`)
+      refund_bank, refund_number, refund_holder, depositor, expires_at, flex)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?,?,?,?,?,?,?)`)
       .bind(id, uid, h.validVoter(voter) ? voter : null, f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions),
-        f.intro, f.insta, f.email || null, XM.price, ip, now, f.refundBank, f.refundNumber, f.refundHolder, depositor, expiresOf(now)).run();
+        f.intro, f.insta, f.email || null, XM.price, ip, now, f.refundBank, f.refundNumber, f.refundHolder, depositor, expiresOf(now), f.flex).run();
     return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(id).first())) });
   }
 
@@ -251,9 +262,9 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const f = readForm({ ...body, adult: true }, h);
     if (f.error) return err(f.error);
     await db.prepare(`UPDATE xm_entries SET gender=?, birth=?, mbti=?, wants=?, age_up=?, age_down=?, region=?, regions=?, intro=?, insta=?, email=?,
-      refund_bank=?, refund_number=?, refund_holder=?, updated_at=? WHERE id=?`)
+      refund_bank=?, refund_number=?, refund_holder=?, flex=?, updated_at=? WHERE id=?`)
       .bind(f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions), f.intro, f.insta, f.email || null,
-        f.refundBank, f.refundNumber, f.refundHolder, now, e.id).run();
+        f.refundBank, f.refundNumber, f.refundHolder, f.flex, now, e.id).run();
     return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(e.id).first())) });
   }
 
@@ -274,7 +285,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const mutual = !!(e.liked && p.liked);
     return json({
       me: mine(e), liked: !!e.liked, mutual, likeClosed: now >= XM.likeUntil && !mutual,
-      partner: { mbti: p.mbti, age: ageBand(p.birth), region: p.region, intro: p.intro, insta: mutual ? p.insta : null },
+      partner: { mbti: p.mbti, age: ageBand(p.birth), region: p.region, intro: p.intro, insta: mutual ? p.insta : null }, loose: !fits(e, p),
       card: compatCard(e.mbti, p.mbti),
     });
   }
@@ -318,14 +329,14 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       const opp = pool.filter((o) => o.gender !== e.gender);
       if (!opp.length) return "반대 성별 신청자가 아직 없음";
       const mb = opp.filter((o) => e.wants.includes(o.mbti) && o.wants.includes(e.mbti));
-      if (!mb.length) return "서로 원하는 MBTI가 맞는 사람이 없음";
-      const rg = mb.filter((o) => e.regions.includes(o.region) && o.regions.includes(e.region));
-      if (!rg.length) return "MBTI는 맞는데 지역이 안 맞음";
-      const ok = rg.filter((o) => fits(e, o));
+      if (!mb.length && !(e.flex && opp.some((o) => o.flex))) return e.flex ? "서로 원하는 MBTI가 맞는 사람이 없음 (다른 MBTI OK인 이성도 없음)" : "서로 원하는 MBTI가 맞는 사람이 없음 (다른 MBTI OK 꺼 둠)";
+      const rg = (e.flex ? [...new Set([...mb, ...opp.filter((o) => o.flex)])] : mb).filter((o) => e.regions.includes(o.region) && o.regions.includes(e.region));
+      if (!rg.length) return "MBTI(또는 다른 MBTI OK)는 맞는데 지역이 안 맞음";
+      const ok = rg.filter((o) => canPair(e, o));
       if (!ok.length) return "MBTI·지역은 맞는데 나이가 안 맞음";
       return `후보 ${ok.length}명이 모두 다른 사람과 짝이 됨`;
     };
-    const fit = new Map(pool.map((e) => [e.id, { cand: pool.filter((o) => fits(e, o)).length, paired: pairOf.has(e.id), why: pairOf.has(e.id) ? "" : why(e) }]));
+    const fit = new Map(pool.map((e) => [e.id, { cand: pool.filter((o) => canPair(e, o)).length, paired: pairOf.has(e.id), why: pairOf.has(e.id) ? "" : why(e) }]));
     const today = new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
     const vAll = await db.prepare("SELECT COUNT(DISTINCT ip) u, COALESCE(SUM(n),0) v FROM xm_visits").first();
     const vDays = (await db.prepare("SELECT day, COUNT(*) u, SUM(n) v FROM xm_visits GROUP BY day ORDER BY day DESC LIMIT 14").all()).results;
@@ -345,7 +356,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
         emails: c((r) => real(r) && r.email), toNotify: c((r) => real(r) && r.email && !r.notified),
       },
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
-        region: r.region, regions: r.regions, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
+        region: r.region, regions: r.regions, flex: !!r.flex, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
         fit: fit.get(r.id) || null,
         amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor,
         refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
@@ -390,7 +401,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const used = new Set(pairs.flatMap((p) => [p.m.id, p.f.id]));
     const alone = all.filter((e) => !used.has(e.id));
     const row = (e) => ({ id: e.id, gender: e.gender, mbti: e.mbti, birth: e.birth, region: e.region, intro: e.intro });
-    if (method === "GET") return json({ pairs: pairs.map((p) => ({ m: row(p.m), f: row(p.f), score: p.score })), alone: alone.map(row), revenue: pairs.length * 2 * XM.price });
+    if (method === "GET") return json({ pairs: pairs.map((p) => ({ m: row(p.m), f: row(p.f), score: p.score, loose: p.loose })), alone: alone.map(row), revenue: pairs.length * 2 * XM.price });
     if (now < XM.deadline && !body.force) return err("12월 17일 마감 뒤에 확정할 수 있어요");
     if (st.matched) return err("이미 확정했어요");
     const stmts = [];

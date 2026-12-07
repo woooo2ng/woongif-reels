@@ -106,7 +106,7 @@ const HEART = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColo
 const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
 
 let C = null, VIEW = "main", RES = null, ERR = "";
-const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", refundBank: "", refundNumber: "", refundHolder: "", terms: false };
+const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], flex: true, ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", refundBank: "", refundNumber: "", refundHolder: "", terms: false };
 const app = $("#app");
 const dday = () => Math.max(0, Math.ceil((C.deadline - Date.now()) / 86400e3));
 const ageText = (m) => m.ageUp === ANY && m.ageDown === ANY ? "상관없어요" : `${m.ageUp === ANY ? "~" : m.birth - m.ageUp}~${m.ageDown === ANY ? "" : Math.min(C.maxBirth, m.birth + m.ageDown)}년생`;
@@ -178,7 +178,8 @@ function vApply() {
     <div><div class="lbl">내 MBTI</div><div class="grid g4">${MBTI.map((t) => `<button class="chip ${F.mbti === t ? "on" : ""}" data-me="${t}">${t}</button>`).join("")}</div></div>
     <div><div class="row2"><div class="lbl">만나고 싶은 MBTI <small>여러 개 OK</small></div><button class="link" id="allW">상관없어요</button></div>
       <div class="grid g4">${MBTI.map((t) => `<button class="chip want ${F.wants.includes(t) ? "on" : ""}" data-w="${t}" aria-pressed="${F.wants.includes(t)}">${t}</button>`).join("")}</div>
-      <p class="hint">상대도 내 MBTI를 원해야 매칭돼요. 많이 고를수록 매칭 확률이 올라가요.</p></div>
+      <p class="hint">상대도 내 MBTI를 원해야 매칭돼요. 많이 고를수록 매칭 확률이 올라가요.</p>
+      <label class="chk flex"><input type="checkbox" id="flex" ${F.flex ? "checked" : ""}><span><b style="color:var(--ink)">원하는 MBTI 상대가 없으면, 궁합 좋은 다른 MBTI도 괜찮아요</b><br>나이·지역 조건은 그대로 지켜요. 켜 두면 매칭 확률이 훨씬 올라가요.</span></label></div>
     <div><div class="row2"><div class="lbl">만나고 싶은 나이</div><button class="link" id="anyAge" style="color:${F.anyAge ? "var(--red)" : "var(--ink)"}">나이 상관없어요</button></div>
       <div class="ages ${F.anyAge ? "off" : ""}">${[["ageUp", "연상", "나보다 나이 많은 쪽"], ["ageDown", "연하", "나보다 나이 적은 쪽"]].map(([k, l, s]) => `<div class="age"><div><b style="font-size:15px">${l}</b><small style="display:block;font-size:12px;font-weight:700;color:var(--sub)">${s}</small></div>
         <div style="display:flex;align-items:center;gap:8px"><button class="step" data-a="${k}" data-d="-1" aria-label="${l} 줄이기">−</button><b style="min-width:54px;text-align:center;font-size:18px;font-weight:900">${av(F[k])}</b><button class="step p" data-a="${k}" data-d="1" aria-label="${l} 늘리기">+</button></div></div>`).join("")}</div>
@@ -212,7 +213,7 @@ function igPreview() {
   $("#igbox").innerHTML = /^[A-Za-z0-9._]{1,30}$/.test(v) ? `<a class="iglink" href="https://www.instagram.com/${encodeURIComponent(v)}/" target="_blank" rel="noopener"><span>instagram.com/${esc(v)} 맞나요?</span><span style="flex:none;color:var(--red)">눌러서 확인 →</span></a>` : "";
 }
 function bindApply(edit) {
-  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.email = $("#email").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#terms")) F.terms = $("#terms").checked; };
+  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.email = $("#email").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#flex")) F.flex = $("#flex").checked; if ($("#terms")) F.terms = $("#terms").checked; };
   const re = () => { keep(); const y = window.scrollY; vApply(); window.scrollTo(0, y); };
   $("#back").onclick = () => { keep(); VIEW = edit ? (C.me.status === "waiting" ? "deposit" : "done") : "main"; render(); };
   app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { F.gender = b.dataset.g; re(); });
@@ -231,7 +232,7 @@ function bindApply(edit) {
   $("#submit").onclick = () => { keep(); submit(edit); };
 }
 function payload() {
-  return { gender: F.gender, birth: Number(F.birth), adult: F.adult, mbti: F.mbti, wants: F.wants, ageUp: F.anyAge ? ANY : F.ageUp, ageDown: F.anyAge ? ANY : F.ageDown,
+  return { gender: F.gender, birth: Number(F.birth), adult: F.adult, mbti: F.mbti, wants: F.wants, flex: F.flex, ageUp: F.anyAge ? ANY : F.ageUp, ageDown: F.anyAge ? ANY : F.ageDown,
     region: F.region, regions: F.regions, intro: F.intro, insta: F.insta, email: F.email, refundBank: F.refundBank, refundNumber: F.refundNumber, refundHolder: F.refundHolder, terms: F.terms };
 }
 async function submit(edit) {
@@ -272,7 +273,7 @@ function vDeposit() {
   <section class="sec"><dl class="mine">
       <div><dt>신청번호</dt><dd>${m.id}</dd></div>
       <div><dt>나</dt><dd>${m.gender === "남" ? "남자" : "여자"} · ${m.mbti} · ${m.birth}년생 · ${esc(m.region)}</dd></div>
-      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}</dd></div>
+      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}${m.flex && m.wants.length < 16 ? "<br><small style=\"color:var(--sub)\">없으면 궁합 좋은 다른 MBTI도 OK</small>" : ""}</dd></div>
       <div><dt>환불 계좌</dt><dd>${esc(m.refundBank)} ${esc(m.refundNumber)} (${esc(m.refundHolder)})</dd></div>
     </dl>
     <button class="btn" id="edit" style="margin-top:10px">신청 내용 고치기</button>
@@ -331,7 +332,7 @@ function vDone() {
   <section class="sec"><h2>내 신청서</h2>
     <dl class="mine">
       <div><dt>나</dt><dd>${m.gender === "남" ? "남자" : "여자"} · ${m.mbti} · ${m.birth}년생 · ${esc(m.region)}</dd></div>
-      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}</dd></div>
+      <div><dt>원하는 MBTI</dt><dd>${m.wants.length === 16 ? "상관없어요" : m.wants.join(" · ")}${m.flex && m.wants.length < 16 ? "<br><small style=\"color:var(--sub)\">없으면 궁합 좋은 다른 MBTI도 OK</small>" : ""}</dd></div>
       <div><dt>원하는 나이</dt><dd>${ageText(m)}</dd></div>
       <div><dt>원하는 지역</dt><dd>${m.regions.length === C.regions.length ? "상관없어요" : m.regions.join(" · ")}</dd></div>
       <div><dt>한 줄 소개</dt><dd>${esc(m.intro)}</dd></div>
@@ -346,7 +347,7 @@ function vDone() {
   $("#share").onclick = shareLink;
 }
 function fillForm(m) {
-  Object.assign(F, { gender: m.gender, birth: String(m.birth), adult: true, mbti: m.mbti, wants: [...m.wants], ageUp: m.ageUp === ANY ? 3 : m.ageUp, ageDown: m.ageDown === ANY ? 3 : m.ageDown,
+  Object.assign(F, { gender: m.gender, birth: String(m.birth), adult: true, mbti: m.mbti, wants: [...m.wants], flex: !!m.flex, ageUp: m.ageUp === ANY ? 3 : m.ageUp, ageDown: m.ageDown === ANY ? 3 : m.ageDown,
     anyAge: m.ageUp === ANY && m.ageDown === ANY, region: m.region, regions: [...m.regions], intro: m.intro, insta: m.insta, email: m.email,
     refundBank: m.refundBank, refundNumber: m.refundNumber, refundHolder: m.refundHolder, terms: true });
 }
@@ -366,7 +367,7 @@ function vResult() {
   const p = RES.partner;
   app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:var(--red);color:#fff">12월 18일 저녁 6시 · 크리스마스 전에 만나요</span>
     <h1 class="ol" style="margin-top:12px;font-size:32px;line-height:1.2;letter-spacing:-1px">당신의 크리스마스<br>매칭 상대</h1></div>
-    <div class="white" style="margin-top:20px"><div style="display:flex;justify-content:center"><span class="tag" style="background:var(--yel)">서로 원한 조합 ♥</span></div>
+    <div class="white" style="margin-top:20px"><div style="display:flex;justify-content:center"><span class="tag" style="background:var(--yel)">${RES.loose ? "궁합 좋은 조합 ♥" : "서로 원한 조합 ♥"}</span></div>${RES.loose ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">원하던 MBTI는 아니지만, 궁합 ${RES.card.score}점이라 이어 드렸어요</p>` : ""}
       <div class="center" style="margin-top:14px"><b style="font-size:54px;font-weight:900;letter-spacing:-1px;color:var(--g)">${p.mbti}</b></div>
       <div class="chips"><span>${esc(p.age)}</span><span>${esc(p.region)}</span></div>
       <div style="margin-top:16px;background:var(--cream);border-radius:16px;padding:14px 16px"><small style="font-size:12px;font-weight:800;color:var(--sub)">한 줄 소개</small><p style="margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.5">"${esc(p.intro)}"</p></div>

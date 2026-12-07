@@ -123,7 +123,7 @@ async function load() {
   document.querySelectorAll("[data-rp]").forEach((b) => b.onclick = async () => { await api("admin/xmas/report", { id: b.dataset.rp }); load(); });
   $("#list").innerHTML = `<table><tr><th>신청번호</th><th>상태</th><th>성별</th><th>나</th><th>원하는 MBTI</th><th>나이</th><th>원하는 지역</th><th>한 줄 소개</th><th>인스타</th><th>메일</th><th>매칭</th><th>좋아요</th><th>입금</th><th>환불 계좌</th><th></th></tr>
     ${D.entries.map((e) => `<tr><td>${e.id}</td><td><span class="pill ${e.status === "paid" ? "paid" : "refunded"}">${({ waiting: "입금 대기", expired: "기한 지남", paid: "입금 확인", refund_due: "환불할 차례", refunded: "환불 완료" })[e.status]}</span></td><td>${e.gender}</td><td>${e.mbti} · ${e.birth} · ${esc(e.region)}</td>
-      <td>${e.wants.length === 16 ? "상관없음" : e.wants.join(" ")}</td><td>${age(e.ageUp, e.ageDown)}</td><td>${e.regions.length === 17 ? "상관없음" : e.regions.join(" ")}</td><td>${esc(e.intro)}</td>
+      <td>${e.wants.length === 16 ? "상관없음" : e.wants.join(" ")}${e.flex && e.wants.length < 16 ? `<br><span class="pill paid">다른 MBTI OK</span>` : ""}</td><td>${age(e.ageUp, e.ageDown)}</td><td>${e.regions.length === 17 ? "상관없음" : e.regions.join(" ")}</td><td>${esc(e.intro)}</td>
       <td><a href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" target="_blank" rel="noopener">@${esc(e.insta)}</a></td><td>${e.email ? "O" : ""}</td><td>${e.match || ""}</td><td>${e.liked ? "♥" : ""}</td><td>${e.paidAt ? fmt(e.paidAt) : "-"} <span class="muted">${esc(e.depositor || "")}</span>${e.status === "paid" && !D.state.matched ? ` <button class="btn" style="height:28px;padding:0 8px;font-size:12px" data-undo="${e.id}">되돌리기</button>` : ""}</td><td>${e.refund ? `${esc(e.refund.bank)} <b>${esc(e.refund.number)}</b> ${esc(e.refund.holder)}` : "-"}</td><td>${["paid", "waiting", "expired"].includes(e.status) && !e.match ? `<button class="btn r" style="height:28px;padding:0 8px;font-size:12px" data-cx="${e.id}">취소·환불</button>` : ""}</td></tr>`).join("")}</table>`;
   document.querySelectorAll("[data-cx]").forEach((b) => b.onclick = async () => { const n = prompt("이 신청을 취소하고 환불 목록으로 보낼까요? 사유를 적어 주세요", "본인 취소 요청"); if (n === null) return; try { await api("admin/xmas/cancel", { id: b.dataset.cx, note: n }); load(); } catch (er) { alert(er.message); } });
 }
@@ -134,7 +134,7 @@ $("#prev").onclick = async () => {
   const d = await api("admin/xmas/preview");
   const r = (x) => `${x.mbti} · ${x.birth} · ${esc(x.region)}`;
   $("#pv").innerHTML = `<div class="log">짝 ${d.pairs.length}쌍 (${d.pairs.length * 2}명) · 혼자 ${d.alone.length}명 (환불 대상) · 입금 대기 ${D.stats.waiting}건은 확정하면 취소돼요 · 남는 매출 ${d.revenue.toLocaleString()}원</div>
-    <div class="tw"><table><tr><th>남자</th><th>여자</th><th>궁합</th></tr>${d.pairs.map((p) => `<tr><td>${r(p.m)}<br><span class="muted">${esc(p.m.intro)}</span></td><td>${r(p.f)}<br><span class="muted">${esc(p.f.intro)}</span></td><td>${p.score}점</td></tr>`).join("")}</table></div>
+    <div class="tw"><table><tr><th>남자</th><th>여자</th><th>궁합</th></tr>${d.pairs.map((p) => `<tr><td>${r(p.m)}<br><span class="muted">${esc(p.m.intro)}</span></td><td>${r(p.f)}<br><span class="muted">${esc(p.f.intro)}</span></td><td>${p.score}점${p.loose ? `<br><span class="pill">다른 MBTI 매칭</span>` : ""}</td></tr>`).join("")}</table></div>
     ${d.alone.length ? `<div class="log">혼자: ${d.alone.map((x) => `${x.gender} ${r(x)}`).join(" / ")}</div>` : ""}`;
 };
 $("#conf").onclick = async () => {
