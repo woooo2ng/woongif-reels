@@ -40,6 +40,9 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
   <div class="row" style="justify-content:space-between"><div><h1>크리스마스 매칭 관리</h1><div class="muted" id="phase"></div></div><a class="btn" href="/xmas/" target="_blank" style="display:flex;align-items:center;text-decoration:none;color:inherit">신청 페이지 보기</a></div>
   <div class="stats" id="stats"></div>
 
+  <h2>신청 페이지 방문 <span class="muted" style="font-size:13px">같은 날 같은 사람은 1명으로 셈 · 새로고침은 조회수에만</span></h2>
+  <div class="box" id="visits"></div>
+
   <h2>성별 비율 <span class="muted" style="font-size:13px">입금 확인된 사람 기준</span></h2>
   <div class="box" id="ratio"></div>
 
@@ -87,6 +90,10 @@ async function load() {
   $("#phase").textContent = `${P[D.phase]} · 지금 ${fmt(D.now)} · 매칭 ${D.state.matched ? "확정됨" : "아직"}`;
   $("#stats").innerHTML = [["입금 대기", s.waiting + (s.expired ? ` (+지남 ${s.expired})` : "")], ["남자 신청", s.men], ["여자 신청", s.women], ["입금 확인", s.paid], ["매출", s.revenue.toLocaleString() + "원"], ["매칭된 쌍", s.matched], ["환불 남음", s.refundDue], ["환불 완료", s.refunded], ["서로 좋아요", s.mutual], ["메일 적은 사람", s.emails], ["메일 남음", s.toNotify]]
     .map(([k, v]) => `<div class="st"><small>${k}</small><b>${v}</b></div>`).join("");
+  // 방문
+  const V = D.visits || { today: { u: 0, v: 0 }, uniq: 0, views: 0, days: [], applied: 0 }, cv = V.uniq ? (V.applied / V.uniq * 100).toFixed(1) : "0";
+  $("#visits").innerHTML = `<div class="stats" style="margin-top:0">${[["오늘 방문", V.today.u + "명"], ["오늘 조회", V.today.v + "회"], ["누적 방문", V.uniq + "명"], ["누적 조회", V.views + "회"], ["신청서 쓴 사람", V.applied + "명"], ["방문 → 신청", cv + "%"]].map(([k, v]) => `<div class="st"><small>${k}</small><b>${v}</b></div>`).join("")}</div>`
+    + (V.days.length ? `<div class="log" style="margin-top:10px">${V.days.map((d) => `${d.day.slice(5).replace("-", "/")} · ${d.u}명 (${d.v}회)`).join("<br>")}</div>` : "");
   // 성별 비율
   const tot = s.men + s.women, pc = (n) => tot ? Math.round(n / tot * 100) : 0;
   $("#ratio").innerHTML = tot ? `<div class="bar"><div class="m" style="width:${pc(s.men)}%">${s.men ? `남 ${s.men} · ${pc(s.men)}%` : ""}</div><div class="f" style="width:${100 - pc(s.men)}%">${s.women ? `여 ${s.women} · ${100 - pc(s.men)}%` : ""}</div></div>

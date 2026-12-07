@@ -112,6 +112,7 @@ export async function xmSetup(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS xm_uid ON xm_entries(uid, status)`),
     db.prepare(`CREATE INDEX IF NOT EXISTS xm_status ON xm_entries(status, gender)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_state (k TEXT PRIMARY KEY, v TEXT)`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS xm_visits (day TEXT NOT NULL, ip TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, first_at INTEGER, PRIMARY KEY (day, ip))`),
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
@@ -209,6 +210,12 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'refund_due' THEN 1 WHEN 'refunded' THEN 2 WHEN 'waiting' THEN 3 ELSE 4 END, created_at DESC LIMIT 1`).bind(uid).first()) : null;
 
   if (path === "xmas/config" && method === "GET") {
+    // 방문 기록 (관리자 화면에서만 보여 줌) — 한국 날짜별·접속자별로 한 줄, 다시 오면 n만 늘림
+    if (url.searchParams.get("v") === "1") {
+      const day = new Date(now + 9 * 3600e3).toISOString().slice(0, 10), vip = await h.ipHash(request, salt);
+      const rec = db.prepare("INSERT INTO xm_visits (day, ip, n, first_at) VALUES (?, ?, 1, ?) ON CONFLICT(day, ip) DO UPDATE SET n = n + 1").bind(day, vip, now).run();
+      waitUntil ? waitUntil(rec) : await rec;
+    }
     return json({
       open: st.open, phase: ph, price: XM.price, deadline: XM.deadline, reveal: XM.reveal, likeUntil: XM.likeUntil, now,
       regions: REGIONS, banks: BANKS, bank: XM.bank, depositMinutes: XM.depositMinutes, minBirth: XM.minBirth, maxBirth: XM.maxBirth,
@@ -319,8 +326,13 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       return `후보 ${ok.length}명이 모두 다른 사람과 짝이 됨`;
     };
     const fit = new Map(pool.map((e) => [e.id, { cand: pool.filter((o) => fits(e, o)).length, paired: pairOf.has(e.id), why: pairOf.has(e.id) ? "" : why(e) }]));
+    const today = new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
+    const vAll = await db.prepare("SELECT COUNT(DISTINCT ip) u, COALESCE(SUM(n),0) v FROM xm_visits").first();
+    const vDays = (await db.prepare("SELECT day, COUNT(*) u, SUM(n) v FROM xm_visits GROUP BY day ORDER BY day DESC LIMIT 14").all()).results;
+    const applied = (await db.prepare("SELECT COUNT(DISTINCT uid) n FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded','expired')").first()).n;
     return json({
       state: st, phase: ph, xm: XM, now,
+      visits: { today: vDays.find((d) => d.day === today) || { day: today, u: 0, v: 0 }, uniq: vAll.u, views: vAll.v, days: vDays, applied },
       stats: {
         waiting: c((r) => r.status === "waiting"), expired: c((r) => r.status === "expired"),
         men: c((r) => real(r) && r.gender === "남"), women: c((r) => real(r) && r.gender === "여"),

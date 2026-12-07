@@ -469,7 +469,7 @@ async function saveCard(card) {
 // ---------- 시작 ----------
 async function boot() {
   const q = new URLSearchParams(location.search);
-  try { C = await api("xmas/config"); } catch (e) { ERR = e.message; VIEW = "closed"; render(); return; }
+  try { C = await api("xmas/config?v=1"); } catch (e) { ERR = e.message; VIEW = "closed"; render(); return; }
   if (C.phase === "reveal" && C.me) {
     try { RES = await api("xmas/result"); VIEW = !RES.partner ? "refund" : RES.mutual ? "mutual" : RES.liked ? "waiting" : "result"; }
     catch (e) { ERR = e.message; VIEW = "closed"; }
