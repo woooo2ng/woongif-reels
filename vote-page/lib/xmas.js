@@ -152,7 +152,7 @@ export async function xmSetup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
-  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0"]) {
+  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER"]) {
     try { await db.prepare(`ALTER TABLE xm_entries ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
   }
 }
@@ -178,7 +178,7 @@ const parse = (e) => e && { ...e, wants: JSON.parse(e.wants || "[]"), regions: J
 const mine = (e) => e && {
   id: e.id, status: e.status, gender: e.gender, birth: e.birth, mbti: e.mbti, wants: e.wants, ageUp: e.age_up, ageDown: e.age_down,
   region: e.region, regions: e.regions, intro: e.intro, insta: e.insta, email: e.email || "", paidAt: e.paid_at,
-  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount, flex: !!e.flex, near: !!e.near,
+  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount, flex: !!e.flex, near: !!e.near, claimedAt: e.claimed_at || null,
   refundBank: e.refund_bank || "", refundNumber: e.refund_number || "", refundHolder: e.refund_holder || "",
 };
 
@@ -282,6 +282,14 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(id).first())) });
   }
 
+  // '입금했어요' — 10분 기한을 멈추고 관리자 확인을 기다림 (확인이 늦어 기한 지나서 다시 신청·중복 입금하는 일 방지, 2026-12-08)
+  if (path === "xmas/claim" && method === "POST") {
+    const e = await myEntry();
+    if (!e || !["waiting", "expired"].includes(e.status)) return err("입금을 기다리는 신청이 없어요", 404);
+    if (st.matched) return err("매칭을 확정한 뒤라 받을 수 없어요. DM으로 문의해 주세요");
+    await db.prepare("UPDATE xm_entries SET status='waiting', claimed_at=?, expires_at=?, updated_at=? WHERE id=?").bind(now, now + 3 * 86400e3, now, e.id).run();
+    return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(e.id).first())) });
+  }
   if (path === "xmas/update" && method === "POST") {
     if (now >= XM.deadline) return err("마감돼서 조건을 바꿀 수 없어요");
     const e = await myEntry();
@@ -388,7 +396,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
         region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
         fit: fit.get(r.id) || null,
-        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor,
+        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null,
         refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
       reports,
     });
