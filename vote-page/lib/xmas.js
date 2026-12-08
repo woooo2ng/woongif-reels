@@ -444,17 +444,20 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (method === "GET") return json({ pairs: pairs.map((p) => ({ m: row(p.m), f: row(p.f), score: p.score, loose: p.loose, level: p.level })), alone: alone.map(row), revenue: pairs.reduce((a, p) => a + (p.m.amount || XM.price) + (p.f.amount || XM.price), 0) });
     if (now < XM.deadline && !body.force) return err("12월 17일 마감 뒤에 확정할 수 있어요");
     if (st.matched) return err("이미 확정했어요");
-    const stmts = [];
-    for (const p of pairs) {
+    // 신청자가 몇 명이든 쿼리 4개로 끝냄 (무료 플랜은 요청당 쿼리 50개 제한) + 한 트랜잭션이라 중간에 실패하면 전부 취소됨 (2026-12-08)
+    const links = JSON.stringify(pairs.flatMap((p) => [{ id: p.m.id, to: p.f.id }, { id: p.f.id, to: p.m.id }]));
+    const aloneIds = JSON.stringify(alone.map((e) => e.id));
+    await db.batch([
       // 짝이 된 사람은 환불할 일이 없으니 환불 계좌를 바로 지움
-      stmts.push(db.prepare("UPDATE xm_entries SET match_id=?, refund_bank=NULL, refund_number=NULL WHERE id=?").bind(p.f.id, p.m.id));
-      stmts.push(db.prepare("UPDATE xm_entries SET match_id=?, refund_bank=NULL, refund_number=NULL WHERE id=?").bind(p.m.id, p.f.id));
-    }
-    for (const e of alone) stmts.push(db.prepare("UPDATE xm_entries SET status='refund_due', note='미매칭' WHERE id=?").bind(e.id));
-    stmts.push(db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting'"));   // 확정 때까지 입금 확인 안 된 신청은 정리
-    await db.batch(stmts);
-    await setState(db, "matched", "1");
-    return json({ pairs: pairs.length, alone: alone.length });
+      db.prepare(`UPDATE xm_entries SET match_id=(SELECT json_extract(value,'$.to') FROM json_each(?) WHERE json_extract(value,'$.id')=xm_entries.id),
+        refund_bank=NULL, refund_number=NULL WHERE status='paid' AND id IN (SELECT json_extract(value,'$.id') FROM json_each(?))`).bind(links, links),
+      db.prepare("UPDATE xm_entries SET status='refund_due', note='미매칭' WHERE status='paid' AND id IN (SELECT value FROM json_each(?))").bind(aloneIds),
+      db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting'"),   // 확정 때까지 입금 확인 안 된 신청은 정리
+      db.prepare("INSERT INTO xm_state (k, v) VALUES ('matched','1') ON CONFLICT(k) DO UPDATE SET v=excluded.v"),
+    ]);
+    // 확정 뒤 검산: 짝 수·혼자 수가 미리보기와 같은지
+    const chk = await db.prepare("SELECT SUM(match_id IS NOT NULL AND status='paid') m, SUM(status='refund_due') a FROM xm_entries").first();
+    return json({ pairs: pairs.length, alone: alone.length, check: { linked: chk.m, refundDue: chk.a, ok: chk.m === pairs.length * 2 } });
   }
   // 환불 송금 끝냈다고 표시 (지웅이 직접 계좌이체한 뒤)
   if (path === "admin/xmas/refunded" && method === "POST") {
