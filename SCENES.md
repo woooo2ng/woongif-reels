@@ -343,3 +343,6 @@ DOM 인스타 스토리 카드(진행 바·작성자·반응 줄), 정지/출발
 
 ## [EN] ENTJ 본편 영어판 (woong.if.en #25, en-ep19-entj/) — 2026-12-08
 한국판 ep19-entj 장면 그대로(새 연출 없음, 지하철 장면은 한국판도 제외). 화면 글씨·자막·음성만 영어로: 주말 카페 'ENTJ COFFEE'(Bottom-Line Latte·TL;DR Cake) 'So what's the bottom line?' 합창 / pastry cart 'Sir, you should franchise this.' → 'Pastry #N' 가맹점 / chili v1→v47 패치노트 카드 / 공원 벤치 'So what are we?' → "Let's date." / family game night 'One more.' 'Rematch #14' / 해변 'COWORKING · BEACH' / 밤샘 전화 → 아침 현관 'Fresh Start Kit' 'Bottom line? You've got this.' / 엔딩 'What are the ENTJs around you like?'
+
+## [JP] ENFP 전쟁편 2탄 일본어판 (woong_if #23, jp-war-enfp-2/) — 2026-12-09
+한국판 war-enfp-2 장면 연출 그대로(새 연출 없음), 대본·글씨·음성을 일본 문화로 새로 씀: 友好1周年祭 / 「。」 한 글자 답장(マルハラ) / LINE 「運転中だったwwww」 → 隣の国の将軍と旅行 스토리 / 「ぼく抜きで…」 / 作戦名：既読スルー(3분) / 夕焼けビーチ 모닥불 「親しい友達」 緑の丸 / 협정 제1조 「！」は三つ以上
