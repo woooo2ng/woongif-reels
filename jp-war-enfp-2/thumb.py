@@ -6,11 +6,11 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',8139),functools.partial(http.se
 ARGS=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']
 T=float(sys.argv[1]) if len(sys.argv)>1 else None
 CSS='''.clock,.cap,.chip,.vig2,.timer{display:none!important}
-.tag{top:150px!important;font-size:62px!important;opacity:1!important;transform:translateX(-50%)!important}
+.tag{top:110px!important;font-size:62px!important;opacity:1!important;transform:translateX(-50%)!important}
 .title1,.title2,.title3{opacity:1!important;transform:none!important}
-.title1{top:240px!important;font-size:150px!important;letter-spacing:-2px!important;white-space:nowrap}
-.title2{top:410px!important;font-size:200px!important;letter-spacing:-4px!important;white-space:nowrap}
-.title3{top:660px!important;font-size:100px!important;letter-spacing:0!important;white-space:nowrap}'''
+.title1{top:185px!important;font-size:150px!important;letter-spacing:-2px!important;white-space:nowrap}
+.title2{top:345px!important;font-size:190px!important;letter-spacing:-4px!important;white-space:nowrap}
+.title3{top:560px!important;font-size:100px!important;letter-spacing:0!important;white-space:nowrap}'''
 with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS);pg=b.new_page(viewport={'width':1080,'height':1920})
     pg.goto('http://localhost:8139/index.html');pg.wait_for_function('window.ready===true',timeout=60000)
