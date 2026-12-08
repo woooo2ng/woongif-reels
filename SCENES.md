@@ -340,3 +340,6 @@ DOM 인스타 스토리 카드(진행 바·작성자·반응 줄), 정지/출발
 
 ## [EN] INTP 본편 영어판 (woong.if.en #24, en-ep5-intp/) — 2026-12-08
 한국판 ep5-intp 장면 그대로(새 연출 없음). 화면 글씨·자막·음성만 영어로: 'But why?' 질문 폭주 교실 / 탭 3→47 / 생각 구름('Cats: why cute?'·'Hot dog = sandwich?') / 'Rabbit hole depth' 땅굴 하강 / 채팅 'Read' vs 'INSTANT!' / RAMEN AISLE 토론 / 'Dream Date Madness' 브래킷 / Night market 'Human photosynthesis?' / 옥상 'But why do stars twinkle?' / 엔딩 'What are the INTPs around you like?'
+
+## [EN] ENTJ 본편 영어판 (woong.if.en #25, en-ep19-entj/) — 2026-12-08
+한국판 ep19-entj 장면 그대로(새 연출 없음, 지하철 장면은 한국판도 제외). 화면 글씨·자막·음성만 영어로: 주말 카페 'ENTJ COFFEE'(Bottom-Line Latte·TL;DR Cake) 'So what's the bottom line?' 합창 / pastry cart 'Sir, you should franchise this.' → 'Pastry #N' 가맹점 / chili v1→v47 패치노트 카드 / 공원 벤치 'So what are we?' → "Let's date." / family game night 'One more.' 'Rematch #14' / 해변 'COWORKING · BEACH' / 밤샘 전화 → 아침 현관 'Fresh Start Kit' 'Bottom line? You've got this.' / 엔딩 'What are the ENTJs around you like?'
