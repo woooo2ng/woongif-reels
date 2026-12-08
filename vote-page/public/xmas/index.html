@@ -197,8 +197,6 @@ function vApply() {
     <div><label class="lbl" for="insta">인스타그램 아이디 <small>서로 좋아요일 때만 공개</small></label>
       <input class="inp" id="insta" value="${esc(F.insta)}" placeholder="@아이디" autocapitalize="off" autocomplete="off" spellcheck="false">
       <div id="igbox"></div><small style="display:block;margin-top:4px;font-size:12px;color:var(--sub)">오타가 나면 매칭돼도 상대가 나를 못 찾아요</small></div>
-    <div><label class="lbl" for="email">결과 알림 받을 이메일 <small>선택</small></label>
-      <input class="inp" id="email" type="email" value="${esc(F.email)}" placeholder="12월 18일 저녁 6시에 결과가 나오면 메일로 알려 드려요" style="font-size:15px"></div>
     <div><div class="lbl">환불 받을 계좌 <small>조건 맞는 상대가 없을 때 12월 20일까지 이 계좌로 돌려드려요</small></div>
       <select class="inp" id="rbank" aria-label="환불 받을 은행"><option value="">은행 선택</option>${C.banks.map((k) => `<option ${F.refundBank === k ? "selected" : ""}>${k}</option>`).join("")}</select>
       <input class="inp" id="rnum" inputmode="numeric" value="${esc(F.refundNumber)}" placeholder="계좌번호 (- 없이)" aria-label="환불 받을 계좌번호">
@@ -217,7 +215,7 @@ function igPreview() {
   $("#igbox").innerHTML = /^[A-Za-z0-9._]{1,30}$/.test(v) ? `<a class="iglink" href="https://www.instagram.com/${encodeURIComponent(v)}/" target="_blank" rel="noopener"><span>instagram.com/${esc(v)} 맞나요?</span><span style="flex:none;color:var(--red)">눌러서 확인 →</span></a>` : "";
 }
 function bindApply(edit) {
-  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.email = $("#email").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#flex")) F.flex = $("#flex").checked; if ($("#near")) F.near = $("#near").checked; if ($("#terms")) F.terms = $("#terms").checked; };
+  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#flex")) F.flex = $("#flex").checked; if ($("#near")) F.near = $("#near").checked; if ($("#terms")) F.terms = $("#terms").checked; };
   const re = () => { keep(); const y = window.scrollY; vApply(); window.scrollTo(0, y); };
   $("#back").onclick = () => { keep(); VIEW = edit ? (C.me.status === "waiting" ? "deposit" : "done") : "main"; render(); };
   app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { F.gender = b.dataset.g; re(); });
@@ -273,7 +271,7 @@ function vDeposit() {
   </div>
   <div class="tip" style="margin-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
     <span>입금자명은 <b style="color:var(--red)">${esc(m.depositor)}</b> 그대로 보내 주세요. 본인 계좌에서 보내면 따로 바꿀 필요 없어요. 다른 이름으로 보냈다면 DM으로 알려 주세요.</span></div>
-  <p class="hint">입금하면 웅이프가 확인하고 신청 완료로 바꿔 드려요. 보통 몇 시간 안에 확인돼요${m.email ? ". 완료되면 메일로도 알려 드려요" : ""}.</p></section>
+  <p class="hint">입금하면 웅이프가 확인하고 신청 완료로 바꿔 드려요. 보통 몇 시간 안에 확인돼요.</p></section>
   <section class="sec"><dl class="mine">
       <div><dt>신청번호</dt><dd>${m.id}</dd></div>
       <div><dt>나</dt><dd>${m.gender === "남" ? "남자" : "여자"} · ${m.mbti} · ${m.birth}년생 · ${esc(m.region)}</dd></div>
@@ -397,7 +395,7 @@ function vWaiting() {
         <span style="font-size:20px;font-weight:900;color:#b8bec4">···</span>
         <div style="flex:1;text-align:center;padding:12px 0;border-radius:14px;background:#f1f3f6;border:2px dashed #b8bec4"><small style="display:block;font-size:11px;font-weight:800;color:var(--sub)">상대</small><b style="font-size:20px">${RES.partner.mbti}</b><small style="display:block;font-size:12px;font-weight:800;color:var(--sub)">아직 몰라요</small></div></div>
       <p style="margin:14px 0 0;font-size:13px;line-height:1.55;color:var(--sub2)">12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요. 매칭은 이미 된 것이라 이때는 환불되지 않아요.</p></div>
-    <div class="box2"><b>${RES.me.email ? "상대가 누르면 메일로 알려 드려요" : "가끔 이 페이지에 들러 주세요"}</b><p>${RES.me.email ? "신청할 때 적은 이메일로 바로 알림이 가요. 이 페이지에서도 확인할 수 있어요." : "상대가 좋아요를 누르면 이 페이지에서 인스타 아이디가 열려요."}</p></div>
+    <div class="box2"><b>가끔 이 페이지에 들러 주세요</b><p>상대가 좋아요를 누르면 이 페이지에서 인스타 아이디가 열려요.</p></div>
     <button class="btn y" id="again" style="margin-top:20px">궁합 카드 다시 보기</button></div>`;
   $("#again").onclick = () => { VIEW = "result"; render(); };
 }
