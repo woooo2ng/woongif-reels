@@ -916,7 +916,6 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const id = Number(replyMatch[1]);
     const post = await db.prepare("SELECT id, cat FROM board_posts WHERE id=? AND hidden=0").bind(id).first();
     if (!post) return err("없는 글이에요", 404);
-    if (catOf(post.cat) !== "ask") return err("답글은 질문에만 달 수 있어요");
     const uid = await whoAmI(request, env, body.voter);
     if (!uid) return err(kakaoOn(env) ? "먼저 로그인해 주세요" : "다시 시도해 주세요", 401);
     const me = await db.prepare("SELECT type FROM residents WHERE voter=?").bind(uid).first();

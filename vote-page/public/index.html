@@ -859,21 +859,21 @@ const CATS = {
 S.board.cat = "msg"; S.board.open = new Set(); const replyCache = {}; const replyDraft = {};
 function postHTML(p, o={}){
   const c = gc(p.writer||"INFP"), C = CATS[p.cat||"msg"];
-  const replyBtn = p.cat==="ask" && !o.readonly ? `<button class="rb${S.board.open.has(p.id)?" on":""}" data-rb="${p.id}">💬 답글 ${fmt(p.replies||0)}</button>` : (p.cat==="ask" && p.replies ? `<span class="tm">💬 ${fmt(p.replies)}</span>` : "");
+  const replyBtn = !o.readonly ? `<button class="rb${S.board.open.has(p.id)?" on":""}" data-rb="${p.id}">💬 답글 ${fmt(p.replies||0)}</button>` : (p.replies ? `<span class="tm">💬 ${fmt(p.replies)}</span>` : "");
   return `<div class="post${p.cat==="ask"?" ask":""}" data-id="${p.id}"><div class="hd2"><span class="nk">${esc(p.nick)}</span>
     <span class="ft" style="background:${c.c};color:${c.ink}">${esc(C.tag(p.writer, p.to))}</span></div>
     <p>${p.cat==="ask"?'<b class="q">Q.</b> ':""}${esc(p.text)}</p>
     <div class="bt"><div class="l">${o.readonly ? `<span class="lk" style="border:0;padding:0">${HEART}${fmt(p.hearts)}</span>` : `<button class="lk${p.liked?" on":""}" data-like="${p.id}" aria-label="공감">${HEART}${fmt(p.hearts)}</button>`}${replyBtn}<span class="tm">${ago(p.at)}</span></div>
     ${o.readonly ? "" : p.mine ? `<button class="ac del" data-del="${p.id}">지우기</button>` : `<button class="ac" data-rep="${p.id}">신고</button>`}</div>
-    ${!o.readonly && p.cat==="ask" && S.board.open.has(p.id) ? `<div class="replies" id="rp-${p.id}">${repliesHTML(p)}</div>` : ""}</div>`;
+    ${!o.readonly && S.board.open.has(p.id) ? `<div class="replies" id="rp-${p.id}">${repliesHTML(p)}</div>` : ""}</div>`;
 }
 function repliesHTML(p){
   const list = replyCache[p.id];
   const items = !list ? `<div class="muted" style="padding:6px 0">불러오는 중…</div>`
-    : list.length ? list.map(r=>{ const c=gc(r.writer||"INFP"), self = r.writer===p.to;
+    : list.length ? list.map(r=>{ const c=gc(r.writer||"INFP"), self = p.cat==="ask" && r.writer===p.to;
       return `<div class="reply${self?" self":""}"><div class="rh"><span class="nk">${esc(r.nick)}</span><span class="ft" style="background:${c.c};color:${c.ink}">${self?`${r.writer} 본인 답변`:r.writer}</span><span class="tm">${ago(r.at)}</span>
         ${r.mine?`<button class="ac del" data-rdel="${r.id}" data-p="${p.id}">지우기</button>`:`<button class="ac" data-rrep="${r.id}" data-p="${p.id}">신고</button>`}</div><div class="rt">${esc(r.text)}</div></div>`; }).join("")
-    : `<div class="muted" style="padding:6px 0">첫 답글을 남겨 주세요${p.to?` · ${p.to} 주민의 답변이면 더 좋아요`:""}</div>`;
+    : `<div class="muted" style="padding:6px 0">첫 답글을 남겨 주세요${p.cat==="ask"&&p.to?` · ${p.to} 주민의 답변이면 더 좋아요`:""}</div>`;
   return `${items}<div class="rin"><input class="inp" id="ri-${p.id}" maxlength="100" placeholder="답글 달기 (100자)" value="${esc(replyDraft[p.id]||"")}"><button class="go" data-rgo="${p.id}">답글</button></div>`;
 }
 async function loadReplies(id){
@@ -1014,7 +1014,7 @@ async function renderMe(){
   const P = $("#myPosts");
   if(P){
     $("#myN").textContent = S.me.posts.length+"개";
-    P.innerHTML = S.me.posts.length ? S.me.posts.map(p=>`<div class="mypost"><div class="to">${p.cat==="ask"?`${p.to}에게 질문 · 답글 ${p.replies||0}`:p.cat==="trait"?`${p.to} 특징`:`${p.to}에게`}</div><p>${esc(p.text)}</p>
+    P.innerHTML = S.me.posts.length ? S.me.posts.map(p=>`<div class="mypost"><div class="to">${p.cat==="ask"?`${p.to}에게 질문 · 답글 ${p.replies||0}`:p.cat==="trait"?`${p.to} 특징 · 답글 ${p.replies||0}`:`${p.to}에게 · 답글 ${p.replies||0}`}</div><p>${esc(p.text)}</p>
       <div class="ft"><span><b style="color:var(--red)">♥ ${fmt(p.hearts)}</b> · ${ago(p.at)}</span><button data-del="${p.id}">지우기</button></div></div>`).join("")
       : `<div class="card"><p class="empty">아직 쓴 글이 없어요</p></div>`;
     $$("#myPosts [data-del]").forEach(b=>b.onclick=()=>{ if(confirm("내 한마디를 지울까요?")) postAct(Number(b.dataset.del),"delete"); });
