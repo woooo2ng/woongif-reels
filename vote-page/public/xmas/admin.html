@@ -112,11 +112,14 @@ async function load() {
   $("#openBtn").textContent = D.state.open ? "신청 닫기" : "신청 열기";
   $("#conf").disabled = D.state.matched; $("#notify").disabled = D.phase !== "reveal" || !s.toNotify;
   const W = D.entries.filter((e) => e.status === "waiting" || e.status === "expired");
+  // 같은 이름이 동시에 입금 대기 중이면 표시 (입금자명에 코드가 없어져서 동명이인 구분용, 2026-12-08)
+  const base = (n) => String(n || "").replace(/[A-Z0-9]{4}$/, ""), nameCnt = {};
+  W.forEach((e) => { const k = base(e.depositor); nameCnt[k] = (nameCnt[k] || 0) + 1; });
   const DR = D.dropped || [];
   $("#dropN").textContent = `${DR.length}건`;
   $("#dropped").innerHTML = DR.length ? `<div class="tw"><table><tr><th>입금자명</th><th>신청</th><th>신청 시각</th><th>지운 사람</th><th></th></tr>${DR.map((e) => `<tr><td><b>${esc(e.depositor || "")}</b></td><td>${e.gender} ${e.mbti} · ${e.birth} · ${esc(e.region)}</td><td>${fmt(e.created_at)}</td><td>${(e.note || "").includes("관리자") ? "관리자" : "본인"}</td><td><button class="btn" data-rs="${e.id}">되살리기 (입금 확인)</button></td></tr>`).join("")}</table></div>` : `<div class="muted">없음</div>`;
   document.querySelectorAll("[data-rs]").forEach((b) => b.onclick = async () => { if (!confirm(`${b.closest("tr").querySelector("b").textContent} 입금이 들어온 게 맞나요? 입금 확인 상태로 되살려요.`)) return; try { await api("admin/xmas/restore", { id: b.dataset.rs }); load(); } catch (e) { alert(e.message); } });
-  $("#waiting").innerHTML = W.length ? `<div class="tw"><table><tr><th>입금자명</th><th>금액</th><th>신청</th><th>기한</th><th>나</th><th></th></tr>${W.map((e) => `<tr><td><b style="font-size:15px">${esc(e.depositor)}</b>${e.status === "expired" ? ` <span class="pill">기한 지남</span>` : ""}</td><td>${e.amount.toLocaleString()}원</td><td>${fmt(e.at)}</td><td>${fmt(e.expiresAt)}</td><td>${e.gender} ${e.mbti} · ${e.birth}</td>
+  $("#waiting").innerHTML = W.length ? `<div class="tw"><table><tr><th>입금자명</th><th>금액</th><th>신청</th><th>기한</th><th>나</th><th></th></tr>${W.map((e) => `<tr><td><b style="font-size:15px">${esc(e.depositor)}</b>${nameCnt[base(e.depositor)] > 1 ? ` <span class="pill" style="background:#ffe066;border-color:#1a1a1a">같은 이름 ${nameCnt[base(e.depositor)]}명 · 시간 확인</span>` : ""}${e.status === "expired" ? ` <span class="pill">기한 지남</span>` : ""}</td><td>${e.amount.toLocaleString()}원</td><td>${fmt(e.at)}</td><td>${fmt(e.expiresAt)}</td><td>${e.gender} ${e.mbti} · ${e.birth}</td>
     <td class="row"><button class="btn g" data-dep="${e.id}">입금 확인</button><button class="btn" data-rm="${e.id}">지우기</button></td></tr>`).join("")}</table></div>` : `<div class="muted">입금 기다리는 신청 없음</div>`;
   document.querySelectorAll("[data-dep]").forEach((b) => b.onclick = async () => { try { await api("admin/xmas/deposit", { id: b.dataset.dep }); load(); } catch (e) { alert(e.message); } });
   document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = async () => { if (!confirm("이 신청서를 지울까요? (입금 전 신청만)")) return; await api("admin/xmas/remove", { id: b.dataset.rm }); load(); });

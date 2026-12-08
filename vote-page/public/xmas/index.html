@@ -202,7 +202,7 @@ function vApply() {
     <div><div class="lbl">환불 받을 계좌 <small>조건 맞는 상대가 없을 때 12월 20일까지 이 계좌로 돌려드려요</small></div>
       <select class="inp" id="rbank" aria-label="환불 받을 은행"><option value="">은행 선택</option>${C.banks.map((k) => `<option ${F.refundBank === k ? "selected" : ""}>${k}</option>`).join("")}</select>
       <input class="inp" id="rnum" inputmode="numeric" value="${esc(F.refundNumber)}" placeholder="계좌번호 (- 없이)" aria-label="환불 받을 계좌번호">
-      <input class="inp" id="rholder" value="${esc(F.refundHolder)}" placeholder="예금주 이름 (입금할 때 이름과 같게)" aria-label="예금주 이름"></div>
+      <input class="inp" id="rholder" value="${esc(F.refundHolder)}" placeholder="예금주 이름 (입금하는 이름과 같게)" aria-label="예금주 이름"></div>
     <label class="chk" style="margin-top:0"><input type="checkbox" id="near" ${F.near ? "checked" : ""}><span><b style="color:var(--ink)">조건에 딱 맞는 상대가 없으면 환불 대신, 최대한 비슷한 상대로 매칭해 주세요</b></span></label>
     ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭 참가비</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
       <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금하면 신청 완료!<br>은행 앱을 미리 열어 두세요</div>
@@ -272,7 +272,7 @@ function vDeposit() {
         ${c ? `<button class="pill" data-copy="${esc(c)}" data-msg="${k} 복사했어요" style="height:34px">복사</button>` : ""}</span></div>`).join("")}
   </div>
   <div class="tip" style="margin-top:12px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
-    <span>입금자명을 꼭 <b style="color:var(--red)">${esc(m.depositor)}</b>로 바꿔서 보내 주세요. 그래야 누가 보냈는지 바로 확인할 수 있어요.</span></div>
+    <span>입금자명은 <b style="color:var(--red)">${esc(m.depositor)}</b> 그대로 보내 주세요. 본인 계좌에서 보내면 따로 바꿀 필요 없어요. 다른 이름으로 보냈다면 DM으로 알려 주세요.</span></div>
   <p class="hint">입금하면 웅이프가 확인하고 신청 완료로 바꿔 드려요. 보통 몇 시간 안에 확인돼요${m.email ? ". 완료되면 메일로도 알려 드려요" : ""}.</p></section>
   <section class="sec"><dl class="mine">
       <div><dt>신청번호</dt><dd>${m.id}</dd></div>

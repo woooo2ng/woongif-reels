@@ -273,7 +273,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const ip = await h.ipHash(request, salt);
     const n = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE ip=? AND created_at>?").bind(ip, now - 86400e3).first();
     if (n.n >= 20) return err("오늘은 신청서를 너무 많이 만들었어요. 내일 다시 해 주세요", 429);
-    const id = newId(), depositor = (f.refundHolder + id.slice(-4)).slice(0, 10);
+    const id = newId(), depositor = f.refundHolder.slice(0, 10);   // 입금자명 = 본인 이름 (코드 붙이기는 2026-12-08 없앰: 코드 빼고 보냈다가 두 번 입금하는 일이 많았음)
     await db.prepare(`INSERT INTO xm_entries (id, uid, voter, gender, birth, mbti, wants, age_up, age_down, region, regions, intro, insta, email, status, amount, ip, created_at,
       refund_bank, refund_number, refund_holder, depositor, expires_at, flex, near)
       VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?,?,?,?,?,?,?,?)`)
@@ -289,9 +289,9 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const f = readForm({ ...body, adult: true }, h);
     if (f.error) return err(f.error);
     await db.prepare(`UPDATE xm_entries SET gender=?, birth=?, mbti=?, wants=?, age_up=?, age_down=?, region=?, regions=?, intro=?, insta=?, email=?,
-      refund_bank=?, refund_number=?, refund_holder=?, flex=?, near=?, updated_at=? WHERE id=?`)
+      refund_bank=?, refund_number=?, refund_holder=?, flex=?, near=?, updated_at=?, depositor=CASE WHEN status='waiting' THEN ? ELSE depositor END WHERE id=?`)
       .bind(f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions), f.intro, f.insta, f.email || null,
-        f.refundBank, f.refundNumber, f.refundHolder, f.flex, f.near, now, e.id).run();
+        f.refundBank, f.refundNumber, f.refundHolder, f.flex, f.near, now, f.refundHolder.slice(0, 10), e.id).run();
     return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(e.id).first())) });
   }
 
