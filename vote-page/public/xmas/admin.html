@@ -149,7 +149,7 @@ $("#prev").onclick = async () => {
 };
 $("#conf").onclick = async () => {
   if (!confirm("이 결과로 매칭을 확정할까요? 되돌릴 수 없어요.")) return;
-  try { const d = await api("admin/xmas/confirm", {}); alert(`확정: ${d.pairs}쌍, 혼자 ${d.alone}명. 아래 환불 목록에서 송금해 주세요.`); load(); } catch (e) { alert(e.message); }
+  try { const d = await api("admin/xmas/confirm", {}); alert(`확정: ${d.pairs}쌍, 혼자 ${d.alone}명.\n검산: ${d.check && d.check.ok ? `✅ 짝 ${d.check.linked}명, 환불 ${d.check.refundDue}명 — 미리보기와 같아요` : `⚠️ 짝 ${d.check ? d.check.linked : '?'}명으로 미리보기(${d.pairs * 2}명)와 달라요. 바로 알려 주세요`}\n아래 환불 목록에서 송금해 주세요.`); load(); } catch (e) { alert(e.message); }
 };
 $("#notify").onclick = async () => {
   $("#notify").disabled = true; let total = 0;
