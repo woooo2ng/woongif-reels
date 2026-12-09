@@ -563,7 +563,7 @@ function courtyard(r){// 평일 오후 3시 아파트 단지 + 놀이터 + 정�
   for(const x of[-0.45,0.45])for(const z of[-0.45,0.45]){const l=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,1.6,6),lamb(0x4f8fd9));l.position.set(x,0.8,z);sl.add(l)}
   const ramp=new THREE.Mesh(new THREE.BoxGeometry(0.8,0.08,2.4),lamb(0x4fbf8f));ramp.position.set(0,0.85,1.5);ramp.rotation.x=0.62;sl.add(ramp);
   tree(sc,-6,-2,1.1);tree(sc,6.5,-4,1.2);tree(sc,-7,-12,1.2);tree(sc,7,-13,1.1);
-  const zs=[];for(let i=0;i<26;i++){const z=zm(r);z.position.set(-1+(r()-0.5)*5.6,0,-11-r()*12);z.rotation.y=0;sc.add(z);zs.push({z,x0:z.position.x,z0:z.position.z,sp:1.2+r()*0.9})}
+  const zs=[];for(let i=0;i<26;i++){const z=zm(r);z.position.set(-1+(r()-0.5)*5.6,0,-4-r()*11);z.rotation.y=0;sc.add(z);zs.push({z,x0:z.position.x,z0:z.position.z,sp:2.2+r()*1.3})}
   const red=new THREE.PointLight(0xff3030,0,40,1.2);red.position.set(-1,5,-8);sc.add(red);
   return {sc,seats,zs,red}
 }
@@ -589,7 +589,7 @@ function aptBeds(r,o={}){// 아파트 단면: 집집마다 침대에 누운 ISFP
     const b2=topB(makeBubble('하아…',{bg:'#ffffff',fg:'#3a4a60',fs:60,size:0.0044}));b2.position.set(x,y+1.45,-0.5);sc.add(b2);scaleBubble(b2,0);
     const hs=sprinkleHearts(sc,3,r,{x,z:-0.4,w:1.8,col:'#ff9fc0',size:0.0045});
     rooms.push({p,b,b2,hs,x,y,c,rr,isH,k:(c*7+rr*3)%5,box,wc,lampG,U})}
-  const zs=[];for(let i=0;i<9;i++){const z=zm(r);z.position.set(-9+i*2.2+(r()-0.5),0,2.6+r()*1.6);z.rotation.y=r()<0.5?Math.PI/2:-Math.PI/2;sc.add(z);zs.push({z,x0:z.position.x,dir:Math.sign(Math.sin(z.rotation.y)),sp:0.5+r()*0.4})}
+  const zs=[];const NZ=o.nz||9;for(let i=0;i<NZ;i++){const z=zm(r);z.position.set(-9+(i%9)*2.2+(r()-0.5),0,2.6+r()*1.6+(i>=9?1.2:0));z.rotation.y=r()<0.5?Math.PI/2:-Math.PI/2;sc.add(z);zs.push({z,x0:z.position.x,dir:Math.sign(Math.sin(z.rotation.y)),sp:0.5+r()*0.4})}
   tree(sc,-Wt/2-2.2,1,1.3);tree(sc,Wt/2+2.2,0.5,1.4);
   const H=rooms.find(q=>q.isH);return {sc,rooms,zs,H,Wt,Ht,hemi}
 }
@@ -740,18 +740,19 @@ function megaCar(r){// 확성기 차량이 단지를 돎
 // ===== 0. 평일 오후 3시 단지에 쏟아지는 좀비 떼(타이틀) → 재난문자 → 집집마다 누워 문자 보는 ISFP → '…나라에서' → 전국 동시 안도의 한숨 =====
 S[0]=()=>{
   const E=EV(0);const r=rng(311);
-  const C=courtyard(r),X=aptBeds(r),B0=bedroom(r,{day:true});B0.Z.visible=false;B0.zz.forEach(z=>z.visible=false);eyeOpen(B0.H,0.55);
+  const C=courtyard(r),X=aptBeds(r,{nz:16}),B0=bedroom(r,{day:true});B0.Z.visible=false;B0.zz.forEach(z=>z.visible=false);eyeOpen(B0.H,0.55);
   {const arm=B0.H.userData.arms[0];arm.rotation.x=-1.75;arm.rotation.z=-0.25;const ph=phoneMesh(0xffffff);ph.position.set(0,-0.62,0.06);ph.rotation.x=-1.6;arm.add(ph);const gl=glowSprite('rgba(255,120,120,1)',0.5);gl.position.set(0,-0.64,0.1);arm.add(gl)}
   const c1=cam(52),c2=cam(42),c0=cam(48);
   const title=titleEls();const vig=div('vig');const fl=div('flash');
   const clk=div('clock','평일 오후 3:00');clk.style.top='120px';clk.style.fontSize='46px';
   const al=div('alertb','<div class="h"><i>긴급재난문자</i> 지금</div><div class="m">좀비 사태 발생. 별도 안내 시까지<br>외출을 금지합니다.</div>');
   const ch=div('chip2','전국 동시 안도의 한숨: <b>5,100만 회</b>');ch.style.top='300px';
+  const ch0=div('chip2','좀비 사태 발생 · 반응한 사람: <b>0명</b>');ch0.style.top='820px';
   const TH1=at(0,'h1'),TH2=endOf(0,'h2');
   return t=>{
-    const TAL=E.alert,TC=E.cut,TS=E.sigh,TW=E.wide;
+    const TAL=E.alert,TC=E.cut,TS=E.sigh,TW=E.wide,TC0=E.cut0;
     setSky(t<TC?'#b9b0cf':'#f6e6dc',t<TC?'#e9dce6':'#fff6ec');
-    C.zs.forEach((q,i)=>{zPose(q.z,t,1);q.z.position.z=q.z0+t*q.sp;q.z.position.x=q.x0+Math.sin(t*0.8+i)*0.25});
+    C.zs.forEach((q,i)=>{zPose(q.z,t,2.2);mouthOpen(q.z,0.5+0.4*Math.abs(Math.sin(t*9+i)));q.z.position.z=q.z0+t*q.sp;q.z.position.x=q.x0+Math.sin(t*0.8+i)*0.25});
     C.seats.forEach((s,i)=>s.rotation.x=Math.sin(t*1.9+i*0.8)*(i?0.25:0.4));
     C.red.intensity=1.5+1.5*Math.sin(t*6);
     // 단면
@@ -764,19 +765,22 @@ S[0]=()=>{
       eyeOpen(q.p,t>=TS?0.12:0.55)});
     title(t,TAL+0.1);
     let S2,Cm;
-    if(t<TC){S2=C.sc;Cm=c1;const k=ease(t/TC);c1.position.set(0.6-k*0.4,1.35+k*0.15,4.6-k*1.6);c1.lookAt(-0.6,2.6,-12)}
+    if(t<TC0){S2=C.sc;Cm=c1;const k=ease(t/TC0);c1.position.set(0.4,1.3,4.6-k*0.5);c1.lookAt(-0.6,2.4,-12)}
+    else if(t<TC){S2=X.sc;Cm=c2;const k=ease(clamp01((t-TC0)/(TC-TC0)));c2.position.set(0.4-k*0.2,3.4,8.8-k*0.6);c2.lookAt(0.2,1.6,-1)}
     else if(t>=TH1-0.3&&t<TS){S2=B0.sc;Cm=c0;const k=ease(clamp01((t-TH1+0.3)/(TS-TH1+0.3)));c0.position.set(2.9-k*0.25,1.75-k*0.1,0.3-k*0.2);c0.lookAt(1.0,1.0,-1.0)}
     else{S2=X.sc;Cm=c2;const H=X.H;const hp=headW(H.p);
       const wide=[0,X.Ht/2+0.3,23.5],close=[hp.x+0.25,hp.y+0.45,hp.z+1.35];
       let k;if(t<TS)k=0.55*ease(clamp01((t-TC-0.3)/(TH1-0.3-TC-0.3)));else k=0;
-      const pos=wide.map((v,i)=>v+(close[i]-v)*k);c2.position.set(...pos);
-      const la=[0,X.Ht/2+0.1,-1].map((v,i)=>v+([hp.x+0.4,hp.y-0.1,hp.z][i]-v)*k);c2.lookAt(...la)}
-    cut(fl,t,[TC,TH1-0.3,TS].filter(x=>t>=x).pop()??-9);
+      const k2=1-ease(clamp01((t-TC)/0.6));const wd=[wide[0]+(0.2-wide[0])*k2,wide[1]+(3.4-wide[1])*k2,wide[2]+(8.2-wide[2])*k2];
+      const pos=wd.map((v,i)=>v+(close[i]-v)*k);c2.position.set(...pos);
+      const la=[0,X.Ht/2+0.1,-1].map((v,i)=>v+((t<TS?[0.2,1.6,-1][i]:0)-v)*k2).map((v,i)=>v+([hp.x+0.4,hp.y-0.1,hp.z][i]-v)*k);c2.lookAt(...la)}
+    cut(fl,t,[TC0,TH1-0.3,TS].filter(x=>t>=x).pop()??-9);
     vig.style.opacity=t<TS?(0.2+0.5*beatPulse(0,t)):0;
     clk.style.opacity=(t>0.9&&t<TAL)?1:0;
     // 재난문자 배너: 위에서 내려오고 h1 직전까지
     const ak=t<TAL?0:t<TH1-0.3?ease((t-TAL)/0.25):1-ease((t-TH1+0.3)/0.25);al.style.transform=`translateY(${(ak-1)*320}px) rotate(${t<TAL+0.5?Math.sin(t*60)*0.6*(1-(t-TAL)/0.5):0}deg)`;al.style.opacity=ak;
     chipPop(ch,t,E.chip);if(t<E.chip)ch.style.opacity=0;
+    chipPop(ch0,t,TC0+0.45);if(t<TC0+0.45||t>=TAL)ch0.style.opacity=0;
     caption(0,t);renderer.render(S2,Cm);
   };
 };

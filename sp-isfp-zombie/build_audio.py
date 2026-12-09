@@ -71,7 +71,7 @@ def fridge(vol=0.15):
 
 # ---------- 장면 구성: (이름, 직전 줄 끝에서 띄우는 간격) ----------
 SC = [
-    [('n1', 0.15), ('h1', 2.2), ('h2', 0.3), ('S', 1.0), ('n2', 0.35)],
+    [('n1', 0.7), ('h1', 2.2), ('h2', 0.3), ('S', 1.0), ('n2', 0.35)],
     [('z1', 1.35), ('z2', 3.4), ('z3', 1.15), ('n3', 2.1)],
     [('k1', 3.5), ('n4', 0.35)],
     [('h3', 2.3), ('z1', 1.0), ('z4', 1.75), ('h4', 0.9), ('h5', 0.45), ('n5', 1.5)],
@@ -98,13 +98,15 @@ def sfx(si, ev):
     b = np.zeros(int(T * SR)); N = len(b); tt = np.arange(N) / SR
     D = {}
     if si == 0:
-        D = {'alert': ve('n1', 0.1), 'cut': ve('n1', 0.45), 'push': vt('h1', -0.45), 'sigh': vt('S'), 'chip': ve('S', -0.2), 'wide': ve('S', 0.15)}
+        D = {'cut0': 1.55, 'alert': ve('n1', 0.1), 'cut': ve('n1', 0.45), 'push': vt('h1', -0.45), 'sigh': vt('S'), 'chip': ve('S', -0.2), 'wide': ve('S', 0.15)}
         cut = np.clip((D['sigh'] - 0.05 - tt) / 0.05, 0, 1)
         out = np.clip((D['cut'] - tt) / 0.1, 0, 1) * 0.65 + 0.35  # 실내로 들어오면 바깥 소리 작게
         b += (drone(T, 0.1, 49) + scrape(T, 0.035)) * cut
         b += (siren(T, 0.06) + moan(T, 0.05) + swing(T, 0.06)) * cut * out
         h2, times = hb_track(T, 0.2, D['sigh'] - 0.1, 90, 140, 0.38); b += h2; ev['beats'] = times
         b += shuffle(min(T, D['cut']), 0.08, 8)[:N] if False else 0
+        g = load('z1')[:int(0.9 * SR)].copy(); g[-int(0.15 * SR):] *= np.linspace(1, 0, int(0.15 * SR)); place(b, g * 0.75, 0.02)
+        for i in range(10): place(b, step(0.16), 0.05 + i * 0.13)
         place(b, buzz(0.28), D['alert']); place(b, buzz(0.22), D['alert'] + 0.9)
         place(b, sparkle(0.16), D['sigh'] + 0.25); place(b, sparkle(0.12), D['sigh'] + 0.6)
         place(b, ding(0.2), D['chip'])
