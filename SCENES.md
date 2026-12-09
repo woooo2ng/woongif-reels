@@ -346,3 +346,6 @@ DOM 인스타 스토리 카드(진행 바·작성자·반응 줄), 정지/출발
 
 ## [JP] ENFP 전쟁편 2탄 일본어판 (woong_if #23, jp-war-enfp-2/) — 2026-12-09
 한국판 war-enfp-2 장면 연출 그대로(새 연출 없음), 대본·글씨·음성을 일본 문화로 새로 씀: 友好1周年祭 / 「。」 한 글자 답장(マルハラ) / LINE 「運転中だったwwww」 → 隣の国の将軍と旅行 스토리 / 「ぼく抜きで…」 / 作戦名：既読スルー(3분) / 夕焼けビーチ 모닥불 「親しい友達」 緑の丸 / 협정 제1조 「！」は三つ以上
+
+## [EN] ENTJ 무인도편 영어판 (woong.if.en #26, en-isl-entj/) — 2026-12-09
+한국판 isl-entj 장면 그대로(새 연출 없음). 화면 글씨·자막·음성만 영어로: 'ESCAPE ROADMAP' Week 1~4 / 'Stranded: 3 min' / 'Top Employee · Mr. Eek' · 'Full-time monkeys 0→12' / 'Day 2 · AM 4:59 → 5:00 Grind starts' / 통나무 'HIRING · NO EXPERIENCE' / 'ISLAND HQ' · 'COCONUT EXPORT #1 · ISLAND INC.' / 'HIRED' 도장 / 'NEW RESORT · Inc. → SOLD' / 엔딩 'Which type is next?'. 영어 간판이 길어 마지막 장면 간판 위치를 악수 컷 기준으로 옮기고 카메라 이동에 맞춰 왼쪽으로 슬라이드(새 연출 아님, 위치 보정).
