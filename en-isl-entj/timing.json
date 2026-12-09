@@ -1,0 +1,191 @@
+{
+ "durs": [
+  14.966666666666667,
+  9.333333333333334,
+  11.6,
+  10.233333333333333,
+  8.6,
+  12.4,
+  7.533333333333333
+ ],
+ "lines": [
+  {
+   "s": 0,
+   "k": "n1",
+   "t0": 0.25,
+   "t1": 4.636,
+   "who": "n",
+   "parts": [
+    "What if everyone was ENTJ…",
+    "and got stranded on a desert island?"
+   ]
+  },
+  {
+   "s": 0,
+   "k": "l1",
+   "t0": 5.086,
+   "t1": 9.574,
+   "who": "l",
+   "parts": [
+    "\"Alright everyone, pull yourselves together.\"",
+    "\"First meeting in ten minutes.\""
+   ]
+  },
+  {
+   "s": 0,
+   "k": "n2",
+   "t0": 9.924,
+   "t1": 14.15,
+   "who": "n",
+   "parts": [
+    "Three minutes after washing ashore,",
+    "there was already a four-week plan in the sand."
+   ]
+  },
+  {
+   "s": 1,
+   "k": "l2",
+   "t0": 0.3,
+   "t1": 4.531,
+   "who": "l",
+   "parts": [
+    "\"No prior experience…\"",
+    "\"but top 1% at climbing trees.\""
+   ]
+  },
+  {
+   "s": 1,
+   "k": "n3",
+   "t0": 5.331,
+   "t1": 8.424,
+   "who": "n",
+   "parts": [
+    "Three days in,",
+    "the island monkeys were full-time employees."
+   ]
+  },
+  {
+   "s": 2,
+   "k": "l6",
+   "t0": 1.45,
+   "t1": 5.846,
+   "who": "l",
+   "parts": [
+    "\"Wake-up is at five.\"",
+    "\"And you're up at 4:59? Great.\""
+   ]
+  },
+  {
+   "s": 2,
+   "k": "n10",
+   "t0": 6.646,
+   "t1": 10.51,
+   "who": "n",
+   "parts": [
+    "Before the sun was even up,",
+    "everyone was already on their 5 a.m. grind."
+   ]
+  },
+  {
+   "s": 3,
+   "k": "l4",
+   "t0": 1.0,
+   "t1": 3.038,
+   "who": "l",
+   "parts": [
+    "\"Is this really the best we can do?\""
+   ]
+  },
+  {
+   "s": 3,
+   "k": "n5",
+   "t0": 5.338,
+   "t1": 9.436,
+   "who": "n",
+   "parts": [
+    "They fixed the distress signal too.",
+    "Hiring was just more urgent than being rescued."
+   ]
+  },
+  {
+   "s": 4,
+   "k": "n6",
+   "t0": 0.6,
+   "t1": 7.695,
+   "who": "n",
+   "parts": [
+    "Week three, the escape boat was finally finished.",
+    "But they only loaded it with coconuts.",
+    "They hadn't hit their quarterly target yet."
+   ]
+  },
+  {
+   "s": 5,
+   "k": "r1",
+   "t0": 1.9,
+   "t1": 3.489,
+   "who": "f",
+   "parts": [
+    "\"We're here to rescue you!\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "l5",
+   "t0": 3.839,
+   "t1": 7.232,
+   "who": "l",
+   "parts": [
+    "\"Oh, you saw the job posting?\"",
+    "\"One-minute self-intro.\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "r2",
+   "t0": 7.632,
+   "t1": 8.78,
+   "who": "f",
+   "parts": [
+    "\"…Sorry, what?\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "n7",
+   "t0": 9.38,
+   "t1": 11.406,
+   "who": "n",
+   "parts": [
+    "That day, the rescuer got hired."
+   ]
+  },
+  {
+   "s": 6,
+   "k": "n8",
+   "t0": 0.6,
+   "t1": 4.747,
+   "who": "n",
+   "parts": [
+    "Thirty days in, they finally left the island.",
+    "After selling it as a resort."
+   ]
+  }
+ ],
+ "m": {
+  "rise": 4.236,
+  "watch": 4.686,
+  "card": 7.974,
+  "draw": 9.674,
+  "badge": 5.081,
+  "coco": 5.824,
+  "wake": 0.9,
+  "jog": 6.146,
+  "sun": 9.61,
+  "move": 3.338,
+  "aerial": 5.038,
+  "sit": 3.689,
+  "pass": 9.28,
+  "end": 5.247
+ }
+}
