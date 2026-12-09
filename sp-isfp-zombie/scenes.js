@@ -91,7 +91,7 @@ function aptBeds(r,o={}){// 아파트 단면: 집집마다 침대에 누운 ISFP
   const WC=[0xfbeee0,0xe8f2ea,0xf6e6ee,0xeeeafa,0xfff3d6];const rooms=[];
   for(let c=0;c<cols;c++)for(let rr=0;rr<rows;rr++){
     const x=-Wt/2+gx+c*(cw+gx)+cw/2,y=gy+rr*(chh+gy);const wc=pick(r,WC);
-    const box=new THREE.Mesh(new THREE.BoxGeometry(cw,chh,D),new THREE.MeshLambertMaterial({color:wc,side:THREE.BackSide,emissive:new THREE.Color(wc).multiplyScalar(0.22)}));box.position.set(x,y+chh/2,-D/2-0.15);sc.add(box);
+    const box=new THREE.Mesh(new THREE.BoxGeometry(cw-0.06,chh-0.06,D-0.06),new THREE.MeshLambertMaterial({color:wc,side:THREE.BackSide,emissive:new THREE.Color(wc).multiplyScalar(0.22)}));box.position.set(x,y+chh/2,-D/2-0.15);sc.add(box);
     const isH=c==1&&rr==1;const p=isH?hero():isfp(r);
     const U=bedUnit(sc,{p,blk:pick(r,BLKS),cover:0});U.g.scale.setScalar(0.9);U.g.rotation.y=Math.PI/2;U.g.position.set(x+0.85,y,-1.25);
     const arm=p.userData.arms[1];arm.rotation.x=-2.25;const ph=phoneMesh(0xbfe3ff);ph.position.set(0,-0.6,0.06);ph.rotation.x=-1.6;arm.add(ph);
