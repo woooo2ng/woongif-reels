@@ -31,6 +31,7 @@ for f,L in R.items():
     for i,(n,_,_) in enumerate(L):
         save(x,cuts[i],cuts[i+1],n);print(n,round(cuts[i],3),round(cuts[i+1],3))
 # 좀비 소리: 검증된 이전 편 음성 재사용
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw/jh2.mp3','-ar','48000','-ac','1','lines/h7.wav'],check=True)  # …내일 학교 가기 싫은데. (추가)
 shutil.copy('../sp-istp-zombie/lines/z1.wav','lines/z1.wav')  # 으어어어!!
 shutil.copy('../sp-istp-zombie/lines/z2.wav','lines/z2.wav')  # …으어?
 shutil.copy('../sp-istj-zombie/lines/z3.wav','lines/z3.wav')  # …으어.
