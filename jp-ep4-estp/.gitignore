@@ -1,0 +1,9 @@
+node_modules/
+out/
+shots/
+lines/*.wav
+video.mp4
+list.txt
+a.raw
+raw/nar110.wav
+*.log
