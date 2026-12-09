@@ -74,7 +74,7 @@ SC = [
     [('n1', 0.05), ('h1', 2.2), ('h2', 0.3), ('S', 1.0), ('n2', 0.35)],
     [('z1', 1.35), ('z2', 3.4), ('z3', 1.15), ('n3', 2.1)],
     [('k1', 3.5), ('n4', 0.35)],
-    [('h3', 2.3), ('z1', 1.0), ('z4', 1.75), ('h4', 0.9), ('h5', 0.45), ('n5', 1.5)],
+    [('h3', 0.8), ('z1', 1.0), ('z4', 1.75), ('h4', 0.9), ('h5', 0.45), ('n5', 1.5)],
     [('m1', 2.6), ('h6', 0.45), ('D', 1.45), ('n6', 1.1)],
 ]
 POST = {0: 0.5, 1: 0.3, 2: 0.3, 3: 0.3, 4: 1.6}
@@ -140,12 +140,10 @@ def sfx(si, ev):
         place(b, ding(0.2), D['chip'])
         place(b, newsjingle(0.14), D['tv'])
     elif si == 3:
-        D = {'chip1': 0.1, 'fridge': 0.15, 'app': 0.75, 'chip2': 0.8, 'door': 1.55, 'chip3': 1.6, 'out': vt('h3', 0.4), 'street': ve('h3', 0.15),
+        D = {'chip1': -9, 'app': -9, 'chip2': -9, 'door': 0.0, 'chip3': 0.1, 'out': vt('h3', 0.4), 'street': ve('h3', 0.15),
              'spot': vt('z1', -0.2), 'run': vt('z1', 0.35), 'mart': vt('z1', 1.05), 'dive': vt('z1', 1.7), 'arrive': ve('z1', 0.35),
              'poke1': ve('z1', 0.7), 'poke2': ve('z1', 1.05), 'chip4': ve('z1', 1.3), 'leave': ve('z4', 0.15), 'pull': ve('h5', 0.25), 'chip5': ve('h5', 0.95)}
-        place(b, ding(0.16), D['chip1']); place(b, fridge(0.2), D['fridge'])
-        for i in range(8): place(b, tap(0.14), D['app'] + i * 0.08)
-        place(b, ding(0.16), D['chip2']); place(b, ding(0.16), D['chip3'])
+        place(b, ding(0.16), D['chip3'])
         place(b, click(0.25), D['out'])
         tens = np.clip((tt - D['street']) / 0.3, 0, 1) * np.clip((D['leave'] + 0.3 - tt) / 0.4, 0, 1)
         b += (drone(T, 0.1, 47) + scrape(T, 0.04) + moan(T, 0.05)) * tens
