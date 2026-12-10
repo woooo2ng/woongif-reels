@@ -3,7 +3,7 @@ import json, subprocess, numpy as np, os
 SR = 48000
 B = [0.0,3.84,7.84,10.4,14.48,19.56,21.52,22.8,25.76,28.4,31.68,33.52,38.08,42.56,46.96,49.52,52.32,54.8,59.68,62.72,66.72]
 E = [3.76,7.76,10.32,14.4,19.44,21.36,22.72,25.68,28.32,31.6,33.44,38.0,42.48,46.88,49.44,52.24,54.72,59.6,62.64,66.64,68.08]
-PER = [3,3,4,2,3,3,2]   # v2(지웅): 첫 문장 'ENFP 남자랑 INTJ 여자가 사귀면?' 내레이션 뺌 — 타이틀이 안내
+PER = [4,3,4,2,3,3,2]   # v3(지웅): 첫 문장을 'ENFP, INTJ가 커플이라면?'(raw/p1.mp3 1테이크)으로 교체 — 원래 첫 문장(k=0)은 버림
 SKIP = 1
 def load(f):
     r = subprocess.check_output(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'])
@@ -26,6 +26,12 @@ V = []; CAPT = []; GAP = 0.2; k = SKIP; sus = []
 for si, n in enumerate(PER):
     segs = []
     for j in range(n):
+        if si == 0 and j == 0:
+            x1 = load('raw/p1.mp3'); e1 = np.array([np.sqrt((x1[i:i+h10]**2).mean()) for i in range(0, len(x1)-h10, h10)])
+            idx = np.where(e1 > 0.004)[0]; a, b = max(0, idx[0]/100-0.025), min(len(x1)/SR-0.01, idx[-1]/100+0.16)
+            L = round(b-a, 3); p = 'parts/p_new0.wav'
+            subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',f'{a:.3f}','-t',f'{L:.3f}','-i','raw/p1.mp3','-af',f'afade=t=in:d=0.02,afade=t=out:st={L-0.05:.3f}:d=0.05','-ar',str(SR),'-ac','1',p], check=True)
+            y = load(p); g = -20-mean(p); segs.append(y*10**(g/20)); continue
         a, b = bounds(k); L = round(b-a, 3); p = f'parts/p{k}.wav'
         subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',f'{a:.3f}','-t',f'{L:.3f}','-i','raw/nar.mp3','-af',f'afade=t=in:d=0.02,afade=t=out:st={L-0.05:.3f}:d=0.05','-ar',str(SR),'-ac','1',p], check=True)
         y = load(p)

@@ -150,13 +150,13 @@ S[0]=()=>{
   const sc=el(`<div class="score"><div class="sh"><span>INTJ 속마음 채점표</span><span>✎</span></div><div class="sl" id="l0"><span>말 너무 많음</span><b>-10</b></div><div class="sl" id="l1"><span>웃음소리 큼</span><b>-10</b></div><div class="sl" id="l2"><span>케이크 사진 12장</span><b>-5</b></div><div class="sl" id="l3"><span>길고양이 핫팩</span><b class="g">+100</b></div><div class="tot"><span style="color:#fff">총점</span><span id="tt">50</span></div></div>`);
   const L=[0,1,2,3].map(i=>sc.querySelector('#l'+i)),TT=sc.querySelector('#tt');
   const ch=chip('첫인상 25점 · 최종 125점',230);ch.style.fontSize='50px';
-  const C1=2.0,C2=capAt(0,1),C3=capAt(0,2),CUT=C3+0.05,PACK=C3+1.0,P100=C3+2.4,AFT=P100+0.5,CH=P100+0.75;
+  const C1=capAt(0,1),C2=capAt(0,2),C3=capAt(0,3),CUT=C3+0.05,PACK=C3+1.0,P100=C3+2.4,AFT=P100+0.5,CH=P100+0.75;
   const LT=[C2+0.35,C2+1.05,C2+1.75];
   ev(0,0.05,'pop',0.6);ev(0,0.7,'pop',0.6);ev(0,1.6,'pop',0.6);ev(0,C1,'page',1);
   LT.forEach((t,i)=>ev(0,t,'beep',0.7));ev(0,C2+1.65,'shutter',0.9);ev(0,C2+1.85,'shutter',0.9);
   ev(0,CUT,'swoosh',0.8);ev(0,C3+0.3,'steps',0.6);ev(0,C3+0.55,'meow',1);ev(0,PACK,'pop',0.5);ev(0,PACK+0.5,'meow2',1);ev(0,P100,'sparkle',1.2);ev(0,P100+0.05,'ping',1);ev(0,AFT,'pop',0.6);ev(0,CH,'ping',0.8);
   return t=>{
-    titleOut(tag,t1,t2,t,C1-0.25);
+    titleOut(tag,t1,t2,t,C1-0.35);
     // 채점표
     if(t>C1){popEl(sc,t,C1);}else sc.style.opacity=0;
     L.forEach((l,i)=>{const t0=i<3?LT[i]:P100;l.style.display=t>t0?'flex':'none';l.style.transform=`scale(${pop((t-t0)/0.25)})`});
