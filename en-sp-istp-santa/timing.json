@@ -1,0 +1,285 @@
+{
+ "durs": [
+  13.8,
+  10.466666666666667,
+  15.333333333333334,
+  6.066666666666666,
+  22.8,
+  11.766666666666667,
+  11.2
+ ],
+ "lines": [
+  {
+   "s": 0,
+   "k": "n1",
+   "t0": 1.55,
+   "t1": 5.43,
+   "who": "n",
+   "parts": [
+    "What if everyone was ISTP…",
+    "and Santa came?"
+   ]
+  },
+  {
+   "s": 0,
+   "k": "n2",
+   "t0": 5.73,
+   "t1": 13.2,
+   "who": "n",
+   "parts": [
+    "Every year, Santa sets out to deliver",
+    "presents to every kid on Earth.",
+    "The catch?",
+    "Santa is also an ISTP."
+   ]
+  },
+  {
+   "s": 1,
+   "k": "n3",
+   "t0": 5.0,
+   "t1": 9.881,
+   "who": "n",
+   "parts": [
+    "The only person on Earth with plans",
+    "on Christmas Eve was Santa.",
+    "It was work."
+   ]
+  },
+  {
+   "s": 2,
+   "k": "s1",
+   "t0": 4.5,
+   "t1": 6.805,
+   "who": "s",
+   "parts": [
+    "\"…Then why are we taking the sleigh.\""
+   ]
+  },
+  {
+   "s": 2,
+   "k": "e1",
+   "t0": 7.105,
+   "t1": 9.665,
+   "who": "e",
+   "parts": [
+    "\"Policy says physical delivery.\""
+   ]
+  },
+  {
+   "s": 2,
+   "k": "s2",
+   "t0": 10.015,
+   "t1": 10.845,
+   "who": "s",
+   "parts": [
+    "\"…Ugh.\""
+   ]
+  },
+  {
+   "s": 2,
+   "k": "n4",
+   "t0": 11.245,
+   "t1": 14.723,
+   "who": "n",
+   "parts": [
+    "The kids of this world didn't want surprises.",
+    "They wanted to pick their own."
+   ]
+  },
+  {
+   "s": 3,
+   "k": "n5",
+   "t0": 1.0,
+   "t1": 5.373,
+   "who": "n",
+   "parts": [
+    "He didn't need to go down the chimney.",
+    "It was one piece of paper.",
+    "He could just throw it in."
+   ]
+  },
+  {
+   "s": 4,
+   "k": "k1",
+   "t0": 8.05,
+   "t1": 9.48,
+   "who": "k",
+   "parts": [
+    "\"…You can just leave it there.\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "s3",
+   "t0": 10.23,
+   "t1": 11.55,
+   "who": "s",
+   "parts": [
+    "\"…Okay.\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "s4",
+   "t0": 14.2,
+   "t1": 15.345,
+   "who": "s",
+   "parts": [
+    "\"…Merry Christmas.\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "k2",
+   "t0": 15.465,
+   "t1": 17.04,
+   "who": "k",
+   "parts": [
+    "\"Yeah. Later.\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "n6",
+   "t0": 17.54,
+   "t1": 22.206,
+   "who": "n",
+   "parts": [
+    "No Christmas miracle happened.",
+    "Instead, both of them were",
+    "just glad it ended fast."
+   ]
+  },
+  {
+   "s": 5,
+   "k": "k3",
+   "t0": 1.6,
+   "t1": 2.385,
+   "who": "k",
+   "parts": [
+    "\"…Oh.\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "m1",
+   "t0": 2.885,
+   "t1": 3.845,
+   "who": "m",
+   "parts": [
+    "\"Like it?\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "k4",
+   "t0": 4.195,
+   "t1": 4.725,
+   "who": "k",
+   "parts": [
+    "\"Yeah.\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "n7",
+   "t0": 6.175,
+   "t1": 10.957,
+   "who": "n",
+   "parts": [
+    "His whole reaction was one syllable.",
+    "But all day,",
+    "he never put the game down."
+   ]
+  },
+  {
+   "s": 6,
+   "k": "n8",
+   "t0": 1.25,
+   "t1": 4.834,
+   "who": "n",
+   "parts": [
+    "That year, Santa's satisfaction",
+    "score was the highest ever."
+   ]
+  },
+  {
+   "s": 6,
+   "k": "n9",
+   "t0": 5.084,
+   "t1": 8.588,
+   "who": "n",
+   "parts": [
+    "The kids' number one wasn't the present.",
+    "It was that he didn't make small talk."
+   ]
+  }
+ ],
+ "m": {
+  "lift": 6.962,
+  "close": 9.676,
+  "c_q": 0.45,
+  "c_r": [
+   1.25,
+   1.8,
+   2.35,
+   2.95
+  ],
+  "c_type": 3.75,
+  "c_del": 4.45,
+  "c_down": 4.9,
+  "c_work": 9.098,
+  "g_tab": 0.6,
+  "g_w": [
+   1.0,
+   1.7,
+   2.4
+  ],
+  "g_chip": 3.0,
+  "g_print": 11.095,
+  "g_box": 12.395,
+  "g_chip2": 13.095,
+  "slip": 0.7,
+  "throw": 2.0,
+  "mont": [
+   2.8,
+   3.35,
+   3.9,
+   4.45,
+   5.0,
+   5.5
+  ],
+  "stuck": 0.35,
+  "push": 0.95,
+  "hop": 1.75,
+  "stomp": [
+   2.05,
+   2.45
+  ],
+  "sigh": 2.95,
+  "m_down": 3.0,
+  "fo": 3.65,
+  "land": 4.4,
+  "crawl": 4.65,
+  "stand": 5.45,
+  "dust": 5.75,
+  "eye": 6.25,
+  "k1e": 9.48,
+  "walk": 11.85,
+  "stop": 13.65,
+  "m_chip": 17.24,
+  "open": 0.4,
+  "paper": 1.1,
+  "scan": 5.175,
+  "tl": 6.075,
+  "dinner": 7.875,
+  "dinner_e": 9.475,
+  "sit": 0.3,
+  "noti": 0.95,
+  "r3": 1.9,
+  "r2": 2.6,
+  "r1": 7.953,
+  "nod": 8.853,
+  "card": 9.088
+ }
+}
