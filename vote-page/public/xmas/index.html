@@ -129,7 +129,7 @@ function cardHtml(card, sample) {
   </div>`;
 }
 // 긴급 공지: 남성 신청이 많아 성비 맞추기 — 공지 뒤 신청한 남성은 상대가 없어도 환불 없음 (지웅 결정, 2026-12-10)
-const URGENT = () => C && C.menNoRefund ? `<div class="urgent" role="alert"><b class="t">📢 긴급 공지</b><p>남성 신청이 많아져서 성비를 맞추고 있어요.<br>지금부터 신청하는 <u>남성분</u>은 조건 맞는 상대가 없어도 <u>참가비가 환불되지 않아요.</u></p><small>공지 전에 신청한 분은 원래대로 전액 환불돼요 · 여성분은 그대로 전액 환불 · 상대가 없으면 웅이프 궁합 카드를 드려요</small></div>` : "";
+const URGENT = () => C && C.menNoRefund ? `<div class="urgent" role="alert"><b class="t">📢 긴급 공지</b><p>남성 신청이 많아져서 성비를 맞추고 있어요.<br>지금부터 신청하는 <u>남성분</u>은 조건 맞는 상대가 없어도 <u>참가비가 환불되지 않아요.</u></p><small>공지 전에 신청한 분은 원래대로 전액 환불돼요 · 여성분은 그대로 전액 환불</small></div>` : "";
 const legal = `<nav class="legal" aria-label="약관"><a href="/terms.html#xmas">이용약관</a><a href="/refund.html#xmas">환불정책</a><a href="/privacy.html#xmas">개인정보처리방침</a></nav>`;
 
 // ---------- 1. 첫 화면 ----------
@@ -180,7 +180,7 @@ function vApply() {
   <div class="form">${edit ? "" : URGENT()}
     <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>MBTI·나이·지역 조건을 넓힐수록 매칭 확률이 올라가요</div>
     <div><div class="lbl">성별</div><div class="grid g2">${["남", "여"].map((g) => `<button class="chip big ${F.gender === g ? "on" : ""}" data-g="${g}">${g === "남" ? "남자" : "여자"}</button>`).join("")}</div>
-      ${!edit && C.menNoRefund && F.gender === "남" ? `<label class="chk" style="margin-top:10px;padding:12px;border-radius:12px;background:#ffe8ec;border:2px solid #e0474f"><input type="checkbox" id="nra" ${F.noRefundAgree ? "checked" : ""}><span><b style="color:#a3102e">남성 신청: 조건 맞는 상대가 없어도 참가비 ${C.price.toLocaleString()}원은 환불되지 않는 것에 동의해요 (필수)</b><br>남성 신청이 많아 성비를 맞추기 위한 조치예요. 상대가 없으면 웅이프 궁합 카드를 드려요.</span></label>` : ""}</div>
+      ${!edit && C.menNoRefund && F.gender === "남" ? `<label class="chk" style="margin-top:10px;padding:12px;border-radius:12px;background:#ffe8ec;border:2px solid #e0474f"><input type="checkbox" id="nra" ${F.noRefundAgree ? "checked" : ""}><span><b style="color:#a3102e">남성 신청: 조건 맞는 상대가 없어도 참가비 ${C.price.toLocaleString()}원은 환불되지 않는 것에 동의해요 (필수)</b><br>남성 신청이 많아 성비를 맞추기 위한 조치예요.</span></label>` : ""}</div>
     <div><label class="lbl" for="birth">출생연도</label>
       <select class="inp" id="birth"><option value="">골라 주세요</option>${years.map((y) => `<option value="${y}" ${String(F.birth) === String(y) ? "selected" : ""}>${y}년생</option>`).join("")}</select>
       ${edit ? "" : `<label class="chk"><input type="checkbox" id="adult" ${F.adult ? "checked" : ""}>만 19세 이상 성인이에요</label>`}</div>
