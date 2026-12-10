@@ -135,6 +135,7 @@ export function runMatch(entries) {
 
 // ---------- 표 ----------
 // status: waiting(입금 대기) → paid(입금 확인) → [매칭 확정 뒤 짝 없으면] refund_due(환불할 차례) → refunded(환불 완료)
+//         환불 없음에 동의한 남성(no_refund=1, 2026-12-10~)이 짝 없으면 unmatched (환불 없음)
 //         waiting이 기한 안에 입금 안 되면 expired, 본인이 입금 전에 지우면 dropped
 let xmReady = false;
 export async function xmSetup(db) {
@@ -153,14 +154,14 @@ export async function xmSetup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
-  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER"]) {
+  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0"]) {
     try { await db.prepare(`ALTER TABLE xm_entries ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
   }
 }
 async function getState(db) {
   const r = (await db.prepare("SELECT k, v FROM xm_state").all()).results;
   const s = Object.fromEntries(r.map((x) => [x.k, x.v]));
-  return { open: s.open === "1", matched: s.matched === "1" };
+  return { open: s.open === "1", matched: s.matched === "1", menNoRefundAt: Number(s.menNoRefund) || 0 };
 }
 const setState = (db, k, v) => db.prepare("INSERT INTO xm_state (k, v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, v).run();
 function newId() {
@@ -179,7 +180,7 @@ const parse = (e) => e && { ...e, wants: JSON.parse(e.wants || "[]"), regions: J
 const mine = (e) => e && {
   id: e.id, status: e.status, gender: e.gender, birth: e.birth, mbti: e.mbti, wants: e.wants, ageUp: e.age_up, ageDown: e.age_down,
   region: e.region, regions: e.regions, intro: e.intro, insta: e.insta, email: e.email || "", paidAt: e.paid_at,
-  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount, flex: !!e.flex, near: !!e.near, claimedAt: e.claimed_at || null,
+  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount, flex: !!e.flex, near: !!e.near, claimedAt: e.claimed_at || null, noRefund: !!e.no_refund,
   refundBank: e.refund_bank || "", refundNumber: e.refund_number || "", refundHolder: e.refund_holder || "",
 };
 
@@ -271,8 +272,8 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   const st = await getState(db), { json, err } = h, ph = phase(now, st);
   const voter = body.voter || url.searchParams.get("voter") || "";
   const uid = await h.whoAmI(request, env, voter);
-  const myEntry = async () => uid ? parse(await db.prepare(`SELECT * FROM xm_entries WHERE uid=? AND status IN ('waiting','paid','refund_due','refunded','expired')
-    ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'refund_due' THEN 1 WHEN 'refunded' THEN 2 WHEN 'waiting' THEN 3 ELSE 4 END, created_at DESC LIMIT 1`).bind(uid).first()) : null;
+  const myEntry = async () => uid ? parse(await db.prepare(`SELECT * FROM xm_entries WHERE uid=? AND status IN ('waiting','paid','refund_due','refunded','unmatched','expired')
+    ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'refund_due' THEN 1 WHEN 'unmatched' THEN 1 WHEN 'refunded' THEN 2 WHEN 'waiting' THEN 3 ELSE 4 END, created_at DESC LIMIT 1`).bind(uid).first()) : null;
   const markPaid = async (e, how) => {
     await db.prepare("UPDATE xm_entries SET status='paid', paid_at=?, method=? WHERE id=? AND status IN ('waiting','expired')").bind(now, how, e.id).run();
     if (e.email) { const job = mail(env, e.email, "크리스마스 매칭 신청이 완료됐어요", mailBox("입금 확인됐어요!", "크리스마스 MBTI 소개팅 신청이 완료됐어요. 결과는 12월 18일 저녁 6시에 공개돼요.", url.origin)); if (waitUntil) waitUntil(job); else await job; }
@@ -290,7 +291,9 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       regions: REGIONS, banks: BANKS, bank: XM.bank, depositMinutes: XM.depositMinutes, minBirth: XM.minBirth, maxBirth: XM.maxBirth,
       kakao: h.kakaoOn(env), loggedIn: !!(await h.readSession(request, env)), me: mine(await myEntry()),
       // 지금까지 신청(입금 확인)한 사람 수 — 전체 숫자만 공개 (MBTI별·성별은 공개 안 함, 2026-12-07)
-      applied: (await db.prepare(`SELECT COUNT(*) n FROM xm_entries WHERE status ${st.matched ? "IN ('paid','refund_due','refunded')" : "= 'paid'"}`).first()).n,
+      applied: (await db.prepare(`SELECT COUNT(*) n FROM xm_entries WHERE status ${st.matched ? "IN ('paid','refund_due','refunded','unmatched')" : "= 'paid'"}`).first()).n,
+      // 남성 신청이 많아 성비 맞추기: 이 시각 이후 신청한 남성은 매칭 안 돼도 환불 없음 (지웅 결정, 2026-12-10)
+      menNoRefund: !!st.menNoRefundAt,
     });
   }
 
@@ -303,15 +306,17 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const f = readForm(body, h);
     if (f.error) return err(f.error);
     if (!body.terms) return err("이용약관·환불정책·개인정보 수집에 동의해 주세요");
+    const noRefund = f.gender === "남" && !!st.menNoRefundAt;
+    if (noRefund && body.noRefundAgree !== true) return err("남성 신청은 '상대가 없어도 환불되지 않음'에 동의해야 신청할 수 있어요");
     const ip = await h.ipHash(request, salt);
     const n = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE ip=? AND created_at>?").bind(ip, now - 86400e3).first();
     if (n.n >= 20) return err("오늘은 신청서를 너무 많이 만들었어요. 내일 다시 해 주세요", 429);
     const id = newId(), depositor = f.refundHolder.slice(0, 10);   // 입금자명 = 본인 이름 (코드 붙이기는 2026-12-08 없앰: 코드 빼고 보냈다가 두 번 입금하는 일이 많았음)
     await db.prepare(`INSERT INTO xm_entries (id, uid, voter, gender, birth, mbti, wants, age_up, age_down, region, regions, intro, insta, email, status, amount, ip, created_at,
-      refund_bank, refund_number, refund_holder, depositor, expires_at, flex, near)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?,?,?,?,?,?,?,?)`)
+      refund_bank, refund_number, refund_holder, depositor, expires_at, flex, near, no_refund)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?,?,?,?,?,?,?,?,?)`)
       .bind(id, uid, h.validVoter(voter) ? voter : null, f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions),
-        f.intro, f.insta, f.email || null, XM.price, ip, now, f.refundBank, f.refundNumber, f.refundHolder, depositor, expiresOf(now), f.flex, f.near).run();
+        f.intro, f.insta, f.email || null, XM.price, ip, now, f.refundBank, f.refundNumber, f.refundHolder, depositor, expiresOf(now), f.flex, f.near, noRefund ? 1 : 0).run();
     return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(id).first())) });
   }
 
@@ -329,6 +334,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (!e || !["waiting", "paid"].includes(e.status)) return err("신청 내역이 없어요", 404);
     const f = readForm({ ...body, adult: true }, h);
     if (f.error) return err(f.error);
+    if (st.menNoRefundAt && f.gender !== e.gender) return err("성별은 바꿀 수 없어요. 잘못 골랐으면 DM으로 알려 주세요");
     await db.prepare(`UPDATE xm_entries SET gender=?, birth=?, mbti=?, wants=?, age_up=?, age_down=?, region=?, regions=?, intro=?, insta=?, email=?,
       refund_bank=?, refund_number=?, refund_holder=?, flex=?, near=?, updated_at=?, depositor=CASE WHEN status='waiting' THEN ? ELSE depositor END WHERE id=?`)
       .bind(f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions), f.intro, f.insta, f.email || null,
@@ -347,9 +353,9 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   if (path === "xmas/result" && method === "GET") {
     if (ph !== "reveal") return err("결과는 12월 18일 저녁 6시에 공개돼요!", 403);
     const e = await myEntry();
-    if (!e || !["paid", "refund_due", "refunded"].includes(e.status)) return err("신청 내역이 없어요", 404);
+    if (!e || !["paid", "refund_due", "refunded", "unmatched"].includes(e.status)) return err("신청 내역이 없어요", 404);
     const p = e.match_id ? parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(e.match_id).first()) : null;
-    if (!p) { const c = bestChar(e.mbti, e.gender); return json({ me: mine(e), refunded: e.status === "refunded", partner: null, char: c, card: compatCard(e.mbti, c.type) }); }
+    if (!p) { const c = bestChar(e.mbti, e.gender); return json({ me: mine(e), refunded: e.status === "refunded", noRefund: e.status === "unmatched", partner: null, char: c, card: compatCard(e.mbti, c.type) }); }
     const mutual = !!(e.liked && p.liked);
     return json({
       me: mine(e), liked: !!e.liked, mutual, likeClosed: now >= XM.likeUntil && !mutual,
@@ -384,7 +390,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
 
   // ---------- 관리 (비밀번호 확인은 신청소 관리자 API에서 먼저 함) ----------
   if (path === "admin/xmas" && method === "GET") {
-    const rows = (await db.prepare("SELECT * FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded') OR (status='expired' AND created_at>?) ORDER BY created_at DESC").bind(now - 3 * 86400e3).all()).results.map(parse);
+    const rows = (await db.prepare("SELECT * FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded','unmatched') OR (status='expired' AND created_at>?) ORDER BY created_at DESC").bind(now - 3 * 86400e3).all()).results.map(parse);
     const reports = (await db.prepare("SELECT * FROM xm_reports ORDER BY created_at DESC").all()).results;
     // 최근 3일 지워진 신청 — 입금했는데 지워진 경우 되살리기용 (2026-12-08)
     const dropped = (await db.prepare("SELECT id, gender, mbti, birth, region, depositor, note, created_at FROM xm_entries WHERE status='dropped' AND created_at>? ORDER BY created_at DESC").bind(now - 3 * 86400e3).all()).results;
@@ -411,7 +417,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const today = new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
     const vAll = await db.prepare("SELECT COUNT(DISTINCT ip) u, COALESCE(SUM(n),0) v FROM xm_visits").first();
     const vDays = (await db.prepare("SELECT day, COUNT(*) u, SUM(n) v FROM xm_visits GROUP BY day ORDER BY day DESC LIMIT 14").all()).results;
-    const applied = (await db.prepare("SELECT COUNT(DISTINCT uid) n FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded','expired')").first()).n;
+    const applied = (await db.prepare("SELECT COUNT(DISTINCT uid) n FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded','unmatched','expired')").first()).n;
     const bank = (await db.prepare("SELECT * FROM xm_bank ORDER BY id DESC LIMIT 40").all()).results;
     return json({
       dropped, state: st, phase: ph, xm: XM, now, bank, bankHook: `${url.origin}/api/xmas/bank?k=${await bankHookKey(env)}`,
@@ -421,7 +427,8 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
         men: c((r) => real(r) && r.gender === "남"), women: c((r) => real(r) && r.gender === "여"),
         waitMen: c((r) => r.status === "waiting" && r.gender === "남"), waitWomen: c((r) => r.status === "waiting" && r.gender === "여"),
         canMatch: [...fit.values()].filter((f) => f.paired).length, cannotMatch: [...fit.values()].filter((f) => !f.paired).length,
-        paid: c((r) => r.status === "paid"), refundDue: c((r) => r.status === "refund_due"), refunded: c((r) => r.status === "refunded"),
+        paid: c((r) => r.status === "paid"), refundDue: c((r) => r.status === "refund_due"), refunded: c((r) => r.status === "refunded"), unmatched: c((r) => r.status === "unmatched"),
+        noRefundMen: c((r) => r.no_refund && r.status !== "waiting" && r.status !== "expired"),
         revenue: rows.filter((r) => r.status === "paid").reduce((a, r) => a + (r.amount || 0), 0),
         matched: c((r) => r.status === "paid" && r.match_id) / 2,
         mutual: c((r) => r.gender === "남" && r.liked && byId.get(r.match_id)?.liked),
@@ -430,10 +437,15 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
         region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
         fit: fit.get(r.id) || null,
-        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null,
+        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null, noRefund: !!r.no_refund,
         refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
       reports,
     });
+  }
+  // 남성 '환불 없음' 시작/끄기 — 켠 시각 이후 신청한 남성만 적용 (2026-12-10)
+  if (path === "admin/xmas/men-norefund" && method === "POST") {
+    await setState(db, "menNoRefund", body.on ? String(now) : "");
+    return json({ ok: true });
   }
   if (path === "admin/xmas/open" && method === "POST") {
     await setState(db, "open", body.open ? "1" : "0");
@@ -510,24 +522,26 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const pairs = runMatch(all);
     const used = new Set(pairs.flatMap((p) => [p.m.id, p.f.id]));
     const alone = all.filter((e) => !used.has(e.id));
-    const row = (e) => ({ id: e.id, gender: e.gender, mbti: e.mbti, birth: e.birth, region: e.region, intro: e.intro });
+    const row = (e) => ({ id: e.id, gender: e.gender, mbti: e.mbti, birth: e.birth, region: e.region, intro: e.intro, noRefund: !!e.no_refund });
     if (method === "GET") return json({ pairs: pairs.map((p) => ({ m: row(p.m), f: row(p.f), score: p.score, loose: p.loose, level: p.level })), alone: alone.map(row), revenue: pairs.reduce((a, p) => a + (p.m.amount || XM.price) + (p.f.amount || XM.price), 0) });
     if (now < XM.deadline && !body.force) return err("12월 17일 마감 뒤에 확정할 수 있어요");
     if (st.matched) return err("이미 확정했어요");
     // 신청자가 몇 명이든 쿼리 4개로 끝냄 (무료 플랜은 요청당 쿼리 50개 제한) + 한 트랜잭션이라 중간에 실패하면 전부 취소됨 (2026-12-08)
     const links = JSON.stringify(pairs.flatMap((p) => [{ id: p.m.id, to: p.f.id }, { id: p.f.id, to: p.m.id }]));
-    const aloneIds = JSON.stringify(alone.map((e) => e.id));
+    const aloneIds = JSON.stringify(alone.filter((e) => !e.no_refund).map((e) => e.id));
+    const keepIds = JSON.stringify(alone.filter((e) => e.no_refund).map((e) => e.id));   // 환불 없음에 동의한 남성 (2026-12-10)
     await db.batch([
       // 짝이 된 사람은 환불할 일이 없으니 환불 계좌를 바로 지움
       db.prepare(`UPDATE xm_entries SET match_id=(SELECT json_extract(value,'$.to') FROM json_each(?) WHERE json_extract(value,'$.id')=xm_entries.id),
         refund_bank=NULL, refund_number=NULL WHERE status='paid' AND id IN (SELECT json_extract(value,'$.id') FROM json_each(?))`).bind(links, links),
       db.prepare("UPDATE xm_entries SET status='refund_due', note='미매칭' WHERE status='paid' AND id IN (SELECT value FROM json_each(?))").bind(aloneIds),
+      db.prepare("UPDATE xm_entries SET status='unmatched', note='미매칭 (환불 없음 동의)', refund_bank=NULL, refund_number=NULL WHERE status='paid' AND id IN (SELECT value FROM json_each(?))").bind(keepIds),
       db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting'"),   // 확정 때까지 입금 확인 안 된 신청은 정리
       db.prepare("INSERT INTO xm_state (k, v) VALUES ('matched','1') ON CONFLICT(k) DO UPDATE SET v=excluded.v"),
     ]);
     // 확정 뒤 검산: 짝 수·혼자 수가 미리보기와 같은지
-    const chk = await db.prepare("SELECT SUM(match_id IS NOT NULL AND status='paid') m, SUM(status='refund_due') a FROM xm_entries").first();
-    return json({ pairs: pairs.length, alone: alone.length, check: { linked: chk.m, refundDue: chk.a, ok: chk.m === pairs.length * 2 } });
+    const chk = await db.prepare("SELECT SUM(match_id IS NOT NULL AND status='paid') m, SUM(status IN ('refund_due','unmatched')) a, SUM(status='refund_due') r FROM xm_entries").first();
+    return json({ pairs: pairs.length, alone: alone.length, check: { linked: chk.m, refundDue: chk.r, alone: chk.a, ok: chk.m === pairs.length * 2 && chk.a === alone.length } });
   }
   // 환불 송금 끝냈다고 표시 (지웅이 직접 계좌이체한 뒤)
   if (path === "admin/xmas/refunded" && method === "POST") {
@@ -541,13 +555,13 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   if (path === "admin/xmas/notify" && method === "POST") {
     if (ph !== "reveal") return err("공개 시간(12월 18일 저녁 6시) 뒤에 보낼 수 있어요");
     if (!env.RESEND_API_KEY) return err("RESEND_API_KEY가 없어서 메일을 못 보내요");
-    const list = (await db.prepare("SELECT id, email, status, amount FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded') LIMIT ?").bind(XM.batch).all()).results;
+    const list = (await db.prepare("SELECT id, email, status, amount FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded','unmatched') LIMIT ?").bind(XM.batch).all()).results;
     let sent = 0;
     for (const e of list) {
-      const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : `이번엔 조건 맞는 상대가 없어서 참가비 ${(e.amount || XM.price).toLocaleString()}원은 신청할 때 적은 계좌로 12월 20일까지 전액 돌려드려요. 대신 웅이프 궁합 카드를 준비했어요.`, url.origin));
+      const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : e.status === "unmatched" ? "이번엔 조건 맞는 상대를 찾지 못했어요. 신청할 때 동의하신 대로 참가비는 환불되지 않아요. 대신 웅이프 궁합 카드를 준비했어요." : `이번엔 조건 맞는 상대가 없어서 참가비 ${(e.amount || XM.price).toLocaleString()}원은 신청할 때 적은 계좌로 12월 20일까지 전액 돌려드려요. 대신 웅이프 궁합 카드를 준비했어요.`, url.origin));
       if (ok) { await db.prepare("UPDATE xm_entries SET notified=1 WHERE id=?").bind(e.id).run(); sent++; }
     }
-    const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded')").first();
+    const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded','unmatched')").first();
     return json({ sent, left: left.n });
   }
   if (path === "admin/xmas/report" && method === "POST") {

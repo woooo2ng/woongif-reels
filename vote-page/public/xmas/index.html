@@ -62,6 +62,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .barnote{text-align:center;font-size:12px;font-weight:800;color:var(--sub);margin:0 0 8px}
 .chk{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:13px;font-weight:700;line-height:1.45;color:var(--sub2)}.chk input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--ink)}
 .hint{margin:8px 2px 0;font-size:12px;line-height:1.5;color:var(--sub)}
+.urgent{margin:0 0 14px;padding:14px 16px;border-radius:16px;background:#e0474f;color:#fff;border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}.urgent b.t{display:inline-block;padding:2px 8px;border-radius:99px;background:#fff;color:#e0474f;font-size:12px;font-weight:900;letter-spacing:.5px}.urgent p{margin:8px 0 0;font-size:14px;line-height:1.55;font-weight:800}.urgent small{display:block;margin-top:6px;font-size:12px;font-weight:700;opacity:.9}
 .tip{display:flex;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:#fff6cc;border:2px solid var(--ink);font-size:13px;font-weight:800;line-height:1.45}
 .ages{margin-top:8px;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:6px 14px}
 .age{display:flex;align-items:center;justify-content:space-between;padding:10px 0}.age+.age{border-top:1.5px solid #eee}.ages.off .age{opacity:.35}
@@ -108,7 +109,7 @@ const HEART = '<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColo
 const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
 
 let C = null, VIEW = "main", RES = null, ERR = "";
-const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], flex: true, near: false, ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", refundBank: "", refundNumber: "", refundHolder: "", terms: false };
+const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], flex: true, near: false, ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", insta: "", email: "", refundBank: "", refundNumber: "", refundHolder: "", terms: false, noRefundAgree: false };
 const app = $("#app");
 const dday = () => Math.max(0, Math.ceil((C.deadline - Date.now()) / 86400e3));
 const ageText = (m) => m.ageUp === ANY && m.ageDown === ANY ? "상관없어요" : `${m.ageUp === ANY ? "~" : m.birth - m.ageUp}~${m.ageDown === ANY ? "" : Math.min(C.maxBirth, m.birth + m.ageDown)}년생`;
@@ -127,19 +128,21 @@ function cardHtml(card, sample) {
     <div class="lines">${card.good.map((g) => `<div><b class="g">잘 맞는 점</b> ${esc(g)}</div>`).join("")}${card.care.map((c) => `<div style="margin-top:4px"><b class="c">조심할 점</b> ${esc(c)}</div>`).join("")}</div>
   </div>`;
 }
+// 긴급 공지: 남성 신청이 많아 성비 맞추기 — 공지 뒤 신청한 남성은 상대가 없어도 환불 없음 (지웅 결정, 2026-12-10)
+const URGENT = () => C && C.menNoRefund ? `<div class="urgent" role="alert"><b class="t">📢 긴급 공지</b><p>남성 신청이 많아져서 성비를 맞추고 있어요.<br>지금부터 신청하는 <u>남성분</u>은 조건 맞는 상대가 없어도 <u>참가비가 환불되지 않아요.</u></p><small>공지 전에 신청한 분은 원래대로 전액 환불돼요 · 여성분은 그대로 전액 환불 · 상대가 없으면 웅이프 궁합 카드를 드려요</small></div>` : "";
 const legal = `<nav class="legal" aria-label="약관"><a href="/terms.html#xmas">이용약관</a><a href="/refund.html#xmas">환불정책</a><a href="/privacy.html#xmas">개인정보처리방침</a></nav>`;
 
 // ---------- 1. 첫 화면 ----------
 function vMain() {
   const live = C.open && C.phase === "open";
-  app.innerHTML = `<div class="hero">
+  app.innerHTML = `<div class="hero">${URGENT()}
     <div class="top"><a class="brand" href="/"><b>웅이프</b><span>만약에 신청소</span></a>${C.kakao && !C.loggedIn ? `<a class="pill" href="${loginUrl()}">카카오 로그인</a>` : ""}</div>
     <div style="display:flex;gap:6px;margin-top:6px"><span class="tag" style="background:var(--yel);transform:rotate(-2deg)">크리스마스 이벤트</span>${C.phase === "open" ? `<span class="tag" style="background:var(--red);color:#fff">신청 마감 D-${dday()}</span>` : ""}</div>
     ${C.applied ? `<div class="applied">🎄 지금까지 <b>${C.applied.toLocaleString()}명</b>이 신청했어요</div>` : ""}
     <h1 class="ol" style="margin-top:14px;font-size:40px;line-height:1.15;letter-spacing:-1px">올해 크리스마스엔<br>MBTI 궁합으로<br>만나 볼래요?</h1>
     <p class="lead">원하는 MBTI를 고르면 웅이프가 궁합 제일 좋은 상대를 찾아 드려요. 결과는 크리스마스 전 <b style="color:var(--yel)">12월 18일 저녁 6시</b>에 공개!</p>
     <img class="heroimg" src="/xmas/hero.jpg" alt="눈 오는 밤, 크리스마스 트리 옆 벤치에 혼자 앉아 손을 든 웅이">
-    <div class="guard"><i>${SHIELD}</i><div><b style="display:block;font-size:18px;font-weight:900;line-height:1.3">원하는 MBTI 상대가 없으면<br>전액 환불</b><small style="display:block;margin-top:2px;font-size:12px;font-weight:800;color:#145c33">손해 볼 일 없이 신청하세요</small></div></div>
+    <div class="guard"><i>${SHIELD}</i><div><b style="display:block;font-size:18px;font-weight:900;line-height:1.3">원하는 MBTI 상대가 없으면<br>전액 환불</b><small style="display:block;margin-top:2px;font-size:12px;font-weight:800;color:#145c33">${C.menNoRefund ? "여성 · 공지 전 신청한 남성 기준 (공지 후 남성은 환불 없음)" : "손해 볼 일 없이 신청하세요"}</small></div></div>
   </div>
   <section class="sec"><h2>이렇게 진행돼요</h2><ol class="steps">
     <li><span class="n">1</span><div><b>신청하고 입금해요</b><small>내 MBTI와 원하는 MBTI를 고르고 계좌이체로 신청해요. 12월 17일 밤 12시까지 받아요.</small></div></li>
@@ -148,6 +151,7 @@ function vMain() {
   </ol></section>
   <section class="sec"><h2>결과와 함께 받는 궁합 카드</h2><div style="margin-top:12px">${cardHtml({ a: "ENFP", b: "INFJ", score: 95, title: "크리스마스 찰떡 궁합", good: ["현실 감각 + 상상력, 서로 안 보이던 걸 보여 줘요"], care: ["약속 시간 5분 전 vs 5분 후 도착"] }, true)}</div></section>
   <section class="sec"><h2>꼭 읽어 주세요</h2><ul class="notes">
+    ${C.menNoRefund ? `<li><b style="color:var(--red)">남성 신청이 많아 성비를 맞추고 있어요. 공지 후 신청한 남성분은 조건 맞는 상대가 없어도 참가비가 환불되지 않아요.</b></li>` : ""}
     <li>성인(${C.maxBirth}년생까지)만 신청할 수 있어요.</li>
     <li>서로가 원하는 MBTI, 나이, 지역 조건이 맞는 사람끼리 매칭돼요. 맞는 상대가 없으면 신청할 때 적은 계좌로 12월 20일까지 전액 돌려드려요. ('다른 MBTI도 괜찮아요'·'최대한 비슷한 상대로'를 고르면 조건과 조금 다른 상대와 매칭될 수 있고, 이때는 환불되지 않아요.)</li>
     <li>결과 공개 후 12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요. 이때는 매칭이 된 것이라 환불되지 않아요.</li>
@@ -173,9 +177,10 @@ function vApply() {
   const av = (v) => v === 0 ? "안 돼요" : v >= 10 ? "10살+" : "~" + v + "살";
   app.innerHTML = `<div class="head"><button id="back" aria-label="뒤로">${BACK}</button><b style="font-size:17px;font-weight:900">${edit ? "조건 수정" : "크리스마스 매칭 신청"}</b></div>
   ${ERR ? `<div class="err" role="alert">${esc(ERR)}</div>` : ""}
-  <div class="form">
+  <div class="form">${edit ? "" : URGENT()}
     <div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="2.5" stroke-linecap="round" aria-hidden="true" style="flex:none"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>MBTI·나이·지역 조건을 넓힐수록 매칭 확률이 올라가요</div>
-    <div><div class="lbl">성별</div><div class="grid g2">${["남", "여"].map((g) => `<button class="chip big ${F.gender === g ? "on" : ""}" data-g="${g}">${g === "남" ? "남자" : "여자"}</button>`).join("")}</div></div>
+    <div><div class="lbl">성별</div><div class="grid g2">${["남", "여"].map((g) => `<button class="chip big ${F.gender === g ? "on" : ""}" data-g="${g}">${g === "남" ? "남자" : "여자"}</button>`).join("")}</div>
+      ${!edit && C.menNoRefund && F.gender === "남" ? `<label class="chk" style="margin-top:10px;padding:12px;border-radius:12px;background:#ffe8ec;border:2px solid #e0474f"><input type="checkbox" id="nra" ${F.noRefundAgree ? "checked" : ""}><span><b style="color:#a3102e">남성 신청: 조건 맞는 상대가 없어도 참가비 ${C.price.toLocaleString()}원은 환불되지 않는 것에 동의해요 (필수)</b><br>남성 신청이 많아 성비를 맞추기 위한 조치예요. 상대가 없으면 웅이프 궁합 카드를 드려요.</span></label>` : ""}</div>
     <div><label class="lbl" for="birth">출생연도</label>
       <select class="inp" id="birth"><option value="">골라 주세요</option>${years.map((y) => `<option value="${y}" ${String(F.birth) === String(y) ? "selected" : ""}>${y}년생</option>`).join("")}</select>
       ${edit ? "" : `<label class="chk"><input type="checkbox" id="adult" ${F.adult ? "checked" : ""}>만 19세 이상 성인이에요</label>`}</div>
@@ -204,7 +209,7 @@ function vApply() {
     <label class="chk" style="margin-top:0"><input type="checkbox" id="near" ${F.near ? "checked" : ""}><span><b style="color:var(--ink)">조건에 딱 맞는 상대가 없으면 환불 대신, 최대한 비슷한 상대로 매칭해 주세요</b></span></label>
     ${edit ? "" : `<div class="pay"><div style="display:flex;justify-content:space-between;align-items:baseline"><b style="font-size:15px">크리스마스 MBTI 매칭 참가비</b><b style="font-size:22px;font-weight:900">${C.price.toLocaleString()}원</b></div>
       <div style="margin-top:6px;font-size:12px;line-height:1.55;color:var(--sub)">매칭 상대 1명 + 웅이프 궁합 카드 · 계좌이체<br>신청하면 입금 계좌가 나와요. <b>${C.depositMinutes}분 안에</b> 입금하면 신청 완료!<br>은행 앱을 미리 열어 두세요</div>
-      <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7d6;font-size:12px;line-height:1.55;font-weight:700">참가비는 장난 신청을 막기 위한 거예요.<br>조건 맞는 상대가 없으면 12월 20일까지 전액 돌려드려요.</div>
+      <div style="margin-top:8px;padding:8px 10px;border-radius:10px;background:#fff7d6;font-size:12px;line-height:1.55;font-weight:700">참가비는 장난 신청을 막기 위한 거예요.<br>${C.menNoRefund && F.gender === "남" ? `<b style="color:#a3102e">남성분은 조건 맞는 상대가 없어도 환불되지 않아요.</b> (위 동의 필수)` : "조건 맞는 상대가 없으면 12월 20일까지 전액 돌려드려요."}</div>
       <label class="chk"><input type="checkbox" id="terms" ${F.terms ? "checked" : ""}><span><a href="/terms.html#xmas" target="_blank">이용약관</a>, <a href="/refund.html#xmas" target="_blank">환불정책</a>에 동의하고, 매칭을 위한 <a href="/privacy.html#xmas" target="_blank">개인정보 수집</a>(이벤트 후 삭제)에 동의해요</span></label></div>`}
   </div>
   <div class="bar"><button class="cta" id="submit">${edit ? "수정 저장하기" : "신청하고 입금 계좌 받기"}</button></div>`;
@@ -215,7 +220,7 @@ function igPreview() {
   $("#igbox").innerHTML = /^[A-Za-z0-9._]{1,30}$/.test(v) ? `<a class="iglink" href="https://www.instagram.com/${encodeURIComponent(v)}/" target="_blank" rel="noopener"><span>instagram.com/${esc(v)} 맞나요?</span><span style="flex:none;color:var(--red)">눌러서 확인 →</span></a>` : "";
 }
 function bindApply(edit) {
-  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#flex")) F.flex = $("#flex").checked; if ($("#near")) F.near = $("#near").checked; if ($("#terms")) F.terms = $("#terms").checked; };
+  const keep = () => { F.intro = $("#intro").value; F.insta = $("#insta").value; F.refundBank = $("#rbank").value; F.refundNumber = $("#rnum").value; F.refundHolder = $("#rholder").value; if ($("#adult")) F.adult = $("#adult").checked; if ($("#flex")) F.flex = $("#flex").checked; if ($("#near")) F.near = $("#near").checked; if ($("#terms")) F.terms = $("#terms").checked; if ($("#nra")) F.noRefundAgree = $("#nra").checked; };
   const re = () => { keep(); const y = window.scrollY; vApply(); window.scrollTo(0, y); };
   $("#back").onclick = () => { keep(); VIEW = edit ? (C.me.status === "waiting" ? "deposit" : "done") : "main"; render(); };
   app.querySelectorAll("[data-g]").forEach((b) => b.onclick = () => { F.gender = b.dataset.g; re(); });
@@ -235,7 +240,7 @@ function bindApply(edit) {
 }
 function payload() {
   return { gender: F.gender, birth: Number(F.birth), adult: F.adult, mbti: F.mbti, wants: F.wants, flex: F.flex, near: F.near, ageUp: F.anyAge ? ANY : F.ageUp, ageDown: F.anyAge ? ANY : F.ageDown,
-    region: F.region, regions: F.regions, intro: F.intro, insta: F.insta, email: F.email, refundBank: F.refundBank, refundNumber: F.refundNumber, refundHolder: F.refundHolder, terms: F.terms };
+    region: F.region, regions: F.regions, intro: F.intro, insta: F.insta, email: F.email, refundBank: F.refundBank, refundNumber: F.refundNumber, refundHolder: F.refundHolder, terms: F.terms, noRefundAgree: F.gender === "남" && F.noRefundAgree };
 }
 async function submit(edit) {
   const btn = $("#submit"); btn.disabled = true;
@@ -438,11 +443,21 @@ function openReport() {
 }
 function vRefund() {
   const c = RES.card, refunded = RES.refunded;
+  if (RES.noRefund) { vNoRefund(); return; }
   app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:#fff">12월 18일 저녁 6시 매칭 결과</span>
     <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번엔 조건 맞는<br>상대가 없었어요</h1><p class="lead">원하는 MBTI·나이·지역이 서로 맞는 신청자를 찾지 못했어요</p></div>
     <div style="margin-top:20px;background:#e8f6ec;color:#145c33;border:2px solid var(--ink);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
       <div><b style="font-size:16px">${refunded ? `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 전액 환불 완료` : `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 12월 20일까지 전액 돌려드려요`}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">${refunded ? "신청할 때 적은 계좌로 보내 드렸어요." : `신청할 때 적은 계좌(${esc(RES.me.refundBank)} ${esc(RES.me.refundNumber)})로 영업일 3일 안에 보내 드려요.`}</small></div></div>
+    <div class="card" style="margin-top:18px"><div style="font-size:12px;font-weight:800;color:var(--lt2)">대신 받는 웅이프 궁합 카드</div><p style="margin:6px 0 0;font-size:14px;line-height:1.55;font-weight:600">${c.a}와 궁합 제일 좋은 웅이프 캐릭터예요</p>
+      <div class="vs"><b class="ol">${c.a}</b><span>♥</span><b class="ol">${c.b}</b></div><div class="score"><b>${c.score}</b><span>점</span></div><div class="ctitle">${esc(c.title)}</div>
+      <a class="btn y" href="/sogaeting/" style="margin-top:16px;height:52px">${c.b} 캐릭터랑 소개팅하러 가기</a></div></div>`;
+}
+// 환불 없음에 동의하고 신청한 남성 중 짝 없는 사람 (2026-12-10)
+function vNoRefund() {
+  const c = RES.card;
+  app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:#fff">12월 18일 저녁 6시 매칭 결과</span>
+    <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번엔 조건 맞는<br>상대가 없었어요</h1><p class="lead">원하는 MBTI·나이·지역이 서로 맞는 신청자를 찾지 못했어요.<br>신청할 때 동의하신 대로 참가비는 환불되지 않아요.</p></div>
     <div class="card" style="margin-top:18px"><div style="font-size:12px;font-weight:800;color:var(--lt2)">대신 받는 웅이프 궁합 카드</div><p style="margin:6px 0 0;font-size:14px;line-height:1.55;font-weight:600">${c.a}와 궁합 제일 좋은 웅이프 캐릭터예요</p>
       <div class="vs"><b class="ol">${c.a}</b><span>♥</span><b class="ol">${c.b}</b></div><div class="score"><b>${c.score}</b><span>점</span></div><div class="ctitle">${esc(c.title)}</div>
       <a class="btn y" href="/sogaeting/" style="margin-top:16px;height:52px">${c.b} 캐릭터랑 소개팅하러 가기</a></div></div>`;
