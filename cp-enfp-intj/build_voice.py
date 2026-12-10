@@ -3,7 +3,8 @@ import json, subprocess, numpy as np, os
 SR = 48000
 B = [0.0,3.84,7.84,10.4,14.48,19.56,21.52,22.8,25.76,28.4,31.68,33.52,38.08,42.56,46.96,49.52,52.32,54.8,59.68,62.72,66.72]
 E = [3.76,7.76,10.32,14.4,19.44,21.36,22.72,25.68,28.32,31.6,33.44,38.0,42.48,46.88,49.44,52.24,54.72,59.6,62.64,66.64,68.08]
-PER = [4,3,4,2,3,3,2]
+PER = [3,3,4,2,3,3,2]   # v2(지웅): 첫 문장 'ENFP 남자랑 INTJ 여자가 사귀면?' 내레이션 뺌 — 타이틀이 안내
+SKIP = 1
 def load(f):
     r = subprocess.check_output(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-'])
     return np.frombuffer(r, np.float32).copy()
@@ -21,7 +22,7 @@ os.makedirs('audio', exist_ok=True); os.makedirs('parts', exist_ok=True)
 def mean(f):
     v = subprocess.run(['ffmpeg','-i',f,'-af','volumedetect','-f','null','-'], capture_output=True, text=True).stderr
     return float(v.split('mean_volume:')[1].split('dB')[0])
-V = []; CAPT = []; GAP = 0.2; k = 0; sus = []
+V = []; CAPT = []; GAP = 0.2; k = SKIP; sus = []
 for si, n in enumerate(PER):
     segs = []
     for j in range(n):

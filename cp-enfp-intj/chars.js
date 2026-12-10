@@ -89,3 +89,18 @@ function signOn(p,text='투명인간 모드'){const s=labelSprite(text,{fs:64,bg
 function hotpack(){const m=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.02,0.14),new THREE.MeshLambertMaterial({map:canvasTex(200,140,(x,w,h)=>{x.fillStyle='#fff';x.fillRect(0,0,w,h);x.fillStyle='#ff6b5a';x.fillRect(0,0,w,26);x.fillStyle='#ff6b5a';x.font=`900 44px ${FONT}`;x.textAlign='center';x.fillText('핫팩',w/2,96)})}));return m}
 // 말풍선은 소품(파라솔·덕트 등)에 가리지 않게 항상 앞에
 {const _mb=makeBubble;makeBubble=function(text,o){const s=_mb(text,o);s.material.depthTest=false;s.renderOrder=20;return s}}
+// 말풍선이 화면 위(인스타 UI·칩 영역)나 좌우로 벗어나면 렌더 직전에 화면 안쪽으로 끌어내림 (그 프레임만, 렌더 후 원위치)
+{const _r=renderer.render.bind(renderer);const right=new THREE.Vector3(),up=new THREE.Vector3(),wp=new THREE.Vector3(),q=new THREE.Vector3();
+ const TOPMIN=640,SIDE=30;
+ renderer.render=function(scene,cam){const adj=[];
+  if(cam.isPerspectiveCamera){cam.updateMatrixWorld();right.setFromMatrixColumn(cam.matrixWorld,0);up.setFromMatrixColumn(cam.matrixWorld,1);
+   for(const o of scene.children){if(!o.isSprite||o.renderOrder!==20||!o.visible||o.scale.y<0.02)continue;
+    const p0=o.position.clone();let moved=false;
+    for(let i=0;i<80;i++){wp.copy(o.position);
+      const top=(1-q.copy(wp).addScaledVector(up,o.scale.y).project(cam).y)/2*H;
+      const lx=(q.copy(wp).addScaledVector(right,-o.scale.x/2).project(cam).x+1)/2*W,rx=(q.copy(wp).addScaledVector(right,o.scale.x/2).project(cam).x+1)/2*W;
+      const dy=top<TOPMIN?-1:0,dx=lx<SIDE?1:(rx>W-SIDE?-1:0);if(!dy&&!dx)break;moved=true;
+      o.position.addScaledVector(up,dy*0.025).addScaledVector(right,dx*0.025)}
+    if(moved)adj.push([o,p0])}}
+  _r(scene,cam);adj.forEach(([o,p])=>o.position.copy(p))};
+ window.bubbleTops=(scene,cam)=>0;}

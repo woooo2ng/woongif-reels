@@ -150,13 +150,13 @@ S[0]=()=>{
   const sc=el(`<div class="score"><div class="sh"><span>INTJ 속마음 채점표</span><span>✎</span></div><div class="sl" id="l0"><span>말 너무 많음</span><b>-10</b></div><div class="sl" id="l1"><span>웃음소리 큼</span><b>-10</b></div><div class="sl" id="l2"><span>케이크 사진 12장</span><b>-5</b></div><div class="sl" id="l3"><span>길고양이 핫팩</span><b class="g">+100</b></div><div class="tot"><span style="color:#fff">총점</span><span id="tt">50</span></div></div>`);
   const L=[0,1,2,3].map(i=>sc.querySelector('#l'+i)),TT=sc.querySelector('#tt');
   const ch=chip('첫인상 25점 · 최종 125점',230);ch.style.fontSize='50px';
-  const C1=capAt(0,1),C2=capAt(0,2),C3=capAt(0,3),CUT=C3+0.05,PACK=C3+1.0,P100=C3+2.4,AFT=P100+0.5,CH=P100+0.75;
+  const C1=2.0,C2=capAt(0,1),C3=capAt(0,2),CUT=C3+0.05,PACK=C3+1.0,P100=C3+2.4,AFT=P100+0.5,CH=P100+0.75;
   const LT=[C2+0.35,C2+1.05,C2+1.75];
   ev(0,0.05,'pop',0.6);ev(0,0.7,'pop',0.6);ev(0,1.6,'pop',0.6);ev(0,C1,'page',1);
   LT.forEach((t,i)=>ev(0,t,'beep',0.7));ev(0,C2+1.65,'shutter',0.9);ev(0,C2+1.85,'shutter',0.9);
   ev(0,CUT,'swoosh',0.8);ev(0,C3+0.3,'steps',0.6);ev(0,C3+0.55,'meow',1);ev(0,PACK,'pop',0.5);ev(0,PACK+0.5,'meow2',1);ev(0,P100,'sparkle',1.2);ev(0,P100+0.05,'ping',1);ev(0,AFT,'pop',0.6);ev(0,CH,'ping',0.8);
   return t=>{
-    titleOut(tag,t1,t2,t,C1-0.35);
+    titleOut(tag,t1,t2,t,C1-0.25);
     // 채점표
     if(t>C1){popEl(sc,t,C1);}else sc.style.opacity=0;
     L.forEach((l,i)=>{const t0=i<3?LT[i]:P100;l.style.display=t>t0?'flex':'none';l.style.transform=`scale(${pop((t-t0)/0.25)})`});
@@ -169,7 +169,7 @@ S[0]=()=>{
       eu.arms[0].rotation.x=-0.9+Math.sin(t*7)*0.5;eu.arms[0].rotation.z=-0.3+Math.sin(t*5)*0.2;
       const shoot=t>C2+1.5&&t<C2+2.1;ph.visible=shoot;eu.arms[1].rotation.x=shoot?-2.1:-0.9+Math.sin(t*6+1)*0.4;eu.head.rotation.z=Math.sin(t*4)*0.1;
       flash.visible=shoot&&((t-C2-1.6)%0.2<0.07);
-      tb.forEach((b,i)=>{const t0=0.05+i*0.85;const on=t>t0&&t<t0+1.6;b.position.set(-0.95+(i%2)*0.25,2.05+(i%2)*0.34,0.3);scaleBubble(b,on?pop((t-t0)/0.22):0)});
+      tb.forEach((b,i)=>{const t0=0.05+i*0.85;const on=t>t0&&t<t0+1.6;b.position.set(-0.95+(i%2)*0.25,1.85+(i%2)*0.26,0.3);scaleBubble(b,on?pop((t-t0)/0.22):0)});
       const wu=Wm.userData;wFace(Wm,'flat');wu.arms.forEach(a=>a.rotation.x=-1.0);wu.head.rotation.y=Math.sin(t*0.6)*0.05;wGlint(Wm,LT.some(x=>t>x&&t<x+0.25));
       cam.position.set(-0.1,2.15,6.2-t*0.06);cam.lookAt(-0.05,1.9,0.0);
       caption(0,t);renderer.render(scene,cam);return}
@@ -181,10 +181,10 @@ S[0]=()=>{
     hp.visible=t>PACK-0.3;const hk=ease((t-PACK+0.3)/0.4);hp.position.set(-0.45+hk*0.33,0.35-hk*0.33,0.75-hk*0.05);
     const ck=ease((t-PACK-0.3)/0.5);cat.position.set(-0.1-ck*0.02,0.02+(ck>0.99?0.02:0),0.7);if(t>PACK-0.3&&t<PACK+0.4)catWalk(cat,t*12);else catStill(cat);
     cat.userData.tail.rotation.z=0.5+Math.sin(t*3)*0.3;cat.userData.head.rotation.z=t>PACK+0.4?Math.sin(t*2)*0.15:0;
-    ebC.position.set(-0.8,1.75,0.7);scaleBubble(ebC,t>CUT+0.6&&t<P100?pop((t-CUT-0.6)/0.22):0);
+    ebC.position.set(-0.8,1.6,0.7);scaleBubble(ebC,t>CUT+0.6&&t<P100?pop((t-CUT-0.6)/0.22):0);
     updHearts(hearts,t,PACK+0.6,0.7,0.8);
     wFace(W2,t>AFT?'smileblush':(t>P100?'blush':'flat'));wGlint(W2,t>P100&&t<P100+0.3);
-    after.position.set(0.95,2.1,0.2);scaleBubble(after,t>AFT?pop((t-AFT)/0.25):0);
+    after.position.set(0.95,1.95,0.2);scaleBubble(after,t>AFT?pop((t-AFT)/0.25):0);
     const zk=ease((t-P100+0.3)/1.2);
     camMove(cam2,[-0.2,1.9,6.6],[0.0,1.8,5.6],[-0.25,1.35,0],[0.05,1.35,0],ease(lt/2.5)*0.6+zk*0.4);
     caption(0,t);renderer.render(s2,cam2);
@@ -223,10 +223,10 @@ S[1]=()=>{
     sign.visible=t>C1-0.35;scaleBubble(sign,t>C1-0.35?pop((t-C1+0.35)/0.25):0);
     // 튕겨 나가는 테이프
     if(t>BUR){tape.visible=true;const k=t-BUR;tape.position.set(0.15+k*0.6,0.16+k*1.2-k*k*2.2,0.26);tape.rotation.z=k*9}else tape.position.set(0,0.16,0.255);
-    wb.position.set(0.45,2.05,-0.75);scaleBubble(wb,t>0.25&&t<2.3?pop((t-0.25)/0.22):0);
-    eb.position.set(-1.0,2.25,0.4);scaleBubble(eb,t>2.1&&t<C1-0.2?pop((t-2.1)/0.22):0);
+    wb.position.set(0.45,1.85,-0.75);scaleBubble(wb,t>0.25&&t<2.3?pop((t-0.25)/0.22):0);
+    eb.position.set(-1.0,2.0,0.4);scaleBubble(eb,t>2.1&&t<C1-0.2?pop((t-2.1)/0.22):0);
     th.position.set(-0.8,2.15,-0.15);scaleBubble(th,t>C1+0.8&&t<BUR?pop((t-C1-0.8)/0.25):0);
-    eb2.position.set(-1.1,2.1,-0.15);scaleBubble(eb2,t>BUR?pop((t-BUR)/0.2):0);
+    eb2.position.set(-1.1,1.9,-0.15);scaleBubble(eb2,t>BUR?pop((t-BUR)/0.2):0);
     // INTJ: 책 → 폭발에 한숨, 입꼬리 살짝
     const wu=Wm.userData;wu.arms.forEach(a=>a.rotation.x=-1.1);wu.head.rotation.x=t<BUR?0.12:-0.05;wu.head.rotation.y=t>BUR+0.1?0.45:(t<2.3?0.25:0);
     wFace(Wm,t>BUR+0.5?'smile':(t>BUR?'oh':'flat'));
@@ -284,7 +284,7 @@ S[2]=()=>{
         if(i===1){const k=Math.abs(Math.sin(t*5));u.arms[1].rotation.x=-0.2-k*2.6;u.hip.position.y=0.8-k*0.12;u.legs.forEach(l=>l.rotation.x=-k*0.5)}
         if(i===2){u.arms[1].rotation.x=-1.2;u.arms[1].rotation.z=Math.sin(t*16)*0.4;u.arms[0].rotation.x=-1.0;u.head.rotation.z=Math.sin(t*5)*0.1}
         pf[i](t,gone-0.05,X[i],1.2,0.2);
-        TB[i].position.set(X[i],2.2+(i===1?0.3:0),0.15);scaleBubble(TB[i],t>0.15+i*0.55&&t<gone?pop((t-0.15-i*0.55)/0.22):0);
+        TB[i].position.set(X[i],2.0+(i===1?0.25:0),0.15);scaleBubble(TB[i],t>0.15+i*0.55&&t<gone?pop((t-0.15-i*0.55)/0.22):0);
         ST[i].position.set(X[i]*0.75+(i===1?0.3:0),1.15+(i===1?-0.4:0),0.5);scaleBubble(ST[i],t>gone+0.12?pop((t-gone-0.12)/0.2):0);ST[i].material.rotation=-0.15;
         setDust(D[i],ease((t-gone)/0.6))});
       camMove(cam,[0,2.0,8.6],[0,1.9,8.0],[0,1.45,-0.5],[0,1.45,-0.5],ease(t/CUT));
@@ -370,8 +370,8 @@ S[3]=()=>{
     E3.position.z=-1.05+dk*0.35;eFace(E3,t>TAN?'oh':'pout');standPose(E3);
     if(t>TAN){armUp(E3,0,0.6);armUp(E3,1,0.6);E3.userData.hip.position.y=0.8+hop(t,TAN,TAN+0.3,0.08)}
     wFace(W3,'flat');W3.userData.arms[1].rotation.x=t>SAY-0.2?-1.45:-0.3;
-    wb3.position.set(0.55,2.05,0.2);scaleBubble(wb3,t>SAY&&t<TAN+0.1?pop((t-SAY)/0.22):0);
-    eb3.position.set(-0.05,2.45,-0.7);scaleBubble(eb3,t>TAN?pop((t-TAN)/0.2):0);
+    wb3.position.set(0.55,1.9,0.2);scaleBubble(wb3,t>SAY&&t<TAN+0.1?pop((t-SAY)/0.22):0);
+    eb3.position.set(-0.05,2.2,-0.7);scaleBubble(eb3,t>TAN?pop((t-TAN)/0.2):0);
     cam3.position.set(-0.2,1.9,4.6);cam3.lookAt(0.25,1.45,-0.5);
     caption(3,t);renderer.render(s3,cam3);
   };
@@ -432,8 +432,8 @@ S[4]=()=>{
       const eu=E.userData;eFace(E,t>2.4?'frown':'grin');eu.arms[0].rotation.x=t<1.8?-2.4:-0.9;eu.arms[0].rotation.z=t<1.8?-0.3:0;eu.arms[1].rotation.x=-1.0;
       eu.head.rotation.x=t>2.4?0.3:0;eu.hip.rotation.x=t>2.4?0.18:0;
       wFace(Wm,'flat');Wm.userData.arms.forEach(a=>a.rotation.x=-1.0);wGlint(Wm,t>1.6&&t<1.85);
-      eb.position.set(-0.35,2.0,0.45);scaleBubble(eb,t>0.25&&t<2.0?pop((t-0.25)/0.22):0);
-      wb.position.set(0.35,2.4,0.45);scaleBubble(wb,t>1.6?pop((t-1.6)/0.22):0);
+      eb.position.set(-0.35,1.75,0.45);scaleBubble(eb,t>0.25&&t<2.0?pop((t-0.25)/0.22):0);
+      wb.position.set(0.35,2.0,0.45);scaleBubble(wb,t>1.6?pop((t-1.6)/0.22):0);
       camMove(cam,[0,2.0,6.4],[0,1.9,5.8],[0,1.45,0],[0,1.45,0],ease(t/CUT));
       caption(4,t);renderer.render(scene,cam);return}
     smk(t);
@@ -445,10 +445,10 @@ S[4]=()=>{
     fr.forEach((p,i)=>{const u=p.userData;if(!slam){u.arms[0].rotation.x=-1.6+Math.sin(t*9+i)*0.2;u.head.rotation.z=Math.sin(t*6+i)*0.1}
       else{u.arms.forEach(a=>a.rotation.x=-0.9);u.head.rotation.z=0;p.position.x=[-0.95,0.95][i]+Math.sin(t*50+i)*(t<SL+0.3?0.01:0)}});
     [ice,ice2].forEach((s,i)=>{s.position.set([-0.95,0.95][i],1.4,[0.2,0.2][i]);s.visible=t>SL+0.3;s.material.opacity=0.55});
-    dots.forEach((b,i)=>{b.position.set([-1.0,1.0][i],1.95,[0.2,0.2][i]);scaleBubble(b,t>SL+0.4&&t<SL+1.2?pop((t-SL-0.4)/0.2):0)});
-    fb.position.set(-0.55,2.15,0.2);scaleBubble(fb,t>FR&&t<SL?pop((t-FR)/0.22):0);
+    dots.forEach((b,i)=>{b.position.set([-1.0,1.0][i],1.7,[0.2,0.2][i]);scaleBubble(b,t>SL+0.4&&t<SL+1.2?pop((t-SL-0.4)/0.2):0)});
+    fb.position.set(-0.55,1.95,0.2);scaleBubble(fb,t>FR&&t<SL?pop((t-FR)/0.22):0);
     eFace(E2,t>HE?'heart':(slam?'oh':'frown'));E2.userData.head.rotation.x=!slam?0.25:0;
-    wb2.position.set(0.15,2.35,-0.6);scaleBubble(wb2,slam?pop((t-SL)/0.22):0);
+    wb2.position.set(0.15,2.1,-0.6);scaleBubble(wb2,slam?pop((t-SL)/0.22):0);
     updHearts(hearts,t,HE,1.9,0.8);
     const shake=slam&&t<SL+0.25?Math.sin(t*90)*0.03:0;
     camMove(cam2,[0+shake,2.3,5.4],[0.1,2.15,4.6],[0,1.45,-0.2],[0.05,1.45,-0.2],ease((t-CUT)/3.5));
@@ -488,7 +488,7 @@ S[5]=()=>{
   const winC=document.createElement('canvas');
   const R3=intjRoom(s3,{dark:true,screen:failT,win:{top:'#06081c',bot:'#141a44'}});
   const lamp=glowSprite('rgba(255,210,150,1)',2.6);lamp.position.set(1.05,1.6,-1.4);lamp.material.opacity=0.6;s3.add(lamp);
-  const W3=mkW();W3.position.set(0.45,0,-0.75);seatPerson(W3,0.62);s3.add(W3);
+  const W3=mkW();W3.position.set(0.8,0,-0.75);seatPerson(W3,0.62);s3.add(W3);
   const E3=mkE();E3.position.set(-0.2,0,-0.75);seatPerson(E3,0.6);signOn(E3);s3.add(E3);
   const bk=blanket();bk.scale.set(1.1,1.0,1.1);W3.userData.hip.add(bk);
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200),cam2=new THREE.PerspectiveCamera(50,W/H,0.1,200),cam3=new THREE.PerspectiveCamera(50,W/H,0.1,200);
@@ -517,7 +517,7 @@ S[5]=()=>{
     popEl(clk,t,SOFA+0.1,'translateX(-50%) ');
     eFace(E3,'tape');const eu=E3.userData;eu.arms.forEach(a=>a.rotation.x=-0.9);
     const lk=ease((t-LEAN)/0.8);const wu=W3.userData;huddle(W3);wu.hip.position.y=0.5;
-    W3.rotation.z=lk*0.28;W3.position.x=0.45-lk*0.12;wu.head.rotation.z=lk*0.25;wFace(W3,t>LEAN?'sad':'sad');wTears(W3,t,t>LEAN+0.4);
+    wu.hip.rotation.z=lk*0.3;wu.head.rotation.z=lk*0.22;wFace(W3,t>LEAN?'sad':'sad');wTears(W3,t,t>LEAN+0.4);
     bk.visible=true;
     const zk=ease((t-SOFA)/(CH+1-SOFA));
     camMove(cam3,[0.1,1.9,4.6],[0.15,1.75,3.6],[0.12,1.45,-0.8],[0.15,1.4,-0.8],zk);
