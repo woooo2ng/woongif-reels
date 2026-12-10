@@ -368,3 +368,6 @@ DOM 인스타 스토리 카드(진행 바·작성자·반응 줄), 정지/출발
 ## jp-ep(sp)-enfp-zombie (woong_if #26, 일본판 ENFP 좀비편)
 - 원작 sp-enfp-zombie v3 일본어화. 긴급속보 메일에 ENFP들이 답장하며 302호로 모이는 단체방(グループLINE), 좀비 33번째 손님 입장, 좀비끼리 양팔 벌리고 달려와 혼란, 1년 후 모두 좀비지만 단톡방은 살아 있음.
 - 새 연출: 말풍선 `\n` 다중 줄 지원, 현상 배너 폭 자동 맞춤.
+
+## [EN] ISTJ 좀비편 영어판 (woong.if.en #29, en-sp-istj-zombie/) — 2026-12-10
+한국판 sp-istj-zombie 장면 그대로(새 연출 없음). 화면 글씨·자막·음성만 영어로: 주민센터 → CITY HALL 창구, 번호표 → TICKET / Now serving, 감염 신청서 → Infection Form(Name·Address·Reason·Photo ID·Signature), 반려 도장 → DENIED, 긴급재난문자 → EMERGENCY ALERT, 업무 종료 → CLOSED · Back tomorrow 9:00, 엔딩 Which type is next? / Tell us in the comments. 좀비 신음은 한국판 클립 재사용.
