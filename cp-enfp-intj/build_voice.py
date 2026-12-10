@@ -14,6 +14,15 @@ def quiet(a, b):
     i0, i1 = max(0, int(a*100)), min(len(e10)-1, int(b*100)); return (i0+int(np.argmin(e10[i0:i1])))/100+0.005
 N = len(B)
 CUT = [0.0]+[quiet(E[k]-0.3, B[k+1]+0.3) for k in range(N-1)]+[len(x)/SR-0.01]
+# v4(지웅): 원본 테이크에서 INTJ가 '이엔티제이'로 들린 5문장(12·13·16·17·19)을 raw/fix1.mp3 1테이크로 교체
+FB=[0.0,4.8,9.44,12.32,17.44];FE=[4.72,9.36,12.24,17.36,21.6];FIX={12:0,13:1,16:2,17:3,19:4}
+xf=load('raw/fix1.mp3');ef=np.array([np.sqrt((xf[i:i+h10]**2).mean()) for i in range(0,len(xf)-h10,h10)])
+def qf(a,b):
+    i0,i1=max(0,int(a*100)),min(len(ef)-1,int(b*100));return (i0+int(np.argmin(ef[i0:i1])))/100+0.005
+FCUT=[0.0]+[qf(FE[j]-0.3,FB[j+1]+0.3) for j in range(4)]+[len(xf)/SR-0.01]
+def fbounds(j):
+    c0,c1=FCUT[j],FCUT[j+1];i0,i1=int(c0*100),min(len(ef)-1,int(c1*100));idx=np.where(ef[i0:i1]>0.004)[0]
+    return max(c0,(i0+idx[0])/100-0.025),min(c1,(i0+idx[-1])/100+0.01+0.15)
 def bounds(k):
     c0, c1 = CUT[k], CUT[k+1]; i0, i1 = int(c0*100), min(len(e10)-1, int(c1*100))
     idx = np.where(e10[i0:i1] > 0.004)[0]
@@ -32,8 +41,11 @@ for si, n in enumerate(PER):
             L = round(b-a, 3); p = 'parts/p_new0.wav'
             subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',f'{a:.3f}','-t',f'{L:.3f}','-i','raw/p1.mp3','-af',f'afade=t=in:d=0.02,afade=t=out:st={L-0.05:.3f}:d=0.05','-ar',str(SR),'-ac','1',p], check=True)
             y = load(p); g = -20-mean(p); segs.append(y*10**(g/20)); continue
-        a, b = bounds(k); L = round(b-a, 3); p = f'parts/p{k}.wav'
-        subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',f'{a:.3f}','-t',f'{L:.3f}','-i','raw/nar.mp3','-af',f'afade=t=in:d=0.02,afade=t=out:st={L-0.05:.3f}:d=0.05','-ar',str(SR),'-ac','1',p], check=True)
+        src = 'raw/nar.mp3'
+        if k in FIX: a, b = fbounds(FIX[k]); src = 'raw/fix1.mp3'
+        else: a, b = bounds(k)
+        L = round(b-a, 3); p = f'parts/p{k}.wav'
+        subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',f'{a:.3f}','-t',f'{L:.3f}','-i',src,'-af',f'afade=t=in:d=0.02,afade=t=out:st={L-0.05:.3f}:d=0.05','-ar',str(SR),'-ac','1',p], check=True)
         y = load(p)
         for nm, s in (('head', y[:int(0.03*SR)]), ('tail', y[-int(0.08*SR):-int(0.05*SR)])):
             db = 20*np.log10(np.sqrt((s**2).mean())+1e-9)
