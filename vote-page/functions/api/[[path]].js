@@ -455,7 +455,9 @@ export async function onRequest({ request, env, params, waitUntil }) {
   await rollToday(db);
   const path = (params.path || []).join("/");
   const method = request.method;
-  const body = method === "POST" ? await request.json().catch(() => ({})) : {};
+  // JSON이 아니면 글자 그대로 _raw에 (폰 입금 알림 자동 확인은 글자로 올 수 있음, 2026-12-10)
+  const rawBody = method === "POST" ? await request.text().catch(() => "") : "";
+  const body = (() => { if (!rawBody) return {}; try { const j = JSON.parse(rawBody); return j && typeof j === "object" ? j : { _raw: rawBody }; } catch { return { _raw: rawBody }; } })();
   const url = new URL(request.url);
   const salt = env.ADMIN_PASSWORD || "woongif";
   const xmH = () => ({ json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, ipHash });

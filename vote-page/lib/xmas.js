@@ -149,6 +149,7 @@ export async function xmSetup(db) {
     db.prepare(`CREATE INDEX IF NOT EXISTS xm_status ON xm_entries(status, gender)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_state (k TEXT PRIMARY KEY, v TEXT)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_visits (day TEXT NOT NULL, ip TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 1, first_at INTEGER, PRIMARY KEY (day, ip))`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS xm_bank (id INTEGER PRIMARY KEY AUTOINCREMENT, text TEXT, at INTEGER, result TEXT, entry_id TEXT, why TEXT)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
@@ -231,6 +232,34 @@ const mailBox = (title, body, origin) => `<div style="font-family:sans-serif;fon
   <p><a href="${origin}/xmas/" style="display:inline-block;padding:12px 20px;border-radius:12px;background:#e0474f;color:#fff;font-weight:700;text-decoration:none">확인하러 가기</a></p>
   <p style="color:#888;font-size:12px">웅이프 크리스마스 MBTI 소개팅 · 신청할 때 적은 이메일로 보내 드렸어요</p></div>`;
 
+// ---------- 입금 알림 자동 확인 (2026-12-10) ----------
+// 폰(MacroDroid)이 은행 앱 입금 알림 글자를 그대로 보내면, 입금자명 + 금액이 맞는 신청을 찾아 입금 확인 처리.
+// 주소 열쇠는 관리자 비밀번호에서 만들어서 따로 설정할 게 없음 (관리자 페이지에 주소가 뜸)
+export async function bankHookKey(env) {
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(String(env.ADMIN_PASSWORD || "woongif").trim() + "|xmas-bank-hook"));
+  return [...new Uint8Array(d)].slice(0, 12).map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+const squash = (t) => String(t || "").replace(/\s+/g, "");
+// 알림 글자 → 금액 후보 (2,900 / 2900원 / 2,900원 등). 잔액·계좌번호 숫자도 섞이지만 신청 금액과 같은지만 봄
+export const amountsIn = (t) => [...String(t || "").matchAll(/\d{1,3}(?:,\d{3})+|\d+/g)].map((m) => Number(m[0].replace(/,/g, "")));
+// 입금 알림인지 (출금·결제 알림은 무시)
+export const looksDeposit = (t) => /입금|받았|보냈어요|보냈습니다|송금|이체/.test(t) && !/출금|결제|승인|님에게/.test(t.replace(/입금/g, ""));
+// 후보 고르기: 알림에 입금자명이 들어 있고 금액이 맞는 신청. 같은 사람(uid)의 여러 신청은 하나로 봄. 이름이 긴 쪽 우선(김민 < 김민지)
+export function pickDeposit(text, entries) {
+  const t = squash(text), nums = amountsIn(text);
+  let c = entries.filter((e) => e.depositor && squash(e.depositor).length >= 2 && t.includes(squash(e.depositor)) && nums.includes(e.amount));
+  if (!c.length) {
+    const byName = entries.filter((e) => e.depositor && squash(e.depositor).length >= 2 && t.includes(squash(e.depositor)));
+    return { why: byName.length ? `이름(${byName[0].depositor})은 있는데 금액이 안 맞음` : "맞는 입금자명이 없음" };
+  }
+  const longest = Math.max(...c.map((e) => squash(e.depositor).length));
+  c = c.filter((e) => squash(e.depositor).length === longest);
+  const uids = [...new Set(c.map((e) => e.uid))];
+  if (uids.length > 1) return { why: `같은 이름 ${uids.length}명이 입금 대기 중 (${c[0].depositor})` };
+  c.sort((x, y) => (x.status === "waiting" ? 0 : 1) - (y.status === "waiting" ? 0 : 1) || y.created_at - x.created_at);
+  return { entry: c[0] };
+}
+
 // ---------- API ----------
 // h = 신청소 API 쪽 도우미 {json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, ipHash}
 export async function xmasApi({ path, method, body, url, request, env, db, salt, h, waitUntil }) {
@@ -244,6 +273,10 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   const uid = await h.whoAmI(request, env, voter);
   const myEntry = async () => uid ? parse(await db.prepare(`SELECT * FROM xm_entries WHERE uid=? AND status IN ('waiting','paid','refund_due','refunded','expired')
     ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'refund_due' THEN 1 WHEN 'refunded' THEN 2 WHEN 'waiting' THEN 3 ELSE 4 END, created_at DESC LIMIT 1`).bind(uid).first()) : null;
+  const markPaid = async (e, how) => {
+    await db.prepare("UPDATE xm_entries SET status='paid', paid_at=?, method=? WHERE id=? AND status IN ('waiting','expired')").bind(now, how, e.id).run();
+    if (e.email) { const job = mail(env, e.email, "크리스마스 매칭 신청이 완료됐어요", mailBox("입금 확인됐어요!", "크리스마스 MBTI 소개팅 신청이 완료됐어요. 결과는 12월 18일 저녁 6시에 공개돼요.", url.origin)); if (waitUntil) waitUntil(job); else await job; }
+  };
 
   if (path === "xmas/config" && method === "GET") {
     // 방문 기록 (관리자 화면에서만 보여 줌) — 한국 날짜별·접속자별로 한 줄, 다시 오면 n만 늘림
@@ -379,8 +412,9 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const vAll = await db.prepare("SELECT COUNT(DISTINCT ip) u, COALESCE(SUM(n),0) v FROM xm_visits").first();
     const vDays = (await db.prepare("SELECT day, COUNT(*) u, SUM(n) v FROM xm_visits GROUP BY day ORDER BY day DESC LIMIT 14").all()).results;
     const applied = (await db.prepare("SELECT COUNT(DISTINCT uid) n FROM xm_entries WHERE status IN ('waiting','paid','refund_due','refunded','expired')").first()).n;
+    const bank = (await db.prepare("SELECT * FROM xm_bank ORDER BY id DESC LIMIT 40").all()).results;
     return json({
-      dropped, state: st, phase: ph, xm: XM, now,
+      dropped, state: st, phase: ph, xm: XM, now, bank, bankHook: `${url.origin}/api/xmas/bank?k=${await bankHookKey(env)}`,
       visits: { today: vDays.find((d) => d.day === today) || { day: today, u: 0, v: 0 }, uniq: vAll.u, views: vAll.v, days: vDays, applied },
       stats: {
         waiting: c((r) => r.status === "waiting"), expired: c((r) => r.status === "expired"),
@@ -396,7 +430,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
         region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
         fit: fit.get(r.id) || null,
-        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null,
+        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null,
         refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
       reports,
     });
@@ -415,10 +449,38 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     else {
       if (dup) return err("같은 계정으로 이미 입금 확인된 신청이 있어요");
       if (!["waiting", "expired"].includes(e.status)) return err("입금 대기 중인 신청이 아니에요");
-      await db.prepare("UPDATE xm_entries SET status='paid', paid_at=?, method='계좌이체' WHERE id=?").bind(now, e.id).run();
-      if (e.email) { const job = mail(env, e.email, "크리스마스 매칭 신청이 완료됐어요", mailBox("입금 확인됐어요!", "크리스마스 MBTI 소개팅 신청이 완료됐어요. 결과는 12월 18일 저녁 6시에 공개돼요.", url.origin)); if (waitUntil) waitUntil(job); else await job; }
+      await markPaid(e, "계좌이체");
     }
     return json({ ok: true });
+  }
+  // 폰에서 보내는 은행 입금 알림 → 자동 입금 확인 (주소: /api/xmas/bank?k=열쇠)
+  if (path === "xmas/bank" && method === "POST") {
+    if ((url.searchParams.get("k") || "") !== await bankHookKey(env)) return err("열쇠가 틀렸어요", 403);
+    const text = String(body.text ?? body._raw ?? "").slice(0, 500).trim();
+    if (!text) return err("알림 내용이 비었어요");
+    // 같은 알림이 2분 안에 또 오면 무시 (MacroDroid가 두 번 보내는 경우)
+    if (await db.prepare("SELECT 1 x FROM xm_bank WHERE text=? AND at>?").bind(text, now - 120e3).first()) return json({ ok: true, result: "dup" });
+    const log = (result, entry, why) => db.prepare("INSERT INTO xm_bank (text, at, result, entry_id, why) VALUES (?,?,?,?,?)").bind(text, now, result, entry || null, why || null).run();
+    if (!looksDeposit(text)) { await log("skip", null, "입금 알림이 아님"); return json({ ok: true, result: "skip" }); }
+    if (st.matched) { await log("manual", null, "매칭 확정 뒤라 자동 확인 안 함"); return json({ ok: true, result: "manual" }); }
+    const cand = (await db.prepare("SELECT * FROM xm_entries WHERE status='waiting' OR (status='expired' AND created_at>?)").bind(now - 3 * 86400e3).all()).results;
+    const p = pickDeposit(text, cand);
+    if (!p.entry) {
+      // 이미 입금 확인된 사람 이름이면 두 번 입금일 수 있음 → 환불 챙기라고 표시
+      if (p.why === "맞는 입금자명이 없음") {
+        const paid = (await db.prepare("SELECT depositor FROM xm_entries WHERE status='paid' AND depositor IS NOT NULL").all()).results;
+        const hit = paid.map((x) => x.depositor).filter((n) => squash(n).length >= 2 && squash(text).includes(squash(n))).sort((a, b) => b.length - a.length)[0];
+        if (hit) p.why = `${hit}: 이미 입금 확인된 사람 — 두 번 입금했을 수 있어요 (환불 확인)`;
+      }
+      await log("manual", null, p.why); return json({ ok: true, result: "manual", why: p.why });
+    }
+    const e = p.entry;
+    if (await db.prepare("SELECT 1 x FROM xm_entries WHERE uid=? AND status='paid' AND id<>?").bind(e.uid, e.id).first()) {
+      await log("manual", e.id, `${e.depositor}: 같은 계정으로 이미 입금 확인된 신청이 있음 (두 번 입금?)`); return json({ ok: true, result: "manual" });
+    }
+    await markPaid(e, "계좌이체(자동)");
+    await log("auto", e.id, `${e.depositor} ${e.amount.toLocaleString()}원`);
+    return json({ ok: true, result: "auto", id: e.id });
   }
   // 입금한 사람 취소·환불 (본인 요청, 늦은 입금 등) → 환불 목록으로 보냄
   if (path === "admin/xmas/cancel" && method === "POST") {

@@ -49,6 +49,13 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
   <div id="waiting"></div>
   <details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800">지워진 신청 (최근 3일) <span class="muted" id="dropN"></span></summary><div class="muted" style="margin:6px 0">입금은 들어왔는데 목록에 없으면 여기서 입금자명을 찾아 '되살리기'를 누르세요. 바로 입금 확인 상태가 돼요.</div><div id="dropped"></div></details>
 
+  <h2>자동 입금 확인 <span class="muted" style="font-size:13px">폰에 은행 입금 알림이 오면 입금자명·금액이 맞는 신청을 알아서 입금 확인해요. 애매한 것만 여기 '직접 확인'으로 남아요</span></h2>
+  <div class="box">
+    <div class="row"><b>폰 앱에 넣을 주소</b><input id="hookUrl" readonly style="flex:1;min-width:260px;height:36px;border:2px solid #1a1a1a;border-radius:10px;padding:0 10px;font-size:12px"><button class="btn" id="hookCopy">복사</button><button class="btn" id="hookTest">시험 보내기</button></div>
+    <div class="muted" style="margin-top:6px">이 주소는 비밀번호처럼 남에게 보여 주지 마세요. 시험 보내기는 가짜 알림이라 아무 신청도 확인되지 않아요.</div>
+    <div class="fitg" style="margin-top:12px"><div class="box"><h3>⚠️ 직접 확인 필요 <span id="bankManN"></span></h3><div id="bankMan"></div></div><div class="box"><h3>✅ 자동 확인됨 <span id="bankAutoN"></span></h3><div id="bankAuto"></div></div></div>
+  </div>
+
   <div class="stats" id="stats"></div>
 
   <h2>신청 페이지 방문 <span class="muted" style="font-size:13px">같은 날 같은 사람은 1명으로 셈 · 새로고침은 조회수에만</span></h2>
@@ -115,6 +122,13 @@ async function load() {
   // 같은 이름이 동시에 입금 대기 중이면 표시 (입금자명에 코드가 없어져서 동명이인 구분용, 2026-12-08)
   const base = (n) => String(n || "").replace(/[A-Z0-9]{4}$/, ""), nameCnt = {};
   W.forEach((e) => { const k = base(e.depositor); nameCnt[k] = (nameCnt[k] || 0) + 1; });
+  // 자동 입금 확인 기록 (2026-12-10)
+  $("#hookUrl").value = D.bankHook || "";
+  const BK = D.bank || [], bA = BK.filter((b) => b.result === "auto"), bM = BK.filter((b) => b.result === "manual");
+  const bRow = (b) => `<li><span class="muted">${fmt(b.at)}</span> ${esc(b.text)}${b.why ? `<br><span class="${b.result === "auto" ? "muted" : "why"}">${esc(b.why)}</span>` : ""}</li>`;
+  $("#bankAutoN").textContent = `${bA.length}건`; $("#bankManN").textContent = `${bM.length}건`;
+  $("#bankAuto").innerHTML = bA.length ? `<ul>${bA.map(bRow).join("")}</ul>` : `<div class="muted">아직 없음</div>`;
+  $("#bankMan").innerHTML = bM.length ? `<ul>${bM.map(bRow).join("")}</ul><div class="muted" style="margin-top:6px">위 '입금 확인' 표에서 이름 보고 직접 눌러 주세요</div>` : `<div class="muted">없음 👍</div>`;
   const DR = D.dropped || [];
   $("#dropN").textContent = `${DR.length}건`;
   $("#dropped").innerHTML = DR.length ? `<div class="tw"><table><tr><th>입금자명</th><th>신청</th><th>신청 시각</th><th>지운 사람</th><th></th></tr>${DR.map((e) => `<tr><td><b>${esc(e.depositor || "")}</b></td><td>${e.gender} ${e.mbti} · ${e.birth} · ${esc(e.region)}</td><td>${fmt(e.created_at)}</td><td>${(e.note || "").includes("관리자") ? "관리자" : "본인"}</td><td><button class="btn" data-rs="${e.id}">되살리기 (입금 확인)</button></td></tr>`).join("")}</table></div>` : `<div class="muted">없음</div>`;
@@ -134,12 +148,14 @@ async function load() {
   $("#list").innerHTML = `<table><tr><th>신청번호</th><th>상태</th><th>성별</th><th>나</th><th>원하는 MBTI</th><th>나이</th><th>원하는 지역</th><th>한 줄 소개</th><th>인스타</th><th>메일</th><th>매칭</th><th>좋아요</th><th>입금</th><th>환불 계좌</th><th></th></tr>
     ${D.entries.map((e) => `<tr><td>${e.id}</td><td><span class="pill ${e.status === "paid" ? "paid" : "refunded"}">${({ waiting: "입금 대기", expired: "기한 지남", paid: "입금 확인", refund_due: "환불할 차례", refunded: "환불 완료" })[e.status]}</span></td><td>${e.gender}</td><td>${e.mbti} · ${e.birth} · ${esc(e.region)}</td>
       <td>${e.wants.length === 16 ? "상관없음" : e.wants.join(" ")}${e.flex && e.wants.length < 16 ? `<br><span class="pill paid">다른 MBTI OK</span>` : ""}${e.near ? `<br><span class="pill paid">근사 매칭 OK</span>` : ""}</td><td>${age(e.ageUp, e.ageDown)}</td><td>${e.regions.length === 17 ? "상관없음" : e.regions.join(" ")}</td><td>${esc(e.intro)}</td>
-      <td><a href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" target="_blank" rel="noopener">@${esc(e.insta)}</a></td><td>${e.email ? "O" : ""}</td><td>${e.match || ""}</td><td>${e.liked ? "♥" : ""}</td><td>${e.paidAt ? fmt(e.paidAt) : "-"} <span class="muted">${esc(e.depositor || "")}</span>${e.status === "paid" && !D.state.matched ? ` <button class="btn" style="height:28px;padding:0 8px;font-size:12px" data-undo="${e.id}">되돌리기</button>` : ""}</td><td>${e.refund ? `${esc(e.refund.bank)} <b>${esc(e.refund.number)}</b> ${esc(e.refund.holder)}` : "-"}</td><td>${["paid", "waiting", "expired"].includes(e.status) && !e.match ? `<button class="btn r" style="height:28px;padding:0 8px;font-size:12px" data-cx="${e.id}">취소·환불</button>` : ""}</td></tr>`).join("")}</table>`;
+      <td><a href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" target="_blank" rel="noopener">@${esc(e.insta)}</a></td><td>${e.email ? "O" : ""}</td><td>${e.match || ""}</td><td>${e.liked ? "♥" : ""}</td><td>${e.paidAt ? fmt(e.paidAt) : "-"}${(e.method || "").includes("자동") ? ` <span class="pill paid">자동</span>` : ""} <span class="muted">${esc(e.depositor || "")}</span>${e.status === "paid" && !D.state.matched ? ` <button class="btn" style="height:28px;padding:0 8px;font-size:12px" data-undo="${e.id}">되돌리기</button>` : ""}</td><td>${e.refund ? `${esc(e.refund.bank)} <b>${esc(e.refund.number)}</b> ${esc(e.refund.holder)}` : "-"}</td><td>${["paid", "waiting", "expired"].includes(e.status) && !e.match ? `<button class="btn r" style="height:28px;padding:0 8px;font-size:12px" data-cx="${e.id}">취소·환불</button>` : ""}</td></tr>`).join("")}</table>`;
   document.querySelectorAll("[data-cx]").forEach((b) => b.onclick = async () => { const n = prompt("이 신청을 취소하고 환불 목록으로 보낼까요? 사유를 적어 주세요", "본인 취소 요청"); if (n === null) return; try { await api("admin/xmas/cancel", { id: b.dataset.cx, note: n }); load(); } catch (er) { alert(er.message); } });
 }
 $("#lf").onsubmit = async (e) => { e.preventDefault(); key = $("#pw").value; try { await api("admin/check"); try { sessionStorage.setItem("wf_admin", key); } catch (e) {} start(); } catch (er) { $("#lerr").textContent = er.message; } };
 async function start() { $("#login").hidden = true; $("#app").hidden = false; await load(); }
 $("#openBtn").onclick = async () => { if (!confirm(D.state.open ? "신청을 닫을까요?" : "신청을 열까요? 열면 바로 결제를 받을 수 있어요")) return; await api("admin/xmas/open", { open: !D.state.open }); load(); };
+$("#hookCopy").onclick = async () => { try { await navigator.clipboard.writeText($("#hookUrl").value); $("#hookCopy").textContent = "복사됨"; } catch (e) { $("#hookUrl").select(); } };
+$("#hookTest").onclick = async () => { const r = await fetch($("#hookUrl").value, { method: "POST", headers: { "content-type": "text/plain" }, body: "[시험] 입금 1원 웅이프테스트" }); const d = await r.json().catch(() => ({})); alert(r.ok ? `연결 OK (결과: ${d.result === "manual" ? "맞는 신청 없음 → 직접 확인 칸에 남음" : d.result})` : (d.error || "실패")); load(); };
 $("#prev").onclick = async () => {
   if ($("#pv").innerHTML.trim()) { $("#pv").innerHTML = ""; $("#prev").textContent = "매칭 미리보기"; return; }
   const d = await api("admin/xmas/preview");
