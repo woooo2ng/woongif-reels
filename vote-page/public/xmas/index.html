@@ -58,6 +58,7 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}a{color:inh
 .chip.on{background:var(--g);color:#fff;box-shadow:0 3px 0 var(--ink)}.chip.want.on{background:var(--red)}.chip.big{height:50px;font-size:16px}.chip.big.on{background:var(--yel);color:var(--ink)}
 .inp{display:block;width:100%;height:50px;margin-top:8px;border-radius:14px;border:2px solid var(--ink);padding:0 14px;font-size:16px;background:#fff;outline:none}
 .inp:focus{box-shadow:0 0 0 3px rgba(255,216,77,.8)}
+.reveal{margin:0 0 14px;padding:16px;border-radius:18px;background:var(--yel);color:var(--ink);border:3px solid var(--ink);box-shadow:0 4px 0 var(--ink)}.reveal b.t{display:block;font-size:22px;font-weight:900;line-height:1.3}.reveal p{margin:6px 0 0;font-size:14px;line-height:1.55;font-weight:800}.reveal small{display:block;margin-top:6px;font-size:12px;font-weight:700;color:#5a4a00}.reveal a{display:flex;align-items:center;justify-content:center;margin-top:12px;height:48px;border-radius:14px;border:2px solid var(--ink);background:var(--ink);color:#fff;font-size:15px;font-weight:900;text-decoration:none}
 .applied{display:inline-block;margin-top:12px;padding:7px 14px;border-radius:99px;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35);font-size:14px;font-weight:800;color:#fff}.applied b{color:var(--yel)}
 .barnote{text-align:center;font-size:12px;font-weight:800;color:var(--sub);margin:0 0 8px}
 .chk{display:flex;gap:8px;align-items:flex-start;margin-top:8px;font-size:13px;font-weight:700;line-height:1.45;color:var(--sub2)}.chk input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--ink)}
@@ -137,12 +138,14 @@ const priLeft = () => (C && C.priorityLeft && F.gender ? C.priorityLeft[F.gender
 const isPri = () => F.plan === "priority";
 const priceNow = () => isPri() ? C.priorityPrice : C.price;
 const noRefundNow = () => !isPri() && C.menNoRefund && F.gender === "남";
+// 결과 공개 안내: 공개 뒤 신청자로 인식이 안 된 사람(로그인 안 함·다른 기기)에게 (2026-12-10)
+const REVEAL = () => C && C.phase === "reveal" ? `<div class="reveal" role="alert"><b class="t">🎄 결과 공개!</b><p>신청하셨다면 <u>신청한 페이지에 다시 들어가 보세요.</u> 그 자리에서 매칭 상대가 나와요.</p>${C.kakao && !C.loggedIn ? `<a href="${loginUrl()}">카카오 로그인하고 내 결과 보기</a>` : ""}<small>신청할 때 쓴 폰·브라우저(카카오 계정)로 들어와야 보여요. 그래도 안 보이면 DM 주세요.</small></div>` : "";
 const legal = `<nav class="legal" aria-label="약관"><a href="/terms.html#xmas">이용약관</a><a href="/refund.html#xmas">환불정책</a><a href="/privacy.html#xmas">개인정보처리방침</a></nav>`;
 
 // ---------- 1. 첫 화면 ----------
 function vMain() {
   const live = C.open && C.phase === "open";
-  app.innerHTML = `<div class="hero">${URGENT()}
+  app.innerHTML = `<div class="hero">${C.phase === "reveal" ? REVEAL() : URGENT()}
     <div class="top"><a class="brand" href="/"><b>웅이프</b><span>만약에 신청소</span></a>${C.kakao && !C.loggedIn ? `<a class="pill" href="${loginUrl()}">카카오 로그인</a>` : ""}</div>
     <div style="display:flex;gap:6px;margin-top:6px"><span class="tag" style="background:var(--yel);transform:rotate(-2deg)">크리스마스 이벤트</span>${C.phase === "open" ? `<span class="tag" style="background:var(--red);color:#fff">신청 마감 D-${dday()}</span>` : ""}</div>
     ${C.applied ? `<div class="applied">🎄 지금까지 <b>${C.applied.toLocaleString()}명</b>이 신청했어요</div>` : ""}
@@ -167,7 +170,7 @@ function vMain() {
     <li>신청 후에는 12월 17일까지 조건만 수정할 수 있어요.</li>
     <li><b>웅이프는 매칭까지만 도와드려요.</b> 매칭 이후의 연락과 만남은 본인의 판단과 책임으로 해 주세요. 첫 만남은 사람이 많은 곳에서 해 주세요.</li>
   </ul></section>${legal}
-  <div class="bar">${live && C.applied ? `<div class="barnote">지금까지 ${C.applied.toLocaleString()}명 신청 · 마감 D-${dday()}</div>` : ""}${live ? `<button class="cta" id="go">신청하기</button>` : `<button class="cta" disabled>${C.phase === "open" ? "곧 신청이 열려요" : "신청이 마감됐어요"}</button>`}</div>`;
+  <div class="bar">${live && C.applied ? `<div class="barnote">지금까지 ${C.applied.toLocaleString()}명 신청 · 마감 D-${dday()}</div>` : ""}${live ? `<button class="cta" id="go">신청하기</button>` : (C.phase === "reveal" && C.kakao && !C.loggedIn ? `<a class="cta" href="${loginUrl()}">로그인하고 내 결과 보기</a>` : `<button class="cta" disabled>${C.phase === "open" ? "곧 신청이 열려요" : C.phase === "reveal" ? "결과가 공개됐어요" : "신청이 마감됐어요"}</button>`)}</div>`;
   if (live) $("#go").onclick = startApply;
 }
 function loginUrl() { return "/api/auth/kakao?voter=" + encodeURIComponent(voter) + "&next=/xmas/"; }
@@ -401,11 +404,10 @@ function vResult() {
       <div class="chips"><span>${esc(p.age)}</span><span>${esc(p.region)}</span></div>
       <div style="margin-top:16px;background:var(--cream);border-radius:16px;padding:14px 16px"><small style="font-size:12px;font-weight:800;color:var(--sub)">한 줄 소개</small><p style="margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.5">"${esc(p.intro)}"</p></div>
       <div style="margin-top:14px;display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px dashed #b8bec4;border-radius:14px;font-size:13px;font-weight:700;color:var(--sub)">인스타 아이디는 서로 좋아요를 누르면 열려요</div></div>
-    <div style="margin-top:18px">${cardHtml(RES.card)}<button class="btn" id="save" style="margin-top:10px">궁합 카드 저장해서 스토리에 올리기</button></div>
+    <div style="margin-top:18px">${cardHtml(RES.card)}</div>
     <div style="margin-top:22px">${RES.likeClosed ? `<div class="box2"><b>좋아요 기한이 지났어요</b><p>12월 23일까지 서로 좋아요가 되지 않아 매칭이 끝났어요.</p></div>` :
       `<button class="cta" id="like" style="height:60px;font-size:18px">${HEART} 좋아요 보내기</button>
       <p class="center" style="margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--lt2)">상대가 좋아요를 눌렀는지는 서로 누르기 전까진 안 보여요.<br>12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요.</p>`}</div></div>`;
-  $("#save").onclick = () => saveCard(RES.card);
   if ($("#like")) $("#like").onclick = sendLike;
 }
 async function sendLike() {
@@ -438,11 +440,9 @@ function vMutual() {
       <button class="btn" id="copy" style="margin-top:8px;height:44px">아이디 복사</button></div>
     <div class="box2"><b>첫 메시지가 고민이라면</b><p>"웅이프 크리스마스 매칭으로 왔어요! 궁합 ${RES.card.score}점이래요"처럼 궁합 카드 얘기로 시작해 보세요.</p></div>
     <div class="box2"><b>안전하게 만나요</b><ul style="margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--lt)"><li>첫 만남은 사람 많은 곳에서, 낮 시간에</li><li>불쾌한 연락을 받으면 아래에서 신고해 주세요</li></ul>
-      <button class="link" id="report" style="margin-top:6px;color:#ff9aa8;padding:6px 0">이 상대 신고하기</button></div>
-    <button class="btn" id="save" style="margin-top:16px">궁합 카드 저장해서 스토리에 올리기</button></div>`;
+      <button class="link" id="report" style="margin-top:6px;color:#ff9aa8;padding:6px 0">이 상대 신고하기</button></div></div>`;
   $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(ig); toast("아이디를 복사했어요"); } catch (e) { prompt("아이디를 복사해 주세요", ig); } };
   $("#report").onclick = openReport;
-  $("#save").onclick = () => saveCard(RES.card);
 }
 function openReport() {
   const m = document.createElement("div"); m.className = "modal";
@@ -461,7 +461,7 @@ function vRefund() {
     <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번엔 조건 맞는<br>상대가 없었어요</h1><p class="lead">원하는 MBTI·나이·지역이 서로 맞는 신청자를 찾지 못했어요</p></div>
     <div style="margin-top:20px;background:#e8f6ec;color:#145c33;border:2px solid var(--ink);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
-      <div><b style="font-size:16px">${refunded ? `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 전액 환불 완료` : `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 12월 20일까지 전액 돌려드려요`}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">${refunded ? "신청할 때 적은 계좌로 보내 드렸어요." : `신청할 때 적은 계좌(${esc(RES.me.refundBank)} ${esc(RES.me.refundNumber)})로 영업일 3일 안에 보내 드려요.`}</small></div></div>
+      <div><b style="font-size:16px">${refunded ? `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 전액 환불 완료` : `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 12월 20일까지 전액 돌려드려요`}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">${refunded ? "신청할 때 적은 계좌로 보내 드렸어요." : `신청할 때 적은 계좌(${esc(RES.me.refundBank)} ${esc(RES.me.refundNumber)})로 보내 드려요.`}</small></div></div>
     <div class="card" style="margin-top:18px"><div style="font-size:12px;font-weight:800;color:var(--lt2)">대신 받는 웅이프 궁합 카드</div><p style="margin:6px 0 0;font-size:14px;line-height:1.55;font-weight:600">${c.a}와 궁합 제일 좋은 웅이프 캐릭터예요</p>
       <div class="vs"><b class="ol">${c.a}</b><span>♥</span><b class="ol">${c.b}</b></div><div class="score"><b>${c.score}</b><span>점</span></div><div class="ctitle">${esc(c.title)}</div>
       <a class="btn y" href="/sogaeting/" style="margin-top:16px;height:52px">${c.b} 캐릭터랑 소개팅하러 가기</a></div></div>`;
