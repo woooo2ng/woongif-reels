@@ -411,10 +411,10 @@ function vResult() {
       <div class="chips"><span>${esc(p.age)}</span><span>${esc(p.region)}</span></div>
       <div style="margin-top:16px;background:var(--cream);border-radius:16px;padding:14px 16px"><small style="font-size:12px;font-weight:800;color:var(--sub)">한 줄 소개</small><p style="margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.5">"${esc(p.intro)}"</p></div>
       <div style="margin-top:14px;display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px dashed #b8bec4;border-radius:14px;font-size:13px;font-weight:700;color:var(--sub)">인스타 아이디는 서로 좋아요를 누르면 열려요</div></div>
-    <div style="margin-top:18px">${cardHtml(RES.card)}</div>
-    <div style="margin-top:22px">${RES.likeClosed ? `<div class="box2"><b>좋아요 기한이 지났어요</b><p>12월 23일까지 서로 좋아요가 되지 않아 매칭이 끝났어요.</p></div>` :
+    <div style="margin-top:18px">${RES.likeClosed ? `<div class="box2"><b>좋아요 기한이 지났어요</b><p>12월 23일까지 서로 좋아요가 되지 않아 매칭이 끝났어요.</p></div>` :
       `<button class="cta" id="like" style="height:60px;font-size:18px">${HEART} 좋아요 보내기</button>
-      <p class="center" style="margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--lt2)">상대가 좋아요를 눌렀는지는 서로 누르기 전까진 안 보여요.<br>12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요.</p>`}</div></div>`;
+      <p class="center" style="margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--lt2)">상대가 좋아요를 눌렀는지는 서로 누르기 전까진 안 보여요.<br>12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요.</p>`}</div>
+    <div style="margin-top:22px">${cardHtml(RES.card)}</div></div>`;
   if ($("#like")) $("#like").onclick = sendLike;
 }
 async function sendLike() {
