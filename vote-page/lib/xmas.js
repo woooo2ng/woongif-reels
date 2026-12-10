@@ -272,15 +272,25 @@ async function priorityLeft(db, gender) {
   return Math.max(0, (r.o || 0) - (r.p || 0));
 }
 
+// 신청자 수: 신청 받는 동안엔 매번 세고, 마감 뒤엔 5분 동안 같은 값을 씀 (결과 공개 때 몰리는 요청 줄이기, 2026-12-11)
+let appliedCache = { key: "", n: 0, at: 0 };
+async function appliedCount(db, st, ph, now) {
+  const key = st.matched ? "m" : "p";
+  if (ph !== "open" && appliedCache.key === key && now - appliedCache.at < 5 * 60e3) return appliedCache.n;
+  const n = (await db.prepare(`SELECT COUNT(*) n FROM xm_entries WHERE status ${st.matched ? "IN ('paid','refund_due','refunded','unmatched')" : "= 'paid'"}`).first()).n;
+  appliedCache = { key, n, at: now };
+  return n;
+}
+
 // ---------- API ----------
 // h = 신청소 API 쪽 도우미 {json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, ipHash}
 export async function xmasApi({ path, method, body, url, request, env, db, salt, h, waitUntil }) {
   if (!path.startsWith("xmas/") && !path.startsWith("admin/xmas")) return null;
   if (!xmReady) { await xmSetup(db); xmReady = true; }   // 표 만들기는 워커가 뜰 때 한 번만 (요청마다 하면 사람 몰릴 때 DB가 막힘)
   const now = Number(env.XMAS_NOW) || Date.now();   // 로컬 테스트용 시간 덮어쓰기
-  // 입금 기한이 지난 신청은 자동 취소
-  await db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting' AND expires_at<?").bind(now).run();
   const st = await getState(db), { json, err } = h, ph = phase(now, st);
+  // 입금 기한이 지난 신청은 자동 취소 — 매칭 확정 뒤엔 입금 대기 신청이 없어서 건너뜀 (결과 공개 때 몰리는 요청에 DB 쓰기 안 하게, 2026-12-11)
+  if (!st.matched) await db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting' AND expires_at<?").bind(now).run();
   const voter = body.voter || url.searchParams.get("voter") || "";
   const uid = await h.whoAmI(request, env, voter);
   const myEntry = async () => uid ? parse(await db.prepare(`SELECT * FROM xm_entries WHERE uid=? AND status IN ('waiting','paid','refund_due','refunded','unmatched','expired')
@@ -302,10 +312,11 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       regions: REGIONS, banks: BANKS, bank: XM.bank, depositMinutes: XM.depositMinutes, minBirth: XM.minBirth, maxBirth: XM.maxBirth,
       kakao: h.kakaoOn(env), loggedIn: !!(await h.readSession(request, env)), me: mine(await myEntry()),
       // 지금까지 신청(입금 확인)한 사람 수 — 전체 숫자만 공개 (MBTI별·성별은 공개 안 함, 2026-12-07)
-      applied: (await db.prepare(`SELECT COUNT(*) n FROM xm_entries WHERE status ${st.matched ? "IN ('paid','refund_due','refunded','unmatched')" : "= 'paid'"}`).first()).n,
+      applied: await appliedCount(db, st, ph, now),
       // 남성 신청이 많아 성비 맞추기: 이 시각 이후 신청한 남성은 매칭 안 돼도 환불 없음 (지웅 결정, 2026-12-10)
       menNoRefund: !!st.menNoRefundAt,
-      priorityPrice: XM.priorityPrice, priorityLeft: { 남: await priorityLeft(db, "남"), 여: await priorityLeft(db, "여") },
+      // 우선 매칭권 남은 수는 신청 받는 동안만 셈 (표 전체를 훑는 계산이라 마감 뒤엔 건너뜀, 2026-12-11)
+      priorityPrice: XM.priorityPrice, priorityLeft: ph === "open" ? { 남: await priorityLeft(db, "남"), 여: await priorityLeft(db, "여") } : { 남: 0, 여: 0 },
     });
   }
 
