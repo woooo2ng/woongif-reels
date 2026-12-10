@@ -39,6 +39,10 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
 <div class="wrap" id="app" hidden>
   <div class="row" style="justify-content:space-between"><div><h1>크리스마스 매칭 관리</h1><div class="muted" id="phase"></div></div><a class="btn" href="/xmas/" target="_blank" style="display:flex;align-items:center;text-decoration:none;color:inherit">신청 페이지 보기</a></div>
 
+  <h2>남성 환불 없음 (긴급 공지)</h2>
+  <div class="box row"><span id="nrState" style="font-weight:800"></span><button class="btn r" id="nrBtn"></button>
+    <span class="muted">켜면 신청 페이지 맨 위에 긴급 공지가 뜨고, 그 뒤에 신청하는 남성은 '상대 없어도 환불 없음'에 동의해야 신청돼요. 켜기 전에 신청한 사람은 그대로 환불 대상이에요.</span></div>
+
   <h2>2. 매칭 (12월 18일, 마감 뒤)</h2>
   <div class="box">
     <div class="row"><button class="btn" id="prev">매칭 미리보기</button><button class="btn r" id="conf">이 결과로 확정</button><span class="muted">확정은 되돌릴 수 없어요. 미리보기로 먼저 확인하세요.</span></div>
@@ -67,10 +71,6 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
   <h2>매칭 가능 / 불가 <span class="muted" style="font-size:13px">지금 매칭을 돌리면 짝이 생기는지 (입금 확인된 사람끼리, 새로고침할 때마다 다시 계산)</span></h2>
   <div class="muted" id="optN" style="margin:-4px 0 8px;font-weight:700"></div>
   <div class="fitg"><div class="box"><h3>매칭 가능 <span id="canN"></span></h3><div id="can"></div></div><div class="box"><h3>매칭 불가 <span id="cannotN"></span></h3><div id="cannot"></div></div></div>
-
-  <h2>남성 환불 없음 (긴급 공지)</h2>
-  <div class="box row"><span id="nrState" style="font-weight:800"></span><button class="btn r" id="nrBtn"></button>
-    <span class="muted">켜면 신청 페이지 맨 위에 긴급 공지가 뜨고, 그 뒤에 신청하는 남성은 '상대 없어도 환불 없음'에 동의해야 신청돼요. 켜기 전에 신청한 사람은 그대로 환불 대상이에요.</span></div>
 
   <h2>1. 신청 받기</h2>
   <div class="box row"><span id="openState" style="font-weight:800"></span><button class="btn g" id="openBtn"></button>
