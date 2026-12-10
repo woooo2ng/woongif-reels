@@ -10,6 +10,7 @@
 
 export const XM = {
   price: 2900,                                           // 신청 때 금액이 amount에 저장됨 → 환불은 각자 낸 금액으로
+  priorityPrice: 9900,                                   // 우선 매칭권 (2026-12-10): 먼저 매칭, 상대 없으면 전액 환불 (남성 환불 없음 공지와 상관없이)
   deadline: Date.parse("2026-12-18T00:00:00+09:00"),     // 12/17 밤 12시 마감
   reveal: Date.parse("2026-12-18T18:00:00+09:00"),       // 12/18 저녁 6시 공개
   likeUntil: Date.parse("2026-12-24T00:00:00+09:00"),    // 12/23까지 좋아요
@@ -110,9 +111,9 @@ const nearRank = (a, b) => compat(a.mbti, b.mbti) - 8 * (gaps(a, b).length + gap
 export function runMatch(entries) {
   const men = entries.filter((e) => e.gender === "남"), women = entries.filter((e) => e.gender === "여");
   const wOf = new Map();   // 여자 id → 남자
-  function stage(ok, rank = (m, f) => compat(m.mbti, f.mbti)) {
+  function stage(ok, rank = (m, f) => compat(m.mbti, f.mbti), mOk = () => true, fOk = () => true) {
     const taken = new Set([...wOf.values()].map((m) => m.id)), done = new Set(wOf.keys());
-    const ms = men.filter((m) => !taken.has(m.id)), ws = women.filter((f) => !done.has(f.id)), local = new Map();
+    const ms = men.filter((m) => !taken.has(m.id) && mOk(m)), ws = women.filter((f) => !done.has(f.id) && fOk(f)), local = new Map();
     const adj = new Map(ms.map((m) => [m.id, ws.filter((f) => ok(m, f)).sort((x, y) => rank(m, y) - rank(m, x))]));
     function aug(m, seen) {
       for (const f of adj.get(m.id)) {
@@ -126,6 +127,9 @@ export function runMatch(entries) {
     for (const m of [...ms].sort((x, y) => adj.get(x.id).length - adj.get(y.id).length)) aug(m, new Set());
     for (const [fid, m] of local) wOf.set(fid, m);
   }
+  // 우선 매칭권(2026-12-10): 우선권 가진 사람부터 1·2·3단계로 먼저 짝을 찾고, 그다음 나머지 전체
+  const pri = (e) => e.plan === "priority", rk = (m, f) => compat(m.mbti, f.mbti);
+  for (const [ok, rank] of [[fits, rk], [looseFits, rk], [nearFits, nearRank]]) { stage(ok, rank, pri); stage(ok, rank, () => true, pri); }
   stage(fits);
   stage(looseFits);
   stage(nearFits, nearRank);
@@ -154,7 +158,7 @@ export async function xmSetup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
-  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0"]) {
+  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0", "plan TEXT NOT NULL DEFAULT 'basic'"]) {
     try { await db.prepare(`ALTER TABLE xm_entries ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
   }
 }
@@ -180,7 +184,7 @@ const parse = (e) => e && { ...e, wants: JSON.parse(e.wants || "[]"), regions: J
 const mine = (e) => e && {
   id: e.id, status: e.status, gender: e.gender, birth: e.birth, mbti: e.mbti, wants: e.wants, ageUp: e.age_up, ageDown: e.age_down,
   region: e.region, regions: e.regions, intro: e.intro, insta: e.insta, email: e.email || "", paidAt: e.paid_at,
-  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount, flex: !!e.flex, near: !!e.near, claimedAt: e.claimed_at || null, noRefund: !!e.no_refund,
+  depositor: e.depositor, expiresAt: e.expires_at, amount: e.amount, flex: !!e.flex, near: !!e.near, claimedAt: e.claimed_at || null, noRefund: !!e.no_refund, plan: e.plan || "basic",
   refundBank: e.refund_bank || "", refundNumber: e.refund_number || "", refundHolder: e.refund_holder || "",
 };
 
@@ -261,6 +265,13 @@ export function pickDeposit(text, entries) {
   return { entry: c[0] };
 }
 
+// 우선 매칭권 남은 수: 입금 확인된 반대 성별 수까지만 팜 (우선권끼리도 짝이 모자라지 않게, 2026-12-10)
+async function priorityLeft(db, gender) {
+  const opp = gender === "남" ? "여" : "남";
+  const r = await db.prepare(`SELECT SUM(gender=? AND status='paid') o, SUM(gender=? AND plan='priority' AND status IN ('waiting','paid')) p FROM xm_entries`).bind(opp, gender).first();
+  return Math.max(0, (r.o || 0) - (r.p || 0));
+}
+
 // ---------- API ----------
 // h = 신청소 API 쪽 도우미 {json, err, clean, cleanInsta, validVoter, whoAmI, readSession, kakaoOn, ipHash}
 export async function xmasApi({ path, method, body, url, request, env, db, salt, h, waitUntil }) {
@@ -294,6 +305,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       applied: (await db.prepare(`SELECT COUNT(*) n FROM xm_entries WHERE status ${st.matched ? "IN ('paid','refund_due','refunded','unmatched')" : "= 'paid'"}`).first()).n,
       // 남성 신청이 많아 성비 맞추기: 이 시각 이후 신청한 남성은 매칭 안 돼도 환불 없음 (지웅 결정, 2026-12-10)
       menNoRefund: !!st.menNoRefundAt,
+      priorityPrice: XM.priorityPrice, priorityLeft: { 남: await priorityLeft(db, "남"), 여: await priorityLeft(db, "여") },
     });
   }
 
@@ -306,17 +318,19 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const f = readForm(body, h);
     if (f.error) return err(f.error);
     if (!body.terms) return err("이용약관·환불정책·개인정보 수집에 동의해 주세요");
-    const noRefund = f.gender === "남" && !!st.menNoRefundAt;
+    const plan = body.plan === "priority" ? "priority" : "basic";
+    if (plan === "priority" && (await priorityLeft(db, f.gender)) <= 0) return err("우선 매칭권이 다 팔렸어요. 일반 신청으로 해 주세요");
+    const noRefund = plan === "basic" && f.gender === "남" && !!st.menNoRefundAt;
     if (noRefund && body.noRefundAgree !== true) return err("남성 신청은 '상대가 없어도 환불되지 않음'에 동의해야 신청할 수 있어요");
     const ip = await h.ipHash(request, salt);
     const n = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE ip=? AND created_at>?").bind(ip, now - 86400e3).first();
     if (n.n >= 20) return err("오늘은 신청서를 너무 많이 만들었어요. 내일 다시 해 주세요", 429);
     const id = newId(), depositor = f.refundHolder.slice(0, 10);   // 입금자명 = 본인 이름 (코드 붙이기는 2026-12-08 없앰: 코드 빼고 보냈다가 두 번 입금하는 일이 많았음)
     await db.prepare(`INSERT INTO xm_entries (id, uid, voter, gender, birth, mbti, wants, age_up, age_down, region, regions, intro, insta, email, status, amount, ip, created_at,
-      refund_bank, refund_number, refund_holder, depositor, expires_at, flex, near, no_refund)
-      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?,?,?,?,?,?,?,?,?)`)
+      refund_bank, refund_number, refund_holder, depositor, expires_at, flex, near, no_refund, plan)
+      VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,'waiting',?,?,?,?,?,?,?,?,?,?,?,?)`)
       .bind(id, uid, h.validVoter(voter) ? voter : null, f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions),
-        f.intro, f.insta, f.email || null, XM.price, ip, now, f.refundBank, f.refundNumber, f.refundHolder, depositor, expiresOf(now), f.flex, f.near, noRefund ? 1 : 0).run();
+        f.intro, f.insta, f.email || null, plan === "priority" ? XM.priorityPrice : XM.price, ip, now, f.refundBank, f.refundNumber, f.refundHolder, depositor, expiresOf(now), f.flex, f.near, noRefund ? 1 : 0, plan).run();
     return json({ me: mine(parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(id).first())) });
   }
 
@@ -334,7 +348,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (!e || !["waiting", "paid"].includes(e.status)) return err("신청 내역이 없어요", 404);
     const f = readForm({ ...body, adult: true }, h);
     if (f.error) return err(f.error);
-    if (st.menNoRefundAt && f.gender !== e.gender) return err("성별은 바꿀 수 없어요. 잘못 골랐으면 DM으로 알려 주세요");
+    if ((st.menNoRefundAt || e.plan === "priority") && f.gender !== e.gender) return err("성별은 바꿀 수 없어요. 잘못 골랐으면 DM으로 알려 주세요");
     await db.prepare(`UPDATE xm_entries SET gender=?, birth=?, mbti=?, wants=?, age_up=?, age_down=?, region=?, regions=?, intro=?, insta=?, email=?,
       refund_bank=?, refund_number=?, refund_holder=?, flex=?, near=?, updated_at=?, depositor=CASE WHEN status='waiting' THEN ? ELSE depositor END WHERE id=?`)
       .bind(f.gender, f.birth, f.mbti, JSON.stringify(f.wants), f.ageUp, f.ageDown, f.region, JSON.stringify(f.regions), f.intro, f.insta, f.email || null,
@@ -429,6 +443,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
         canMatch: [...fit.values()].filter((f) => f.paired).length, cannotMatch: [...fit.values()].filter((f) => !f.paired).length,
         paid: c((r) => r.status === "paid"), refundDue: c((r) => r.status === "refund_due"), refunded: c((r) => r.status === "refunded"), unmatched: c((r) => r.status === "unmatched"),
         noRefundMen: c((r) => r.no_refund && r.status !== "waiting" && r.status !== "expired"),
+        priority: c((r) => r.plan === "priority" && real(r)), priorityLeftMen: await priorityLeft(db, "남"),
         revenue: rows.filter((r) => r.status === "paid").reduce((a, r) => a + (r.amount || 0), 0),
         matched: c((r) => r.status === "paid" && r.match_id) / 2,
         mutual: c((r) => r.gender === "남" && r.liked && byId.get(r.match_id)?.liked),
@@ -437,7 +452,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
         region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked,
         fit: fit.get(r.id) || null,
-        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null, noRefund: !!r.no_refund,
+        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null, noRefund: !!r.no_refund, plan: r.plan || "basic",
         refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
       reports,
     });
@@ -522,7 +537,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const pairs = runMatch(all);
     const used = new Set(pairs.flatMap((p) => [p.m.id, p.f.id]));
     const alone = all.filter((e) => !used.has(e.id));
-    const row = (e) => ({ id: e.id, gender: e.gender, mbti: e.mbti, birth: e.birth, region: e.region, intro: e.intro, noRefund: !!e.no_refund });
+    const row = (e) => ({ id: e.id, gender: e.gender, mbti: e.mbti, birth: e.birth, region: e.region, intro: e.intro, noRefund: !!e.no_refund, priority: e.plan === "priority" });
     if (method === "GET") return json({ pairs: pairs.map((p) => ({ m: row(p.m), f: row(p.f), score: p.score, loose: p.loose, level: p.level })), alone: alone.map(row), revenue: pairs.reduce((a, p) => a + (p.m.amount || XM.price) + (p.f.amount || XM.price), 0) });
     if (now < XM.deadline && !body.force) return err("12월 17일 마감 뒤에 확정할 수 있어요");
     if (st.matched) return err("이미 확정했어요");
