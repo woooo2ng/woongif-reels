@@ -141,7 +141,9 @@ $("#lf").onsubmit = async (e) => { e.preventDefault(); key = $("#pw").value; try
 async function start() { $("#login").hidden = true; $("#app").hidden = false; await load(); }
 $("#openBtn").onclick = async () => { if (!confirm(D.state.open ? "신청을 닫을까요?" : "신청을 열까요? 열면 바로 결제를 받을 수 있어요")) return; await api("admin/xmas/open", { open: !D.state.open }); load(); };
 $("#prev").onclick = async () => {
+  if ($("#pv").innerHTML.trim()) { $("#pv").innerHTML = ""; $("#prev").textContent = "매칭 미리보기"; return; }
   const d = await api("admin/xmas/preview");
+  $("#prev").textContent = "미리보기 닫기 ✕";
   const r = (x) => `${x.mbti} · ${x.birth} · ${esc(x.region)}`;
   $("#pv").innerHTML = `<div class="log">짝 ${d.pairs.length}쌍 (${d.pairs.length * 2}명: 조건 딱 맞음 ${d.pairs.filter((p) => p.level === 1).length}쌍 · 다른 MBTI ${d.pairs.filter((p) => p.level === 2).length}쌍 · 근사 매칭 ${d.pairs.filter((p) => p.level === 3).length}쌍) · 혼자 ${d.alone.length}명 (환불 대상) · 입금 대기 ${D.stats.waiting}건은 확정하면 취소돼요 · 남는 매출 ${d.revenue.toLocaleString()}원</div>
     <div class="tw"><table><tr><th>남자</th><th>여자</th><th>궁합</th></tr>${d.pairs.map((p) => `<tr><td>${r(p.m)}<br><span class="muted">${esc(p.m.intro)}</span></td><td>${r(p.f)}<br><span class="muted">${esc(p.f.intro)}</span></td><td>${p.score}점${p.level === 3 ? `<br><span class="pill refunded">근사 매칭</span>` : p.loose ? `<br><span class="pill">다른 MBTI 매칭</span>` : ""}</td></tr>`).join("")}</table></div>
