@@ -415,7 +415,26 @@ function vResult() {
       `<button class="cta" id="like" style="height:60px;font-size:18px">${HEART} 좋아요 보내기</button>
       <p class="center" style="margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--lt2)">상대가 좋아요를 눌렀는지는 서로 누르기 전까진 안 보여요.<br>12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요.</p>`}</div>
     <div style="margin-top:22px">${cardHtml(RES.card)}</div></div>`;
-  if ($("#like")) $("#like").onclick = sendLike;
+  if ($("#like")) $("#like").onclick = confirmLike;
+}
+// 좋아요 전 동의 창 — 만남은 본인 판단·책임, 결과 공개 뒤 환불 없음 (지웅 결정, 2026-12-11)
+function confirmLike() {
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="좋아요 보내기 전 확인" style="max-height:88vh;overflow-y:auto"><b style="font-size:18px;font-weight:900">좋아요 보내기 전에 꼭 확인해 주세요</b>
+    <ul style="margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.6;color:var(--ink)">
+      <li>웅이프는 <b>매칭 결과를 알려 드리는 것까지만</b> 해요. 서로 좋아요를 누르면 인스타 아이디가 공개되고, 그 뒤 연락할지, 만날지, 어떻게 만날지는 <b>전적으로 본인의 판단과 책임</b>이에요.</li>
+      <li style="margin-top:6px">연락이나 만남 과정, 그 이후에 생기는 <b>분쟁, 금전 피해, 사고 등에 대해 웅이프는 책임지지 않아요.</b></li>
+      <li style="margin-top:6px">상대 정보(MBTI, 나이, 지역, 한 줄 소개)는 <b>상대가 직접 적은 내용</b>이에요. 웅이프가 사실인지 확인하거나 보증하지 않아요.</li>
+      <li style="margin-top:6px">결과가 공개된 뒤에는 <b>상대가 마음에 들지 않아도 참가비는 환불되지 않아요.</b></li></ul>
+    <p style="margin:12px 0 0;padding:10px 12px;border-radius:12px;background:#fff7d6;font-size:13px;font-weight:700;line-height:1.5">🛡️ 첫 만남은 사람 많은 공개된 장소에서 하고, 돈이나 개인정보를 요구하면 응하지 마세요.</p>
+    <label class="chk" style="margin-top:14px;padding:12px;border-radius:12px;border:2px solid var(--ink);color:var(--ink);font-size:14px"><input type="checkbox" id="la"><span>위 내용을 모두 읽었고, 동의해요</span></label>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="lc">취소</button><button class="btn y" id="lg" disabled style="opacity:.45">동의하고 좋아요 보내기</button></div></div>`;
+  document.body.appendChild(m);
+  const go = $("#lg", m);
+  m.onclick = (e) => { if (e.target === m) m.remove(); };
+  $("#lc", m).onclick = () => m.remove();
+  $("#la", m).onchange = (e) => { go.disabled = !e.target.checked; go.style.opacity = e.target.checked ? "1" : ".45"; };
+  go.onclick = () => { if (!$("#la", m).checked) return; m.remove(); sendLike(); };
 }
 async function sendLike() {
   const b = $("#like"); if (b) b.disabled = true;
