@@ -312,7 +312,8 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       regions: REGIONS, banks: BANKS, bank: XM.bank, depositMinutes: XM.depositMinutes, minBirth: XM.minBirth, maxBirth: XM.maxBirth,
       kakao: h.kakaoOn(env), loggedIn: !!(await h.readSession(request, env)), me: mine(await myEntry()),
       // 지금까지 신청(입금 확인)한 사람 수 — 전체 숫자만 공개 (MBTI별·성별은 공개 안 함, 2026-12-07)
-      applied: await appliedCount(db, st, ph, now),
+      // 정확한 수 대신 100명 단위로 내려서 공개 — 화면엔 '1,600+명'으로 보임 (지웅 결정, 2026-12-11)
+      applied: ((n) => n >= 100 ? Math.floor(n / 100) * 100 : n)(await appliedCount(db, st, ph, now)),
       // 남성 신청이 많아 성비 맞추기: 이 시각 이후 신청한 남성은 매칭 안 돼도 환불 없음 (지웅 결정, 2026-12-10)
       menNoRefund: !!st.menNoRefundAt,
       // 우선 매칭권 남은 수는 신청 받는 동안만 셈 (표 전체를 훑는 계산이라 마감 뒤엔 건너뜀, 2026-12-11)
