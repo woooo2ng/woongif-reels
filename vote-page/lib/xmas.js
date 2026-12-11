@@ -273,6 +273,7 @@ async function priorityLeft(db, gender) {
 }
 
 // 신청자 수: 신청 받는 동안엔 매번 세고, 마감 뒤엔 5분 동안 같은 값을 씀 (결과 공개 때 몰리는 요청 줄이기, 2026-12-11)
+let fitCache = { key: "", at: 0, fit: new Map() };   // 관리 페이지 매칭 가능/불가 표시 1분 재사용 (2026-12-11)
 let appliedCache = { key: "", n: 0, at: 0 };
 async function appliedCount(db, st, ph, now) {
   const key = st.matched ? "m" : "p";
@@ -424,10 +425,16 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const c = (fn) => rows.filter(fn).length;
     const real = (r) => !["waiting", "expired"].includes(r.status);
     // 매칭 가능/불가 (입금 확인된 사람끼리, 지금 매칭을 돌리면 짝이 생기나) — 2026-12-07 추가
-    const pool = rows.filter(real), pairOf = new Map();
-    if (st.matched) rows.forEach((r) => r.match_id && pairOf.set(r.id, r.match_id));
-    else for (const p of runMatch(pool.filter((r) => r.status === "paid").sort((x, y) => x.created_at - y.created_at || (x.id < y.id ? -1 : 1)))) { pairOf.set(p.m.id, p.f.id); pairOf.set(p.f.id, p.m.id); }
-    const why = (e) => {
+    const pool = rows.filter(real);
+    // 매칭 가능/불가 표시는 1분 동안 재사용 — 2,000명이 넘으면서 계산이 1초 가까이 걸려 관리 페이지가 느려짐 (2026-12-11)
+    // 신청 목록·입금 상태·숫자는 매번 새로 읽고, '짝 생기나' 표시만 최대 1분 늦을 수 있음
+    const fitKey = st.matched ? "m" : "p";
+    if (!(fitCache.key === fitKey && now - fitCache.at < 60e3)) {
+      const pairOf = new Map();
+      if (st.matched) rows.forEach((r) => r.match_id && pairOf.set(r.id, r.match_id));
+      else for (const p of runMatch(pool.filter((r) => r.status === "paid").sort((x, y) => x.created_at - y.created_at || (x.id < y.id ? -1 : 1)))) { pairOf.set(p.m.id, p.f.id); pairOf.set(p.f.id, p.m.id); }
+      const opp = { 남: pool.filter((o) => o.gender === "여"), 여: pool.filter((o) => o.gender === "남") };   // 반대 성별끼리만 비교 (같은 성별은 어차피 짝 안 됨)
+    const why = (e, pool) => {
       if (pool.some((o) => nearFits(e, o))) return "근사 매칭 후보가 다른 사람과 짝이 됨";
       const opp = pool.filter((o) => o.gender !== e.gender);
       if (!opp.length) return "반대 성별 신청자가 아직 없음";
@@ -439,7 +446,9 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
       if (!ok.length) return "MBTI·지역은 맞는데 나이가 안 맞음" + (e.near ? "" : " (근사 매칭 꺼 둠)");
       return `후보 ${ok.length}명이 모두 다른 사람과 짝이 됨`;
     };
-    const fit = new Map(pool.map((e) => [e.id, { cand: pool.filter((o) => canPair(e, o)).length, paired: pairOf.has(e.id), why: pairOf.has(e.id) ? "" : why(e) }]));
+      fitCache = { key: fitKey, at: now, fit: new Map(pool.map((e) => [e.id, { cand: (opp[e.gender] || []).filter((o) => canPair(e, o)).length, paired: pairOf.has(e.id), why: pairOf.has(e.id) ? "" : why(e, pool) }])) };
+    }
+    const fit = fitCache.fit;
     const today = new Date(now + 9 * 3600e3).toISOString().slice(0, 10);
     const vAll = await db.prepare("SELECT COUNT(DISTINCT ip) u, COALESCE(SUM(n),0) v FROM xm_visits").first();
     const vDays = (await db.prepare("SELECT day, COUNT(*) u, SUM(n) v FROM xm_visits GROUP BY day ORDER BY day DESC LIMIT 14").all()).results;
