@@ -1,0 +1,261 @@
+{
+ "durs": [
+  12.533333333333333,
+  6.4,
+  15.1,
+  9.2,
+  13.6,
+  19.4
+ ],
+ "lines": [
+  {
+   "s": 0,
+   "k": "n1",
+   "t0": 0.1,
+   "t1": 3.881,
+   "who": "n",
+   "parts": [
+    "What if everyone was ENFJ…",
+    "and Santa came?"
+   ]
+  },
+  {
+   "s": 0,
+   "k": "s1",
+   "t0": 3.981,
+   "t1": 6.251,
+   "who": "s",
+   "parts": [
+    "\"…Maybe I'll stay and watch them open it?\""
+   ]
+  },
+  {
+   "s": 0,
+   "k": "n2",
+   "t0": 7.051,
+   "t1": 11.95,
+   "who": "n",
+   "parts": [
+    "In this world, Santa loved watching",
+    "people open their gifts",
+    "even more than giving them."
+   ]
+  },
+  {
+   "s": 1,
+   "k": "s2",
+   "t0": 0.3,
+   "t1": 5.29,
+   "who": "s",
+   "parts": [
+    "\"She said she wanted this last year…\"",
+    "\"Will she remember?\"",
+    "\"…Will she like it??\""
+   ]
+  },
+  {
+   "s": 2,
+   "k": "s3",
+   "t0": 2.9,
+   "t1": 4.965,
+   "who": "s",
+   "parts": [
+    "(I'll just watch them open it, then go.)"
+   ]
+  },
+  {
+   "s": 2,
+   "k": "k1",
+   "t0": 5.215,
+   "t1": 11.125,
+   "who": "k",
+   "parts": [
+    "(Santa's knees must hurt",
+    "from all those chimneys…)",
+    "(I'll just watch him open it, then go to bed.)"
+   ]
+  },
+  {
+   "s": 2,
+   "k": "n3",
+   "t0": 11.475,
+   "t1": 14.513,
+   "who": "n",
+   "parts": [
+    "The problem?",
+    "The kid was an ENFJ too."
+   ]
+  },
+  {
+   "s": 3,
+   "k": "n4",
+   "t0": 3.4,
+   "t1": 7.413,
+   "who": "n",
+   "parts": [
+    "Each one waited for the other",
+    "to open first.",
+    "All night long."
+   ]
+  },
+  {
+   "s": 4,
+   "k": "s4",
+   "t0": 0.4,
+   "t1": 1.445,
+   "who": "s",
+   "parts": [
+    "\"Open it!!\" \"Try one!!\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "k2",
+   "t0": 0.45,
+   "t1": 1.43,
+   "who": "k",
+   "parts": [
+    "\"Open it!!\" \"Try one!!\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "k3",
+   "t0": 3.18,
+   "t1": 5.01,
+   "who": "k",
+   "parts": [
+    "\"…How did you remember this?\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "s5",
+   "t0": 5.16,
+   "t1": 7.1,
+   "who": "s",
+   "parts": [
+    "\"…This is… for me?\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "n5",
+   "t0": 7.5,
+   "t1": 12.995,
+   "who": "n",
+   "parts": [
+    "And just like that,",
+    "they both became the happiest they'd ever been.",
+    "At the exact same time."
+   ]
+  },
+  {
+   "s": 5,
+   "k": "s6",
+   "t0": 0.5,
+   "t1": 4.265,
+   "who": "s",
+   "parts": [
+    "\"Next house, I swear,",
+    "I'm just dropping it and going!!\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "s7",
+   "t0": 8.015,
+   "t1": 9.46,
+   "who": "s",
+   "parts": [
+    "\"…Turn the sleigh around.\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "n6",
+   "t0": 10.86,
+   "t1": 16.594,
+   "who": "n",
+   "parts": [
+    "That year, Santa visited",
+    "exactly one house.",
+    "Both said it was",
+    "the best Christmas ever."
+   ]
+  }
+ ],
+ "m": {
+  "stop": 0.45,
+  "look": 0.75,
+  "rule": 1.0,
+  "s1": 3.981,
+  "hide": 6.401,
+  "n2": 7.051,
+  "think": 0.15,
+  "panels": [
+   0.35,
+   1.55,
+   2.75
+  ],
+  "scry": 3.0,
+  "chip1": 5.39,
+  "pan": 0.3,
+  "glint": 1.6,
+  "reveal": 2.1,
+  "split": 2.6,
+  "chip2": 3.1,
+  "n3": 11.475,
+  "push": [
+   0.3,
+   1.0,
+   1.7,
+   2.4
+  ],
+  "memo": [
+   3.0,
+   3.5,
+   4.0,
+   4.5,
+   5.0,
+   5.4,
+   5.7,
+   5.87,
+   6.04,
+   6.21,
+   6.38,
+   6.55,
+   6.72,
+   6.89,
+   7.06,
+   7.23,
+   7.4,
+   7.57,
+   7.74,
+   7.91
+  ],
+  "dawn": 6.2,
+  "chip3": 7.6,
+  "jump": 0.25,
+  "freeze": 1.48,
+  "open": 2.18,
+  "bear": 2.93,
+  "k3": 3.18,
+  "s5": 5.16,
+  "cry": 7.2,
+  "chip4": 7.6,
+  "takeoff": 0.3,
+  "ding": [
+   4.715,
+   5.315,
+   5.915,
+   6.515,
+   7.115
+  ],
+  "teary": 7.715,
+  "s7": 8.015,
+  "turn": 9.66,
+  "chip5": 10.66,
+  "card": 16.994
+ }
+}
