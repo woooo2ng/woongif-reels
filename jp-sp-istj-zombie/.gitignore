@@ -1,0 +1,9 @@
+node_modules/
+out/
+shots/
+lines/
+audio/*.wav
+video.mp4
+voice.m4a
+tile.jpg
+index.html
