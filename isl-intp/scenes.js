@@ -82,8 +82,13 @@ function addFaceTo(p){const u=p.userData;const h=u.head;
   u.rf={sm,fl,om};rface(p,'flat')}
 function rface(p,m){const f=p.userData.rf;f.sm.visible=m==='smile';f.fl.visible=m==='flat';f.om.visible=m==='open'}
 function rescuerP(r,o={}){const p=rescuer(r);const u=p.userData;const helm=u.head.children[u.head.children.length-1];u.helm=helm;addFaceTo(p);
-  if(o.mega){const mg=new THREE.Group();mg.position.set(0,-0.62,0.18);u.arms[1].add(mg);const cone=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.07,0.42,14,1,true),new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide}));cone.rotation.x=Math.PI/2;cone.position.z=0.2;mg.add(cone);
-    const band=new THREE.Mesh(new THREE.CylinderGeometry(0.205,0.205,0.06,14,1,true),new THREE.MeshLambertMaterial({color:0xe2553f,side:THREE.DoubleSide}));band.rotation.x=Math.PI/2;band.position.z=0.39;mg.add(band);u.mega=mg}
+  if(o.mega){ // 확성기: 입에 대고 앞으로(얼굴 기준)
+    const mg=new THREE.Group();mg.position.set(0,0.15,0.24);u.head.add(mg);
+    const wm=new THREE.MeshLambertMaterial({color:0xffffff,side:THREE.DoubleSide});
+    const cone=new THREE.Mesh(new THREE.CylinderGeometry(0.2,0.06,0.42,16,1,true),wm);cone.rotation.x=Math.PI/2;cone.position.z=0.21;mg.add(cone);
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(0.205,0.205,0.06,16,1,true),new THREE.MeshLambertMaterial({color:0xe2553f,side:THREE.DoubleSide}));band.rotation.x=Math.PI/2;band.position.z=0.4;mg.add(band);
+    const grip=new THREE.Mesh(new THREE.BoxGeometry(0.06,0.16,0.06),lamb(0x3a3a44));grip.position.set(0,-0.12,0.14);mg.add(grip);
+    u.mega=mg}
   return p}
 function mathematician(r,i){const p=makeHero({shirt:0xfafafa,pants:[0x4a4a5a,0x6a5a48,0x33384a][i%3],hair:[0x1d1d24,0x8a8a8a,0x4a3426,0xd9d9d9][i%4]});const u=p.userData;
   const gm=basic(0x2b2b33);for(const s of[-1,1]){const rr2=new THREE.Mesh(new THREE.TorusGeometry(0.06,0.012,6,18),gm);rr2.position.set(s*0.09,0.25,0.252);u.head.add(rr2)}
@@ -320,7 +325,7 @@ S[3]=()=>{
   const R=rescuerP(r,{mega:true});scene.add(R);
   // 동굴 세트(x=100)
   const cave=new THREE.Group();cave.position.set(100,0,0);scene.add(cave);
-  const cf=new THREE.Mesh(new THREE.PlaneGeometry(30,30),lamb(0x4a4a55));cf.rotation.x=-Math.PI/2;cave.add(cf);
+  const cf=new THREE.Mesh(new THREE.PlaneGeometry(30,30),lamb(0x4a4a55));cf.rotation.x=-Math.PI/2;cf.position.y=0.06;cave.add(cf);
   const cw=new THREE.Mesh(new THREE.BoxGeometry(12,8,0.5),lamb(0x5a5a68));cw.position.set(0,4,-2.2);cave.add(cw);
   const cwF=new THREE.Mesh(new THREE.PlaneGeometry(7,4.2),new THREE.MeshBasicMaterial({map:formulaTex(931,1400,840,26,'rgba(250,250,250,0.92)'),transparent:true}));cwF.position.set(0,2.6,-1.94);cave.add(cwF);
   for(let i=0;i<6;i++){const st=new THREE.Mesh(new THREE.ConeGeometry(0.3,1.4,5),lamb(0x4f4f5c));st.rotation.x=Math.PI;st.position.set(-4+i*1.6,7.3,-1.4+(i%2));cave.add(st)}
@@ -328,7 +333,7 @@ S[3]=()=>{
   const P2=intp(1);cave.add(P2);
   // 나무 위 세트(x=200)
   const tset=new THREE.Group();tset.position.set(200,0,0);scene.add(tset);
-  const tg=new THREE.Mesh(new THREE.PlaneGeometry(60,60),lamb(SAND));tg.rotation.x=-Math.PI/2;tg.position.y=0.01;tset.add(tg);const pt=palm(tset,0,0,2.4,0.15,0);const P3=intp(2);tset.add(P3);
+  const tg=new THREE.Mesh(new THREE.PlaneGeometry(60,60),lamb(SAND));tg.rotation.x=-Math.PI/2;tg.position.y=0.06;tset.add(tg);const pt=palm(tset,0,0,2.4,0.15,0);const P3=intp(2);tset.add(P3);
   const tst=stars(tset,220,r,{y0:4,h:30,z:-40,w:90});
   const cons=new THREE.Group();tset.add(cons);const cpts=[[-3,13],[-1.5,14.5],[0.5,13.8],[2,15.2],[3.5,13.5]];for(let i=0;i<cpts.length;i++){const s=new THREE.Mesh(new THREE.SphereGeometry(0.14,8,6),basic(0xffffff));s.position.set(cpts[i][0],cpts[i][1],-12);cons.add(s);if(i){const a=new THREE.Vector3(cpts[i-1][0],cpts[i-1][1],-12),b=new THREE.Vector3(cpts[i][0],cpts[i][1],-12);const L2=a.distanceTo(b);const l=new THREE.Mesh(new THREE.BoxGeometry(L2,0.04,0.04),basic(0xbfe0ff));l.position.copy(a.clone().add(b).multiplyScalar(0.5));l.rotation.z=Math.atan2(b.y-a.y,b.x-a.x);cons.add(l)}}
   const R3=rescuerP(r);tset.add(R3);
@@ -360,7 +365,7 @@ S[3]=()=>{
         if(d<0){p.position.set(x0,0,z0);p.rotation.y=-0.5}else{p.rotation.y=Math.PI/2;p.position.set(x0+d*4.2,0,z0+d*0.3);walkPose(p,d*12,0.35);p.userData.hip.position.y=0.74;p.userData.head.rotation.y=-0.8}});
       MT.forEach((p,i)=>{resetP(p);p.userData.smile.visible=true;p.position.set(-1.6+(i%5)*0.55,0,2.6+Math.floor(i/5)*0.7);p.rotation.y=Math.PI;squat(p);p.userData.head.rotation.x=0.4});
       R.visible=t>EM-0.2;resetP(R);rface(R,'flat');R.position.set(0.6,0,3.0);R.rotation.y=0.15;MT.forEach(p=>p.visible=t<EM-0.1);
-      if(t>R1.t0-0.1){armUp(R,1,0.55);R.userData.arms[1].rotation.x=-1.55;R.userData.arms[1].rotation.z=0;rface(R,t<R1.t1&&Math.sin(t*20)>0?'open':'flat')}
+      R.userData.arms[1].rotation.set(-1.45,0,-0.42);R.userData.arms[0].rotation.set(-0.3,0,0.15);
       if(t<EM){cam.position.set(3.2,4.4,12.5);cam.lookAt(3.0,1.6,1.2)}else{const c=ease((t-EM)/0.6);cam.position.set(3.2-c*2.6,3.8-c*0.9,12.5-c*2.5);cam.lookAt(3.0-c*2.4,1.6+c*0.2,1.2+c*1.6)}
       ck.style.opacity=0}
     else if(ph===1){bgEl.style.background='#2b2b35';resetP(P2);P2.position.set(0.4,0,-0.9);P2.rotation.y=Math.PI;P2.userData.arms[0].rotation.set(-2.3,0,0.2);P2.userData.arms[0].rotation.z=Math.sin(t*8)*0.2;
