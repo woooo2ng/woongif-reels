@@ -1,0 +1,9 @@
+node_modules/
+out/
+shots/
+lines/
+audio/*.wav
+video.mp4
+r1.log
+r2.log
+tile.jpg
