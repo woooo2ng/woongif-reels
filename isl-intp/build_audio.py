@@ -42,7 +42,9 @@ for src, ls in LINES.items():
     for j in range(len(ls) - 1): bnd.append(rms10(x, ls[j][2] - 0.3, ls[j + 1][1] + 0.3))
     bnd.append(rms10(x, ls[-1][2] - 0.05, min(T, ls[-1][2] + 0.6)) if ls[-1][2] + 0.1 < T else T)
     for j, (k, s, e) in enumerate(ls):
-        a, b = bnd[j], bnd[j + 1]; CUTS[k] = (round(a, 3), round(b, 3))
+        a, b = bnd[j], bnd[j + 1]
+        if k == 'a_cry': b = rms10(x, e - 0.05, e + 0.3)  # 뒤에 붙은 훌쩍임 제거
+        CUTS[k] = (round(a, 3), round(b, 3))
         RAWCUT[k] = trim(x[int(a * SR):int(b * SR)])
 L = {}
 for k, x in RAWCUT.items():
@@ -190,37 +192,37 @@ P = []; X = []; D = []; M = {}
 def place(si, key, t): P.append((si, key, t)); return t + dur[key]
 
 # 0 침몰 중 4분 카운트다운 → 낡은 배는 왜 꼭 가운데부터? → 쿠궁 → 해변(1초)
-X += [(0, storm(14, 0.11), 0.0), (0, thunder(0.4), 0.15), (0, creak(0.12, 1.1), 0.6), (0, gush(12, 0.05), 0.0)]
+M['wave'] = 0.05
+X += [(0, storm(12, 0.11), 0.0), (0, boom(0.3), M['wave']), (0, splash(0.3), M['wave'] + 0.05), (0, splash(0.22), M['wave'] + 0.3), (0, thunder(0.4), 0.5), (0, creak(0.12, 1.1), 0.4), (0, gush(10, 0.05), 0.0)]
 e = place(0, 'n1', 0.25)
-X += [(0, creak(0.1, 0.8), e - 0.4)]
-M['cry'] = e + 0.05
-e = place(0, 'a_cry', e + 0.1)
-M['tick'] = e + 0.15
-e = place(0, 'b_4min', e + 0.15)
-M['knock'] = e + 0.15
+M['cry'] = e - 0.05
+e = place(0, 'a_cry', e + 0.02)
+M['tick'] = e + 0.05
+e = place(0, 'b_4min', e + 0.05)
+M['knock'] = e + 0.03
 X += [(0, knock(0.35), M['knock'] + 0.05)]
-e = place(0, 'c_old', e + 0.2)
-X += [(0, creak(0.13, 0.9), e - 0.3)]
-M['stop'] = e + 0.1
-e = place(0, 'a_why', e + 0.25)
-M['look'] = ln_t0 = e - dur['a_why'] + 0.9
+e = place(0, 'c_old', e + 0.05)
+X += [(0, creak(0.13, 0.8), e - 0.3)]
+M['stop'] = e + 0.02
+e = place(0, 'a_why', e + 0.08)
+M['look'] = e - dur['a_why'] + 0.8
 X += [(0, turnhead(0.05), M['look'])]
-M['sink'] = e + 0.45
+M['sink'] = e + 0.15
 X += [(0, boom(0.5), M['sink']), (0, splash(0.3), M['sink'] + 0.1), (0, splash(0.2), M['sink'] + 0.35)]
 for k in range(int((M['sink'] - M['tick']) / 0.5)): X += [(0, tick(0.06), M['tick'] + k * 0.5)]
-M['beach'] = M['sink'] + 0.9
-X += [(0, waves(2.2, 0.06), M['beach']), (0, gulls(0.03), M['beach'] + 0.3)]
-D.append(M['beach'] + 1.4)
+M['beach'] = M['sink'] + 0.75
+X += [(0, waves(2.0, 0.06), M['beach']), (0, gulls(0.03), M['beach'] + 0.2)]
+D.append(M['beach'] + 1.0)
 
 # 1 불 피우기 이론 6가지 → 대충 비볐더니 화르륵 → …왜 됐지? → 모래로 끄고 재현 실험
 X += [(1, waves(17, 0.03), 0.0)]
 e = place(1, 'b_fire', 0.3)
-M['write'] = e + 0.1
-X += [(1, scribble(4.0, 0.05), M['write'])]
-M['night'] = M['write'] + 1.2
-M['rub'] = M['write'] + 3.4
-X += [(1, rub(1.1, 0.07), M['rub'])]
-M['fire'] = M['rub'] + 1.1
+M['write'] = e + 0.05
+X += [(1, scribble(2.4, 0.05), M['write'])]
+M['night'] = M['write'] + 0.4
+M['rub'] = M['write'] + 1.6
+X += [(1, rub(0.9, 0.07), M['rub'])]
+M['fire'] = M['rub'] + 0.85
 X += [(1, ignite(0.24), M['fire']), (1, crackle(2.6, 0.03), M['fire'] + 0.4)]
 M['turn'] = M['fire'] + 1.2
 X += [(1, turnhead(0.06), M['turn'])]
