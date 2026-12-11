@@ -381,3 +381,8 @@ DOM 인스타 스토리 카드(진행 바·작성자·반응 줄), 정지/출발
 
 ## jp-sp-istj-zombie (woong_if #28, 일본판 ISTJ 좀비편)
 - 원작 sp-istj-zombie(영어판 en-sp-istj-zombie 코드) 일본어화, 새 연출 없음. 주민센터 → 市役所 번호표(番号札)·「かみつき申請書」 + 빨간 「不備」 도장 + 「次の方」, 카운터 「番号札の発行数 48→3,812」, 「受付終了 明日9:00から」, 엔딩 「ゾンビ発生から1年・かまれた人 0」. 수첩 날짜는 공휴일을 피해 12月14日（月）.
+
+## [EN] ISFJ 전쟁편 영어판 (woong.if.en #31, en-war-isfj/) — 2026-12-11
+한국판 코드 없음 → 프로젝트 대본 기반 새로 제작, 영어권 정서로 현지화(반찬통 → 캐서롤 dish, '죄송해요' → "I'm so sorry!", 김병장 → Sergeant Miller). 약 110초, 7장면: ① 적장 확성기 선전포고 → "Drive safe on the way home!" → 병사 "did I turn off the stove?"(칩 Army morale 100%) ② 군장 싸기(응급상자·핫팩·물티슈·보조배터리·우산·양말, 총은 두고 감, 칩 85 lb / 0 lb) ③ 넘어진 적 병사 응급처치 "So sorry!" 반복(칩 Casualties 1 · 3 sec) ④ 작전회의 "Sergeant Miller's birthday" → 케이크·365일 달력(칩 enemy's birthday × 365) ⑤ 진짜 포격 → "Pack them a lunch" → 반찬통 슬로모션 포격·적 병사 "…Mom?" → 채워서 되받아침(칩 Dishes exchanged 1,240) ⑥ 적장 부탁 → "It's no trouble!/It's fine!" 야간 경계·벽 페인트 → 분할 일기 ⑦ 평화 회담 "Thank you. For everything." 눈물 → 반찬통 맞교환 → 양군 피크닉, 엔딩 문구.
+### 새 연출 (EN ISFJ)
+세로 화면 깊이 배치(아군 진지 카메라 쪽·적 멀리), 호를 그리며 군장에 들어가는 소품, 군장 위에 걸터앉아 지퍼, 철조망 점프, 슬로모션 반찬통(뚜껑 뻥·음식 보임), 되받아치는 통이 카메라로 날아옴, 달력 빠른 넘김, 눈물 방울 + 하트, 분할 화면 침대/책상.
