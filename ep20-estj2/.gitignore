@@ -1,0 +1,12 @@
+node_modules/
+out/
+shots/
+lines/
+raw/
+*.log
+video.mp4
+list.txt
+cs/
+r1.log
+r2.log
+render2.py
