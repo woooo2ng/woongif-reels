@@ -1,0 +1,5 @@
+// ===== [EN] couples edition: ISTP x ENFP (one couple) =====
+const C_I='#ffb84d', C_E='#ff8fc8';
+const EB={bg:'#ffe0ef',fg:'#8a2556'}, IB={bg:'#ffeccc',fg:'#6a4300'};
+const E_SH=[0xff9ccf,0xffc24d,0xff8a8a,0xf7a8e0,0xffb07a], I_SH=[0x3d4a5c,0x4a4a52,0x5b6470,0x2f3b4a,0x50606e];
+const CAPS={"1": ["When the ENFP sends\na whole essay,", "the ISTP replies\nwith one letter."], "2": ["Every weekend, the ENFP\nbegs to go out,", "and the ISTP swears home\nis the best place."], "3": ["When she asks for photos,", "the ENFP strikes\na hundred poses,", "and the ISTP takes\nexactly one."], "4": ["When she asks,\n\"Notice anything different?\"", "the ISTP has never\nonce gotten it right."], "5": ["When they fight, the ENFP\nwants empathy,", "and the ISTP shows up\nwith a solution."], "6": ["He says, \"Why even bother?\"", "Then he wins her\nthe plushie anyway."], "7": ["When she seems a little down,", "the guy who said\n\"Do we have to?\"", "is the first one\nputting on his shoes."], "8": ["A loud ENFP and a quiet ISTP,", "and somehow, it's\nthe perfect balance."]};
