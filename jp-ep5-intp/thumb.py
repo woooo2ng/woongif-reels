@@ -9,5 +9,5 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8209/index_thumb.html');pg.wait_for_function('window.ready===true',timeout=60000)
     pg.evaluate(f"setTiming(0.25,{json.dumps(json.load(open('voice.json')))})")
     pg.evaluate('renderFrame(0,1.35)')
-    pg.screenshot(path='cover_INTP_EN.jpg',type='jpeg',quality=92)
+    pg.screenshot(path='thumb_INTP_JP.jpg',type='jpeg',quality=92)
     b.close()
