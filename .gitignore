@@ -125,3 +125,4 @@ jp-sp-infp-zombie/*.log
 jp-sp-infp-zombie/video.mp4
 jp-sp-infp-zombie/list.txt
 jp-sp-infp-zombie/tile.jpg
+node_modules/
