@@ -27,7 +27,7 @@ for f, (names, bnd) in B.items():
     for k, a, b in zip(names, cuts[:-1], cuts[1:]):
         L = b - a; CUTS[k] = [round(a,3), round(b,3)]
         subprocess.run(['ffmpeg','-y','-loglevel','error','-ss',f'{a:.3f}','-t',f'{L:.3f}','-i',f,
-            '-af',(f'volume={GAIN[k]}dB,' if k in GAIN else '')+f'afade=t=in:d=0.01,afade=t=out:st={max(0,L-0.03):.3f}:d=0.03','-ar','48000','-ac','1',f'lines/{k}.wav'],check=True)
+            '-af',(f'volume={GAIN[k]}dB,' if k in GAIN else '')+("volume=12dB:enable='gte(t,1.5)'," if k=='s1' else '')+f'afade=t=in:d=0.01,afade=t=out:st={max(0,L-0.03):.3f}:d=0.03','-ar','48000','-ac','1',f'lines/{k}.wav'],check=True)
         o = subprocess.run(['ffmpeg','-i',f'lines/{k}.wav','-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr
         mv = float(re.search(r'mean_volume: ([-\d.]+)', o).group(1))
         y = pcm(f'lines/{k}.wav'); dur = len(y)/48000
