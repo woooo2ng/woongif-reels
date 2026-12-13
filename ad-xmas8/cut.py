@@ -2,9 +2,9 @@
 import numpy as np, subprocess, json
 SR=48000
 x=np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i','raw/narr.mp3','-f','f32le','-ac','1','-ar',str(SR),'-']),np.float32).copy()
-ENDS=[5.36,9.12,14.32,19.36]; STARTS=[0.0,5.44,9.2,14.48,19.52]
-CW=[[0,2.48],[5.44,7.32],[9.2,12.64],[14.48,16.88],[19.52,21.84]]
-MKW={0:{'boom':3.6},1:{'alone':7.32,'up':7.92},2:{'mbti':9.92,'age':11.04,'reg':11.56,'done':12.64},3:{'flip':15.04,'couple':16.88},4:{'link':21.84}}
+ENDS=[4.96,8.74,13.94,18.98]; STARTS=[0.0,5.1,8.82,14.1,19.14]
+CW=[[0,2.6],[5.1,6.94],[8.82,12.26],[14.1,16.5],[19.14,21.46]]
+MKW={0:{'boom':3.44},1:{'alone':6.94,'up':7.54},2:{'mbti':9.54,'age':10.66,'reg':11.18,'done':12.26},3:{'flip':14.66,'couple':16.5},4:{'link':21.46}}
 MK={}
 def quiet(a,b):
     i0,i1=int(a*SR),int(b*SR);w=int(0.01*SR);best=None

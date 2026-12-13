@@ -1,4 +1,4 @@
-// ---------- 크리스마스 매칭 홍보 8편: 2,500명 가까이 + 혼자 보내기 싫은 크리스마스 + 고르는 법 (성비·환불 규칙은 캡션에만) ----------
+// ---------- 크리스마스 매칭 홍보 8편: 2,000명 넘게 + 혼자 보내기 싫은 크리스마스 + 고르는 법 (성비·환불 규칙은 캡션에만) ----------
 const EXTRA=document.createElement('style');EXTRA.textContent=`
 .counter{top:170px}
 .boom{position:absolute;left:0;right:0;top:470px;text-align:center;font-size:132px;letter-spacing:-5px;line-height:1.05}
@@ -47,9 +47,9 @@ const EXTRA=document.createElement('style');EXTRA.textContent=`
 .i4 .r i{width:220px!important;white-space:nowrap}
 .ig{margin-top:12px;display:flex;align-items:center;justify-content:center;gap:14px;background:#1a1a1a;color:#fff;border-radius:24px;padding:16px;font-size:36px;opacity:0}
 `;document.head.appendChild(EXTRA);
-const CAPS={0:["크리스마스 MBTI 소개팅,","벌써 2,500명 가까이 신청했어요!"],1:["다들 이번 크리스마스는,","혼자 보내기 싫은가 봐요."],2:["만나고 싶은 MBTI랑 나이, 지역만 고르면,","맞는 사람을 찾아 드려요."],3:["결과는 18일 저녁 6시.","크리스마스 전에, 짝을 만날 수 있어요."],4:["마감은 17일 밤 12시!","신청은 프로필 링크에서!"]};
-const CAPT={"0": [0, 2.2], "1": [0, 1.7], "2": [0, 3.17], "3": [0, 2.27], "4": [0, 2.17]};
-const MK={"0": {"boom": 3.25}, "1": {"alone": 1.73, "up": 2.27}, "2": {"mbti": 0.73, "age": 1.75, "reg": 2.22, "done": 3.2}, "3": {"flip": 0.62, "couple": 2.3}, "4": {"link": 2.2}};
+const CAPS={0:["크리스마스 MBTI 소개팅,","벌써 2,000명 넘게 신청했어요!"],1:["다들 이번 크리스마스는,","혼자 보내기 싫은가 봐요."],2:["만나고 싶은 MBTI랑 나이, 지역만 고르면,","맞는 사람을 찾아 드려요."],3:["결과는 18일 저녁 6시.","크리스마스 전에, 짝을 만날 수 있어요."],4:["마감은 17일 밤 12시!","신청은 프로필 링크에서!"]};
+const CAPT={"0": [0, 2.33], "1": [0, 1.71], "2": [0, 3.17], "3": [0, 2.27], "4": [0, 2.17]};
+const MK={"0": {"boom": 3.13}, "1": {"alone": 1.74, "up": 2.29}, "2": {"mbti": 0.73, "age": 1.75, "reg": 2.22, "done": 3.2}, "3": {"flip": 0.62, "couple": 2.3}, "4": {"link": 2.2}};
 let LEAD=0.25,VOICE=[];
 window.setTiming=(lead,voice)=>{LEAD=lead;VOICE=voice};
 function caption(si,t){
@@ -79,7 +79,7 @@ S[0]=()=>{
     ppl.push({p,x,z,sx:side*(5+r()*3),sz:z+4+r()*6,at:0.02+i*0.045,ph:r()*6})}
   const cf=confetti(scene,100,r);
   ui.innerHTML=`<div class="counter"><small>웅이프 크리스마스 MBTI 소개팅</small><div>지금까지 <b class="cn">0</b>명 신청</div></div>
-   <div class="boom out" style="opacity:0"><em>2,500명</em><br>가까이 신청!</div>`;
+   <div class="boom out" style="opacity:0"><em>2,000명</em><br>넘게 신청!</div>`;
   const ce=ui.querySelector('.counter'),cn=ui.querySelector('.cn'),bm=ui.querySelector('.boom');
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200);const END=LEAD+MK[0].boom;
   return t=>{
@@ -87,7 +87,7 @@ S[0]=()=>{
     ppl.forEach(o=>{const k=ease((t-o.at)/0.6);o.p.position.set(o.sx+(o.x-o.sx)*k,0,o.sz+(o.z-o.sz)*k);
       if(k<1){walkPose(o.p,t*14+o.ph,0.65);o.p.rotation.y=Math.atan2(o.x-o.sx,o.z-o.sz)}
       else{stand(o.p);o.p.rotation.y=Math.atan2(-o.x*0.25,1);phonePose(o.p,1);o.p.userData.hip.position.y=0.8+(t>END?Math.abs(Math.sin((t-END)*9+o.ph))*0.15*Math.max(0,1-(t-END)/1.6):0)}});
-    const c=t<END?Math.floor(2475*Math.pow(ease(clamp01((t-0.05)/(END-0.05))),1.3)):0;cn.textContent=t>=END?'2,475':c.toLocaleString();
+    const c=t<END?Math.floor(1999*Math.pow(ease(clamp01((t-0.05)/(END-0.05))),1.3)):0;cn.textContent=t>=END?'2,000+':c.toLocaleString();
     const bump=t>=END?1+0.2*Math.max(0,1-(t-END)/0.35):1;ce.style.transform=`translateX(-50%) scale(${pop(t/0.3)*bump})`;
     bm.style.opacity=clamp01((t-END)/0.08);bm.style.transform=`scale(${pop((t-END)/0.35)}) rotate(-3deg)`;
     cf(t-END,0,3.5,-3);
