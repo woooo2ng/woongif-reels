@@ -411,3 +411,8 @@ DOM 인스타 스토리 카드(진행 바·작성자·반응 줄), 정지/출발
 
 ## [EN] ISFP×ISFP 궁합편 영어판 (woong.if.en #34, en-cp-isfp-isfp/) — 2026-12-13
 ※ 일본판 jp-cp-isfp-isfp 코드를 영어로 바꾼 판(새 연출 없음). Liam 1테이크, BGM 없음, 약 67.7초. 장면: 카페 앞 같은 기둥 뒤에 둘 다 숨음(문자 "Sorry! Running a little late!") / 노래방 마이크 핑퐁·반주 24곡·"Want to extend?" / 여행 가자 → 숙소 87개 찜 → 동네 산책 / 집 데이트 6시간·"Talked 3x" / 싸운 뒤 편지 'What hurt' 1줄 vs 'Things I love' 3장 / 50년 뒤 다다미방 "…Stay in?" / 엔딩 'Is your ISFP couple like this?'. 영어화 메모: 곡명 미국 노래방 인기곡, 숙소 목록 Maui·Vermont·Napa…, $, AM/PM 시각 칩.
+
+## jp-sp-istp-santa (woong_if #32, 일본판 ISTP 산타편) — 2026-12-14
+영어판 en-sp-istp-santa 코드 기반(새 연출 없음), 대사·화면 글씨 일본어로 새로 씀. 102.9초, 장면 7개. 한국 조회수 17위(251,332).
+엘프 단톡 「クリスマスどうする？」 → 산타 「ギフトカードなら、なんで…」 → 아이 「そこ、置いといてもらえれば」 → 말 4마디 교환(「メリークリスマス」「お疲れさまです」) → 아침 만족도 조사 1위 「話しかけてこなかった」. 칩: 箱の中身：バーコード 1枚 / 1軒あたりの配達 0.8秒 / 会話 4セリフ。
+목소리: 산타 Akio shima · 엘프 Sato · 아이 Takeru · 엄마 Emiko · 내레이터 Sun-taro 1.2배속.
