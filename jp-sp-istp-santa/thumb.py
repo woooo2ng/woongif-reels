@@ -10,5 +10,5 @@ with sync_playwright() as p:
     pg.evaluate(f"setTiming(0.25,{json.dumps(json.load(open('timing.json')))})")
     pg.evaluate('renderFrame(0,3.2)')
     pg.add_style_tag(content='.cap{display:none!important}.tag{top:300px!important}.title1,.title2,.title3{white-space:nowrap!important}.title1{top:400px!important;font-size:118px!important}.title2{top:550px!important;font-size:150px!important}.title3{top:750px!important;font-size:112px!important}')
-    pg.screenshot(path='cover_ISTP_SANTA_EN.jpg',type='jpeg',quality=92)
+    pg.screenshot(path='thumb_ISTP_santa_JP.jpg',type='jpeg',quality=92)
     b.close()
