@@ -383,7 +383,8 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const e = await myEntry();
     if (!e || !["paid", "refund_due", "refunded", "unmatched"].includes(e.status)) return err("신청 내역이 없어요", 404);
     const p = e.match_id ? parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(e.match_id).first()) : null;
-    if (!p) { const c = bestChar(e.mbti, e.gender); return json({ me: mine(e), refunded: e.status === "refunded", noRefund: e.status === "unmatched", partner: null, char: c, card: compatCard(e.mbti, c.type) }); }
+    // cancelled: 매칭 전에 본인 요청 등으로 취소·환불된 신청 — 확정 때 짝 없는 사람은 note가 '미매칭'으로 시작함 (2026-12-13)
+    if (!p) { const c = bestChar(e.mbti, e.gender); return json({ me: mine(e), refunded: e.status === "refunded", noRefund: e.status === "unmatched", cancelled: !String(e.note || "").startsWith("미매칭") && e.status !== "unmatched", partner: null, char: c, card: compatCard(e.mbti, c.type) }); }
     const mutual = !!(e.liked && p.liked);
     return json({
       me: mine(e), liked: !!e.liked, mutual, likeClosed: now >= XM.likeUntil && !mutual,
@@ -592,13 +593,14 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   if (path === "admin/xmas/notify" && method === "POST") {
     if (ph !== "reveal") return err("공개 시간(12월 18일 저녁 6시) 뒤에 보낼 수 있어요");
     if (!env.RESEND_API_KEY) return err("RESEND_API_KEY가 없어서 메일을 못 보내요");
-    const list = (await db.prepare("SELECT id, email, status, amount FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded','unmatched') LIMIT ?").bind(XM.batch).all()).results;
+    // 매칭 전에 취소한 사람(note가 '미매칭'이 아님)에겐 결과 메일을 보내지 않음 (2026-12-13)
+    const list = (await db.prepare("SELECT id, email, status, amount FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND (status IN ('paid','unmatched') OR (status IN ('refund_due','refunded') AND note LIKE '미매칭%')) LIMIT ?").bind(XM.batch).all()).results;
     let sent = 0;
     for (const e of list) {
       const ok = await mail(env, e.email, "크리스마스 매칭 결과가 나왔어요", mailBox("크리스마스 매칭 결과가 나왔어요", e.status === "paid" ? "당신의 크리스마스 매칭 상대가 공개됐어요. 12월 23일까지 서로 좋아요를 누르면 인스타 아이디가 열려요." : e.status === "unmatched" ? "이번엔 조건 맞는 상대를 찾지 못했어요. 신청할 때 동의하신 대로 참가비는 환불되지 않아요. 대신 웅이프 궁합 카드를 준비했어요." : `이번엔 조건 맞는 상대가 없어서 참가비 ${(e.amount || XM.price).toLocaleString()}원은 신청할 때 적은 계좌로 12월 20일까지 전액 돌려드려요. 대신 웅이프 궁합 카드를 준비했어요.`, url.origin));
       if (ok) { await db.prepare("UPDATE xm_entries SET notified=1 WHERE id=?").bind(e.id).run(); sent++; }
     }
-    const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND status IN ('paid','refund_due','refunded','unmatched')").first();
+    const left = await db.prepare("SELECT COUNT(*) n FROM xm_entries WHERE email IS NOT NULL AND notified=0 AND (status IN ('paid','unmatched') OR (status IN ('refund_due','refunded') AND note LIKE '미매칭%'))").first();
     return json({ sent, left: left.n });
   }
   if (path === "admin/xmas/report" && method === "POST") {

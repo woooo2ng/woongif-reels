@@ -128,10 +128,10 @@ function render() {
   ({ main: vMain, apply: vApply, deposit: vDeposit, expired: vExpired, done: vDone, matching: vMatching, result: vResult, waiting: vWaiting, mutual: vMutual, refund: vRefund, closed: vClosed })[VIEW]();
   window.scrollTo(0, 0);
 }
-function cardHtml(card, sample) {
+function cardHtml(card, sample, tag) {
   return `<div class="card sh">
     <div style="display:flex;align-items:center;justify-content:space-between"><span style="font-size:12px;font-weight:800;color:var(--lt2)">웅이프 궁합 카드${sample ? " · 예시" : ""}</span>
-    <span class="tag" style="background:var(--yel);font-size:11px;padding:2px 8px">서로 원한 조합 ♥</span></div>
+    <span class="tag" style="background:var(--yel);font-size:11px;padding:2px 8px">${tag || "서로 원한 조합 ♥"}</span></div>
     <div class="vs"><b class="ol">${card.a}</b><span>♥</span><b class="ol">${card.b}</b></div>
     <div class="score"><b>${card.score}</b><span>점</span></div><div class="ctitle">${esc(card.title)}</div>
     <div class="lines">${card.good.map((g) => `<div><b class="g">잘 맞는 점</b> ${esc(g)}</div>`).join("")}${card.care.map((c) => `<div style="margin-top:4px"><b class="c">조심할 점</b> ${esc(c)}</div>`).join("")}</div>
@@ -405,10 +405,10 @@ function vMatching() {
 
 // ---------- 4. 결과 / 4-1. 기다림 / 5. 성공 / 6. 환불 ----------
 function vResult() {
-  const p = RES.partner;
+  const p = RES.partner, tag = RES.level === 3 ? "가장 가까운 조합 ♥" : RES.loose ? "궁합 좋은 조합 ♥" : "서로 원한 조합 ♥";
   app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:var(--red);color:#fff">12월 18일 저녁 6시 · 크리스마스 전에 만나요</span>
     <h1 class="ol" style="margin-top:12px;font-size:32px;line-height:1.2;letter-spacing:-1px">당신의 크리스마스<br>매칭 상대</h1></div>
-    <div class="white" style="margin-top:20px"><div style="display:flex;justify-content:center"><span class="tag" style="background:var(--yel)">${RES.level === 3 ? "가장 가까운 조합 ♥" : RES.loose ? "궁합 좋은 조합 ♥" : "서로 원한 조합 ♥"}</span></div>${RES.level === 3 ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">조건에 딱 맞는 상대가 없어서, 가장 비슷한 상대로 이어 드렸어요${RES.gaps && RES.gaps.length ? `<br>원하던 조건과 다른 점: ${RES.gaps.map(esc).join(" · ")}` : ""}</p>` : RES.loose ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">원하던 MBTI는 아니지만, 궁합 ${RES.card.score}점이라 이어 드렸어요</p>` : `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">✅ MBTI · 나이 · 지역 조건이 서로 딱 맞는 상대예요</p>`}
+    <div class="white" style="margin-top:20px"><div style="display:flex;justify-content:center"><span class="tag" style="background:var(--yel)">${tag}</span></div>${RES.level === 3 ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">조건에 딱 맞는 상대가 없어서, 가장 비슷한 상대로 이어 드렸어요${RES.gaps && RES.gaps.length ? `<br>원하던 조건과 다른 점: ${RES.gaps.map(esc).join(" · ")}` : ""}</p>` : RES.loose ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">원하던 MBTI는 아니지만, 궁합 ${RES.card.score}점이라 이어 드렸어요</p>` : `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">✅ MBTI · 나이 · 지역 조건이 서로 딱 맞는 상대예요</p>`}
       <div class="center" style="margin-top:14px"><b style="font-size:54px;font-weight:900;letter-spacing:-1px;color:var(--g)">${p.mbti}</b></div>
       <div class="chips"><span>${esc(p.age)}</span><span>${esc(p.region)}</span></div>
       <div style="margin-top:16px;background:var(--cream);border-radius:16px;padding:14px 16px"><small style="font-size:12px;font-weight:800;color:var(--sub)">한 줄 소개</small><p style="margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.5">"${esc(p.intro)}"</p></div>
@@ -416,7 +416,7 @@ function vResult() {
     <div style="margin-top:18px">${RES.likeClosed ? `<div class="box2"><b>좋아요 기한이 지났어요</b><p>12월 23일까지 서로 좋아요가 되지 않아 매칭이 끝났어요.</p></div>` :
       `<button class="cta" id="like" style="height:60px;font-size:18px">${HEART} 좋아요 보내기</button>
       <p class="center" style="margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--lt2)">상대가 좋아요를 눌렀는지는 서로 누르기 전까진 안 보여요.<br>12월 23일까지 서로 좋아요가 안 되면 매칭이 끝나요.</p>`}</div>
-    <div style="margin-top:22px">${cardHtml(RES.card)}</div></div>`;
+    <div style="margin-top:22px">${cardHtml(RES.card, false, tag)}</div></div>`;
   if ($("#like")) $("#like").onclick = confirmLike;
 }
 // 좋아요 전 동의 창 — 만남은 본인 판단·책임, 결과 공개 뒤 환불 없음 (지웅 결정, 2026-12-11)
@@ -444,6 +444,14 @@ async function sendLike() {
   catch (e) { toast(e.message); if (b) b.disabled = false; }
 }
 function vWaiting() {
+  if (RES.likeClosed) {
+    app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:#fff">좋아요 기한 12월 23일 마감</span>
+      <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번 매칭은<br>여기서 끝났어요</h1><p class="lead">12월 23일까지 상대의 좋아요가 오지 않아<br>인스타 아이디는 열리지 않았어요</p></div>
+      <div class="box2"><b>그래도 궁합 카드는 남아 있어요</b><p>매칭은 이미 된 것이라 참가비는 환불되지 않아요.</p></div>
+      <button class="btn y" id="again" style="margin-top:20px">궁합 카드 다시 보기</button></div>`;
+    $("#again").onclick = () => { VIEW = "result"; render(); };
+    return;
+  }
   app.innerHTML = `<div class="dk"><div class="center">
     <div style="display:inline-flex;width:72px;height:72px;border-radius:36px;background:#fff;border:2px solid var(--ink);align-items:center;justify-content:center;box-shadow:0 4px 0 var(--ink);color:var(--red)">${HEART}</div>
     <h1 class="ol" style="margin-top:16px;font-size:32px;line-height:1.2">좋아요 보냈어요!</h1><p class="lead">상대도 좋아요를 누르면 서로의<br>인스타 아이디가 열려요</p></div>
@@ -483,8 +491,9 @@ function openReport() {
 function vRefund() {
   const c = RES.card, refunded = RES.refunded;
   if (RES.noRefund) { vNoRefund(); return; }
-  app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:#fff">12월 18일 저녁 6시 매칭 결과</span>
-    <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번엔 조건 맞는<br>상대가 없었어요</h1><p class="lead">원하는 MBTI·나이·지역이 서로 맞는 신청자를 찾지 못했어요</p></div>
+  const cx = RES.cancelled;
+  app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:#fff">${cx ? "신청 취소" : "12월 18일 저녁 6시 매칭 결과"}</span>
+    <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">${cx ? "신청이<br>취소됐어요" : "이번엔 조건 맞는<br>상대가 없었어요"}</h1><p class="lead">${cx ? "요청하신 대로 매칭 전에 신청을 취소했어요" : "원하는 MBTI·나이·지역이 서로 맞는 신청자를 찾지 못했어요"}</p></div>
     <div style="margin-top:20px;background:#e8f6ec;color:#145c33;border:2px solid var(--ink);border-radius:20px;padding:16px;display:flex;gap:12px;align-items:center">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true" style="flex:none"><circle cx="12" cy="12" r="10"/><path d="M7.5 12.5l3 3 6-6.5"/></svg>
       <div><b style="font-size:16px">${refunded ? `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 전액 환불 완료` : `${((RES.me && RES.me.amount) || C.price).toLocaleString()}원 12월 20일까지 전액 돌려드려요`}</b><small style="display:block;margin-top:2px;font-size:13px;font-weight:700">${refunded ? "신청할 때 적은 계좌로 보내 드렸어요." : `신청할 때 적은 계좌(${esc(RES.me.refundBank)} ${esc(RES.me.refundNumber)})로 보내 드려요.`}</small></div></div>
