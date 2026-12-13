@@ -1,0 +1,8 @@
+node_modules/
+out/
+shots/
+parts/
+*.log
+a.raw
+list.txt
+video.mp4
