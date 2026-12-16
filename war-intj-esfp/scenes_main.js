@@ -139,7 +139,7 @@ S[2]=()=>{
   const EG=eG(r);EG.position.set(0,0,-0.6);scene.add(EG);
   const box=chickenBox(r);box.position.set(0.05,0.9,0.35);scene.add(box);
   const cup=sauceCup();cup.position.set(-0.45,0.9,0.4);scene.add(cup);
-  const piece=holdChicken(EG,r,1);const dp=chickenPiece(r);scene.add(dp);dp.visible=false;
+  const piece=holdChicken(EG,r,1);const dp=drumPiece(r);scene.add(dp);dp.visible=false;
   const rl=ringLight();rl.position.set(1.0,0,1.9);rl.rotation.y=-0.4;scene.add(rl);
   const keyL=new THREE.PointLight(0xfff4e0,9,7,1.2);keyL.position.set(0.6,1.9,1.6);const bl=new THREE.PointLight(0xfff0d0,5,5,1.3);bl.position.set(-1.4,2.0,-0.6);scene.add(bl);scene.add(keyL);
   // 풀숲 + 포복한 INTJ 특공대

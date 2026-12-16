@@ -73,7 +73,19 @@ function wing(r){const g=new THREE.Group();const col=lamb(pick(r,CRUST));
   const a=new THREE.Mesh(new THREE.IcosahedronGeometry(0.055,1),col);a.scale.set(1.5,0.6,0.9);a.position.x=-0.04;g.add(a);
   const b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.045,1),col);b.scale.set(1.4,0.55,0.8);b.position.set(0.07,0,0.03);b.rotation.y=-0.5;g.add(b);
   specks(g,r,12,0.09,0.04,0.06);return g}
-function chickenPiece(r){return r()<0.6?drumstick(r):wing(r)}
+// Blender로 만든 조각(img/chicken.glb: 북채 2종 + 날개) — 튀김옷은 광고주 사진에서 딴 질감
+const {GLTFLoader}=await import('./node_modules/three/examples/jsm/loaders/GLTFLoader.js');
+const CHK=[];
+{const gl=await new GLTFLoader().loadAsync('img/chicken.glb');gl.scene.updateMatrixWorld(true);
+  const mats={};const fix=m=>{const k=m.name;if(!mats[k]){if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.anisotropy=8}mats[k]=m.map?new THREE.MeshLambertMaterial({map:m.map}):new THREE.MeshLambertMaterial({color:m.color})}return mats[k]};
+  gl.scene.children.forEach(node=>{const grp=new THREE.Group();node.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);grp.add(new THREE.Mesh(g,fix(o.material)))});
+    const bb=new THREE.Box3().setFromObject(grp),c=new THREE.Vector3(),sz=new THREE.Vector3();bb.getCenter(c);bb.getSize(sz);
+    const wingK=node.name.startsWith('wing');const s=(wingK?0.2:0.26)/Math.max(sz.x,sz.y,sz.z);
+    grp.children.forEach(m=>{m.geometry.translate(-c.x,-c.y,-c.z);m.geometry.scale(s,s,s);m.geometry.computeVertexNormals()});
+    CHK.push({grp,wing:wingK})});}
+function chickenPiece(r){const D=CHK.filter(x=>!x.wing),Wg=CHK.filter(x=>x.wing);
+  if(!CHK.length)return r()<0.6?drumstick(r):wing(r);
+  const T=r()<0.62&&D.length?D[Math.floor(r()*D.length)]:(Wg[0]||D[0]);return T.grp.clone()}
 function chickenBox(r){const g=new THREE.Group();const W=0.62,Hh=0.232,D=0.46;
   const side=lamb(0x2a2622);const front=new THREE.MeshLambertMaterial({map:boxFrontTex()});
   const b=new THREE.Mesh(new THREE.BoxGeometry(W,Hh,D),[side,side,lamb(0x2a2622),side,front,side]);b.position.y=Hh/2;g.add(b);
@@ -92,7 +104,8 @@ function ringLight(){const g=new THREE.Group();const st=new THREE.Mesh(new THREE
   const ph=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.18,0.02),lamb(0x222222));ph.position.y=1.6;g.add(ph);
   const gl=glowSprite('rgba(255,250,230,1)',1.6);gl.position.y=1.6;gl.material.opacity=0.5;g.add(gl);return g}
 // 손에 치킨 들기
-function holdChicken(p,r,side=1){const c=chickenPiece(r);p.userData.arms[side].add(c);c.position.set(0,-0.68,0.05);c.visible=false;return c}
+function drumPiece(r){const D=CHK.filter(x=>!x.wing);return D.length?D[Math.floor(r()*D.length)].grp.clone():drumstick(r)}
+function holdChicken(p,r,side=1){const c=drumPiece(r);p.userData.arms[side].add(c);c.position.set(0,-0.68,0.05);c.visible=false;return c}
 function eatPose(p,k=1,side=1){const a=p.userData.arms[side];a.rotation.x=-2.35*k;a.rotation.z=(side?-0.55:0.55)*k}
 function thumbUp(p,k=1,side=0){const a=p.userData.arms[side];a.rotation.x=-1.4*k;a.rotation.z=(side?-0.3:0.3)*k}
 function offerPose(p,k=1){const u=p.userData;u.arms[0].rotation.x=-1.45*k;u.arms[1].rotation.x=-1.45*k;u.arms[0].rotation.z=0.25*k;u.arms[1].rotation.z=-0.25*k}
