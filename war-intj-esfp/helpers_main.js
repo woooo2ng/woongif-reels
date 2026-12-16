@@ -114,7 +114,7 @@ function chickenBox(r){const g=new THREE.Group();const W=0.62,Hh=0.232,D=0.46;
   const bed=new THREE.Mesh(new THREE.PlaneGeometry(W*0.96,D*0.96),basic(0xf4ead6));bed.rotation.x=-Math.PI/2;bed.position.y=Hh-0.06;g.add(bed);
   // 사진처럼 수북하게: 4층 무더기, 박스 옆면 밖으로 안 삐져나오게
   const pcs=[];const LAY=[[4,3,0.19,0.13],[4,2,0.15,0.08],[3,2,0.1,0.05],[2,1,0.05,0]];
-  LAY.forEach(([nx,nz,xr,zr],L)=>{for(let ix=0;ix<nx;ix++)for(let iz=0;iz<nz;iz++){const c=chickenPiece(r);
+  LAY.forEach(([nx,nz,xr,zr],L)=>{if(L===0)return;/* 바닥에 겹쳐 보일락말락 하던 맨 아래층은 뺌 */for(let ix=0;ix<nx;ix++)for(let iz=0;iz<nz;iz++){const c=chickenPiece(r);
     const x=(nx>1?(ix/(nx-1)-0.5)*2*xr:0)+(r()-0.5)*0.03,z=(nz>1?(iz/(nz-1)-0.5)*2*zr:0)+(r()-0.5)*0.03;
     c.position.set(x,Hh-0.04+L*0.048+r()*0.01,z);c.rotation.set((r()-0.5)*0.5,(r()<0.5?0:Math.PI)+(r()-0.5)*0.8,(r()-0.5)*0.4+(L?(x>0?-0.22:0.22):0));
     c.scale.setScalar(0.86+r()*0.1);g.add(c);pcs.push(c)}});
