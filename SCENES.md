@@ -442,3 +442,8 @@ DOM 캘린더 앱(행 순차 등장 + 강조 행 테두리 펄스), 일정 상�
 ## [EN] ISFP 좀비편 영어판 (woong.if.en #36, en-sp-isfp-zombie/) — 2026-12-16
 jp-sp-isfp-zombie(한국판 sp-isfp-zombie 브랜치 기반) 코드를 영어로 바꿈, 새 연출 없음. 약 91초, 장면 5개, BGM 없음.
 화면 글씨: EMERGENCY ALERT, HAPPY APTS·HAPPY MART, BEDDING, Online Petition(서명 5,100만), 엔딩 "Which type is next? / Tell us in the comments". 목소리: 내레이터 Liam · 속마음 Brooks · 앵커 Adam(TV 필터) · 확성기 Jerry B.(megaphone).
+
+## jp-ep19-entj (woong_if #34, 일본판 ENTJ 본편) — 2026-12-16
+한국판 ep19-entj 코드 기반(영어판 en-ep19-entj 구조 참고), 새 연출 없음. 화면 글씨·자막·음성만 일본어(ja.py 치환). 86.4초, 장면 8개(지하철 제외), BGM 없음.
+카페 「で、結論は？」 합창·회전율 900％ / たい焼き屋台 → 「大将、これ、フランチャイズにしましょう」 → 300号店 / 洋食屋 「おいしいです。でも、塩をちょっと減らしたら…」 → カレー v47 アップデート 카드 / 公園 いい感じ 3日目 「私たちって、どういう関係？」 → 「付き合おう」 / お正月のゲーム 14戦目 リベンジ / 旅行 ビーチがただのオフィス / 밤 친구 전화 「で、結論は…」 → 徹夜로 やり直しキット → 「君なら、大丈夫」 / 엔딩 「みなさんのまわりのENTJは、どんな人ですか？」.
+목소리: 내레이터 Sun-taro(1.12배속) · ENTJ Akio shima · 손님 Sato · 요리 손님 Takeru · 합창 Tetsu · 친구 Nao.
