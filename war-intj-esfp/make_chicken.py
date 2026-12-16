@@ -35,14 +35,9 @@ pieces=[]
 random.seed(3)
 for i,(L,R) in enumerate([(0.17,0.055),(0.15,0.05)]):
     # 북채: 굵은 살 + 가늘어지는 목 (x축 방향)
-    balls=[((0.0,0,0),R*1.3,(1.45,1.05,1.0)),((-0.05,0,0),R*0.95,(1.35,0.9,0.88)),((-0.095,0,0),R*0.6,(1.5,0.78,0.78))]
+    balls=[((0.0,0,0),R*1.3,(1.45,1.05,1.0)),((-0.05,0,0),R*0.95,(1.35,0.9,0.88)),((-0.095,0,0),R*0.62,(1.5,0.75,0.75)),((-0.135,0,0),R*0.5,(1.1,0.85,0.85))]
     ob=meta('drum%d'%i,balls);crumble(ob,i);uv_mat(ob,CR)
-    c,k=bone(L=0.04);c.location=(-0.15,0,0);k.location=(-0.172,0,0);k.scale=(1.2,1,1)
-    for o in(c,k):
-        for p in o.data.polygons:p.use_smooth=True
-        o.data.materials.append(BN)
-    for o in(c,k):o.select_set(True)
-    ob.select_set(True);bpy.context.view_layer.objects.active=ob;bpy.ops.object.join();ob.name='drum%d'%i;ob.select_set(False);pieces.append(ob)
+    ob.name='drum%d'%i;pieces.append(ob)
 # 날개: 두 마디
 balls=[((0.0,0,0),0.06,(1.5,0.7,1.05)),((0.05,0,0.02),0.055,(1.45,0.68,1.0)),((0.09,0,0.04),0.04,(1.3,0.62,0.9))]
 ob=meta('wing',balls);crumble(ob,9);uv_mat(ob,CR);pieces.append(ob)
