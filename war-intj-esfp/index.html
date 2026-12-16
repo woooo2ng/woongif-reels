@@ -481,13 +481,29 @@ const BOX_IMG=loadImg('img/box_front.jpg'),TOP_IMG=loadImg('img/top.png'),COMBO_
 const IMGS=[BOX_IMG,TOP_IMG,COMBO_IMG];
 function boxFrontTex(){return canvasTex(1536,576,(x,w,h)=>{x.drawImage(BOX_IMG,0,0,w,h)})}
 function topTex(){return canvasTex(1024,740,(x,w,h)=>{x.fillStyle='#fffaf0';x.fillRect(0,0,w,h);x.drawImage(TOP_IMG,0,(1017-740)/2,1024,740,0,0,w,h)})}
-function chickenPiece(r){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.075,1),lamb(pick(r,[0xe8902e,0xef9a35,0xe08628])));m.scale.set(1.35,0.8,0.95);g.add(m);
-  for(let i=0;i<9;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.012,0.012),basic(i%3?0xffc94a:0x4f8a3d));const a=r()*Math.PI*2,b=r()*Math.PI;s.position.set(Math.cos(a)*Math.sin(b)*0.09,Math.cos(b)*0.065,Math.sin(a)*Math.sin(b)*0.075);g.add(s)}return g}
+// 로우폴리 크크크 골드 조각: 주황 튀김옷 + 치즈가루(노랑) + 파슬리(초록) 점
+const CRUST=[0xe8902e,0xef9a35,0xe3862a,0xf0a03c];
+function specks(g,r,n,rx,ry,rz,cy=0){for(let i=0;i<n;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(0.011,0.011,0.011),basic(i%4===0?0x4f8a3d:(i%2?0xffd24a:0xffe58a)));
+  const a=r()*Math.PI*2,b=Math.acos(2*r()-1);s.position.set(Math.cos(a)*Math.sin(b)*rx,cy+Math.cos(b)*ry,Math.sin(a)*Math.sin(b)*rz);s.rotation.set(r()*3,r()*3,0);g.add(s)}}
+function drumstick(r){const g=new THREE.Group();const col=lamb(pick(r,CRUST));
+  const m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.07,1),col);m.scale.set(1.0,0.85,1.25);g.add(m);
+  const nk=new THREE.Mesh(new THREE.CylinderGeometry(0.028,0.05,0.09,7),col);nk.rotation.x=Math.PI/2;nk.position.z=-0.11;g.add(nk);
+  const bn=new THREE.Mesh(new THREE.CylinderGeometry(0.016,0.018,0.05,6),lamb(0xf3e6cc));bn.rotation.x=Math.PI/2;bn.position.z=-0.175;g.add(bn);
+  const kn=new THREE.Mesh(new THREE.SphereGeometry(0.022,6,5),lamb(0xf3e6cc));kn.position.z=-0.2;g.add(kn);
+  specks(g,r,16,0.072,0.06,0.088);return g}
+function wing(r){const g=new THREE.Group();const col=lamb(pick(r,CRUST));
+  const a=new THREE.Mesh(new THREE.IcosahedronGeometry(0.055,1),col);a.scale.set(1.5,0.6,0.9);a.position.x=-0.04;g.add(a);
+  const b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.045,1),col);b.scale.set(1.4,0.55,0.8);b.position.set(0.07,0,0.03);b.rotation.y=-0.5;g.add(b);
+  specks(g,r,12,0.09,0.04,0.06);return g}
+function chickenPiece(r){return r()<0.6?drumstick(r):wing(r)}
 function chickenBox(r){const g=new THREE.Group();const W=0.62,Hh=0.232,D=0.46;
   const side=lamb(0x2a2622);const front=new THREE.MeshLambertMaterial({map:boxFrontTex()});
   const b=new THREE.Mesh(new THREE.BoxGeometry(W,Hh,D),[side,side,lamb(0x2a2622),side,front,side]);b.position.y=Hh/2;g.add(b);
-  const inside=new THREE.Mesh(new THREE.PlaneGeometry(W*0.94,D*0.94),new THREE.MeshBasicMaterial({map:topTex()}));inside.rotation.x=-Math.PI/2;inside.position.y=Hh+0.003;g.add(inside);
-  const pcs=[];
+  const bed=new THREE.Mesh(new THREE.PlaneGeometry(W*0.96,D*0.96),basic(0xf4ead6));bed.rotation.x=-Math.PI/2;bed.position.y=Hh-0.06;g.add(bed);
+  const pcs=[];for(let i=0;i<16;i++){const c=chickenPiece(r);const L=i<10?0:1;
+    const ix=i<10?i%5:(i-10)%3,iz=i<10?Math.floor(i/5):Math.floor((i-10)/3);
+    c.position.set(L?(ix-1)*0.15+(r()-0.5)*0.03:(ix-2)*0.115+(r()-0.5)*0.02,Hh-0.03+L*0.06+r()*0.01,L?(iz-0.5)*0.13:(iz-0.5)*0.17+(r()-0.5)*0.02);
+    c.rotation.set((r()-0.5)*0.5,r()*Math.PI*2,(r()-0.5)*0.4);c.scale.setScalar(0.92+r()*0.15);g.add(c);pcs.push(c)}
   const lidP=new THREE.Group();lidP.position.set(0,Hh,-D/2);g.add(lidP);
   const lid=new THREE.Mesh(new THREE.BoxGeometry(W,0.03,D),[side,side,new THREE.MeshLambertMaterial({map:boxFrontTex()}),side,side,side]);lid.position.set(0,0.015,D/2);lidP.add(lid);
   g.userData={lidP,pcs,front:b};return g}
@@ -718,7 +734,6 @@ S[2]=()=>{
   addC(e2+0.8,'치킨러버','먹방 미쳤다');addC(e2+2.6,'yum_yum','침 고임',{col:'#8fe3ff'});addC(e2+4.4,'밤샘중','나도 시킴',{col:'#ffb3c8'});addC(e2+6.4,'ㅇㅇ','소리 실화냐',{col:'#c8ff4d'});
   addC(e3+1.2,'배고파','손이 안 멈춘대ㅋㅋ',{col:'#ffd84d'});
   const F=E.flood;['뒤에 뭐 있음','풀숲 움직였음','장군님 뒤뒤뒤!!!','적군이다ㅋㅋㅋ','적장 침 삼킴ㅋㅋㅋ'].forEach((x,i)=>addC(F+i*0.22,['시청자1','두부','ㅋㅋ맨','감자','눈썰미왕'][i],x,{col:['#ffd84d','#8fe3ff','#ffb3c8','#c8ff4d','#ffa45c'][i],hl:i>=2}));
-  const pc=div('pcard','<div class="pin">📌 고정</div><div class="im"></div><div class="nm">60계치킨 · 신메뉴</div><div class="tt">크크크 골드</div>');pc.querySelector('.pin').textContent='고정';pc.querySelector('.im').style.backgroundImage='url(img/combo.png)';
   const ch2=chip('성공 확률: 99.7% → 측정 불가');
   const bG=sb(scene,'……',0,0,0,{c:IB,size:0.002});
   return t=>{
@@ -769,7 +784,6 @@ S[2]=()=>{
     // UI
     popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<LV?1:0;
     const phoneCam=live&&(t<TU+0.6||t>g6+1.0);L.el.style.display=phoneCam?'block':'none';showChat(RW,t);
-    const pv=t>=e2&&t<DP-0.3&&!(t>=e2+2.4&&t<e2+4.6);pc.style.display=pv?'block':'none';if(pv){const k=pop((t-e2)/0.3);pc.style.transform=`scale(${t<e2+2.4?k:1})`}
     popX(ch2,t,E.chip2);ch2.style.opacity=t>E.chip2?1:0;
     caption(2,t);renderer.render(scene,C);
   };

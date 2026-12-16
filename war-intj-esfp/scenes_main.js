@@ -154,7 +154,6 @@ S[2]=()=>{
   addC(e2+0.8,'치킨러버','먹방 미쳤다');addC(e2+2.6,'yum_yum','침 고임',{col:'#8fe3ff'});addC(e2+4.4,'밤샘중','나도 시킴',{col:'#ffb3c8'});addC(e2+6.4,'ㅇㅇ','소리 실화냐',{col:'#c8ff4d'});
   addC(e3+1.2,'배고파','손이 안 멈춘대ㅋㅋ',{col:'#ffd84d'});
   const F=E.flood;['뒤에 뭐 있음','풀숲 움직였음','장군님 뒤뒤뒤!!!','적군이다ㅋㅋㅋ','적장 침 삼킴ㅋㅋㅋ'].forEach((x,i)=>addC(F+i*0.22,['시청자1','두부','ㅋㅋ맨','감자','눈썰미왕'][i],x,{col:['#ffd84d','#8fe3ff','#ffb3c8','#c8ff4d','#ffa45c'][i],hl:i>=2}));
-  const pc=div('pcard','<div class="pin">📌 고정</div><div class="im"></div><div class="nm">60계치킨 · 신메뉴</div><div class="tt">크크크 골드</div>');pc.querySelector('.pin').textContent='고정';pc.querySelector('.im').style.backgroundImage='url(img/combo.png)';
   const ch2=chip('성공 확률: 99.7% → 측정 불가');
   const bG=sb(scene,'……',0,0,0,{c:IB,size:0.002});
   return t=>{
@@ -205,7 +204,6 @@ S[2]=()=>{
     // UI
     popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<LV?1:0;
     const phoneCam=live&&(t<TU+0.6||t>g6+1.0);L.el.style.display=phoneCam?'block':'none';showChat(RW,t);
-    const pv=t>=e2&&t<DP-0.3&&!(t>=e2+2.4&&t<e2+4.6);pc.style.display=pv?'block':'none';if(pv){const k=pop((t-e2)/0.3);pc.style.transform=`scale(${t<e2+2.4?k:1})`}
     popX(ch2,t,E.chip2);ch2.style.opacity=t>E.chip2?1:0;
     caption(2,t);renderer.render(scene,C);
   };
