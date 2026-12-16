@@ -1,17 +1,17 @@
 # ENFP 전쟁편 2탄 — 장면별 음성(v{i}.wav) + 효과음(x{i}.wav, BGM 없음) + audio/timing.json
 from audiolib import *
-SC = [  # ENFJ 전쟁편 v5 (이별 버전, 편지 공수 작전)
-    [('n1', 0.3), ('g1', 0.35), ('s1', 0.3), ('g2', 0.25)],
-    [('s2', 0.45), ('g3', 0.4)],
-    [('g4', 0.3), ('e1', 0.7), ('e2', 0.3)],
-    [('c1', 0.4), ('g5', 0.45), ('e3', 0.35), ('n2', 1.0)],
-    [('c2', 0.5), ('g6', 0.7), ('g7', 0.5), ('e4', 'with')],
-    [('n3', 1.3)],
-    [('f1', 1.5), ('w1', 0.7)],
-    [('n4', 0.5), ('s3', 0.6), ('g8', 0.2)],
+SC = [  # ENFJ 전쟁편 v5 — v2 템포(2026-12-16 지웅: 장면 사이 텀 줄이기)
+    [('n1', 0.2), ('g1', 0.25), ('s1', 0.2), ('g2', 0.2)],
+    [('s2', 0.25), ('g3', 0.25)],
+    [('g4', 0.2), ('e1', 0.45), ('e2', 0.2)],
+    [('c1', 0.25), ('g5', 0.2), ('e3', 0.25), ('n2', 0.6)],
+    [('c2', 0.3), ('g6', 0.4), ('g7', 0.35), ('e4', 'with')],
+    [('n3', 0.4)],
+    [('f1', 1.0), ('w1', 0.5)],
+    [('n4', 0.3), ('s3', 0.5), ('g8', 0.15)],
 ]
 KEY = ['room', 'sob', 'radio', 'recon', 'reply', 'jets', 'house', 'after']
-POST = {0: 0.3, 1: 0.6, 2: 0.6, 3: 0.4, 4: 1.2, 5: 2.0, 6: 3.0, 7: 2.4}
+POST = {0: 0.2, 1: 0.3, 2: 0.2, 3: 0.3, 4: 0.6, 5: 1.0, 6: 1.8, 7: 2.0}
 SPEED = {'n1': 1.05, 'n2': 1.12, 'n3': 1.05, 'n4': 1.12, 'g3': 1.12, 'w1': 1.0, 'f1': 1.05, 's2': 1.15, 'g7': 1.1, 'e4': 1.1, 'e1': 1.0}
 PITCH = {'c1': 1.06, 'c2': 1.06}
 def loadv(name):
@@ -122,9 +122,9 @@ def allcry(vol=0.5):  # 전원 '으아아아아!' — 네 목소리 × 피치 �
         place(out, filt(rd(nm, rate), 'lowpass', 5000) * (1.0 if k < 4 else 0.55), 0.03 * k)
     return out / (np.abs(out).max() + 1e-9) * vol
 
-LEAD = 0.25
+LEAD = 0.1
 def sfx(si, ev):
-    T = info[si]['len'] + 0.7 + (0.3 if si == len(SC) - 1 else 0)
+    T = info[si]['len'] + 0.25 + (0.3 if si == len(SC) - 1 else 0)
     L = info[si]['lines']; vt = lambda n, k=0: LEAD + L[n][0] + k; end = lambda n, k=0: LEAD + L[n][0] + L[n][1] + k
     b = np.zeros(int(T * SR)); k = KEY[si]
     if k == 'room':
@@ -160,8 +160,8 @@ def sfx(si, ev):
     elif k == 'house':
         place(b, wind(T, 0.012), 0)
         ev['rain'] = 0.2; place(b, rustle(T - 0.2, 0.05), 0.2)
-        ev['push'] = round(vt('f1', -1.2), 3); place(b, steps(0.8, 0.18, 0.06), ev['push'])
-        ev['read'] = round(vt('w1', -0.6), 3); place(b, rustle(0.4, 0.08), ev['read'])
+        ev['push'] = round(max(0.05, vt('f1', -1.0)), 3); place(b, steps(0.8, 0.18, 0.06), ev['push'])
+        ev['read'] = round(end('f1', 0.05), 3); place(b, rustle(0.4, 0.08), ev['read'])
         ev['hug'] = round(end('w1', 0.35), 3); place(b, thud(0.1), ev['hug'] + 0.25)
         ev['cry'] = round(ev['hug'] + 0.35, 3); place(b, allcry(0.55), ev['cry']); place(b, cheer(T - ev['cry'] - 0.5, 0.08), ev['cry'] + 1.0)
     elif k == 'after':
@@ -176,4 +176,4 @@ for si in range(len(SC)):
 json.dump(info, open('audio/timing.json', 'w'), ensure_ascii=False, indent=1)
 json.dump([x['len'] for x in info], open('voice.json', 'w'))
 for i, x in enumerate(info): print(i, x['len'], x['lines'], x['ev'])
-print('total', round(sum(x['len'] + 0.7 for x in info) + 0.3, 2))
+print('total', round(sum(x['len'] + 0.25 for x in info) + 0.3, 2))

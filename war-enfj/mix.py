@@ -1,13 +1,13 @@
 import subprocess,json
 V=json.load(open('voice.json'))
 N=len(V)
-n=[round((v+0.7+(0.3 if i==N-1 else 0))*30) for i,v in enumerate(V)]
+n=[round((v+0.25+(0.3 if i==N-1 else 0))*30) for i,v in enumerate(V)]
 starts=[];acc=0
 for k in n: starts.append(acc/30); acc+=k
 T=acc/30
 inputs=[];filt=[]
 for i in range(N):
-    inputs+=['-i',f'audio/v{i+1}.wav'];d=int((starts[i]+0.25)*1000)
+    inputs+=['-i',f'audio/v{i+1}.wav'];d=int((starts[i]+0.1)*1000)
     filt.append(f'[{i}:a]adelay={d}|{d},aresample=48000[a{i}]')
 for i in range(N):  # 효과음·BGM은 장면 시작 기준
     inputs+=['-i',f'audio/x{i+1}.wav'];d=int(starts[i]*1000)

@@ -7,7 +7,7 @@ try:
     srv=http.server.ThreadingHTTPServer(('127.0.0.1',PORT),functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.getcwd()));threading.Thread(target=srv.serve_forever,daemon=True).start()
 except OSError: pass
 VOICE = json.load(open('voice.json'))
-LEAD, TAIL = 0.25, 0.45
+LEAD, TAIL = 0.1, 0.15
 DURS = [v + LEAD + TAIL for v in VOICE]
 DURS[-1] += 0.3
 ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist']
