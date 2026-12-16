@@ -759,7 +759,7 @@ S[7]=()=>{
   const q1=bT('で、結論は…',{fs:58,size:0.0032});q1.position.set(0.4,2.05,-0.3);A.add(q1);
   const q2=bW('…',{fs:70,size:0.0034});q2.position.set(0.45,2.05,-0.3);A.add(q2);
   const q3=bW('うん、うん。続けて。',{fs:52,size:0.0028});q3.position.set(0.4,2.05,-0.3);A.add(q3);
-  const call=bW('(電話) 最近、しんどくて…',{fs:52,size:0.0028,bg:'#e8f0ff'});call.position.set(0.3,2.4,-0.3);A.add(call);
+  const call=bW('(電話) 最近、しんどくて…',{fs:50,size:0.0024,bg:'#e8f0ff'});call.position.set(0.3,2.4,-0.3);A.add(call);
   const camA=new THREE.PerspectiveCamera(46,W/H,0.1,100);
   // ---- B: 아침, 친구 집 현관 ----
   const B=new THREE.Scene();addLights(B,{sky:0xfff2dc,ground:0x8a8070,hemi:1.55,dir:1.2,sun:0xffd9a8,dpos:[-4,8,6]});
@@ -778,7 +778,7 @@ S[7]=()=>{
   const kit=new THREE.Group();box(0.34,0.44,0.08,0xff6b5a,0,0,0,kit);box(0.36,0.06,0.09,0xffffff,0,0.12,0,kit);for(let i=0;i<4;i++)box(0.05,0.06,0.005,[0xffd84d,0x7dffa6,0x9fd4ff,0xff8fb3][i],0.19,0.12-i*0.08,0.0,kit);
   kit.position.set(0,-0.6,0.18);me2.userData.arms[0].add(kit);
   const bF=bW('…ありがとう',{fs:56,size:0.003});bF.position.set(0.85,2.15,-0.55);B.add(bF);
-  const bM=bT('結論から言うとね。君なら大丈夫。',{fs:52,size:0.0025});bM.position.set(-0.05,2.4,0.1);B.add(bM);
+  const bM=bT('結論から言うとね。君なら大丈夫。',{fs:50,size:0.0021});bM.position.set(-0.05,2.4,0.1);B.add(bM);
   const hs=sprinkleHearts(B,5,r,{x:0.2,z:-0.2,w:1.4,col:'#ff8fa8',size:0.005});
   const camB=new THREE.PerspectiveCamera(46,W/H,0.1,100);
   const card=el(`<div class="card" style="top:330px;opacity:0"><div class="ch">やり直しキット<small>徹夜で準備</small></div>
