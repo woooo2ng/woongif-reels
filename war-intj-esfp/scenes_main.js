@@ -138,8 +138,8 @@ S[2]=()=>{
   const desk=table(scene,0,0.2,1.6,0.8,0x9a7652);
   const EG=eG(r);EG.position.set(0,0,-0.6);scene.add(EG);
   const box=chickenBox(r);box.position.set(0.05,0.9,0.35);scene.add(box);
-  const cup=sauceCup();cup.position.set(-0.45,0.9,0.4);scene.add(cup);
-  const piece=holdChicken(EG,r,1);const dp=drumPiece(r);scene.add(dp);dp.visible=false;
+  const cup=sauceCup();cup.position.set(-0.42,0.9,-0.08);scene.add(cup);
+  addElbow(EG,0);const piece=drumPiece(r);scene.add(piece);piece.visible=false;
   const rl=ringLight();rl.position.set(1.0,0,1.9);rl.rotation.y=-0.4;scene.add(rl);
   const keyL=new THREE.PointLight(0xfff4e0,9,7,1.2);keyL.position.set(0.6,1.9,1.6);const bl=new THREE.PointLight(0xfff0d0,5,5,1.3);bl.position.set(-1.4,2.0,-0.6);scene.add(bl);scene.add(keyL);
   // 풀숲 + 포복한 INTJ 특공대
@@ -163,38 +163,47 @@ S[2]=()=>{
     // ESFP 장군
     standPose(EG);EG.rotation.y=0;eyeClose(EG,0);
     const lid=box.userData.lidP;lid.rotation.x=-2.0*ease((t-OP)/0.4);
-    // 한 입
-    const eatK=(a,b)=>t>a&&t<b?clamp01(Math.min((t-a)/0.25,(b-t)/0.3)):0;
-    let k1=Math.max(eatK(B1-0.4,B1+1.0),eatK(B2-0.4,B2+0.9));
-    piece.visible=t>B1-0.6&&t<TU+3.5;
-    if(t>B1-0.6)eatPose(EG,Math.max(k1,t>B1+1.0&&t<DP-0.6?0.45:0),1);
-    if(t>DP-0.6&&t<B2-0.4){const a=EG.userData.arms[1];a.rotation.x=-0.9;a.rotation.z=0.35}
-    if(t>B1&&t<e1+1.9){eyeClose(EG,1);EG.userData.head.rotation.z=Math.sin((t-B1)*9)*0.12}else EG.userData.head.rotation.z=0;
+    // 왼손(팔꿈치 IK)으로 치킨: 들고 있기 → 한 입 / 소스 찍기 → 한 입
+    const hip=EG.userData.hip,head=EG.userData.head;EG.updateMatrixWorld(true);
+    const mouthW=head.localToWorld(new THREE.Vector3(0,0.15,0.27));
+    const restW=hip.localToWorld(new THREE.Vector3(-0.2,0.32,0.38)),restTo=hip.localToWorld(new THREE.Vector3(-0.12,0.52,0.5));
+    const eatW=head.localToWorld(new THREE.Vector3(-0.08,-0.06,0.48));
+    const cupTop=new THREE.Vector3(-0.42,0.975,-0.08);const dipW=cupTop.clone().add(new THREE.Vector3(0.06,0.2,0.04));
+    const pickW=box.localToWorld(new THREE.Vector3(-0.12,0.32,0.05));
+    const W=(a,b,k)=>a.clone().lerp(b,ease(k));
+    let hand=restW,to=restTo,useL=t>OP+0.15&&t<TU+0.9;
+    if(t<B1-0.9){hand=W(restW,pickW,(t-OP-0.15)/0.35);to=W(restTo,pickW.clone().add(new THREE.Vector3(0,-0.1,0.1)),(t-OP-0.15)/0.35)}
+    else if(t<B1){const k=(t-B1+0.9)/0.6;hand=W(pickW,eatW,k);to=W(pickW.clone().add(new THREE.Vector3(0,-0.1,0.1)),mouthW,k)}
+    else if(t<B1+0.9){hand=eatW;to=mouthW}
+    else if(t<DP-0.7){const k=(t-B1-0.9)/0.4;hand=W(eatW,restW,k);to=W(mouthW,restTo,k)}
+    else if(t<DP+0.15){const k=(t-DP+0.7)/0.5;hand=W(restW,dipW,k);to=W(restTo,cupTop,k)}
+    else if(t<B2){const k=(t-DP-0.15)/Math.max(0.2,B2-DP-0.15);hand=W(dipW,eatW,k);to=W(cupTop,mouthW,k)}
+    else if(t<B2+0.8){hand=eatW;to=mouthW}
+    else if(t<TU){const k=(t-B2-0.8)/0.4;hand=W(eatW,restW,k);to=W(mouthW,restTo,k)}
+    else{hand=eatW;to=mouthW}
+    if(t>DP-0.7&&t<B2)hip.rotation.x=0.18*Math.sin(clamp01((t-DP+0.7)/(B2-DP+0.7))*Math.PI);
+    if(useL){ikArm(EG,0,hand);piece.visible=t>B1-0.9;placeChicken(piece,handW(EG,0),to)}else{piece.visible=false;const a=EG.userData.arms[0];a.quaternion.identity();EG.userData.el[0].quaternion.identity()}
+    if(t>B1&&t<e1+1.9){eyeClose(EG,1);head.rotation.z=Math.sin((t-B1)*9)*0.12}else head.rotation.z=0;
     if(t>B2&&t<B2+0.8)eyeClose(EG,1);
-    if(t>TH&&t<TU)thumbUp(EG,ease((t-TH)/0.2),0);
-    if(t>e2+0.2&&t<e2+3){const a=EG.userData.arms[0];a.rotation.x=-0.9;a.rotation.z=0.2}
-    // 뒤돌아보기 → 박스째 내밂
+    if(t>TH&&t<TU)thumbUp(EG,ease((t-TH)/0.2),1);
+    // 뒤돌아보기 → 박스째 내밂(치킨은 입에 문 채)
     if(t>TU){EG.rotation.y=-2.4*ease((t-TU)/0.35)}
     if(t>OF){offerPose(EG,ease((t-OF)/0.3));const bk=ease((t-OF)/0.4);box.position.set(0.05-0.75*bk,0.9+0.25*bk,0.35-1.25*bk);box.rotation.y=-2.1*bk}
     else box.position.set(0.05,0.9,0.35);
-    // 찍먹: 소스 컵에 콕 → 입으로
-    dp.visible=t>DP-0.7&&t<B2;if(dp.visible){piece.visible=false;const cx=-0.45,cy=0.97,cz=0.4;
-      if(t<DP){const k=ease((t-DP+0.7)/0.7);dp.position.set(cx,cy+0.25-0.25*k,cz)}else{const k=ease((t-DP)/(B2-DP));dp.position.set(cx+(0-cx)*k,cy+(1.98-cy)*k,cz+(-0.32-cz)*k)}
-      dp.rotation.set(0.3,t,0)}
     talk(EG,2,['e1','e2','e3','e4'],t);
     // INTJ: 도입은 포복, 라이브에선 풀숲 뒤에 쪼그려 앉아 고개만
     const kc=clamp01(t/1.0);
     igp.visible=t<LV;if(t<LV){igp.position.set(-1.4,0,3.2-kc*1.6);igp.rotation.y=Math.PI;proneUpd(igp,t,1,1)}
     squad.forEach((q,i)=>{q.g.visible=t<LV;if(t<LV){q.g.position.set(-0.4+i*0.9,0,4.2+i*0.6-kc*1.6);q.g.rotation.y=Math.PI;proneUpd(q.g,t+q.ph,1,1)}});
     standPose(IG2);const up=t>PK?ease((t-PK)/0.3):0;IG2.userData.hip.position.y=0.8-0.55+0.18*up;IG2.userData.legs.forEach(l=>l.rotation.x=-1.2);
-    IG2.visible=t>=LV;IG2.rotation.y=t>TU?0.9:0.35;IG2.userData.head.rotation.x=t>OF?0.25:0;
+    IG2.visible=t>=PK-0.2;IG2.rotation.y=t>TU?0.9:0.35;IG2.userData.head.rotation.x=t>OF?0.25:0;
     talk(IG2,2,['g5','g6'],t);
     // 카메라
     if(t<LV){setCam(C,[2.2,1.4,5.6],[-0.8,0.5,1.4],50)}
     else if(t<e2+2.4){setCam(C,[0,1.95,3.0],[0,1.4,-0.3],46)}
     else if(t<e2+4.6){setCam(C,[0.05,1.25,2.0],[0.05,1.0,0.45],42)}
     else if(t<DP-0.3){setCam(C,[0,1.95,3.0],[0,1.4,-0.3],46)}
-    else if(t<DP+0.25){setCam(C,[-0.42,1.3,1.15],[-0.45,1.0,0.4],40)}
+    else if(t<DP+0.25){setCam(C,[-0.05,1.6,1.25],[-0.4,1.1,-0.1],42)}
     else if(t<e3+1.6){setCam(C,[0,1.95,3.0],[0,1.45,-0.3],46)}
     else if(t<TU+0.6){setCam(C,[0,1.95,3.0],[-0.35,1.35,-0.6],48)}
     else if(t<g5-0.2){setCam(C,[0.2,1.9,1.6],[-1.4,1.2,-1.6],46)}

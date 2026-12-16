@@ -21,10 +21,32 @@ function popX(el,t,t0){el.style.transform=`translateX(-50%) scale(${pop((t-t0)/0
 function vis(el,on){el.style.display=on?'':'none'}
 function titleUI(){ui.insertAdjacentHTML('beforeend',`<div class="tag">INTJ vs ESFP × 전쟁편</div><div class="title1 out" style="color:${C_I};font-size:150px;letter-spacing:-4px;top:315px">INTJ 나라와</div><div class="title2 out" style="color:${C_E};top:480px">ESFP 나라가</div><div class="title3 out" style="top:655px">전쟁이 난다면?</div>`);
   return ['.tag','.title1','.title2','.title3'].map(s=>ui.querySelector(s))}
+// 팔꿈치 있는 팔(2마디) + 간단 IK: 손을 목표 지점(월드)에 가져다 놓음
+function addElbow(p,side){const a=p.userData.arms[side];a.children.forEach(c=>c.visible=false);const col=a.children[0].material,sk=a.children[1].material;
+  const up=new THREE.Mesh(new THREE.BoxGeometry(0.15,0.31,0.17),col);up.position.y=-0.15;a.add(up);
+  const el=new THREE.Group();el.position.y=-0.3;a.add(el);
+  const fo=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.3,0.16),col);fo.position.y=-0.15;el.add(fo);
+  const hd=new THREE.Mesh(new THREE.BoxGeometry(0.13,0.13,0.13),sk);hd.position.y=-0.34;el.add(hd);
+  (p.userData.el||(p.userData.el={}))[side]=el;return el}
+const _S=new THREE.Vector3(),_T=new THREE.Vector3(),_P=new THREE.Vector3(),_Y=new THREE.Vector3(0,-1,0),_q=new THREE.Quaternion();
+function ikArm(p,side,targetW,poleL){const u=p.userData,a=u.arms[side],el=u.el[side];p.updateMatrixWorld(true);
+  const T=u.hip.worldToLocal(_T.copy(targetW));const S=_S.copy(a.position);const L1=0.3,L2=0.34;
+  const D=T.clone().sub(S);let d=D.length();const dm=L1+L2-0.005;if(d>dm){D.setLength(dm);d=dm}const n=D.clone().normalize();
+  const a1=(L1*L1-L2*L2+d*d)/(2*d),hh=Math.sqrt(Math.max(0,L1*L1-a1*a1));
+  const pole=_P.copy(poleL||new THREE.Vector3(side?0.6:-0.6,-1,-0.4));const v=pole.sub(n.clone().multiplyScalar(pole.dot(n))).normalize();
+  const E=S.clone().add(n.clone().multiplyScalar(a1)).add(v.multiplyScalar(hh));
+  a.quaternion.setFromUnitVectors(_Y,E.clone().sub(S).normalize());
+  const f=S.clone().add(D).sub(E).normalize().applyQuaternion(_q.copy(a.quaternion).invert());el.quaternion.setFromUnitVectors(_Y,f)}
+function handW(p,side){p.updateMatrixWorld(true);return p.userData.el[side].localToWorld(new THREE.Vector3(0,-0.34,0))}
+// 치킨을 손(tip)에서 목표 지점(meat) 쪽으로 향하게 월드에 놓음
+const _X=new THREE.Vector3(1,0,0);
+function placeChicken(c,tipW,toW){const dir=toW.clone().sub(tipW).normalize();c.quaternion.setFromUnitVectors(_X,dir);c.position.copy(tipW).add(dir.multiplyScalar(0.1))}
 // 엎드린 자세(포복): 그룹 안에서 몸을 눕히고 고개만 들게
 function proneGroup(p){const g=new THREE.Group();g.add(p);p.rotation.set(Math.PI/2,0,0);p.position.set(0,0.2,0.75);standPose(p);g.userData.p=p;return g}
 function proneUpd(g,t,crawl=1,look=1){const p=g.userData.p,u=p.userData;u.head.rotation.x=-1.15*look;
-  const s=Math.sin(t*6)*crawl;u.arms[0].rotation.x=-2.4+s*0.5;u.arms[1].rotation.x=-2.4-s*0.5;u.legs[0].rotation.x=s*0.3;u.legs[1].rotation.x=-s*0.3}
+  const s=Math.sin(t*6)*crawl;u.legs[0].rotation.x=s*0.3;u.legs[1].rotation.x=-s*0.3;
+  if(!u.el){addElbow(p,0);addElbow(p,1)}
+  for(const sd of[0,1]){const k=sd?-s:s;const tw=p.localToWorld(new THREE.Vector3((sd?0.3:-0.3),0.8+0.62+0.12*k,-0.55));tw.y=Math.max(0.06,g.position.y+0.06);ikArm(p,sd,tw,new THREE.Vector3(sd?0.8:-0.8,0,-1))}}
 // 풀숲 위장
 function camo(p,r){const u=p.userData;const add=(par,n,rad,y,col)=>{for(let i=0;i<n;i++){const l=new THREE.Mesh(new THREE.IcosahedronGeometry(rad*(0.7+r()*0.6),0),lamb(pick(r,[0x5e9c48,0x6fae55,0x4f8a3d,0x7cbf5e])));
     const a=r()*Math.PI*2,b=(r()-0.5)*1.2;l.position.set(Math.cos(a)*0.28,y+b*0.25,Math.sin(a)*0.2);par.add(l)}};
