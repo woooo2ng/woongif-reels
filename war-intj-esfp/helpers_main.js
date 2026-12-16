@@ -53,20 +53,19 @@ function campfire(scene,x,z){const g=new THREE.Group();for(let i=0;i<5;i++){cons
   const f=new THREE.Mesh(new THREE.ConeGeometry(0.35,0.9,7),basic(0xffa23a));f.position.y=0.5;g.add(f);const f2=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.6,7),basic(0xfff07a));f2.position.y=0.45;g.add(f2);
   const gl=glowSprite('rgba(255,170,60,1)',4);gl.position.y=0.6;g.add(gl);g.userData={f,f2};g.position.set(x,0,z);scene.add(g);return g}
 // ---------- 60계치킨 크크크 골드 ----------
-// 박스 정면 그림: 광고주 원본(img/box_front.png)이 있으면 그걸 쓰고, 없으면 임시 그림
-const BOX_IMG=new Image();let BOX_OK=false;BOX_IMG.onload=()=>{BOX_OK=true};BOX_IMG.onerror=()=>{};BOX_IMG.src='img/box_front.png';
-function boxFrontTex(){return canvasTex(512,256,(x,w,h)=>{
-  if(BOX_OK){x.drawImage(BOX_IMG,0,0,w,h);return}
-  const g=x.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2b2b2b');g.addColorStop(1,'#141414');x.fillStyle=g;x.fillRect(0,0,w,h);
-  x.fillStyle='#f6c431';x.fillRect(0,h-26,w,26);
-  x.fillStyle='#ffffff';x.font=`900 64px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText('60계치킨',w/2,66);
-  x.fillStyle='#f6c431';x.font=`900 82px ${FONT}`;x.fillText('크크크 골드',w/2,160)})}
-function chickenPiece(r){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.075,1),lamb(pick(r,[0xd9952f,0xe0a23c,0xcf8a28])));m.scale.set(1.25,0.85,1);g.add(m);
-  for(let i=0;i<7;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(0.014,0.014,0.014),basic(0xffe25a));const a=r()*Math.PI*2,b=r()*Math.PI;s.position.set(Math.cos(a)*Math.sin(b)*0.09,Math.cos(b)*0.065,Math.sin(a)*Math.sin(b)*0.075);g.add(s)}return g}
-function chickenBox(r){const g=new THREE.Group();const W=0.62,Hh=0.2,D=0.46;
-  const side=lamb(0x1d1d1d);const front=new THREE.MeshLambertMaterial({map:boxFrontTex()});
-  const b=new THREE.Mesh(new THREE.BoxGeometry(W,Hh,D),[side,side,lamb(0xf6c431),side,front,side]);b.position.y=Hh/2;g.add(b);
-  const pcs=[];for(let i=0;i<9;i++){const c=chickenPiece(r);c.position.set((i%3-1)*0.17+(r()-0.5)*0.03,Hh+0.02,(Math.floor(i/3)-1)*0.12);c.rotation.y=r()*3;g.add(c);pcs.push(c)}
+// 광고주 제공 소스: img/box_front.jpg(크크크 골드 스티커), img/top.png(탑뷰 누끼), img/combo.png(콤보 누끼)
+function loadImg(src){const im=new Image();im.src=src;return im}
+const BOX_IMG=loadImg('img/box_front.jpg'),TOP_IMG=loadImg('img/top.png'),COMBO_IMG=loadImg('img/combo.png');
+const IMGS=[BOX_IMG,TOP_IMG,COMBO_IMG];
+function boxFrontTex(){return canvasTex(1536,576,(x,w,h)=>{x.drawImage(BOX_IMG,0,0,w,h)})}
+function topTex(){return canvasTex(1024,740,(x,w,h)=>{x.fillStyle='#fffaf0';x.fillRect(0,0,w,h);x.drawImage(TOP_IMG,0,(1017-740)/2,1024,740,0,0,w,h)})}
+function chickenPiece(r){const g=new THREE.Group();const m=new THREE.Mesh(new THREE.IcosahedronGeometry(0.075,1),lamb(pick(r,[0xe8902e,0xef9a35,0xe08628])));m.scale.set(1.35,0.8,0.95);g.add(m);
+  for(let i=0;i<9;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(0.012,0.012,0.012),basic(i%3?0xffc94a:0x4f8a3d));const a=r()*Math.PI*2,b=r()*Math.PI;s.position.set(Math.cos(a)*Math.sin(b)*0.09,Math.cos(b)*0.065,Math.sin(a)*Math.sin(b)*0.075);g.add(s)}return g}
+function chickenBox(r){const g=new THREE.Group();const W=0.62,Hh=0.232,D=0.46;
+  const side=lamb(0x2a2622);const front=new THREE.MeshLambertMaterial({map:boxFrontTex()});
+  const b=new THREE.Mesh(new THREE.BoxGeometry(W,Hh,D),[side,side,lamb(0x2a2622),side,front,side]);b.position.y=Hh/2;g.add(b);
+  const inside=new THREE.Mesh(new THREE.PlaneGeometry(W*0.94,D*0.94),new THREE.MeshBasicMaterial({map:topTex()}));inside.rotation.x=-Math.PI/2;inside.position.y=Hh+0.003;g.add(inside);
+  const pcs=[];
   const lidP=new THREE.Group();lidP.position.set(0,Hh,-D/2);g.add(lidP);
   const lid=new THREE.Mesh(new THREE.BoxGeometry(W,0.03,D),[side,side,new THREE.MeshLambertMaterial({map:boxFrontTex()}),side,side,side]);lid.position.set(0,0.015,D/2);lidP.add(lid);
   g.userData={lidP,pcs,front:b};return g}
@@ -134,5 +133,10 @@ function showChat(rows,t){const on=rows.filter(q=>t>=q.t);rows.forEach(q=>{q.el.
 .inp2 b{flex:1;font-size:70px;font-weight:900;color:#222}
 .inp2 i{font-style:normal;color:#3a6fd8;font-weight:400}
 .inp2 u{text-decoration:none;background:#ff2d55;color:#fff;font-size:38px;font-weight:900;padding:12px 26px;border-radius:40px}
+.pcard{position:absolute;left:40px;top:700px;width:440px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4);transform-origin:left top}
+.pcard .im{height:275px;background:#fff center/contain no-repeat;margin:12px 12px 0}
+.pcard .nm{padding:10px 22px 4px;font-size:30px;font-weight:800;color:#8a6a1a}
+.pcard .tt{padding:0 22px 20px;font-size:46px;font-weight:900;color:#1d1d1d}
+.pcard .pin{position:absolute;left:14px;top:14px;background:#ff2d55;color:#fff;font-size:26px;font-weight:900;padding:4px 14px;border-radius:10px}
 .end2{position:absolute;left:0;right:0;top:520px;text-align:center;font-size:66px}
 `;document.head.appendChild(st)}
