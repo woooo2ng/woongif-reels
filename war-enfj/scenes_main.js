@@ -12,6 +12,19 @@ function gfP(r){const p=addFace(makePerson(r,{shirt:0xf4a3bf,pants:0x6f86b8}));s
   return p}
 function radioSet(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(0.12,0.3,0.09),lamb(0x2f3a2a));g.add(b);
   const an=new THREE.Mesh(new THREE.CylinderGeometry(0.01,0.01,0.25,5),lamb(0x111111));an.position.set(0.035,0.26,0);g.add(an);return g}
+function handset(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.3,0.07),lamb(0x1d1d22));g.add(b);
+  for(const y of[-0.15,0.15]){const c=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.08,0.11),lamb(0x1d1d22));c.position.set(0,y,0.03);g.add(c)}return g}
+function fieldRadio(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.42,0.4),lamb(0x4a5a38));b.position.y=0.21;g.add(b);
+  const p=new THREE.Mesh(new THREE.PlaneGeometry(0.4,0.2),basic(0x1f2a18));p.position.set(0,0.25,0.201);g.add(p);
+  for(let i=0;i<3;i++){const k=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.04,10),lamb(0xd8c070));k.rotation.x=Math.PI/2;k.position.set(-0.15+i*0.15,0.12,0.21);g.add(k)}
+  const led=new THREE.Mesh(new THREE.SphereGeometry(0.025,8,6),basic(0x6cff6c));led.position.set(0.22,0.34,0.205);g.add(led);
+  const an=new THREE.Mesh(new THREE.CylinderGeometry(0.012,0.012,0.9,5),lamb(0x111111));an.position.set(0.24,0.85,-0.1);g.add(an);return g}
+function cord(scene){const n=48;const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(new Float32Array(n*3),3));const l=new THREE.Line(geo,new THREE.LineBasicMaterial({color:0x111111}));scene.add(l);l.frustumCulled=false;return l}
+const _a=new THREE.Vector3(),_b=new THREE.Vector3();
+function setCord(l,obj,anchor){obj.updateMatrixWorld(true);obj.getWorldPosition(_a);_a.y-=0.13;anchor.updateMatrixWorld(true);anchor.getWorldPosition(_b);
+  const P=l.geometry.attributes.position;const n=P.count;for(let i=0;i<n;i++){const k=i/(n-1);const x=_a.x+(_b.x-_a.x)*k,z=_a.z+(_b.z-_a.z)*k;let y=_a.y+(_b.y-_a.y)*k-Math.sin(k*Math.PI)*0.25;
+    const c=Math.sin(k*Math.PI*14)*0.03,d=Math.cos(k*Math.PI*14)*0.03;P.setXYZ(i,x+c,y,z+d)}P.needsUpdate=true}
+function talkPose(p,side=1,k=1){const TP=window.TP||[-1.9,0.35];const a=p.userData.arms[side];a.rotation.x=TP[0]*k;a.rotation.z=(side?-TP[1]:TP[1])*k}
 function callPose(p,k=1){const a=p.userData.arms[1];a.rotation.x=-2.75*k;a.rotation.z=-0.55*k}
 function hugPose(p,k=1){const u=p.userData;u.arms[0].rotation.x=-1.35*k;u.arms[1].rotation.x=-1.35*k;u.arms[0].rotation.z=0.55*k;u.arms[1].rotation.z=-0.55*k}
 function readPose(p,k=1){const u=p.userData;u.arms[0].rotation.x=-1.15*k;u.arms[1].rotation.x=-1.15*k;u.arms[0].rotation.z=0.3*k;u.arms[1].rotation.z=-0.3*k;u.head.rotation.x=0.3*k}
@@ -133,20 +146,20 @@ S[1]=()=>{
 S[2]=()=>{
   const si=2,E=EV(si),r=rng(3303);
   const A=new THREE.Scene();addLights(A,{hemi:1.0,dir:0.7});room(A);lamp(A,0,3.3,0);mapTable(A,0.2);
-  const G=eG(r);G.position.set(0,0,-0.7);A.add(G);const rd=radioSet();holdIn(G,rd,1,0,-0.62,0.05);
+  const G=eG(r);G.position.set(0,0,-0.7);A.add(G);const FR=fieldRadio();FR.position.set(0.85,0.9,0.05);FR.rotation.y=-0.35;A.add(FR);const hs=handset();holdIn(G,hs,1,0.02,-0.66,0.06);hs.rotation.set(0.25,0,0.1);const cA=cord(A);
   const as=[[-1.6,-0.4,0.6],[1.6,-0.4,-0.6]].map(([x,z,ry])=>{const p=eS(r);p.position.set(x,0,z);p.rotation.y=ry;A.add(p);return p});
   const B=new THREE.Scene();addLights(B,{hemi:1.0,dir:0.7});room(B,0xc9c0e0,0x6a6080);lamp(B,0,3.3,0);
-  const F=eE(r);F.position.set(0,0,-0.4);B.add(F);const rd2=radioSet();F.userData.hip.add(rd2);rd2.position.set(-0.34,0.15,0.18);
+  const F=eE(r);F.position.set(0,0,-0.4);B.add(F);const rd2=radioSet();F.userData.hip.add(rd2);rd2.position.set(0.36,0.12,0.12);const hs2=handset();holdIn(F,hs2,0,-0.02,-0.66,0.06);hs2.rotation.set(0.25,0,-0.1);const cB=cord(B);
   const fs=[[-1.35,-0.9,0.5],[1.35,-0.9,-0.5],[-2.2,-1.6,0.6],[2.2,-1.6,-0.6]].map(([x,z,ry])=>{const p=eF(r);p.position.set(x,0,z);p.rotation.y=ry;B.add(p);return p});
   const CA=cam(50,W/H),CB=cam(40,W/(H/2));
   const sp=div('split');vis(sp,false);const la=div('lbl','아군 작전실');la.style.top='880px';const lb=div('lbl','적군 작전실');lb.style.top='990px';vis(la,false);vis(lb,false);
   return t=>{
     setSky('#2a2420','#4a3a2a');
     const split=t>=E.split;
-    [G,...as].forEach(p=>{standPose(p);setFace(p,true);updTears(p,t,false)});callPose(G,1);mouth(G,si,['g4'],t);
+    [G,...as].forEach(p=>{standPose(p);setFace(p,true);updTears(p,t,false)});talkPose(G,1,1);mouth(G,si,['g4'],t);setCord(cA,hs,FR);
     if(split&&t>=E.reveal)setFace(G,false);
     [F,...fs].forEach((p,i)=>{standPose(p);setFace(p,false);updTears(p,t,true);phoneUp(p,1,1);p.userData.head.rotation.x=0.35});
-    if(t>=at(si,'e1',-0.1)){F.userData.head.rotation.x=0.05;mouth(F,si,['e1','e2'],t)}
+    talkPose(F,0,1);if(t>=at(si,'e1',-0.1)){F.userData.head.rotation.x=0.05;mouth(F,si,['e1','e2'],t)}setCord(cB,hs2,rd2);
     if(t>=at(si,'e2',0.3)){F.userData.arms[1].rotation.x=-2.0;F.userData.phone.rotation.y=Math.PI*ease((t-at(si,'e2',0.3))/0.3)}
     vis(sp,split);vis(la,split);vis(lb,split);
     renderer.setScissorTest(true);
