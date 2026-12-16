@@ -461,6 +461,13 @@ function ikArm(p,side,targetW,poleL){const u=p.userData,a=u.arms[side],el=u.el[s
   a.quaternion.setFromUnitVectors(_Y,E.clone().sub(S).normalize());
   const f=S.clone().add(D).sub(E).normalize().applyQuaternion(_q.copy(a.quaternion).invert());el.quaternion.setFromUnitVectors(_Y,f)}
 function handW(p,side){p.updateMatrixWorld(true);return p.userData.el[side].localToWorld(new THREE.Vector3(0,-0.34,0))}
+function faceCam(obj,camPos){const p=new THREE.Vector3();obj.getWorldPosition(p);const par=obj.parent;par.updateMatrixWorld(true);
+  const lc=par.worldToLocal(camPos.clone());const lp=par.worldToLocal(p.clone());obj.rotation.set(0,Math.atan2(lc.x-lp.x,lc.z-lp.z),0)}
+// 사진에서 오려 낸 북채(손에 든 치킨): 끝은 손, 살은 목표 쪽, 면은 카메라 쪽
+function photoDrum(){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.33,0.33*402/900),new THREE.MeshBasicMaterial({map:imgTex(DRUM_IMG),transparent:true,alphaTest:0.4,side:THREE.DoubleSide}));m.material.color.setRGB(0.97,0.95,0.92);return m}
+function placePhoto(c,tipW,toW,camPos){const x=toW.clone().sub(tipW).normalize();const ctr=tipW.clone().add(x.clone().multiplyScalar(0.14));
+  let z=camPos.clone().sub(ctr).normalize();z.sub(x.clone().multiplyScalar(z.dot(x))).normalize();const y=new THREE.Vector3().crossVectors(z,x);
+  c.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));c.position.copy(ctr)}
 // 치킨을 손(tip)에서 목표 지점(meat) 쪽으로 향하게 월드에 놓음
 const _X=new THREE.Vector3(1,0,0);
 function placeChicken(c,tipW,toW){const dir=toW.clone().sub(tipW).normalize();c.quaternion.setFromUnitVectors(_X,dir);c.position.copy(tipW).add(dir.multiplyScalar(0.1))}
@@ -501,7 +508,9 @@ function campfire(scene,x,z){const g=new THREE.Group();for(let i=0;i<5;i++){cons
 // 광고주 제공 소스: img/box_front.jpg(크크크 골드 스티커), img/top.png(탑뷰 누끼), img/combo.png(콤보 누끼)
 function loadImg(src){const im=new Image();im.src=src;return im}
 const BOX_IMG=loadImg('img/box_front.jpg'),TOP_IMG=loadImg('img/top.png'),COMBO_IMG=loadImg('img/combo.png');
-const IMGS=[BOX_IMG,TOP_IMG,COMBO_IMG];
+const HEAP_IMG=loadImg('img/heap.png'),DRUM_IMG=loadImg('img/drum_photo.png');
+const IMGS=[BOX_IMG,TOP_IMG,COMBO_IMG,HEAP_IMG,DRUM_IMG];
+function imgTex(im){const t=new THREE.Texture(im);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;t.needsUpdate=true;return t}
 function boxFrontTex(){return canvasTex(1536,576,(x,w,h)=>{x.drawImage(BOX_IMG,0,0,w,h)})}
 function topTex(){return canvasTex(1024,740,(x,w,h)=>{x.fillStyle='#fffaf0';x.fillRect(0,0,w,h);x.drawImage(TOP_IMG,0,(1017-740)/2,1024,740,0,0,w,h)})}
 // 로우폴리 크크크 골드 조각: 주황 튀김옷 + 치즈가루(노랑) + 파슬리(초록) 점
@@ -525,25 +534,24 @@ const CHK=[];
   const mats={};const fix=m=>{const k=m.name;if(!mats[k]){if(m.map){m.map.colorSpace=THREE.SRGBColorSpace;m.map.anisotropy=8}mats[k]=m.map?new THREE.MeshLambertMaterial({map:m.map}):new THREE.MeshLambertMaterial({color:m.color})}return mats[k]};
   gl.scene.children.forEach(node=>{const grp=new THREE.Group();node.traverse(o=>{if(!o.isMesh)return;const g=o.geometry.clone();g.applyMatrix4(o.matrixWorld);grp.add(new THREE.Mesh(g,fix(o.material)))});
     const bb=new THREE.Box3().setFromObject(grp),c=new THREE.Vector3(),sz=new THREE.Vector3();bb.getCenter(c);bb.getSize(sz);
-    const wingK=node.name.startsWith('wing');const s=(wingK?0.2:0.26)/Math.max(sz.x,sz.y,sz.z);
+    const type=node.name.startsWith('wing')?'wing':node.name.startsWith('lump')?'lump':'drum';const s=({drum:0.3,wing:0.21,lump:0.17})[type]/Math.max(sz.x,sz.y,sz.z);
     grp.children.forEach(m=>{m.geometry.translate(-c.x,-c.y,-c.z);m.geometry.scale(s,s,s);m.geometry.computeVertexNormals()});
-    CHK.push({grp,wing:wingK})});}
-function chickenPiece(r){const D=CHK.filter(x=>!x.wing),Wg=CHK.filter(x=>x.wing);
-  if(!CHK.length)return r()<0.6?drumstick(r):wing(r);
-  const T=r()<0.62&&D.length?D[Math.floor(r()*D.length)]:(Wg[0]||D[0]);return T.grp.clone()}
+    CHK.push({grp,type,wing:type!=='drum'})});
+  Object.values(mats).forEach(m=>{if(m.map){m.map.wrapS=m.map.wrapT=THREE.RepeatWrapping;m.map.repeat.set(1.5,1.5);m.map.needsUpdate=true}});}
+function pieceOf(type,r){const L=CHK.filter(x=>x.type===type);if(!L.length)return drumstick(r);return L[Math.floor(r()*L.length)].grp.clone()}
+function chickenPiece(r){const u=r();return pieceOf(u<0.5?'drum':u<0.75?'lump':'wing',r)}
+function drumPiece(r){return pieceOf('drum',r)}
 function chickenBox(r){const g=new THREE.Group();const W=0.62,Hh=0.232,D=0.46;
   const side=lamb(0x2a2622);const front=new THREE.MeshLambertMaterial({map:boxFrontTex()});
   const b=new THREE.Mesh(new THREE.BoxGeometry(W,Hh,D),[side,side,lamb(0x2a2622),side,front,side]);b.position.y=Hh/2;g.add(b);
   const bed=new THREE.Mesh(new THREE.PlaneGeometry(W*0.96,D*0.96),basic(0xf4ead6));bed.rotation.x=-Math.PI/2;bed.position.y=Hh-0.06;g.add(bed);
   // 사진처럼 수북하게: 4층 무더기, 박스 옆면 밖으로 안 삐져나오게
-  const pcs=[];const LAY=[[4,3,0.19,0.13],[4,2,0.15,0.08],[3,2,0.1,0.05],[2,1,0.05,0]];
-  LAY.forEach(([nx,nz,xr,zr],L)=>{if(L===0)return;/* 바닥에 겹쳐 보일락말락 하던 맨 아래층은 뺌 */for(let ix=0;ix<nx;ix++)for(let iz=0;iz<nz;iz++){const c=chickenPiece(r);
-    const x=(nx>1?(ix/(nx-1)-0.5)*2*xr:0)+(r()-0.5)*0.03,z=(nz>1?(iz/(nz-1)-0.5)*2*zr:0)+(r()-0.5)*0.03;
-    c.position.set(x,Hh-0.04+L*0.048+r()*0.01,z);c.rotation.set((r()-0.5)*0.5,(r()<0.5?0:Math.PI)+(r()-0.5)*0.8,(r()-0.5)*0.4+(L?(x>0?-0.22:0.22):0));
-    c.scale.setScalar(0.86+r()*0.1);g.add(c);pcs.push(c)}});
+  const pcs=[];const hw=W*1.06,hh=hw*844/1400;
+  const heap=new THREE.Mesh(new THREE.PlaneGeometry(hw,hh),new THREE.MeshBasicMaterial({map:imgTex(HEAP_IMG),transparent:true,alphaTest:0.4,side:THREE.DoubleSide}));
+  heap.material.color.setRGB(0.97,0.95,0.92);heap.position.set(0,Hh-0.1+hh/2,0.02);g.add(heap);
   const lidP=new THREE.Group();lidP.position.set(0,Hh,-D/2);g.add(lidP);
   const lid=new THREE.Mesh(new THREE.BoxGeometry(W,0.03,D),[side,side,new THREE.MeshLambertMaterial({map:boxFrontTex()}),side,side,side]);lid.position.set(0,0.015,D/2);lidP.add(lid);
-  g.userData={lidP,pcs,front:b};return g}
+  g.userData={lidP,pcs,front:b,heap};return g}
 function sauceCup(){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.055,0.07,16),lamb(0xffffff));c.position.y=0.035;g.add(c);
   const s=new THREE.Mesh(new THREE.CircleGeometry(0.066,20),basic(0xf2b01e));s.rotation.x=-Math.PI/2;s.position.y=0.072;g.add(s);return g}
 function ringLight(){const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.5,6),lamb(0x333333));st.position.y=0.75;g.add(st);
@@ -551,7 +559,6 @@ function ringLight(){const g=new THREE.Group();const st=new THREE.Mesh(new THREE
   const ph=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.18,0.02),lamb(0x222222));ph.position.y=1.6;g.add(ph);
   const gl=glowSprite('rgba(255,250,230,1)',1.6);gl.position.y=1.6;gl.material.opacity=0.5;g.add(gl);return g}
 // 손에 치킨 들기
-function drumPiece(r){const D=CHK.filter(x=>!x.wing);return D.length?D[Math.floor(r()*D.length)].grp.clone():drumstick(r)}
 function holdChicken(p,r,side=1){const c=drumPiece(r);p.userData.arms[side].add(c);c.position.set(0,-0.68,0.05);c.visible=false;return c}
 function eatPose(p,k=1,side=1){const a=p.userData.arms[side];a.rotation.x=-2.35*k;a.rotation.z=(side?-0.55:0.55)*k}
 function thumbUp(p,k=1,side=0){const a=p.userData.arms[side];a.rotation.x=-1.4*k;a.rotation.z=(side?-0.3:0.3)*k}
@@ -757,9 +764,9 @@ S[2]=()=>{
   const EG=eG(r);EG.position.set(0,0,-0.6);scene.add(EG);
   const box=chickenBox(r);box.position.set(0.05,0.9,0.35);scene.add(box);
   const cup=sauceCup();cup.position.set(-0.42,0.9,-0.08);scene.add(cup);
-  addElbow(EG,0);const piece=drumPiece(r);scene.add(piece);piece.visible=false;
+  addElbow(EG,0);const piece=photoDrum();scene.add(piece);piece.visible=false;
   const rl=ringLight();rl.position.set(1.0,0,1.9);rl.rotation.y=-0.4;scene.add(rl);
-  const keyL=new THREE.PointLight(0xfff4e0,9,7,1.2);keyL.position.set(0.6,1.9,1.6);const bl=new THREE.PointLight(0xfff0d0,5,5,1.3);bl.position.set(-1.4,2.0,-0.6);scene.add(bl);scene.add(keyL);
+  const keyL=new THREE.PointLight(0xffe8cc,10,7,1.2);const sun2=new THREE.DirectionalLight(0xfff0dd,1.3);sun2.position.set(-2,4,3);scene.add(sun2);keyL.position.set(0.6,1.9,1.6);const bl=new THREE.PointLight(0xfff0d0,5,5,1.3);bl.position.set(-1.4,2.0,-0.6);scene.add(bl);scene.add(keyL);
   // 풀숲 + 포복한 INTJ 특공대
   const bushes=[];for(let i=0;i<7;i++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.55+r()*0.25,0),lamb(pick(r,[0x3f6a3a,0x4a7a42,0x365c33])));b.position.set(-2.6+i*0.45-(i>3?0:0),0.35,-1.9-(i%2)*0.3);scene.add(b);bushes.push(b)}
   const IG=iG(r);const igp=proneGroup(IG);scene.add(igp);const IG2=iG(r);IG2.position.set(-1.55,0,-1.75);IG2.rotation.y=0.35;scene.add(IG2);const fb=[];for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.42,0),lamb(pick(r,[0x3f6a3a,0x4a7a42,0x365c33])));b.position.set(-1.95+i*0.28,0.55+(i%2)*0.12,-1.25);scene.add(b);fb.push(b)}
@@ -800,7 +807,7 @@ S[2]=()=>{
     else if(t<TU){const k=(t-B2-0.8)/0.4;hand=W(eatW,restW,k);to=W(mouthW,restTo,k)}
     else{hand=eatW;to=mouthW}
     if(t>DP-0.7&&t<B2)hip.rotation.x=0.18*Math.sin(clamp01((t-DP+0.7)/(B2-DP+0.7))*Math.PI);
-    if(useL){ikArm(EG,0,hand);piece.visible=t>B1-0.9;placeChicken(piece,handW(EG,0),to)}else{piece.visible=false;const a=EG.userData.arms[0];a.quaternion.identity();EG.userData.el[0].quaternion.identity()}
+    if(useL){ikArm(EG,0,hand);piece.visible=t>B1-0.9;piece.userData.tip=handW(EG,0);piece.userData.to=to}else{piece.visible=false;const a=EG.userData.arms[0];a.quaternion.identity();EG.userData.el[0].quaternion.identity()}
     if(t>B1&&t<e1+1.9){eyeClose(EG,1);head.rotation.z=Math.sin((t-B1)*9)*0.12}else head.rotation.z=0;
     if(t>B2&&t<B2+0.8)eyeClose(EG,1);
     if(t>TH&&t<TU)thumbUp(EG,ease((t-TH)/0.2),1);
@@ -827,6 +834,7 @@ S[2]=()=>{
     else if(t<g5-0.2){setCam(C,[0.2,1.9,1.6],[-1.4,1.2,-1.6],46)}
     else if(t<g6+1.0){setCam(C,[-0.55,1.55,0.7],[-1.35,1.2,-1.5],44)}
     else{setCam(C,[0.6,2.1,3.2],[-0.6,1.25,-0.9],48)}
+    faceCam(box.userData.heap,C.position);if(piece.visible&&piece.userData.tip)placePhoto(piece,piece.userData.tip,piece.userData.to,C.position);
     bG.position.set(-1.55,2.0,-1.75);show(bG,t,1e9,0);
     // UI
     popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<LV?1:0;

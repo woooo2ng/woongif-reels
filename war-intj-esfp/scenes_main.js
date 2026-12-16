@@ -139,9 +139,9 @@ S[2]=()=>{
   const EG=eG(r);EG.position.set(0,0,-0.6);scene.add(EG);
   const box=chickenBox(r);box.position.set(0.05,0.9,0.35);scene.add(box);
   const cup=sauceCup();cup.position.set(-0.42,0.9,-0.08);scene.add(cup);
-  addElbow(EG,0);const piece=drumPiece(r);scene.add(piece);piece.visible=false;
+  addElbow(EG,0);const piece=photoDrum();scene.add(piece);piece.visible=false;
   const rl=ringLight();rl.position.set(1.0,0,1.9);rl.rotation.y=-0.4;scene.add(rl);
-  const keyL=new THREE.PointLight(0xfff4e0,9,7,1.2);keyL.position.set(0.6,1.9,1.6);const bl=new THREE.PointLight(0xfff0d0,5,5,1.3);bl.position.set(-1.4,2.0,-0.6);scene.add(bl);scene.add(keyL);
+  const keyL=new THREE.PointLight(0xffe8cc,10,7,1.2);const sun2=new THREE.DirectionalLight(0xfff0dd,1.3);sun2.position.set(-2,4,3);scene.add(sun2);keyL.position.set(0.6,1.9,1.6);const bl=new THREE.PointLight(0xfff0d0,5,5,1.3);bl.position.set(-1.4,2.0,-0.6);scene.add(bl);scene.add(keyL);
   // 풀숲 + 포복한 INTJ 특공대
   const bushes=[];for(let i=0;i<7;i++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.55+r()*0.25,0),lamb(pick(r,[0x3f6a3a,0x4a7a42,0x365c33])));b.position.set(-2.6+i*0.45-(i>3?0:0),0.35,-1.9-(i%2)*0.3);scene.add(b);bushes.push(b)}
   const IG=iG(r);const igp=proneGroup(IG);scene.add(igp);const IG2=iG(r);IG2.position.set(-1.55,0,-1.75);IG2.rotation.y=0.35;scene.add(IG2);const fb=[];for(let i=0;i<4;i++){const b=new THREE.Mesh(new THREE.IcosahedronGeometry(0.42,0),lamb(pick(r,[0x3f6a3a,0x4a7a42,0x365c33])));b.position.set(-1.95+i*0.28,0.55+(i%2)*0.12,-1.25);scene.add(b);fb.push(b)}
@@ -182,7 +182,7 @@ S[2]=()=>{
     else if(t<TU){const k=(t-B2-0.8)/0.4;hand=W(eatW,restW,k);to=W(mouthW,restTo,k)}
     else{hand=eatW;to=mouthW}
     if(t>DP-0.7&&t<B2)hip.rotation.x=0.18*Math.sin(clamp01((t-DP+0.7)/(B2-DP+0.7))*Math.PI);
-    if(useL){ikArm(EG,0,hand);piece.visible=t>B1-0.9;placeChicken(piece,handW(EG,0),to)}else{piece.visible=false;const a=EG.userData.arms[0];a.quaternion.identity();EG.userData.el[0].quaternion.identity()}
+    if(useL){ikArm(EG,0,hand);piece.visible=t>B1-0.9;piece.userData.tip=handW(EG,0);piece.userData.to=to}else{piece.visible=false;const a=EG.userData.arms[0];a.quaternion.identity();EG.userData.el[0].quaternion.identity()}
     if(t>B1&&t<e1+1.9){eyeClose(EG,1);head.rotation.z=Math.sin((t-B1)*9)*0.12}else head.rotation.z=0;
     if(t>B2&&t<B2+0.8)eyeClose(EG,1);
     if(t>TH&&t<TU)thumbUp(EG,ease((t-TH)/0.2),1);
@@ -209,6 +209,7 @@ S[2]=()=>{
     else if(t<g5-0.2){setCam(C,[0.2,1.9,1.6],[-1.4,1.2,-1.6],46)}
     else if(t<g6+1.0){setCam(C,[-0.55,1.55,0.7],[-1.35,1.2,-1.5],44)}
     else{setCam(C,[0.6,2.1,3.2],[-0.6,1.25,-0.9],48)}
+    faceCam(box.userData.heap,C.position);if(piece.visible&&piece.userData.tip)placePhoto(piece,piece.userData.tip,piece.userData.to,C.position);
     bG.position.set(-1.55,2.0,-1.75);show(bG,t,1e9,0);
     // UI
     popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<LV?1:0;
