@@ -271,10 +271,10 @@ S[2]=()=>{
   const dots=C.map(p=>bubI(p,'…',{y:2.05,size:0.0022,bg:'#f2f2f2',fg:'#555'}));
   // DOM: 뷰파인더, 뉴스
   const vf=document.createElement('div');vf.className='vf';vf.innerHTML='<i style="left:0;top:0;border-right:none;border-bottom:none"></i><i style="right:0;top:0;border-left:none;border-bottom:none"></i><i style="left:0;bottom:0;border-right:none;border-top:none"></i><i style="right:0;bottom:0;border-left:none;border-top:none"></i><div class="rec">● SAT-7 衛星写真</div><div class="cr"></div><div class="zm">x1</div>';ui.appendChild(vf);
-  const tv=document.createElement('div');tv.className='tv';tv.innerHTML='<div class="tvs"><div class="live">LIVE</div><div class="brk"><b>速報</b>無人島の衛星写真を公開</div><div class="hl">「100年の難問、解法を発見」</div></div>';ui.appendChild(tv);
+  const tv=document.createElement('div');tv.className='tv';tv.innerHTML='<div class="tvs"><div class="live">LIVE</div><div class="brk"><b>速報</b>無人島の衛星写真を公開</div><div class="hl">「100年来の難問、解法を発見」</div></div>';ui.appendChild(tv);
   const tvImg=document.createElement('canvas');tvImg.width=900;tvImg.height=420;tvImg.style.cssText='position:absolute;left:0;top:0;width:100%;height:68%';tv.firstChild.prepend(tvImg);
   const fl=document.createElement('div');fl.className='fl';ui.appendChild(fl);
-  const ck=chip2('救難信号 <b>0</b>個 · 救助 <b>成功</b>');
+  const ck=chip2('救難信号 <b>0</b>件 · 救助 <b>成功</b>');
   const SN=MK('snap'),NW=MK('news'),HE=MK('heli'),LA=MK('land'),RU=MK('run'),FZ=MK('freeze');const M1=ln(2,'m1'),N3=ln(2,'n3');
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,600);
   let tvDrawn=false;
@@ -352,7 +352,7 @@ S[3]=()=>{
   const holes=[];[[0.2,1.55],[-1.3,0.8],[1.5,0.9],[-0.8,2.2],[1.1,2.4]].forEach(([x,z],i)=>{const h=new THREE.Mesh(new THREE.CircleGeometry(i?0.15:0.22,14),basic(0x6a5a3a));h.rotation.x=-Math.PI/2;h.position.set(x,0.01,z);cset.add(h);holes.push(h)});
   const P6=intp(5);cset.add(P6);const crs=[crabM(),crabM()];crs.forEach(c=>cset.add(c));const nb=decal(formulaTex(941,512,512,6),1.2,1.2);nb.position.set(1.4,0.015,1.4);cset.add(nb);
   const R6=rescuerP(r);cset.add(R6);
-  const ck=chip2('');const ck2=chip2('救助対象 <b>6人</b> · 見つけるまで <b>6時間</b>');
+  const ck=chip2('');const ck2=chip2('要救助者 <b>6人</b> · 見つけるまで <b>6時間</b>');
   const EM=MK('empty'),CV=MK('cave'),TR=MK('tree'),SE=MK('sea'),CB=MK('crab'),LI=MK('line');const R1=ln(3,'r1'),B5=ln(3,'b_5min'),C5=ln(3,'c_5min'),D5=ln(3,'d_5min');
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,300);
   const hand=(p,on)=>{if(!on)return;const a=p.userData.arms[1];a.rotation.set(-1.9,0,-0.3)};
@@ -370,24 +370,24 @@ S[3]=()=>{
       ck.style.opacity=0}
     else if(ph===1){bgEl.style.background='#2b2b35';resetP(P2);P2.position.set(0.4,0,-0.9);P2.rotation.y=Math.PI;P2.userData.arms[0].rotation.set(-2.3,0,0.2);P2.userData.arms[0].rotation.z=Math.sin(t*8)*0.2;
       if(t>B5.t0-0.1)hand(P2,true);lip(P2,t,speak(3,t,'b_'));P2.userData.arms[1].rotation.set(-1.6,0,0.6);
-      chipSet(ck,'捜索 <b>1時間</b>目');chipPop(ck,t,CV);beam.material.opacity=0.16+Math.sin(t*9)*0.03;
+      chipSet(ck,'捜索 <b>1時間</b>経過');chipPop(ck,t,CV);beam.material.opacity=0.16+Math.sin(t*9)*0.03;
       cam.position.set(100+2.0,2.6,6.2-ease((t-CV)/1.4)*1.2);cam.lookAt(100+0.2,2.0,-1.0)}
     else if(ph===2){bgEl.style.background='linear-gradient(#141a3a,#2a2f5a 55%,#4a3a64)';resetP(P3);const top=pt.userData.top;const wp=new THREE.Vector3();top.getWorldPosition(wp);
       P3.position.set(wp.x-200,wp.y+0.5,wp.z+0.3);P3.rotation.set(-Math.PI/2,0,0);P3.userData.arms.forEach(a=>a.rotation.x=-2.9);armUp(P3,1,1);eyesK(P3,1.1);
       if(t>C5.t0-0.1){P3.userData.arms[0].rotation.set(-1.5,0,-0.4)}lip(P3,t,speak(3,t,'c_'));
       resetP(R3);rface(R3,'flat');R3.position.set(1.4,0,1.2);R3.rotation.y=-0.6;R3.userData.head.rotation.x=-0.6;armUp(R3,1,0.8);
-      chipSet(ck,'捜索 <b>3時間</b>目');chipPop(ck,t,TR);
+      chipSet(ck,'捜索 <b>3時間</b>経過');chipPop(ck,t,TR);
       cam.position.set(200+1.6,wp.y+3.0,7.5);cam.lookAt(200+wp.x-200,wp.y+0.2,0)}
     else if(ph===3){bgEl.style.background='linear-gradient(#2f7fb0,#3f9fc8 55%,#7fd0e8)';resetP(P5);P5.rotation.set(0,0,Math.PI/2);P5.position.set(1.2,2.5,0);P5.userData.legs.forEach((l,k)=>l.rotation.x=Math.sin(t*6+k*3)*0.4);P5.userData.arms[0].rotation.set(-1.4,0,0);P5.userData.arms[1].rotation.set(0,0,-0.6+Math.sin(t*4)*0.3);eyesK(P5,1.2);lip(P5,t,speak(3,t,'d_'));
       const cnt=Math.round(clamp01((t-SE)/(CB-SE-0.2))*400)+847;setBubble(fc,`魚 ${cnt.toLocaleString()}匹目`,{bg:'#efe6ff',fg:'#4a2f86',fs:66,size:0.0026});scaleBubble(fc,pop((t-SE-0.2)/0.25));
       fishes.forEach(q=>{q.f.position.set(((t*q.sp+q.ph)%10)-5,q.y,q.z);q.f.rotation.y=0});
       bubs.forEach(q=>{const lt=(t*0.7+q.ph)%1;q.b.position.set(0.3+Math.sin(lt*9)*0.1,2.7+lt*3,0.3);q.b.scale.setScalar(0.5+lt)});
-      chipSet(ck,'捜索 <b>5時間</b>目');chipPop(ck,t,SE);
+      chipSet(ck,'捜索 <b>5時間</b>経過');chipPop(ck,t,SE);
       cam.position.set(300+0.4,2.6,6.4);cam.lookAt(300,2.4,0)}
     else if(ph===4){sky('#ffb38a','#ffd6b0','#fff0d6');resetP(P6);P6.rotation.set(Math.PI/2,0,0);P6.position.set(0.2,0.16,-0.4);P6.userData.arms.forEach(a=>a.rotation.x=-0.5);P6.userData.head.rotation.x=-0.5;eyesK(P6,1.3);
       crs.forEach((c,k)=>{const d=t-CB-0.3-k*0.4;c.visible=d>0;c.position.set(-0.6+k*1.6+Math.sin(d*6)*0.3,0.05+Math.max(0,Math.sin(d*14))*0.03,1.8+(k?0.3:0));c.rotation.y=Math.sin(d*3)*0.6});
       resetP(R6);rface(R6,'flat');R6.position.set(2.4,0,0.4);R6.rotation.y=-0.9;crossArms(R6,1);R6.userData.hip.rotation.x=0.1;
-      chipSet(ck,'捜索 <b>6時間</b>目');chipPop(ck,t,CB);
+      chipSet(ck,'捜索 <b>6時間</b>経過');chipPop(ck,t,CB);
       cam.position.set(400+0.6,3.2,5.4);cam.lookAt(400+0.3,0.3,1.0)}
     else{ // 줄줄이 헬기로
       ck.style.opacity=0;MT.forEach(p=>p.visible=false);

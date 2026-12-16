@@ -1,7 +1,7 @@
 import json,subprocess,numpy as np,sys
 F=sys.argv[1]
-subprocess.run(['ffmpeg','-y','-loglevel','error','-i',F,'-vn','-ac','1','-ar','16000','-f','s16le','/tmp/a_isl.raw'],check=True)
-a=np.frombuffer(open('/tmp/a_isl.raw','rb').read(),np.int16).astype(float)/32768
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',F,'-vn','-ac','1','-ar','16000','-f','s16le','/tmp/a_isl_intp.raw'],check=True)
+a=np.frombuffer(open('/tmp/a_isl_intp.raw','rb').read(),np.int16).astype(float)/32768
 TM=json.load(open('timing.json'));nf=[round(d*30) for d in TM['durs']];st=[sum(nf[:i])/30 for i in range(len(nf))]
 fail=0;allv=[]
 for l in TM['lines']:
