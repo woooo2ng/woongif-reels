@@ -6,7 +6,7 @@ SC = [
     [('s2', 1.2), ('g4', 2.2), ('n3', 0.3)],                                       # 위장 침투 셀카
     [('e1', 2.9), ('e2', 0.25), ('e3', 0.9), ('e4', 2.9), ('g6', 0.3), ('e4b', 0.3), ('g5', 0.35), ('n4', 0.45)],  # 야간 기습 + 먹방
     [('n5', 0.9), ('n6', 1.1)],                                                    # 새벽 3시 다시보기
-    [('e5', 1.1), ('n7a', 0.9), ('n7b', 0.2), ('n7c', 1.0)],                       # 1년 뒤
+    [('e5', 1.1), ('n7a', 0.9), ('n7b', 0.2)],                       # 1년 뒤
 ]
 POST = {0: 0.3, 1: 0.3, 2: 0.4, 3: 0.6, 4: 2.0}
 NAR = {'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7a', 'n7b', 'n7c'}
@@ -150,9 +150,9 @@ def sfx(si, ev):
         place(b, murmur(1.6, 0.03), 0); place(b, crickets(T, 0.02), 1.5)
         ev['wave'] = round(vt('e5', 0.2), 3)
         ev['room'] = round(end('e5', 0.35), 3); place(b, whoosh(0.3, 0.07), ev['room'] - 0.1)
-        ev['type'] = round(vt('n7b', 1.0), 3)
-        ev['del'] = round(ev['type'] + 1.0, 3)
-        ev['zoom'] = round(end('n7c', 0.2), 3)
+        ev['type'] = round(vt('n7b', 0.9), 3); place(b, typing(2.0, 0.05), ev['type'])
+        ev['del'] = round(ev['type'] + 2.2, 3); place(b, tap(0.16), ev['del']); place(b, ping(0.1), ev['del'] + 0.12)
+        ev['zoom'] = round(end('n7b', 0.3), 3)
     save(b, f'audio/x{si + 1}.wav')
 for si in range(len(SC)):
     ev = {}; sfx(si, ev); info[si]['ev'] = ev

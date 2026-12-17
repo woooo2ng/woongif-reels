@@ -201,7 +201,7 @@ function showChat(rows,t){let on=rows.filter(q=>t>=q.t);if(on.some(q=>q.el.class
 .scrfrm{position:absolute;inset:0;border:26px solid #121320;border-radius:46px;box-shadow:inset 0 0 60px rgba(0,0,0,.45);pointer-events:none}
 .inp2{position:absolute;left:90px;right:90px;top:1060px;height:130px;background:#fff;border-radius:65px;box-shadow:0 20px 50px rgba(0,0,0,.45);display:flex;align-items:center;gap:24px;padding:0 40px;box-sizing:border-box}
 .inp2 span{font-size:40px;font-weight:800;color:#888}
-.inp2 b{flex:1;font-size:70px;font-weight:900;color:#222}
+.inp2 b{flex:1;font-size:38px;white-space:nowrap;overflow:hidden;font-weight:900;color:#222}
 .inp2 i{font-style:normal;color:#3a6fd8;font-weight:400}
 .inp2 u{text-decoration:none;background:#ff2d55;color:#fff;font-size:38px;font-weight:900;padding:12px 26px;border-radius:40px}
 .pcard{position:absolute;left:40px;top:700px;width:440px;background:#fff;border-radius:30px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.4);transform-origin:left top}

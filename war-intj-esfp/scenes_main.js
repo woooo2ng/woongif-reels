@@ -296,32 +296,27 @@ S[4]=()=>{
   add(0.1,'감자','오늘도 왔다',{col:'#c8ff4d'});add(0.4,'두부','장군님 사랑해요',{col:'#ffb3c8'});add(0.7,'익명_0001','',{col:'#8fa0ff',hl:false});
   const anon=RW[2].el;anon.innerHTML='<b style="color:#8fa0ff">익명_0001</b> <span style="color:#aaa">(시청 중)</span>';
   const ch=chip('익명_0001 · 시청 1,204시간 · 채팅 0회');
-  // INTJ 노트북 화면 컷: 시청자들이 익명_0001을 INTJ 장군으로 의심
-  {const S7=at(4,'n7b'),T_=EV(4);
-   add(S7+0.05,'감자','익명_0001 오늘도 1등 입장ㅋㅋ',{col:'#c8ff4d',big:1});
-   add(S7+0.6,'시청자3','INTJ 장군 합방좀!!!',{col:'#ffd84d',hl:1,big:1});}
-  const frm=div('scrfrm','');
+  const MSG='INTJ 장군이랑 합방 좀 해 주세요';
   const end=div('end2 out','다음 나라 대결은?<br>댓글로 신청해 주세요');const inpEl=div('inp2','');
   return t=>{
     const RO=E.room,TY=E.type,DL=E.del,ZM=E.zoom;
-    const S7=at(4,'n7b');const scrV=t>=S7-0.1&&t<DL+0.8;const inRoom=t>=RO&&!scrV;setSky(inRoom?'#06081a':'#ffd6c4',inRoom?'#14183a 70%':'#fff4ea 70%');frm.style.display=scrV?'block':'none';
+    const inRoom=t>=RO;setSky(inRoom?'#06081a':'#ffd6c4',inRoom?'#14183a 70%':'#fff4ea 70%');const nT=t<TY?0:Math.min(MSG.length,Math.floor((t-TY)/2.0*MSG.length)+1);const sent=t>=DL;
     standPose(EG);if(t>E.wave-0.2)wave(EG,t,1);talk(EG,4,['e5'],t);
     fans.forEach(q=>{q.p.position.y=Math.abs(Math.sin((t+q.ph)*Math.PI*1.8))*0.08;wave(q.p,t,1,q.ph)});
     // 방
     standPose(G);G.userData.arms.forEach(a=>a.rotation.x=-0.95);G.userData.head.rotation.x=0.15;
-    const typing=false;if(typing){G.userData.arms[1].rotation.x=-1.05+Math.sin(t*20)*0.05}
+    const typing=t>TY-0.2&&t<DL+0.1;if(typing){G.userData.arms[1].rotation.x=-1.05+Math.sin(t*20)*0.05}
     if(inRoom){lc.position.set(0.1,1.9,2.0);lc.lookAt(0,1.68,0);const fg=scene.fog;scene.background=skyC;renderer.setRenderTarget(rt);renderer.render(scene,lc);renderer.setRenderTarget(null);scene.background=null}
     const ctx=lp.userData.ctx;ctx.clearRect(0,0,768,480);ctx.fillStyle='#ff2d55';ctx.fillRect(20,20,150,56);ctx.fillStyle='#fff';ctx.font=`900 40px ${FONT}`;ctx.fillText('LIVE',40,62);
     ctx.fillStyle='#fff';ctx.fillRect(0,390,768,90);ctx.fillStyle='#222';ctx.font=`700 44px ${FONT}`;
-    const inp='';ctx.fillText('채팅 입력: '+inp+(Math.floor(t*3)%2&&inRoom?'|':''),30,450);lp.userData.tex.needsUpdate=true;
+    const inp='';if(sent){const k=clamp01((t-DL)/0.15);ctx.globalAlpha=k;ctx.font=`800 34px ${FONT}`;const w1=ctx.measureText('익명_0001 ').width,w2=ctx.measureText(MSG).width;const x0=748-w1-w2-36,y0=318;ctx.fillStyle='rgba(0,0,0,.72)';ctx.beginPath();ctx.roundRect(x0,y0,w1+w2+36,58,22);ctx.fill();ctx.fillStyle='#8fa0ff';ctx.fillText("익명_0001 ",x0+18,y0+41);ctx.fillStyle='#fff';ctx.fillText(MSG,x0+18+w1,y0+41);ctx.globalAlpha=1}ctx.fillText('채팅 입력: '+inp+(Math.floor(t*3)%2&&inRoom?'|':''),30,450);lp.userData.tex.needsUpdate=true;
     // 카메라
-    if(scrV){setCam(C,[0.05,1.85,3.6],[0,1.2,-0.2],46)}
-    else if(!inRoom){setCam(C,[0,1.75,2.4],[0,1.45,-0.2],46)}
+    if(!inRoom){setCam(C,[0,1.75,2.4],[0,1.45,-0.2],46)}
     else if(t<TY-0.6){setCam(C,[51.5,1.7,1.6],[50,1.4,-0.6],46)}
-    else if(t<DL+0.8){setCam(C,[50.75,2.25,-1.35],[50,1.05,0.1],42)}
-    else{const kk=ease((t-DL-0.8)/(ZM+1.5-DL-0.8));setCam(C,lerp3([50,1.85,2.3],[50,3.4,5.8],kk),[50,1.35,-0.6],46)}
+    else if(t<DL+1.3){setCam(C,[50.75,2.25,-1.35],[50,1.05,0.1],42)}
+    else{const kk=ease((t-DL-1.3)/Math.max(0.5,ZM+1.5-DL-1.3));setCam(C,lerp3([50,1.85,2.3],[50,3.4,5.8],kk),[50,1.35,-0.6],46)}
     L.el.style.display=inRoom?'none':'block';showChat(RW,t);
-    const iv=false;inpEl.style.display=iv?'flex':'none';if(iv)inpEl.innerHTML=`<span>채팅</span><b>${t>=TY&&t<DL?'ㅎ':''}<i>|</i></b><u>보내기</u>`;
+    const iv=t>TY-0.4&&t<DL+0.5;inpEl.style.display=iv?'flex':'none';if(iv)inpEl.innerHTML=`<span>채팅</span><b>${sent?'':MSG.slice(0,nT)}<i>|</i></b><u>보내기</u>`;
     popX(yr,t,0.05);yr.style.opacity=t<1.0?1:0;
     popX(ch,t,1.0);ch.style.setProperty('top','1100px','important');ch.style.opacity=t>1.0&&t<RO?1:0;
     const ET=VOICE[4]+0.25+0.3-2.2;end.style.opacity=t>ET?1:0;end.style.transform=`scale(${pop((t-ET)/0.35)})`;
