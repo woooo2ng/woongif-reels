@@ -198,6 +198,7 @@ function showChat(rows,t){let on=rows.filter(q=>t>=q.t);if(on.some(q=>q.el.class
 .stat2 div{background:rgba(255,255,255,.95);border-radius:30px;padding:16px 46px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .stat2 small{display:block;font-size:40px;font-weight:700;color:#666}
 .stat2 b{display:block;white-space:nowrap;font-size:110px;font-weight:900;color:#e2552d;line-height:1.1}
+.scrfrm{position:absolute;inset:0;border:26px solid #121320;border-radius:46px;box-shadow:inset 0 0 60px rgba(0,0,0,.45);pointer-events:none}
 .inp2{position:absolute;left:90px;right:90px;top:1060px;height:130px;background:#fff;border-radius:65px;box-shadow:0 20px 50px rgba(0,0,0,.45);display:flex;align-items:center;gap:24px;padding:0 40px;box-sizing:border-box}
 .inp2 span{font-size:40px;font-weight:800;color:#888}
 .inp2 b{flex:1;font-size:70px;font-weight:900;color:#222}

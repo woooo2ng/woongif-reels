@@ -150,8 +150,8 @@ def sfx(si, ev):
         place(b, murmur(1.6, 0.03), 0); place(b, crickets(T, 0.02), 1.5)
         ev['wave'] = round(vt('e5', 0.2), 3)
         ev['room'] = round(end('e5', 0.35), 3); place(b, whoosh(0.3, 0.07), ev['room'] - 0.1)
-        ev['type'] = round(vt('n7b', 1.0), 3); place(b, tap(0.2), ev['type'])
-        ev['del'] = round(ev['type'] + 1.0, 3); place(b, tap(0.14), ev['del'])
+        ev['type'] = round(vt('n7b', 1.0), 3)
+        ev['del'] = round(ev['type'] + 1.0, 3)
         ev['zoom'] = round(end('n7c', 0.2), 3)
     save(b, f'audio/x{si + 1}.wav')
 for si in range(len(SC)):
