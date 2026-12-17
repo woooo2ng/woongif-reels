@@ -136,8 +136,8 @@ function chickenBox(r){const g=new THREE.Group();const W=0.62,Hh=0.232,D=0.46;
   const lidP=new THREE.Group();lidP.position.set(0,Hh,-D/2);g.add(lidP);
   const lid=new THREE.Mesh(new THREE.BoxGeometry(W,0.03,D),[side,side,new THREE.MeshLambertMaterial({map:boxFrontTex()}),side,side,side]);lid.position.set(0,0.015,D/2);lidP.add(lid);
   g.userData={lidP,pcs,front:b,heap};return g}
-function sauceCup(){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.055,0.07,16),lamb(0xffffff));c.position.y=0.035;g.add(c);
-  const s=new THREE.Mesh(new THREE.CircleGeometry(0.066,20),basic(0xf2b01e));s.rotation.x=-Math.PI/2;s.position.y=0.072;g.add(s);return g}
+function sauceCup(){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.055,0.07,16),lamb(0xc3c9d2));c.position.y=0.035;g.add(c);
+  const s=new THREE.Mesh(new THREE.CircleGeometry(0.066,20),basic(0xfbf8ef));s.rotation.x=-Math.PI/2;s.position.y=0.072;g.add(s);return g}
 function ringLight(){const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.5,6),lamb(0x333333));st.position.y=0.75;g.add(st);
   const r=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.04,8,30),basic(0xfffbe8));r.position.y=1.6;g.add(r);
   const ph=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.18,0.02),lamb(0x222222));ph.position.y=1.6;g.add(ph);
