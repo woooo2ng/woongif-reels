@@ -158,8 +158,8 @@ function laptop(){const g=new THREE.Group();const base=new THREE.Mesh(new THREE.
 // 라이브 방송 화면(DOM)
 function liveUI(o={}){const el=div('live',`<div class="lv"><b>LIVE</b><span class="vw">시청자 8.7만</span></div><div class="lvt">${o.title||'ESFP 장군 · 크크크 먹방'}</div><div class="chat"></div>`);
   return {el,chat:el.querySelector('.chat'),vw:el.querySelector('.vw')}}
-function chatRow(L,who,text,o={}){const d=document.createElement('div');d.className='cr'+(o.hl?' hl':'');d.innerHTML=`<b style="color:${o.col||'#ffd84d'}">${who}</b> ${text}`;L.chat.appendChild(d);d.style.display='none';return d}
-function showChat(rows,t){const on=rows.filter(q=>t>=q.t);rows.forEach(q=>{q.el.style.display='none'});on.slice(-6).forEach(q=>{q.el.style.display='block';const k=pop((t-q.t)/0.2);q.el.style.transform=`scale(${0.8+0.2*k})`;q.el.style.opacity=clamp01((t-q.t)/0.08)})}
+function chatRow(L,who,text,o={}){const d=document.createElement('div');d.className='cr'+(o.hl?' hl':'')+(o.big?' big':'');d.innerHTML=`<b style="color:${o.col||'#ffd84d'}">${who}</b> ${text}`;L.chat.appendChild(d);d.style.display='none';return d}
+function showChat(rows,t){let on=rows.filter(q=>t>=q.t);if(on.some(q=>q.el.classList.contains('big')))on=on.filter(q=>q.el.classList.contains('big'));rows.forEach(q=>{q.el.style.display='none'});on.slice(-6).forEach(q=>{q.el.style.display='block';const k=pop((t-q.t)/0.2);q.el.style.transform=`scale(${0.8+0.2*k})`;q.el.style.opacity=clamp01((t-q.t)/0.08)})}
 {const st=document.createElement('style');st.textContent=`
 .tag{white-space:nowrap}
 .clock{top:340px !important}
@@ -173,9 +173,12 @@ function showChat(rows,t){const on=rows.filter(q=>t>=q.t);rows.forEach(q=>{q.el.
 .live .lv b{background:#ff2d55;color:#fff;font-size:44px;font-weight:900;padding:6px 22px;border-radius:12px;letter-spacing:2px}
 .live .lv span{background:rgba(0,0,0,.55);color:#fff;font-size:40px;font-weight:800;padding:6px 20px;border-radius:12px}
 .live .lvt{position:absolute;left:40px;top:200px;background:rgba(0,0,0,.45);color:#fff;font-size:36px;font-weight:800;padding:6px 20px;border-radius:12px}
-.live .chat{position:absolute;right:40px;top:700px;width:620px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.live .chat{position:absolute;right:40px;top:640px;width:620px;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
 .live .cr{background:rgba(0,0,0,.5);color:#fff;font-size:40px;font-weight:700;padding:8px 20px;border-radius:18px;transform-origin:right center;width:max-content;max-width:620px}
 .live .cr.hl{background:rgba(255,45,85,.85)}
+.live .cr.big{font-size:50px;font-weight:900;padding:10px 26px;border-radius:22px;background:rgba(0,0,0,.78);border:4px solid rgba(255,255,255,.9);max-width:900px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+.live .cr.big.hl{background:#ff2d55}
+.live .cr.big b{font-size:40px}
 .insta2{position:absolute;inset:0;pointer-events:none}
 .insta2 .hd{position:absolute;left:90px;right:90px;top:250px;height:110px;background:#fff;border-radius:40px 40px 0 0;display:flex;align-items:center;gap:20px;padding:0 30px;font-size:40px;font-weight:900;color:#222;box-sizing:border-box}
 .insta2 .hd i{width:70px;height:70px;border-radius:50%;background:linear-gradient(135deg,#ffb36b,#ff5fa8 60%,#9a6bff)}

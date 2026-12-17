@@ -4,7 +4,7 @@ from audiolib import *
 SC = [
     [('n1', 0.2), ('g1', 0.9), ('g2', 2.1), ('s1', 0.35), ('n2', 1.3)],          # 함정 312개
     [('s2', 1.2), ('g4', 2.2), ('n3', 0.3)],                                       # 위장 침투 셀카
-    [('e1', 2.9), ('e2', 0.25), ('e3', 0.9), ('e4', 1.7), ('g6', 0.3), ('e4b', 0.3), ('g5', 0.35), ('n4', 0.45)],  # 야간 기습 + 먹방
+    [('e1', 2.9), ('e2', 0.25), ('e3', 0.9), ('e4', 2.9), ('g6', 0.3), ('e4b', 0.3), ('g5', 0.35), ('n4', 0.45)],  # 야간 기습 + 먹방
     [('n5', 0.9), ('n6', 1.1)],                                                    # 새벽 3시 다시보기
     [('e5', 1.1), ('n7a', 0.9), ('n7b', 0.2), ('n7c', 1.0)],                       # 1년 뒤
 ]
@@ -135,7 +135,7 @@ def sfx(si, ev):
         for k in range(5): place(b, chatpop(0.04), vt('e2', 1.0) + k * 0.45)
         ev['peek'] = round(end('e3', 0.35), 3)
         ev['flood'] = round(end('e3', 0.7), 3)
-        for k in range(12): place(b, chatpop(0.06), ev['flood'] + k * 0.08)
+        for k in range(5): place(b, chatpop(0.09), ev['flood'] + k * 0.4)
         ev['turn'] = round(vt('e4', -0.15), 3); place(b, whoosh(0.25, 0.08), ev['turn'])
         ev['offer'] = round(vt('e4b', -0.25), 3); place(b, whoosh(0.2, 0.06), ev['offer'])
         ev['chip2'] = round(end('g5', 0.1), 3); place(b, ping(0.12), ev['chip2'])

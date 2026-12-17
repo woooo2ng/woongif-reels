@@ -153,7 +153,7 @@ S[2]=()=>{
   const e2=at(2,'e2'),e3=at(2,'e3');
   addC(e2+0.8,'치킨러버','먹방 미쳤다');addC(e2+2.6,'yum_yum','침 고임',{col:'#8fe3ff'});addC(e2+4.4,'밤샘중','나도 시킴',{col:'#ffb3c8'});addC(e2+6.4,'ㅇㅇ','소리 실화냐',{col:'#c8ff4d'});
   addC(e3+1.2,'배고파','손이 안 멈춘대ㅋㅋ',{col:'#ffd84d'});
-  const F=E.flood;['뒤에 뭐 있음','풀숲 움직였음','장군님 뒤뒤뒤!!!','적군이다ㅋㅋㅋ','적장 침 삼킴ㅋㅋㅋ'].forEach((x,i)=>addC(F+i*0.22,['시청자1','두부','ㅋㅋ맨','감자','눈썰미왕'][i],x,{col:['#ffd84d','#8fe3ff','#ffb3c8','#c8ff4d','#ffa45c'][i],hl:i>=2}));
+  const F=E.flood;['뒤에 뭐 있음','풀숲 움직였음','장군님 뒤뒤뒤!!!','적군이다ㅋㅋㅋ','적장 침 삼킴ㅋㅋㅋ'].forEach((x,i)=>addC(F+i*0.4,['시청자1','두부','ㅋㅋ맨','감자','눈썰미왕'][i],x,{col:['#ffd84d','#8fe3ff','#ffb3c8','#c8ff4d','#ffa45c'][i],hl:i>=2,big:1}));
   const ch2=chip('성공 확률: 99.7% → 측정 불가');
   const bG=sb(scene,'……',0,0,0,{c:IB,size:0.002});
   return t=>{
@@ -278,10 +278,15 @@ S[4]=()=>{
   const fans=[];for(let i=0;i<8;i++){const p=eS(r);p.position.set((i-3.5)*0.9,0,-2.2-(i%2)*0.6);scene.add(p);fans.push({p,ph:r()*6})}
   // INTJ 방(어두움)
   const RM=new THREE.Group();RM.position.set(50,0,0);scene.add(RM);
-  const rf=new THREE.Mesh(new THREE.PlaneGeometry(20,20),lamb(0x1d1f33));rf.rotation.x=-Math.PI/2;RM.add(rf);
+  const rf=new THREE.Mesh(new THREE.PlaneGeometry(20,20),lamb(0x1d1f33));rf.rotation.x=-Math.PI/2;rf.position.y=0.04;RM.add(rf);
   const rw=new THREE.Mesh(new THREE.PlaneGeometry(20,8),lamb(0x1a1c30));rw.position.set(0,4,-2);RM.add(rw);
   const dk=new THREE.Mesh(new THREE.BoxGeometry(1.6,0.08,0.8),lamb(0x3a3028));dk.position.set(0,0.86,0);RM.add(dk);
   const lp=laptop();lp.position.set(0,0.92,0.05);lp.rotation.y=Math.PI;RM.add(lp);
+  // 노트북 화면 = 실제 ESFP 장군 라이브(렌더 타깃) + 위에 LIVE·채팅창 오버레이
+  const rt=new THREE.WebGLRenderTarget(768,480,{samples:4});const lc=new THREE.PerspectiveCamera(38,768/480,0.1,200);
+  const scr=lp.children[1].children[1];scr.material=new THREE.MeshBasicMaterial({map:rt.texture});
+  const ov=new THREE.Mesh(scr.geometry,new THREE.MeshBasicMaterial({map:lp.userData.tex,transparent:true}));ov.position.copy(scr.position);ov.position.z+=0.002;scr.parent.add(ov);
+  const skyC=new THREE.Color(0xffd6c4);
   const G=headphones(iG(r));G.position.set(0,0,-0.75);RM.add(G);
   const glow=new THREE.PointLight(0xbfd8ff,8,4,1.3);glow.position.set(50,1.3,-0.3);scene.add(glow);
   const C=cam(46);const E=EV(4);
@@ -300,8 +305,8 @@ S[4]=()=>{
     // 방
     standPose(G);G.userData.arms.forEach(a=>a.rotation.x=-0.95);G.userData.head.rotation.x=0.15;
     const typing=t>TY-0.3&&t<DL+0.2;if(typing){G.userData.arms[1].rotation.x=-1.05+Math.sin(t*20)*0.05}
-    const ctx=lp.userData.ctx;ctx.fillStyle='#ffe2c8';ctx.fillRect(0,0,768,480);ctx.fillStyle='#ff2d55';ctx.fillRect(20,20,150,56);ctx.fillStyle='#fff';ctx.font=`900 40px ${FONT}`;ctx.fillText('LIVE',40,62);
-    ctx.fillStyle='#9cc83e';ctx.beginPath();ctx.arc(384,210,90,0,7);ctx.fill();ctx.fillStyle='#f3cfae';ctx.beginPath();ctx.arc(384,170,60,0,7);ctx.fill();
+    if(inRoom){lc.position.set(0.1,1.9,2.0);lc.lookAt(0,1.68,0);const fg=scene.fog;scene.background=skyC;renderer.setRenderTarget(rt);renderer.render(scene,lc);renderer.setRenderTarget(null);scene.background=null}
+    const ctx=lp.userData.ctx;ctx.clearRect(0,0,768,480);ctx.fillStyle='#ff2d55';ctx.fillRect(20,20,150,56);ctx.fillStyle='#fff';ctx.font=`900 40px ${FONT}`;ctx.fillText('LIVE',40,62);
     ctx.fillStyle='#fff';ctx.fillRect(0,390,768,90);ctx.fillStyle='#222';ctx.font=`700 44px ${FONT}`;
     const inp=t>=TY&&t<DL?'ㅎ':'';ctx.fillText('채팅 입력: '+inp+(Math.floor(t*3)%2&&inRoom?'|':''),30,450);lp.userData.tex.needsUpdate=true;
     // 카메라
