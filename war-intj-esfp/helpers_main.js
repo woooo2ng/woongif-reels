@@ -66,7 +66,14 @@ function mapTable(scene,x,z){const T=table(scene,x,z,2.8,1.6,0x6b5238);const m=n
 function pin(col=0xe23b3b){const g=new THREE.Group();const s=new THREE.Mesh(new THREE.CylinderGeometry(0.006,0.006,0.14,5),lamb(0xcccccc));s.position.y=0.07;g.add(s);const h=new THREE.Mesh(new THREE.SphereGeometry(0.03,10,8),lamb(col));h.position.y=0.15;g.add(h);return g}
 // 함정(땅에 그려진 X 원판)
 const TRAP_T=canvasTex(128,128,(x,w,h)=>{x.fillStyle='#4a3a2a';x.beginPath();x.arc(64,64,60,0,7);x.fill();x.strokeStyle='#e23b3b';x.lineWidth=12;x.beginPath();x.moveTo(30,30);x.lineTo(98,98);x.moveTo(98,30);x.lineTo(30,98);x.stroke()});
-function trap(){const m=new THREE.Mesh(new THREE.CircleGeometry(0.42,20),new THREE.MeshBasicMaterial({map:TRAP_T,transparent:true}));m.rotation.x=-Math.PI/2;m.position.y=0.03;return m}
+function trap(){const g=new THREE.Group();g.position.y=0.0;
+  const dirt=new THREE.Mesh(new THREE.CylinderGeometry(0.44,0.5,0.05,12),lamb(0x6b5236));dirt.position.y=0.025;g.add(dirt);
+  const body=new THREE.Mesh(new THREE.CylinderGeometry(0.3,0.32,0.1,16),lamb(0x56603a));body.position.y=0.08;g.add(body);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.3,0.025,6,20),lamb(0x3f4730));rim.rotation.x=Math.PI/2;rim.position.y=0.13;g.add(rim);
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.19,0.05,14),lamb(0x3b4229));plate.position.y=0.15;g.add(plate);
+  for(let i=0;i<4;i++){const s=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.03,0.05),lamb(0x2c3120));const a=i/4*Math.PI*2+0.4;s.position.set(Math.cos(a)*0.24,0.14,Math.sin(a)*0.24);g.add(s)}
+  const btn=new THREE.Mesh(new THREE.CylinderGeometry(0.05,0.05,0.04,10),basic(0xe23b3b));btn.position.y=0.19;g.add(btn);
+  return g}
 // 푸드트럭
 function foodTruck(col,sign){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(2.6,1.7,1.5),lamb(col));b.position.y=1.15;g.add(b);
   const cab=new THREE.Mesh(new THREE.BoxGeometry(0.9,1.2,1.5),lamb(new THREE.Color(col).multiplyScalar(0.85).getHex()));cab.position.set(1.7,0.9,0);g.add(cab);
