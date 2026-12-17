@@ -157,7 +157,7 @@ S[2]=()=>{
   const ch2=chip('성공 확률: 99.7% → 측정 불가');
   const bG=sb(scene,'……',0,0,0,{c:IB,size:0.002});
   return t=>{
-    const LV=E.live,OP=E.open,B1=E.bite,e1=at(2,'e1'),DP=E.dip,B2=E.bite2,TH=E.thumb,PK=E.peek,TU=E.turn,OF=E.offer,g5=at(2,'g5'),g6=at(2,'g6'),n4=at(2,'n4');
+    const LV=E.live,OP=E.open,B1=E.bite,e1=at(2,'e1'),DP=E.dip,B2=E.bite2,TH=E.thumb,PK=E.peek,TU=E.turn,OF=E.offer,g5=at(2,'g5'),g6=at(2,'g6'),e4b=at(2,'e4b'),g5e=endOf(2,'g5'),n4=at(2,'n4');
     setSky('#141a3a','#2d3566 70%');
     const live=t>=LV&&t<n4+0.3;
     // ESFP 장군
@@ -198,7 +198,7 @@ S[2]=()=>{
       const home=new THREE.Vector3(0.05,0.9,0.35);const hold=mid.clone().add(new THREE.Vector3(0,-0.1,0));
       const bk=ease((t-OF-0.15)/0.3);box.position.copy(home.clone().lerp(hold,bk));box.rotation.y=EG.rotation.y*bk;}
     else{box.position.set(0.05,0.9,0.35);box.rotation.y=0}
-    talk(EG,2,['e1','e2','e3','e4'],t);
+    talk(EG,2,['e1','e2','e3','e4','e4b'],t);
     // INTJ: 도입은 포복, 라이브에선 풀숲 뒤에 쪼그려 앉아 고개만
     const kc=clamp01(t/1.0);
     igp.visible=t<LV;if(t<LV){igp.position.set(-1.4,0,3.2-kc*1.6);igp.rotation.y=Math.PI;proneUpd(igp,t,1,1)}
@@ -214,14 +214,14 @@ S[2]=()=>{
     else if(t<DP+0.25){setCam(C,[-0.2,1.85,2.5],[-0.25,1.38,-0.2],44)}
     else if(t<e3+1.6){setCam(C,[0,1.95,3.0],[0,1.45,-0.3],46)}
     else if(t<TU+0.6){setCam(C,[0,1.95,3.0],[-0.35,1.35,-0.6],48)}
-    else if(t<g5-0.2){setCam(C,[-3.2,1.95,1.6],[-1.15,1.3,-1.3],46)}
-    else if(t<g6+1.0){setCam(C,[-2.9,1.7,1.05],[-1.2,1.28,-1.4],40)}
+    else if(t<g6-0.2||(t>=e4b-0.15&&t<g5-0.2)){setCam(C,[-3.2,1.95,1.6],[-1.15,1.3,-1.3],46)}
+    else if(t<g5e+0.6){setCam(C,[-2.9,1.7,1.05],[-1.2,1.28,-1.4],40)}
     else{setCam(C,[0.6,2.1,3.2],[-0.6,1.25,-0.9],48)}
     faceCam(box.userData.heap,C.position);if(piece.visible&&piece.userData.tip)placePhoto(piece,piece.userData.tip,piece.userData.to,C.position);
     bG.position.set(-1.55,2.0,-1.75);show(bG,t,1e9,0);
     // UI
     popX(ch,t,E.chip);ch.style.opacity=t>E.chip&&t<LV?1:0;
-    const phoneCam=live&&(t<TU+0.6||t>g6+1.0);L.el.style.display=phoneCam?'block':'none';showChat(RW,t);
+    const phoneCam=live&&(t<TU+0.6||t>=g5e+0.6);L.el.style.display=phoneCam?'block':'none';showChat(RW,t);
     popX(ch2,t,E.chip2);ch2.style.opacity=t>E.chip2?1:0;
     caption(2,t);renderer.render(scene,C);
   };
