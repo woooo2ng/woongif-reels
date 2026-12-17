@@ -1,0 +1,268 @@
+{
+ "durs": [
+  18.033333333333335,
+  14.733333333333333,
+  18.066666666666666,
+  15.766666666666667,
+  20.1
+ ],
+ "lines": [
+  {
+   "s": 0,
+   "k": "n1",
+   "t0": 0.25,
+   "t1": 4.381,
+   "who": "n",
+   "parts": [
+    "What if everyone was INTP…",
+    "and got stranded on a desert island?"
+   ]
+  },
+  {
+   "s": 0,
+   "k": "a_cry",
+   "t0": 4.401,
+   "t1": 6.796,
+   "who": "i",
+   "parts": [
+    "\"What do we do?!",
+    "What do we DO?!\""
+   ]
+  },
+  {
+   "s": 0,
+   "k": "b_4min",
+   "t0": 6.846,
+   "t1": 10.238,
+   "who": "i",
+   "parts": [
+    "\"…Based on how fast the water's rising,",
+    "we've got four minutes.\""
+   ]
+  },
+  {
+   "s": 0,
+   "k": "c_old",
+   "t0": 10.288,
+   "t1": 12.744,
+   "who": "i",
+   "parts": [
+    "\"Also, this boat",
+    "was old to begin with.\""
+   ]
+  },
+  {
+   "s": 0,
+   "k": "a_why",
+   "t0": 12.824,
+   "t1": 16.129,
+   "who": "i",
+   "parts": [
+    "\"…But why do old boats",
+    "always sink from the",
+    "middle first?\""
+   ]
+  },
+  {
+   "s": 1,
+   "k": "b_fire",
+   "t0": 0.3,
+   "t1": 1.815,
+   "who": "i",
+   "parts": [
+    "\"Okay.",
+    "Let's start a fire.\""
+   ]
+  },
+  {
+   "s": 1,
+   "k": "g_why",
+   "t0": 5.965,
+   "t1": 7.729,
+   "who": "i",
+   "parts": [
+    "\"…Why did that work?\""
+   ]
+  },
+  {
+   "s": 1,
+   "k": "n2",
+   "t0": 8.479,
+   "t1": 14.235,
+   "who": "n",
+   "parts": [
+    "The fire was lit.",
+    "But the cold wasn't what bothered them.",
+    "They just couldn't stop wondering",
+    "why it had worked."
+   ]
+  },
+  {
+   "s": 2,
+   "k": "n3",
+   "t0": 0.4,
+   "t1": 5.868,
+   "who": "n",
+   "parts": [
+    "No distress signal.",
+    "Instead, a satellite photo showed",
+    "the whole beach covered in equations."
+   ]
+  },
+  {
+   "s": 2,
+   "k": "m1",
+   "t0": 9.618,
+   "t1": 13.264,
+   "who": "o",
+   "parts": [
+    "\"Who solved this?!",
+    "It's genius! Genius!\""
+   ]
+  },
+  {
+   "s": 2,
+   "k": "n4",
+   "t0": 14.314,
+   "t1": 17.582,
+   "who": "n",
+   "parts": [
+    "Being praised was scarier",
+    "than being stranded",
+    "on a desert island."
+   ]
+  },
+  {
+   "s": 3,
+   "k": "r1",
+   "t0": 1.9,
+   "t1": 4.553,
+   "who": "o",
+   "parts": [
+    "\"Survivors!!",
+    "We're here to rescue you!!\""
+   ]
+  },
+  {
+   "s": 3,
+   "k": "b_5min",
+   "t0": 5.253,
+   "t1": 6.32,
+   "who": "i",
+   "parts": [
+    "\"…Five more minutes.\""
+   ]
+  },
+  {
+   "s": 3,
+   "k": "c_5min",
+   "t0": 7.12,
+   "t1": 8.172,
+   "who": "i",
+   "parts": [
+    "\"…Five more minutes.\""
+   ]
+  },
+  {
+   "s": 3,
+   "k": "d_5min",
+   "t0": 8.972,
+   "t1": 10.174,
+   "who": "i",
+   "parts": [
+    "\"(glub) …Five more minutes.\""
+   ]
+  },
+  {
+   "s": 3,
+   "k": "n5",
+   "t0": 12.174,
+   "t1": 15.282,
+   "who": "n",
+   "parts": [
+    "The rescue was easy.",
+    "Finding them took six hours."
+   ]
+  },
+  {
+   "s": 4,
+   "k": "r2",
+   "t0": 0.4,
+   "t1": 4.216,
+   "who": "o",
+   "parts": [
+    "\"A whole month out here.",
+    "You've all been through so much!\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "c_3days",
+   "t0": 4.516,
+   "t1": 6.884,
+   "who": "i",
+   "parts": [
+    "\"…Huh?",
+    "We were only here",
+    "for three days.\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "n6",
+   "t0": 9.534,
+   "t1": 13.246,
+   "who": "n",
+   "parts": [
+    "In this world, when they got absorbed,",
+    "a month felt like three days."
+   ]
+  },
+  {
+   "s": 4,
+   "k": "d_end",
+   "t0": 13.596,
+   "t1": 15.964,
+   "who": "i",
+   "parts": [
+    "\"…By the way,",
+    "why did that fire start?\""
+   ]
+  }
+ ],
+ "m": {
+  "wave": 0.05,
+  "cry": 4.331,
+  "tick": 6.846,
+  "knock": 10.268,
+  "stop": 12.764,
+  "look": 13.624,
+  "sink": 16.279,
+  "beach": 17.029,
+  "write": 1.865,
+  "night": 2.265,
+  "rub": 3.465,
+  "fire": 4.315,
+  "turn": 5.515,
+  "pour": 7.979,
+  "exp": 8.879,
+  "snap": 0.55,
+  "news": 5.918,
+  "heli": 7.618,
+  "land": 8.618,
+  "run": 9.118,
+  "freeze": 13.414,
+  "empty": 1.7,
+  "cave": 4.803,
+  "tree": 6.67,
+  "sea": 8.522,
+  "crab": 10.524,
+  "line": 11.824,
+  "huh": 4.316,
+  "flash": 7.084,
+  "back": 9.384,
+  "h_turn": 16.114,
+  "h_chip": 16.914,
+  "card": 17.814
+ }
+}

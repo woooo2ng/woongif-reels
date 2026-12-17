@@ -452,3 +452,9 @@ jp-sp-isfp-zombie(한국판 sp-isfp-zombie 브랜치 기반) 코드를 영어로
 한국판 isl-intp 코드 기반(jp-isl-entj 도구 재사용), 새 연출 없음. 화면 글씨·자막·음성만 일본어. 87.5초, 장면 5개, BGM 없음.
 타이틀 「もし世界中がINTPで、無人島に流れ着いたら？」 / 救難信号 0件·要救助者 6人·捜索 N時間経過 칩 / 燃えた時間 4秒 再現実험 칩 / 速報 「100年来の難問、解法を発見」 뉴스 티커 / 외침 말풍선 3개(フィールズ賞) 엇갈림 배치.
 목소리: 내레이터 Sun-taro(1.14배속) · 등장인물 4명(1.12배속, 확성기·수중 필터 각 1).
+
+## [EN] INTP 무인도편 영어판 (woong.if.en #37, en-isl-intp/) — 2026-12-17
+한국판 isl-intp 코드 기반(일본판 jp-isl-intp 도구 재사용), 새 연출 없음. 화면 글씨·자막·음성만 영어(글꼴 Inter, `en.py`가 한국어 문자열을 치환). 약 86.7초, 장면 5개, BGM 없음.
+번역: 침몰 칩 "Sinking in 4:00", "Fire-starting methods N · Fires 0 → Fires 1 · Why it worked unknown", 위성 "SAT-7 satellite photo", 뉴스 "BREAKING Beach satellite photo / 100-year problem solved", 수학자 말풍선 Genius!!/Fields Medal!!/Who?!, "Search time N hrs", "Fish #847→1,247", "Real 31 days · INTP felt 3 days", 엔딩 "Which type is next? / Tell us in the comments". 3개 말풍선이 겹쳐 Fields Medal 말풍선 높이를 올림.
+음성: eleven_v4 역할별 1테이크(flow hDaEOb3JwW0BncNjJfrS, 약 517크레딧) — 내레이터 Liam TX3LPaxmHKxFdv7VOQHJ(1.08배속) / INTP1 Rose grNi3FzebPHA7xE0IOs6 / INTP2 Brooks sUzXYdokj3o9QQ91yPRF / INTP3 Lip DGqQmo441r9TwJq0migX / INTP4 Adam IRHApOXLvnW57QJPQH2P / 수학자 Jerry B. TxWZERZ5Hc6h9dGxVmXa / 구조대원 Nelson EaX6rnyDKjJx35tchi80(1.06배속). 자르기는 TTS words 시각 + 문장 사이 가장 조용한 지점(rms10).
+빌드: `npm i` → `python3 en.py`(한국판 scenes.js·head.html·top.js 복사 후) → `python3 build_audio.py` → `bash build.sh` → `PORT=8152 python3 render.py 0,2,4` & `PORT=8153 python3 render.py 1,3` → `bash mix.sh` → `python3 thumb.py`. 검사 `python3 check_audio.py 영상.mp4`.
