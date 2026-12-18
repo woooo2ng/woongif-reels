@@ -563,6 +563,15 @@ async function boot() {
   else VIEW = "main";
   render();
 }
+// 좋아요 대기 화면: 새로고침 안 해도 상대가 누르면 바로 열리게 — 1분마다, 그리고 화면으로 돌아올 때 확인 (2026-12-18)
+let _wl = 0;
+async function watchLike() {
+  if (VIEW !== "waiting" || DEMO || !RES || RES.likeClosed || document.hidden || Date.now() - _wl < 20000) return;
+  _wl = Date.now();
+  try { const r = await api("xmas/result"); if (r.mutual && VIEW === "waiting") { RES = r; VIEW = "mutual"; render(); toast("상대도 좋아요를 눌렀어요!"); } } catch (e) {}
+}
+setInterval(watchLike, 60000);
+document.addEventListener("visibilitychange", watchLike);
 boot();
 </script>
 </body>
