@@ -547,6 +547,10 @@ async function saveCard(card) {
 async function boot() {
   const q = new URLSearchParams(location.search);
   try { C = await api("xmas/config?v=1"); } catch (e) { ERR = e.message; VIEW = "closed"; render(); return; }
+  if (q.get("test")) {   // 공개 전 점검용 (지웅 계정 연결)
+    try { await api("xmas/test-claim", { key: q.get("test") }); history.replaceState(null, "", "/xmas/"); C = await api("xmas/config"); toast("테스트 계정으로 연결됐어요"); }
+    catch (e) { toast(e.message); }
+  }
   if (DEMO) {
     try { RES = await api("xmas/demo?s=" + encodeURIComponent(DEMO)); C.phase = "reveal"; C.me = RES.me; VIEW = !RES.partner ? "refund" : RES.mutual ? "mutual" : RES.liked ? "waiting" : "result"; }
     catch (e) { ERR = e.message; VIEW = "closed"; }

@@ -165,7 +165,7 @@ export async function xmSetup(db) {
 async function getState(db) {
   const r = (await db.prepare("SELECT k, v FROM xm_state").all()).results;
   const s = Object.fromEntries(r.map((x) => [x.k, x.v]));
-  return { open: s.open === "1", matched: s.matched === "1", menNoRefundAt: Number(s.menNoRefund) || 0, revealAt: Number(s.revealAt) || 0 };
+  return { open: s.open === "1", matched: s.matched === "1", menNoRefundAt: Number(s.menNoRefund) || 0, revealAt: Number(s.revealAt) || 0, testUid: s.testUid || "", testKey: s.testKey || "" };
 }
 const setState = (db, k, v) => db.prepare("INSERT INTO xm_state (k, v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, v).run();
 function newId() {
@@ -289,11 +289,22 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   if (!path.startsWith("xmas/") && !path.startsWith("admin/xmas")) return null;
   if (!xmReady) { await xmSetup(db); xmReady = true; }   // 표 만들기는 워커가 뜰 때 한 번만 (요청마다 하면 사람 몰릴 때 DB가 막힘)
   const now = Number(env.XMAS_NOW) || Date.now();   // 로컬 테스트용 시간 덮어쓰기
-  const st = await getState(db), { json, err } = h, ph = phase(now, st);
+  const st = await getState(db), { json, err } = h; let ph = phase(now, st);
   // 입금 기한이 지난 신청은 자동 취소 — 매칭 확정 뒤엔 입금 대기 신청이 없어서 건너뜀 (결과 공개 때 몰리는 요청에 DB 쓰기 안 하게, 2026-12-11)
   if (!st.matched) await db.prepare("UPDATE xm_entries SET status='expired' WHERE status='waiting' AND expires_at<?").bind(now).run();
   const voter = body.voter || url.searchParams.get("voter") || "";
   const uid = await h.whoAmI(request, env, voter);
+  // 공개 전 실제 경로 점검: 지웅 계정(testUid)만 먼저 공개 화면으로 — 테스트 신청서(XM-261218-TEST)로 진짜 결과·좋아요 흐름을 그대로 탐 (2026-12-18)
+  if (uid && st.testUid && uid === st.testUid && st.matched && now >= XM.deadline) ph = "reveal";
+  if (path === "xmas/test-claim" && method === "POST") {
+    if (!st.testKey || String(body.key || "") !== st.testKey) return err("없는 주소예요", 404);
+    if (!uid) return err("먼저 카카오로 로그인해 주세요", 401);
+    await db.batch([
+      db.prepare("INSERT INTO xm_state (k, v) VALUES ('testUid', ?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(uid),
+      db.prepare("UPDATE xm_entries SET uid=? WHERE id='XM-261218-TEST'").bind(uid),
+    ]);
+    return json({ ok: true });
+  }
   const myEntry = async () => uid ? parse(await db.prepare(`SELECT * FROM xm_entries WHERE uid=? AND status IN ('waiting','paid','refund_due','refunded','unmatched','expired')
     ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'refund_due' THEN 1 WHEN 'unmatched' THEN 1 WHEN 'refunded' THEN 2 WHEN 'waiting' THEN 3 ELSE 4 END, created_at DESC LIMIT 1`).bind(uid).first()) : null;
   const markPaid = async (e, how) => {
