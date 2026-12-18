@@ -82,11 +82,11 @@ export const fits = (a, b) => a.gender !== b.gender && accepts(a, b) && accepts(
 // 둘 다 '다른 MBTI도 괜찮아요'를 켰으면 MBTI는 빼고 지역·나이만 서로 맞으면 됨 (2026-12-07 추가)
 function acceptsPlace(a, b) { return accepts({ ...a, wants: MBTI }, b); }
 export const looseFits = (a, b) => a.gender !== b.gender && !!a.flex && !!b.flex && acceptsPlace(a, b) && acceptsPlace(b, a);
-// '환불 대신 최대한 비슷한 상대로' (2026-12-07 추가, 둘 다 켰을 때만): MBTI 무시, 나이는 고른 범위 +3살까지, 지역은 같은 권역까지
+// '환불 대신 최대한 비슷한 상대로' (2026-12-07 추가, 둘 다 켰을 때만): MBTI 무시, 나이는 고른 범위 +1살까지, 지역은 같은 권역까지
 // 권역: 대경·부울경은 영남으로 합침 (지웅, 2026-12-07)
 const AREA = { 서울: "수도권", 경기: "수도권", 인천: "수도권", 대전: "충청", 세종: "충청", 충북: "충청", 충남: "충청", 광주: "호남", 전북: "호남", 전남: "호남",
   대구: "영남", 경북: "영남", 부산: "영남", 울산: "영남", 경남: "영남", 강원: "강원", 제주: "제주" };
-const NEAR_AGE = 3;
+const NEAR_AGE = 1;   // 3살 → 1살 (지웅 결정, 2026-12-18: 나이 차가 너무 벌어짐). '나이 상관없음'은 원래대로 제한 없음
 function acceptsNear(a, b) {
   if (!a.regions.includes(b.region) && !a.regions.some((r) => AREA[r] === AREA[b.region])) return false;
   const older = a.birth - b.birth;
