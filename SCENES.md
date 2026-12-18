@@ -464,3 +464,8 @@ jp-sp-isfp-zombie(한국판 sp-isfp-zombie 브랜치 기반) 코드를 영어로
 번역: 타이틀 "What if everyone was ESTP and a lockdown hit?", 뉴스 "NEWS Record cold · 7-day lockdown"/"COLD SNAP -4°F"(−20℃→°F), 칩 "LOCKDOWN · 0 MIN", "HELD IN: 3:00", "OUTSIDE: -4°F", "Noise level 120 dB", STAIRS/ELEVATOR 분할 라벨·13F 층 표시, "Deliveries delayed today 400", "Dead heat in the lobby", GUARD 경비실, "Bldg 103 · pots 3"/"Bldg 104 · pull-ups 40", "Lockdown day 4 · 11:40 PM", "Escape time 1 sec", "Lockdown 7 days · Obeyed 0", 외침 글자 HEY!!!/WHAT!!!/BET!!!/DEAL!!!, 엔딩 "What’s next? / Follow and stay tuned".
 음성: eleven_v4 역할별 1테이크(flow RXu7seh7C7cpAgMMmmad, 약 502크레딧) — 내레이터 Liam TX3LPaxmHKxFdv7VOQHJ · 주인공 Brooks sUzXYdokj3o9QQ91yPRF · 옆 동/리더 Nelson EaX6rnyDKjJx35tchi80 · 택배 기사 Chris iP95p4xoKVk53GoZ742B · 경비원 Jerry B. TxWZERZ5Hc6h9dGxVmXa(무전 필터) · 장관 Adam IRHApOXLvnW57QJPQH2P. 생성 응답의 단어 시각으로 자름(Scribe 미사용).
 기술 메모: ① build_audio.py quiet()를 '가장 가까운 디지털 무음 구간 중앙'으로 교체(영어는 문장 사이 틈이 40ms인 곳도 있음) ② 효과음 겹침으로 피크 +1.14 → 부드러운 리미터 후 ×0.89(max -1.3dB) ③ mono→stereo는 `pan=stereo|c0=c0|c1=c0`로 해야 -3dB 안 깎임 ④ 말풍선 폭: 3D burst 글자 크기 0.0026→0.0019. 빌드 `npm i` → `python3 en.py` → `python3 build_audio.py` → `bash build.sh` → 렌더 2워커 → 믹스. 검사 `python3 soundcheck.py 영상.mp4`.
+
+## jp-sp-estp-lockdown (woong_if #37, 일본판 ESTP 외출 금지령편) — 2026-12-19
+한국판 sp-estp-lockdown 코드 기반(영어판 en-sp-estp-lockdown 구조 재사용), 새 연출 없음. 화면 글씨·자막·음성만 일본어(`ja.py`가 영어 문자열 치환, 글꼴 Noto Sans CJK JP). 98.8초, 장면 6개, BGM 없음·효과음만.
+현지화: 콜→「乗った！」, 한파 -20℃, 층→「階」, 동→「号棟」, 경비실→「警備室」, 택배→「お荷物でーす」, 속보→「速報」.
+음성: eleven_v4 역할별 1테이크(flow fQ03vObVkCgFeejBQzXT, 약 241크레딧) — 내레이터 Sun-taro(1.08배속) · 주인공 Sato · 이웃/리더 Takeru · 택배 기사 Akio shima · 경비원 Tetsu - Friendly(무전 필터) · 장관 ryo kazuma. 컷은 무음 구간 중앙 기준(생성기 단어 시각은 최대 0.2초 어긋남).
