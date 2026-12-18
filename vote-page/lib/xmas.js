@@ -66,9 +66,8 @@ function bestChar(type, gender) {
 
 // ---------- 매칭 ----------
 function ageBand(birth) {
-  // 07년생은 모두 성인(세는 나이 20살)인데 '10대 후반'으로 떠서 미성년자처럼 보임 → '20대 초반'으로 (2026-12-18)
-  const a = Math.max(20, 2026 - birth), d = Math.floor(a / 10) * 10, r = a % 10;
-  return `${d}대 ${r <= 3 ? "초반" : r <= 6 ? "중반" : "후반"}`;
+  // 나이대('20대 초반') 대신 출생연도로 정확히 보여 줌 (지웅 결정, 2026-12-18 — 07년생이 '10대 후반'으로 떠서 혼란)
+  return `${String(birth).slice(2)}년생`;
 }
 // a가 b를 받아들일 수 있나 (b의 MBTI·나이·지역이 a의 조건 안에 드나)
 function accepts(a, b) {
