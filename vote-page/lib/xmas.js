@@ -165,7 +165,7 @@ export async function xmSetup(db) {
 async function getState(db) {
   const r = (await db.prepare("SELECT k, v FROM xm_state").all()).results;
   const s = Object.fromEntries(r.map((x) => [x.k, x.v]));
-  return { open: s.open === "1", matched: s.matched === "1", menNoRefundAt: Number(s.menNoRefund) || 0 };
+  return { open: s.open === "1", matched: s.matched === "1", menNoRefundAt: Number(s.menNoRefund) || 0, revealAt: Number(s.revealAt) || 0 };
 }
 const setState = (db, k, v) => db.prepare("INSERT INTO xm_state (k, v) VALUES (?,?) ON CONFLICT(k) DO UPDATE SET v=excluded.v").bind(k, v).run();
 function newId() {
