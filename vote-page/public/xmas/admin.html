@@ -82,6 +82,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
   <h2>4. 결과 알림 메일 (12월 18일 저녁 6시 뒤)</h2>
   <div class="box row"><button class="btn y" id="notify">결과 메일 보내기</button><span class="muted">이메일을 적은 사람에게만 가요. RESEND_API_KEY가 있어야 해요.</span><div class="log" id="nlog" style="width:100%"></div></div>
 
+  <h2>좋아요 현황 <span class="muted" style="font-size:13px">결과 공개 뒤 좋아요를 누른 사람 · 새로고침하면 최신으로</span></h2><div id="likes"></div>
   <h2>신고</h2><div id="reports"></div>
   <h2>신청 목록</h2><div class="tw" id="list"></div>
 </div>
@@ -152,6 +153,17 @@ async function load() {
     <td>${e.id}</td><td>${esc(e.note || "")}</td><td>${esc(e.refund?.bank)}</td><td><b>${esc(e.refund?.number)}</b></td><td>${esc(e.refund?.holder)}</td><td><b>${e.amount.toLocaleString()}원</b></td>
     <td>${e.status === "refund_due" ? `<button class="btn r" data-rf="${e.id}">환불 완료</button>` : ""}</td></tr>`).join("")}</table></div>` : "";
   document.querySelectorAll("[data-rf]").forEach((b) => b.onclick = async () => { if (!confirm(`${D.entries.find((x) => x.id === b.dataset.rf).amount.toLocaleString()}원 보냈나요? 완료로 표시하면 계좌번호가 지워져요.`)) return; await api("admin/xmas/refunded", { id: b.dataset.rf }); load(); });
+  {   // 좋아요 현황 (2026-12-18)
+    const by = new Map(D.entries.map((e) => [e.id, e]));
+    const P = D.entries.filter((e) => e.gender === "남" && e.match && by.get(e.match) && (e.liked || by.get(e.match).liked)).map((m) => ({ m, f: by.get(m.match) }));
+    const at = (p) => Math.max(p.m.likedAt || 0, p.f.likedAt || 0);
+    P.sort((x, y) => (y.m.liked && y.f.liked) - (x.m.liked && x.f.liked) || at(y) - at(x));
+    const pairs = D.entries.filter((e) => e.gender === "남" && e.match).length, both = P.filter((p) => p.m.liked && p.f.liked).length;
+    const lm = D.entries.filter((e) => e.liked && e.gender === "남").length, lf = D.entries.filter((e) => e.liked && e.gender === "여").length;
+    const who = (e) => `<a href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" target="_blank" rel="noopener">@${esc(e.insta)}</a> <span class="muted">${e.mbti} · ${e.birth}</span><br>${e.liked ? `<b style="color:#c0264a">♥ 눌렀어요</b> <span class="muted">${fmt(e.likedAt)}</span>` : `<span class="muted">아직 안 눌렀어요</span>`}`;
+    $("#likes").innerHTML = `<p style="margin:0 0 8px"><b>좋아요 누른 사람 ${lm + lf}명</b> (남 ${lm} · 여 ${lf}) · <b>서로 좋아요 ${both}쌍</b> · 한쪽만 누른 쌍 ${P.length - both}쌍 · 아무도 안 누른 쌍 ${pairs - P.length}쌍 <span class="muted">(전체 ${pairs}쌍)</span></p>`
+      + (P.length ? `<div class="tw" style="max-height:420px;overflow:auto"><table><tr><th>상태</th><th>남자</th><th>여자</th></tr>${P.map((p) => `<tr><td>${p.m.liked && p.f.liked ? `<span class="pill paid">서로 좋아요</span>` : p.m.liked ? "남자만" : "여자만"}</td><td>${who(p.m)}</td><td>${who(p.f)}</td></tr>`).join("")}</table></div>` : `<div class="muted">아직 좋아요를 누른 사람이 없어요</div>`);
+  }
   $("#reports").innerHTML = D.reports.length ? `<table><tr><th>시간</th><th>신고한 사람</th><th>신고 대상</th><th>내용</th><th></th></tr>${D.reports.map((r) => `<tr><td>${fmt(r.created_at)}</td><td>${esc(r.from_id)}</td><td>${esc(r.target_id)} (@${esc(D.entries.find((e) => e.id === r.target_id)?.insta)})</td><td>${esc(r.reason)}</td><td>${r.done ? "처리함" : `<button class="btn" data-rp="${r.id}">처리함 표시</button>`}</td></tr>`).join("")}</table>` : `<div class="muted">신고 없음</div>`;
   document.querySelectorAll("[data-undo]").forEach((b) => b.onclick = async () => { if (!confirm("입금 확인을 취소하고 입금 대기로 되돌릴까요?")) return; await api("admin/xmas/deposit", { id: b.dataset.undo, undo: true }); load(); });
   document.querySelectorAll("[data-rp]").forEach((b) => b.onclick = async () => { await api("admin/xmas/report", { id: b.dataset.rp }); load(); });
