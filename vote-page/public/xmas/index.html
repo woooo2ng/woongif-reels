@@ -549,6 +549,10 @@ async function saveCard(card) {
 async function boot() {
   const q = new URLSearchParams(location.search);
   try { C = await api("xmas/config?v=1"); } catch (e) { ERR = e.message; VIEW = "closed"; render(); return; }
+  if (q.get("claim")) {   // 다른 카카오 계정으로 신청한 사람: 지금 계정으로 신청서 옮기기 (1회용 주소)
+    try { await api("xmas/claim", { code: q.get("claim") }); history.replaceState(null, "", "/xmas/"); C = await api("xmas/config"); toast("연결됐어요! 결과를 보여 드릴게요"); }
+    catch (e) { ERR = e.message; setTimeout(() => toast(e.message), 300); }
+  }
   if (q.get("test")) {   // 공개 전 점검용 (지웅 계정 연결)
     try { await api("xmas/test-claim", { key: q.get("test") }); history.replaceState(null, "", "/xmas/"); C = await api("xmas/config"); toast("테스트 계정으로 연결됐어요"); }
     catch (e) { toast(e.message); }

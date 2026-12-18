@@ -305,6 +305,21 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     ]);
     return json({ ok: true });
   }
+  // 다른 카카오 계정으로 신청해서 결과가 안 보이는 사람용: 지웅이 인스타 DM으로 보낸 1회용 주소(?claim=코드)를 로그인한 채로 열면
+  // 그 신청서가 지금 카카오 계정으로 옮겨짐. 코드는 xm_state의 claim:<코드> = 신청번호 (2026-12-18)
+  if (path === "xmas/claim" && method === "POST") {
+    const code = String(body.code || "").slice(0, 40);
+    const row = code ? await db.prepare("SELECT v FROM xm_state WHERE k=?").bind("claim:" + code).first() : null;
+    if (!row) return err("이미 사용했거나 없는 주소예요. 웅이프에게 DM 주세요", 404);
+    if (!uid) return err("먼저 카카오로 로그인한 뒤 이 주소를 다시 열어 주세요", 401);
+    const mine0 = await db.prepare("SELECT id FROM xm_entries WHERE uid=? AND status IN ('waiting','paid','refund_due','refunded','unmatched') AND id<>?").bind(uid, row.v).first();
+    if (mine0) return err("이 카카오 계정에는 이미 다른 신청서가 있어요. 웅이프에게 DM 주세요", 409);
+    await db.batch([
+      db.prepare("UPDATE xm_entries SET uid=?, note=TRIM(COALESCE(note,'')||' / 12/18 카카오 계정 다시 연결(인스타 DM 확인)') WHERE id=?").bind(uid, row.v),
+      db.prepare("DELETE FROM xm_state WHERE k=?").bind("claim:" + code),
+    ]);
+    return json({ ok: true });
+  }
   const myEntry = async () => uid ? parse(await db.prepare(`SELECT * FROM xm_entries WHERE uid=? AND status IN ('waiting','paid','refund_due','refunded','unmatched','expired')
     ORDER BY CASE status WHEN 'paid' THEN 0 WHEN 'refund_due' THEN 1 WHEN 'unmatched' THEN 1 WHEN 'refunded' THEN 2 WHEN 'waiting' THEN 3 ELSE 4 END, created_at DESC LIMIT 1`).bind(uid).first()) : null;
   const markPaid = async (e, how) => {
