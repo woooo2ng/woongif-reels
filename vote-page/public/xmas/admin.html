@@ -82,6 +82,7 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
   <h2>4. 결과 알림 메일 (12월 18일 저녁 6시 뒤)</h2>
   <div class="box row"><button class="btn y" id="notify">결과 메일 보내기</button><span class="muted">이메일을 적은 사람에게만 가요. RESEND_API_KEY가 있어야 해요.</span><div class="log" id="nlog" style="width:100%"></div></div>
 
+  <h2>결과 확인 현황 <span class="muted" style="font-size:13px">결과 화면을 한 번이라도 연 사람 · 12/18 14:30쯤부터 기록 (그 전에 본 사람은 다시 들어올 때 잡혀요)</span></h2><div class="box" id="seen"></div>
   <h2>좋아요 현황 <span class="muted" style="font-size:13px">결과 공개 뒤 좋아요를 누른 사람 · 새로고침하면 최신으로</span></h2><div id="likes"></div>
   <h2>신고</h2><div id="reports"></div>
   <h2>신청 목록</h2><div class="tw" id="list"></div>
@@ -149,9 +150,13 @@ async function load() {
   document.querySelectorAll("[data-dep]").forEach((b) => b.onclick = () => quick(b, "admin/xmas/deposit", { id: b.dataset.dep }));
   document.querySelectorAll("[data-rm]").forEach((b) => b.onclick = () => { if (!confirm("이 신청서를 지울까요? (입금 전 신청만)")) return; quick(b, "admin/xmas/remove", { id: b.dataset.rm }); });
   const F = D.entries.filter((e) => e.status === "refund_due" || e.status === "refunded");
-  $("#refunds").innerHTML = F.length ? `<div class="tw"><table><tr><th>상태</th><th>신청번호</th><th>사유</th><th>은행</th><th>계좌번호</th><th>예금주</th><th>금액</th><th></th></tr>${F.map((e) => `<tr><td><span class="pill ${e.status === "refunded" ? "paid" : "refunded"}">${e.status === "refunded" ? "환불 완료" : "보낼 차례"}</span></td>
-    <td>${e.id}</td><td>${esc(e.note || "")}</td><td>${esc(e.refund?.bank)}</td><td><b>${esc(e.refund?.number)}</b></td><td>${esc(e.refund?.holder)}</td><td><b>${e.amount.toLocaleString()}원</b></td>
+  F.sort((x, y) => (x.status === "refunded") - (y.status === "refunded"));   // 보낼 차례가 위로
+  const won = (a) => a.reduce((t, e) => t + e.amount, 0).toLocaleString() + "원", Fd = F.filter((e) => e.status === "refund_due"), Fr = F.filter((e) => e.status === "refunded");
+  $("#refunds").innerHTML = F.length ? `<p style="margin:10px 0 8px;font-size:15px"><b>남은 환불 ${Fd.length}명 · ${won(Fd)}</b> <span class="muted">/ 보냄 ${Fr.length}명 · ${won(Fr)} / 전체 ${F.length}명 (12월 20일까지)</span></p>
+  <div class="tw" style="max-height:520px;overflow:auto"><table><tr><th>상태</th><th>신청번호</th><th>사유</th><th>은행</th><th>계좌번호</th><th>예금주</th><th>금액</th><th></th></tr>${F.map((e) => `<tr><td><span class="pill ${e.status === "refunded" ? "paid" : "refunded"}">${e.status === "refunded" ? "환불 완료" : "보낼 차례"}</span></td>
+    <td>${e.id}</td><td>${esc(e.note || "")}</td><td>${esc(e.refund?.bank)}</td><td><b>${esc(e.refund?.number)}</b>${e.refund?.number ? ` <button class="btn" data-cp="${esc(e.refund.number)}" style="padding:2px 8px">복사</button>` : ""}</td><td>${esc(e.refund?.holder)}</td><td><b>${e.amount.toLocaleString()}원</b></td>
     <td>${e.status === "refund_due" ? `<button class="btn r" data-rf="${e.id}">환불 완료</button>` : ""}</td></tr>`).join("")}</table></div>` : "";
+  document.querySelectorAll("[data-cp]").forEach((b) => b.onclick = async () => { const n = b.dataset.cp.replace(/[^0-9]/g, ""); try { await navigator.clipboard.writeText(n); b.textContent = "복사됨"; setTimeout(() => b.textContent = "복사", 1500); } catch (e) { prompt("복사해 주세요", n); } });
   document.querySelectorAll("[data-rf]").forEach((b) => b.onclick = async () => { if (!confirm(`${D.entries.find((x) => x.id === b.dataset.rf).amount.toLocaleString()}원 보냈나요? 완료로 표시하면 계좌번호가 지워져요.`)) return; await api("admin/xmas/refunded", { id: b.dataset.rf }); load(); });
   {   // 좋아요 현황 (2026-12-18)
     const by = new Map(D.entries.map((e) => [e.id, e]));
@@ -161,8 +166,19 @@ async function load() {
     const pairs = D.entries.filter((e) => e.gender === "남" && e.match).length, both = P.filter((p) => p.m.liked && p.f.liked).length;
     const lm = D.entries.filter((e) => e.liked && e.gender === "남").length, lf = D.entries.filter((e) => e.liked && e.gender === "여").length;
     const who = (e) => `<a href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" target="_blank" rel="noopener">@${esc(e.insta)}</a> <span class="muted">${e.mbti} · ${e.birth}</span><br>${e.liked ? `<b style="color:#c0264a">♥ 눌렀어요</b> <span class="muted">${fmt(e.likedAt)}</span>` : `<span class="muted">아직 안 눌렀어요</span>`}`;
+    {   // 결과 확인 현황
+      const R = D.entries.filter((e) => ["paid", "refund_due", "unmatched", "refunded"].includes(e.status)), pc = (a, b) => b ? Math.round(a / b * 100) : 0;
+      const g = (name, f) => { const a = R.filter(f), n = a.filter((e) => e.seenAt).length; return `<tr><td>${name}</td><td><b>${n.toLocaleString()}</b> / ${a.length.toLocaleString()}명</td><td>${pc(n, a.length)}%</td><td>${(a.length - n).toLocaleString()}명</td></tr>`; };
+      $("#seen").innerHTML = `<table style="max-width:560px"><tr><th></th><th>결과 본 사람</th><th>비율</th><th>아직 안 봄</th></tr>${g("전체", () => true)}${g("짝 있는 사람", (e) => e.match)}${g("환불 대상", (e) => e.status === "refund_due")}${g("짝 없음 (환불 없음)", (e) => e.status === "unmatched")}</table>`;
+    }
+    // 결산: MBTI 조합별 성사율 (12/23 마감 뒤 확정, 그 전엔 지금까지 숫자)
+    const combo = new Map();
+    D.entries.filter((e) => e.gender === "남" && e.match && by.get(e.match)).forEach((m) => { const f = by.get(m.match), k = [m.mbti, f.mbti].sort().join(" × "), c = combo.get(k) || { n: 0, ok: 0 }; c.n++; if (m.liked && f.liked) c.ok++; combo.set(k, c); });
+    const CB = [...combo].filter(([, c]) => c.n >= 10).map(([k, c]) => ({ k, ...c, r: c.ok / c.n })).sort((x, y) => y.r - x.r || y.n - x.n);
+    const settle = `<details style="margin-top:10px"${D.now >= D.xm.likeUntil ? " open" : ""}><summary><b>결산: MBTI 조합별 성사율</b> <span class="muted">${D.now >= D.xm.likeUntil ? "좋아요 마감, 확정 숫자" : "12월 23일 마감 전이라 지금까지 숫자"} · 전체 성사율 ${pairs ? (both / pairs * 100).toFixed(1) : 0}% (${both} / ${pairs}쌍) · 10쌍 이상 이어진 조합만</span></summary>
+      <div class="tw" style="max-height:360px;overflow:auto;margin-top:6px"><table style="max-width:560px"><tr><th>조합</th><th>이어진 쌍</th><th>서로 좋아요</th><th>성사율</th></tr>${CB.map((c) => `<tr><td><b>${c.k}</b></td><td>${c.n}쌍</td><td>${c.ok}쌍</td><td>${(c.r * 100).toFixed(0)}%</td></tr>`).join("")}</table></div></details>`;
     $("#likes").innerHTML = `<p style="margin:0 0 8px"><b>좋아요 누른 사람 ${lm + lf}명</b> (남 ${lm} · 여 ${lf}) · <b>서로 좋아요 ${both}쌍</b> · 한쪽만 누른 쌍 ${P.length - both}쌍 · 아무도 안 누른 쌍 ${pairs - P.length}쌍 <span class="muted">(전체 ${pairs}쌍)</span></p>`
-      + (P.length ? `<div class="tw" style="max-height:420px;overflow:auto"><table><tr><th>상태</th><th>남자</th><th>여자</th></tr>${P.map((p) => `<tr><td>${p.m.liked && p.f.liked ? `<span class="pill paid">서로 좋아요</span>` : p.m.liked ? "남자만" : "여자만"}</td><td>${who(p.m)}</td><td>${who(p.f)}</td></tr>`).join("")}</table></div>` : `<div class="muted">아직 좋아요를 누른 사람이 없어요</div>`);
+      + (P.length ? `<div class="tw" style="max-height:420px;overflow:auto"><table><tr><th>상태</th><th>남자</th><th>여자</th></tr>${P.map((p) => `<tr><td>${p.m.liked && p.f.liked ? `<span class="pill paid">서로 좋아요</span>` : p.m.liked ? "남자만" : "여자만"}</td><td>${who(p.m)}</td><td>${who(p.f)}</td></tr>`).join("")}</table></div>` : `<div class="muted">아직 좋아요를 누른 사람이 없어요</div>`) + settle;
   }
   $("#reports").innerHTML = D.reports.length ? `<table><tr><th>시간</th><th>신고한 사람</th><th>신고 대상</th><th>내용</th><th></th></tr>${D.reports.map((r) => `<tr><td>${fmt(r.created_at)}</td><td>${esc(r.from_id)}</td><td>${esc(r.target_id)} (@${esc(D.entries.find((e) => e.id === r.target_id)?.insta)})</td><td>${esc(r.reason)}</td><td>${r.done ? "처리함" : `<button class="btn" data-rp="${r.id}">처리함 표시</button>`}</td></tr>`).join("")}</table>` : `<div class="muted">신고 없음</div>`;
   document.querySelectorAll("[data-undo]").forEach((b) => b.onclick = async () => { if (!confirm("입금 확인을 취소하고 입금 대기로 되돌릴까요?")) return; await api("admin/xmas/deposit", { id: b.dataset.undo, undo: true }); load(); });

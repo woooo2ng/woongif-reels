@@ -158,7 +158,7 @@ export async function xmSetup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS xm_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
-  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0", "plan TEXT NOT NULL DEFAULT 'basic'"]) {
+  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0", "plan TEXT NOT NULL DEFAULT 'basic'", "seen_at INTEGER"]) {
     try { await db.prepare(`ALTER TABLE xm_entries ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
   }
 }
@@ -413,6 +413,8 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (ph !== "reveal") return err("결과는 12월 18일 저녁 6시에 공개돼요!", 403);
     const e = await myEntry();
     if (!e || !["paid", "refund_due", "refunded", "unmatched"].includes(e.status)) return err("신청 내역이 없어요", 404);
+    // 결과를 처음 본 시각 기록 (관리자 '결과 확인 현황') — 한 사람당 한 번만 씀, 실패해도 결과는 그대로 보여 줌 (2026-12-18)
+    if (!e.seen_at) { const w = db.prepare("UPDATE xm_entries SET seen_at=? WHERE id=? AND seen_at IS NULL").bind(now, e.id).run().catch(() => {}); if (waitUntil) waitUntil(w); else await w; }
     const p = e.match_id ? parse(await db.prepare("SELECT * FROM xm_entries WHERE id=?").bind(e.match_id).first()) : null;
     // cancelled: 매칭 전에 본인 요청 등으로 취소·환불된 신청 — 확정 때 짝 없는 사람은 note가 '미매칭'으로 시작함 (2026-12-13)
     if (!p) { const c = bestChar(e.mbti, e.gender); return json({ me: mine(e), refunded: e.status === "refunded", noRefund: e.status === "unmatched", cancelled: !String(e.note || "").startsWith("미매칭") && e.status !== "unmatched", partner: null, char: c, card: compatCard(e.mbti, c.type) }); }
@@ -504,7 +506,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
         emails: c((r) => real(r) && r.email), toNotify: c((r) => real(r) && r.email && !r.notified),
       },
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
-        region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked, likedAt: r.liked_at || null,
+        region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, insta: r.insta, email: !!r.email, match: r.match_id, liked: !!r.liked, likedAt: r.liked_at || null, seenAt: r.seen_at || null,
         fit: fit.get(r.id) || null,
         amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null, noRefund: !!r.no_refund, plan: r.plan || "basic",
         refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
