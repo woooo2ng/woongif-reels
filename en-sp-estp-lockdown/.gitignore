@@ -1,0 +1,6 @@
+node_modules
+out
+shots
+frames
+audio/*.wav
+*.log
