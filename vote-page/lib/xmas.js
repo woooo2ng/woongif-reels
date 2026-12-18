@@ -12,7 +12,7 @@ export const XM = {
   price: 2900,                                           // 신청 때 금액이 amount에 저장됨 → 환불은 각자 낸 금액으로
   priorityPrice: 9900,                                   // 우선 매칭권 (2026-12-10): 먼저 매칭, 상대 없으면 전액 환불 (남성 환불 없음 공지와 상관없이)
   deadline: Date.parse("2026-12-18T00:00:00+09:00"),     // 12/17 밤 12시 마감
-  reveal: Date.parse("2026-12-18T18:00:00+09:00"),       // 12/18 저녁 6시 공개
+  reveal: Date.parse("2026-12-18T13:30:00+09:00"),       // 원래 저녁 6시 → 확정·검증이 끝나 일찍 공개 (지웅 결정, 2026-12-18 13:41)
   likeUntil: Date.parse("2026-12-24T00:00:00+09:00"),    // 12/23까지 좋아요
   minBirth: 1970, maxBirth: 2007,                        // 2026년 기준 성인(연 나이 19세 이상)
   batch: 40,                                             // 메일 한 번에 보낼 수 (요청당 외부 호출 제한)
@@ -376,6 +376,26 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     if (!e || !["waiting", "expired"].includes(e.status)) return err("입금 전 신청서만 지울 수 있어요");
     await db.prepare("UPDATE xm_entries SET status='dropped' WHERE id=?").bind(e.id).run();
     return json({ ok: true });
+  }
+
+  // 결과 화면 미리 보기 — 가짜 예시 데이터만 돌려줌 (실제 신청자 정보 없음). 화면 주소에 ?demo=1·2·3·waiting·mutual·refund·norefund (2026-12-18)
+  if (path === "xmas/demo" && method === "GET") {
+    const s = url.searchParams.get("s") || "1";
+    const me = (o = {}) => ({ id: "XM-261218-DEMO", status: "paid", gender: "남", birth: 2002, mbti: "ISFP", wants: ["ENFJ", "ESFJ", "ENFP"], ageUp: 3, ageDown: 3, region: "부산", regions: ["부산", "경남"], intro: "미리 보기용 예시예요", insta: "woong.if", email: "", paidAt: now, depositor: "예시", expiresAt: now, amount: XM.price, flex: true, near: true, claimedAt: null, noRefund: false, plan: "basic", refundBank: "", refundNumber: "", refundHolder: "", ...o });
+    const pt = (mb, insta = null, o = {}) => ({ mbti: mb, age: "20대 중반", region: "부산", intro: "운동 좋아하고 맛집 찾아다니는 거 좋아해요. 편하게 얘기해요!", insta, ...o });
+    const hit = (mb, o = {}, p = {}) => ({ me: me(), liked: false, mutual: false, likeClosed: false, partner: pt(mb, null, p), loose: false, level: 1, gaps: [], card: compatCard("ISFP", mb), ...o });
+    const none = (m, o) => { const c = bestChar(m.mbti, m.gender); return { me: m, refunded: false, noRefund: false, cancelled: false, partner: null, char: c, card: compatCard(m.mbti, c.type), ...o }; };
+    const res = {
+      "1": () => hit("ENFJ"),
+      "2": () => hit("ISTJ", { loose: true, level: 2 }),
+      "3": () => hit("ENTP", { loose: true, level: 3, gaps: ["MBTI ENTP", "나이 1살 더 연상", "지역 대구"] }, { region: "대구", age: "20대 후반" }),
+      waiting: () => hit("ENFJ", { liked: true }),
+      mutual: () => ({ ...hit("ENFJ", { liked: true, mutual: true }), partner: pt("ENFJ", "example_id") }),
+      refund: () => none(me({ status: "refund_due", refundBank: "예시은행", refundNumber: "000-0000-0000", refundHolder: "예시" }), {}),
+      norefund: () => none(me({ status: "unmatched", noRefund: true }), { noRefund: true }),
+    }[s];
+    if (!res) return err("없는 미리 보기예요", 404);
+    return json(res());
   }
 
   if (path === "xmas/result" && method === "GET") {
