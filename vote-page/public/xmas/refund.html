@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>환불 보내기</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f4;color:#1a1a1a;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;font-size:16px;-webkit-text-size-adjust:100%}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+.wrap{max-width:520px;margin:0 auto;padding:0 14px 80px}
+.top{position:sticky;top:0;z-index:5;background:#1d5a3c;color:#fff;margin:0 -14px;padding:14px 16px 12px}
+.top b{font-size:22px}.top small{display:block;margin-top:2px;color:#cfe8d6;font-weight:700}
+.bar{height:8px;border-radius:4px;background:#144630;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:#ffd84d}
+.chips{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.chip{height:40px;padding:0 14px;border-radius:20px;border:2px solid #1a1a1a;background:#fff;font-weight:800}.chip.on{background:#1a1a1a;color:#fff}
+.card{background:#fff;border:2px solid #1a1a1a;border-radius:18px;padding:14px;margin-top:12px}
+.card.sent{opacity:.55;background:#eef3f0}
+.l1{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bank{font-size:18px;font-weight:900}.won{font-size:20px;font-weight:900;color:#c0264a;white-space:nowrap}
+.num{font-size:24px;font-weight:900;letter-spacing:.5px;margin-top:6px;word-break:break-all;font-variant-numeric:tabular-nums}
+.who{margin-top:2px;color:#55606a;font-weight:700}
+.btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.btn{height:52px;border-radius:14px;border:2px solid #1a1a1a;background:#ffd84d;font-weight:900;font-size:17px}
+.btn.g{background:#1d5a3c;color:#fff}.btn.w{background:#fff}
+.btn:disabled{opacity:.4}
+.box{background:#fff;border:2px solid #1a1a1a;border-radius:18px;padding:18px;margin-top:16px}
+.muted{color:#55606a}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#1a1a1a;color:#fff;font-weight:800;padding:12px 18px;border-radius:14px;z-index:9;max-width:90vw;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div id="login" class="box"><h1 style="margin:0 0 6px;font-size:20px">환불 보내기</h1><p class="muted" style="margin:0 0 12px">신청소 관리자 비밀번호를 넣어 주세요</p>
+    <form id="lf" style="display:flex;gap:8px"><input id="pw" type="password" autocomplete="current-password" aria-label="비밀번호" style="flex:1;min-width:0;height:48px;border:2px solid #1a1a1a;border-radius:12px;padding:0 12px"><button class="btn" style="height:48px;padding:0 16px">들어가기</button></form><div id="lerr" style="color:#a3102e;margin-top:8px;font-weight:700"></div></div>
+  <div id="app" hidden>
+    <div class="top"><b id="left"></b><small id="sub"></small><div class="bar"><i id="prog" style="width:0"></i></div></div>
+    <div class="chips" id="chips"></div>
+    <p class="muted" style="margin:8px 2px 0;font-size:14px">① 계좌 복사 → ② 토스에서 붙여넣고 금액 보내기 → ③ 돌아와서 '보냈어요'. 잘못 눌렀으면 5초 안에 취소할 수 있어요. 완료되면 계좌번호는 지워져요.</p>
+    <div id="list"></div>
+  </div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+let key = ""; try { key = sessionStorage.getItem("wf_admin") || ""; } catch (e) {}
+async function api(path, body) {
+  const r = await fetch("/api/" + path, { method: body ? "POST" : "GET", headers: { "content-type": "application/json", "x-admin-key": encodeURIComponent(key.trim()) }, body: body ? JSON.stringify(body) : undefined });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(d.error || "오류");
+  return d;
+}
+let tEl = null, tT = 0;
+function toast(html, ms = 2000) { if (tEl) tEl.remove(); clearTimeout(tT); tEl = document.createElement("div"); tEl.className = "toast"; tEl.innerHTML = html; document.body.appendChild(tEl); tT = setTimeout(() => tEl && tEl.remove(), ms); }
+const won = (n) => n.toLocaleString() + "원";
+let DUE = [], DONE = { n: 0, won: 0 }, F = "all", SENT = new Set(), PEND = new Map();
+async function load() { const d = await api("admin/xmas/refunds"); DUE = d.due; DONE = d.done; render(); }
+function render() {
+  const left = DUE.filter((e) => !SENT.has(e.id)), sentNow = DUE.filter((e) => SENT.has(e.id));
+  const doneN = DONE.n + sentNow.length, total = DONE.n + DUE.length;
+  $("#left").textContent = left.length ? `남은 환불 ${left.length}명 · ${won(left.reduce((t, e) => t + e.amount, 0))}` : "환불을 모두 보냈어요 🎉";
+  $("#sub").textContent = `보냄 ${doneN}명 / 전체 ${total}명`;
+  $("#prog").style.width = (total ? doneN / total * 100 : 0) + "%";
+  const amts = [...new Set(DUE.map((e) => e.amount))].sort((a, b) => a - b);
+  $("#chips").innerHTML = [["all", `전체 ${left.length}`], ...amts.map((a) => [String(a), `${won(a)} ${left.filter((e) => e.amount === a).length}`])].map(([k, t]) => `<button class="chip${F === k ? " on" : ""}" data-f="${k}">${t}</button>`).join("");
+  document.querySelectorAll("[data-f]").forEach((b) => b.onclick = () => { F = b.dataset.f; render(); });
+  const show = DUE.filter((e) => F === "all" || String(e.amount) === F);
+  $("#list").innerHTML = show.length ? show.map((e) => { const s = SENT.has(e.id); return `<div class="card${s ? " sent" : ""}" id="c-${e.id}">
+    <div class="l1"><span class="bank">${esc(e.bank || "은행 없음")}</span><span class="won">${won(e.amount)}</span></div>
+    <div class="num">${esc(e.number || "계좌 없음")}</div><div class="who">${esc(e.holder || "")} · ${e.id.slice(-4)}</div>
+    <div class="btns">${s ? `<button class="btn w" disabled>보냄</button><button class="btn w" data-undo="${e.id}"${PEND.has(e.id) ? "" : " disabled"}>취소</button>` : `<button class="btn" data-cp="${e.id}">계좌 복사</button><button class="btn g" data-ok="${e.id}">보냈어요</button>`}</div></div>`; }).join("") : `<div class="box muted">여기엔 남은 환불이 없어요</div>`;
+  document.querySelectorAll("[data-cp]").forEach((b) => b.onclick = async () => { const e = DUE.find((x) => x.id === b.dataset.cp), n = String(e.number || "").replace(/[^0-9]/g, "");
+    try { await navigator.clipboard.writeText(n); toast(`복사됨 · ${esc(e.bank)} ${won(e.amount)}`); b.textContent = "복사됨 ✓"; } catch (er) { prompt("길게 눌러 복사해 주세요", n); } });
+  document.querySelectorAll("[data-ok]").forEach((b) => b.onclick = () => { const id = b.dataset.ok; SENT.add(id);
+    PEND.set(id, setTimeout(async () => { PEND.delete(id); try { await api("admin/xmas/refunded", { id }); } catch (er) { SENT.delete(id); toast("저장 실패: " + esc(er.message), 4000); } render(); }, 5000));
+    render(); toast("보냄으로 표시했어요 · 5초 안에 취소 가능", 3000); });
+  document.querySelectorAll("[data-undo]").forEach((b) => b.onclick = () => { const id = b.dataset.undo; if (!PEND.has(id)) return; clearTimeout(PEND.get(id)); PEND.delete(id); SENT.delete(id); render(); toast("취소했어요"); });
+}
+// 화면을 떠날 때 아직 저장 안 된 '보냈어요'는 바로 저장
+function flush() { for (const [id, t] of PEND) { clearTimeout(t); PEND.delete(id); fetch("/api/admin/xmas/refunded", { method: "POST", keepalive: true, headers: { "content-type": "application/json", "x-admin-key": encodeURIComponent(key.trim()) }, body: JSON.stringify({ id }) }); } }
+document.addEventListener("visibilitychange", () => { if (document.hidden) flush(); });
+window.addEventListener("pagehide", flush);
+$("#lf").onsubmit = async (e) => { e.preventDefault(); key = $("#pw").value; try { await api("admin/check"); try { sessionStorage.setItem("wf_admin", key); } catch (e) {} start(); } catch (er) { $("#lerr").textContent = er.message; } };
+async function start() { $("#login").hidden = true; $("#app").hidden = false; try { await load(); } catch (e) { $("#login").hidden = false; $("#app").hidden = true; $("#lerr").textContent = e.message; } }
+if (key) start();
+</script>
+</body>
+</html>

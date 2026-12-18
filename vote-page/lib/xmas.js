@@ -615,6 +615,12 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     return json({ pairs: pairs.length, alone: alone.length, check: { linked: chk.m, refundDue: chk.r, alone: chk.a, ok: chk.m === pairs.length * 2 && chk.a === alone.length } });
   }
   // 환불 송금 끝냈다고 표시 (지웅이 직접 계좌이체한 뒤)
+  // 폰에서 한 명씩 환불 보낼 때 쓰는 가벼운 목록 (refund.html, 2026-12-18)
+  if (path === "admin/xmas/refunds" && method === "GET") {
+    const due = (await db.prepare("SELECT id, refund_bank bank, refund_number number, refund_holder holder, amount FROM xm_entries WHERE status='refund_due' ORDER BY refund_bank, id").all()).results;
+    const done = await db.prepare("SELECT COUNT(*) n, COALESCE(SUM(amount),0) won FROM xm_entries WHERE status='refunded' AND note LIKE '미매칭%'").first();
+    return json({ due: due.map((r) => ({ ...r, amount: r.amount || XM.price })), done });
+  }
   if (path === "admin/xmas/refunded" && method === "POST") {
     // 환불 완료하면 계좌번호는 지우고 '은행 ****1234'만 남김 (되돌리기 대비)
     const id = String(body.id || "");
