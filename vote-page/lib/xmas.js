@@ -12,7 +12,7 @@ export const XM = {
   price: 2900,                                           // 신청 때 금액이 amount에 저장됨 → 환불은 각자 낸 금액으로
   priorityPrice: 9900,                                   // 우선 매칭권 (2026-12-10): 먼저 매칭, 상대 없으면 전액 환불 (남성 환불 없음 공지와 상관없이)
   deadline: Date.parse("2026-12-18T00:00:00+09:00"),     // 12/17 밤 12시 마감
-  reveal: Date.parse("2026-12-18T13:30:00+09:00"),       // 원래 저녁 6시 → 확정·검증이 끝나 일찍 공개 (지웅 결정, 2026-12-18 13:41)
+  reveal: Date.parse("2026-12-18T18:00:00+09:00"),       // 12/18 저녁 6시 공개 — 더 일찍 열려면 xm_state의 revealAt(밀리초)을 넣으면 됨 (2026-12-18)
   likeUntil: Date.parse("2026-12-24T00:00:00+09:00"),    // 12/23까지 좋아요
   minBirth: 1970, maxBirth: 2007,                        // 2026년 기준 성인(연 나이 19세 이상)
   batch: 40,                                             // 메일 한 번에 보낼 수 (요청당 외부 호출 제한)
@@ -175,7 +175,7 @@ function newId() {
 }
 function phase(now, st) {
   if (now < XM.deadline) return "open";
-  if (now < XM.reveal || !st.matched) return "matching";
+  if (now < (Number(st.revealAt) || XM.reveal) || !st.matched) return "matching";   // revealAt: 지웅이 일찍 열 때 쓰는 값
   return "reveal";
 }
 // 입금 기한: 신청 후 10분 (2026-12-07 5분 → 10분)
