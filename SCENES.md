@@ -469,3 +469,6 @@ jp-sp-isfp-zombie(한국판 sp-isfp-zombie 브랜치 기반) 코드를 영어로
 한국판 sp-estp-lockdown 코드 기반(영어판 en-sp-estp-lockdown 구조 재사용), 새 연출 없음. 화면 글씨·자막·음성만 일본어(`ja.py`가 영어 문자열 치환, 글꼴 Noto Sans CJK JP). 98.8초, 장면 6개, BGM 없음·효과음만.
 현지화: 콜→「乗った！」, 한파 -20℃, 층→「階」, 동→「号棟」, 경비실→「警備室」, 택배→「お荷物でーす」, 속보→「速報」.
 음성: eleven_v4 역할별 1테이크(flow fQ03vObVkCgFeejBQzXT, 약 241크레딧) — 내레이터 Sun-taro(1.08배속) · 주인공 Sato · 이웃/리더 Takeru · 택배 기사 Akio shima · 경비원 Tetsu - Friendly(무전 필터) · 장관 ryo kazuma. 컷은 무음 구간 중앙 기준(생성기 단어 시각은 최대 0.2초 어긋남).
+
+## 영어판 #39 궁합편 ENFJ♂ × ISFP♀ (what if ... were a couple?, 폴더 en-cp-enfj-isfp, 한국판 cp-enfj-isfp 코드를 영어로 바꿈) — 2026-12-19
+※ 장면·연출은 한국판과 동일, 새로 쓴 연출 없음. 현지화: 붕어빵 → taiyaki(라벨 'Hot taiyaki'), 카톡 '웅' → 'yup', 차가운 '응.' → 'k.', 소품샵 → 'Garden Gifts', 맞팔 → 'Followed ✔'. 내레이터 Liam 1테이크(524크레딧), 약 74.4초 6장면, BGM 없음.

@@ -1,0 +1,11 @@
+node_modules/
+out/
+shots/
+cs/
+parts/
+*.log
+video.mp4
+list.txt
+mix_raw.wav
+t*.jpg
+c.png
