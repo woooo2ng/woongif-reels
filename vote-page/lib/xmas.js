@@ -436,6 +436,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
     const mutual = !!(e.liked && p.liked);
     return json({
       me: mine(e), liked: !!e.liked, mutual, likeClosed: now >= XM.likeUntil && !mutual,
+      partnerSeen: !!(p.seen_at || p.liked),   // 상대가 결과를 열어 봤는지 (지웅 요청, 2026-12-19)
       partner: { mbti: p.mbti, age: ageBand(p.birth), region: p.region, intro: p.intro, insta: mutual ? p.insta : null }, loose: !fits(e, p), level: fits(e, p) ? 1 : looseFits(e, p) ? 2 : 3, gaps: fits(e, p) || looseFits(e, p) ? [] : gaps(e, p),
       card: compatCard(e.mbti, p.mbti),
     });
