@@ -4,17 +4,17 @@ from sfxlib import *
 from playwright.sync_api import sync_playwright
 if not os.path.exists('ev.json'):
     http.server.SimpleHTTPRequestHandler.log_message=lambda *a:None
-    srv=http.server.ThreadingHTTPServer(('127.0.0.1',8239),functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.getcwd()));threading.Thread(target=srv.serve_forever,daemon=True).start()
+    srv=http.server.ThreadingHTTPServer(('127.0.0.1',8249),functools.partial(http.server.SimpleHTTPRequestHandler,directory=os.getcwd()));threading.Thread(target=srv.serve_forever,daemon=True).start()
     with sync_playwright() as p:
         b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);pg=b.new_page(viewport={'width':1080,'height':1920})
-        pg.goto('http://localhost:8239/index.html');pg.wait_for_function('window.ready===true',timeout=60000)
-        pg.evaluate(f"setTiming(0.25,{json.dumps(json.load(open('voice.json')))})")
+        pg.goto('http://localhost:8249/index.html');pg.wait_for_function('window.ready===true',timeout=60000)
+        pg.evaluate(f"setTiming(0.1,{json.dumps(json.load(open('voice.json')))})")
         for si in range(7): pg.evaluate(f'renderFrame({si},0)')
         json.dump(pg.evaluate('getEV()'),open('ev.json','w'));b.close()
 EV=json.load(open('ev.json'))
 V=json.load(open('voice.json'))
-ORDER=[0,1,2,3,4,5,6]
-n={i:round((V[i]+0.7+(0.3 if i==len(V)-1 else 0))*30) for i in ORDER}
+ORDER=[0,1,3,4,5,6]  # v2: 3번(주말 약속) 장면 삭제
+n={i:round((V[i]+0.25+(0.3 if i==len(V)-1 else 0))*30) for i in ORDER}
 st={};acc=0
 for i in ORDER: st[i]=acc/30; acc+=n[i]
 T=acc/30
@@ -99,7 +99,7 @@ for si,evs in EV.items():
     for t,k,v in evs: place(buf,FX[k](v),st[int(si)]+t)
 def ld(f): return np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i',f,'-f','f32le','-ac','1','-ar',str(SR),'-']),np.float32)
 vo=np.zeros_like(buf)
-for i in ORDER: place(vo,ld(f'audio/v{i+1}.mp3'),st[i]+0.25)
+for i in ORDER: place(vo,ld(f'audio/v{i+1}.mp3'),st[i]+0.1)
 # 효과음 피크가 목소리를 넘지 않게
 vp=np.percentile(np.abs(vo[vo!=0]),99.5);sp=np.abs(buf).max();g=min(1.0,0.7*vp/(sp+1e-9))
 mix=vo+buf*g;print('sfx gain',round(g,2))

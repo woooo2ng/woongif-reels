@@ -170,19 +170,18 @@ S[0]=()=>{
   const ph=holdObj(F,1,phoneMesh(),-0.62,0.1);
   const bubs=[0,1,2,3].map(()=>{const b=bF('뭐 해? ♥',{fs:70,size:0.0017});b.material.depthTest=false;b.renderOrder=10;scene.add(b);return b});
   const cam=new THREE.PerspectiveCamera(46,W/H,0.1,100);
-  const [tag,t1,t2]=titleUI();
+  const [tag,t1,t2]=titleUI();[tag,t1,t2].forEach(e=>e.style.zIndex=5);tag.style.top='150px';t1.style.top='215px';t1.style.fontSize='112px';t2.style.top='335px';t2.style.fontSize='118px';t1.querySelectorAll('span[style*="90px"]').forEach(x=>x.style.fontSize='76px');
   const tc=chip('AM 10:00',230);tc.style.opacity=0;
-  const C1=capAt(0,1),C2=capAt(0,2),C3=capAt(0,3),C4=capAt(0,4);
-  const BT=[C1-0.6,C1+0.6,C1+1.6,C1+2.5];
-  // 휴대폰(채팅 → 캘린더)
-  const phn=phoneUI(250,950);phn.style.opacity=0;const scr=phn.querySelector('.kscr');
+  // v2(12/20): 0초에 '뭐 해?' 4개가 이미 쌓인 채 시작 → 1초에 캘린더 초대 → 열어 봄 → 종료일 없음
+  const C1=capAt(0,1),C2=capAt(0,2);
+  const phn=phoneUI(480,750);const scr=phn.querySelector('.kscr');
   scr.innerHTML=`<div class="khd"><div class="kav" style="background:${C_E}"></div>ISTJ ♥</div><div class="kms"></div>`;
   const box=scr.querySelector('.kms');
   const TM=['AM 10:00','AM 11:00','PM 12:00','PM 1:00'];
   const mine=TM.map(s=>kmsg(box,'<div class="kb">자기 뭐 해? ♥</div>',true,s));
   const lk=kmsg(box,'<div class="link"><i>31</i><div>공유 캘린더<br><span style="font-size:30px;color:#666">ISTJ의 하루</span></div></div>',false,'PM 1:02');
   const tx=kmsg(box,'<div class="kb">궁금하면 여기 보면 돼.</div>',false,'PM 1:02');
-  const dot=kmsg(box,'<div class="kb">…</div>',true,'PM 1:03');
+  const dot=kmsg(box,'<div class="kb">…?</div>',true,'PM 1:03');
   const cal=document.createElement('div');cal.className='cal';cal.style.opacity=0;scr.appendChild(cal);
   const ROWS=[['07:00','기상'],['08:30','출근'],['12:00','점심 · 김치찌개'],['18:30','헬스'],['21:00','독서'],['22:00','여자친구 전화']];
   cal.innerHTML=`<div class="ch">ISTJ의 하루<small>공유됨</small></div>`+ROWS.map((q,i)=>`<div class="rw${i===5?' hl':''}"><div class="bar"></div><div class="tm">${q[0]}</div><div>${q[1]}</div></div>`).join('');
@@ -190,28 +189,22 @@ S[0]=()=>{
   const det=el(`<div class="detail"><div class="dt">여자친구 전화</div><div class="ln"><span>시간</span><span>PM 10:00</span></div><div class="ln"><span>반복</span><span>매일</span></div><div class="ln"><span>종료일</span><b>없음</b></div></div>`);det.style.opacity=0;
   const ch=chip("'뭐 해?' 질문 0회",120);ch.style.opacity=0;
   const hearts=[0,1,2,3,4,5].map(i=>{const h=el(`<div class="out" style="position:absolute;font-size:${70+i%3*20}px;color:#ff8fa8">♥</div>`);h.style.opacity=0;return h});
-  const PH=C2-0.15,CAL=C3-0.1,HL=C3+2.0,DT=C4-0.1,CH=C4+0.75;
-  BT.forEach(x=>ev(0,x,'msgJ',0.9));
-  [0,0.12,0.24,0.36].forEach(d=>ev(0,PH+d,'tick',0.6));ev(0,PH+0.8,'msg2',1);ev(0,PH+1.5,'msg2',0.8);ev(0,PH+2.4,'pop',0.5);
-  ev(0,CAL,'swoosh',0.7);ROWS.forEach((q,i)=>ev(0,CAL+0.25+i*0.18,'tick',0.5));ev(0,HL,'sparkle',0.9);ev(0,DT,'popup',1);ev(0,DT+0.55,'stamp2',1);ev(0,CH,'ping',1);
+  const M4=0.12,LK=0.95,TX=1.45,DOT=2.2,CAL=C1-0.1,HL=C1+2.0,DT=C2-0.15,CH=C2+0.55;
+  ev(0,M4,'msgJ',0.9);ev(0,LK,'msg2',1);ev(0,TX,'msg2',0.8);ev(0,DOT,'pop',0.5);
+  ev(0,CAL,'swoosh',0.7);ROWS.forEach((q,i)=>ev(0,CAL+0.2+i*0.14,'tick',0.5));ev(0,HL,'sparkle',0.9);ev(0,DT,'popup',1);ev(0,DT+0.45,'stamp2',1);ev(0,CH,'ping',1);
   return t=>{
-    titleOut(tag,t1,t2,t,C1-0.4);
-    // 3D: ENFJ가 폰 들고 한 시간마다 '뭐 해?'
-    const fu=F.userData;fu.arms[1].rotation.x=-1.25;fu.arms[0].rotation.x=-0.9;fu.head.rotation.x=0.15;
-    let typing=BT.some(x=>t>x-0.4&&t<x);fu.arms[1].rotation.x=-1.25+(typing?Math.sin(t*30)*0.05:0);fFace(F,'smile');
-    bubs.forEach((b,i)=>{const lt=t-BT[i];b.position.set(0.2+[-0.3,0.3,-0.25,0.32][i],1.45+clamp01(lt/1.6)*0.55,0.3);scaleBubble(b,lt>0&&lt<1.4?pop(lt/0.2)*(1-clamp01((lt-1.1)/0.3)):0)});
-    let hr=10;BT.forEach((x,i)=>{if(t>x)hr=10+i});setClock(clk,hr+clamp01((t-BT[0])/(BT[3]-BT[0]))*0+((t*0.6)%1)*0.2);
-    if(t>C1-0.3&&t<PH){tc.textContent=TM[Math.max(0,hr-10)];chipPop(tc,t,C1-0.3)}else tc.style.opacity=0;
+    titleOut(tag,t1,t2,t,C1-0.35);
+    const fu=F.userData;fu.arms[1].rotation.x=-1.25;fu.arms[0].rotation.x=-0.9;fu.head.rotation.x=0.15;fFace(F,'smile');
+    bubs.forEach(b=>scaleBubble(b,0));setClock(clk,13.05);
     cam.position.set(0.05+Math.sin(t*0.3)*0.08,1.45,3.9-t*0.05);cam.lookAt(0.05,1.6,-0.4);
-    // 휴대폰
-    phn.style.opacity=t>PH?1:0;phn.style.transform=`translateY(${(1-ease((t-PH)/0.3))*900}px)`;
-    mine.forEach((m,i)=>popRow(m,t,PH+i*0.12));popRow(lk,t,PH+0.8);popRow(tx,t,PH+1.5);popRow(dot,t,PH+2.4);
-    cal.style.opacity=t>CAL?1:0;cal.style.transform=`translateX(${(1-ease((t-CAL)/0.3))*100}%)`;
-    rws.forEach((rw,i)=>{const t0=CAL+0.25+i*0.18;rw.style.opacity=clamp01((t-t0)/0.08);rw.style.transform=i===5&&t>HL?`scale(${1+0.06*pop((t-HL)/0.3)})`:''});
+    mine.forEach((m,i)=>{if(i<3){m.style.opacity=1;m.style.transform=''}else popRow(m,t,M4)});
+    popRow(lk,t,LK);popRow(tx,t,TX);popRow(dot,t,DOT);
+    cal.style.opacity=t>CAL?1:0;cal.style.transform=`translateX(${(1-ease((t-CAL)/0.25))*100}%)`;
+    rws.forEach((rw,i)=>{const t0=CAL+0.2+i*0.14;rw.style.opacity=clamp01((t-t0)/0.08);rw.style.transform=i===5&&t>HL?`scale(${1+0.06*pop((t-HL)/0.3)})`:''});
     if(t>HL){rws[5].style.boxShadow=`0 0 0 ${4+3*Math.sin(t*8)}px #ff8fa8 inset`}
-    popEl(det,t,DT);det.style.opacity=t>DT?1:0;const nb=det.querySelector('b');nb.style.display='inline-block';nb.style.transform=`scale(${t>DT+0.55?1+0.6*(1-pop((t-DT-0.55)/0.25)):0})`;
+    popEl(det,t,DT);det.style.opacity=t>DT?1:0;const nb=det.querySelector('b');nb.style.display='inline-block';nb.style.transform=`scale(${t>DT+0.45?1+0.6*(1-pop((t-DT-0.45)/0.25)):0})`;
     if(t>CH)chipPop(ch,t,CH);else ch.style.opacity=0;
-    hearts.forEach((h,i)=>{const lt=t-CH-i*0.12;h.style.opacity=lt>0?clamp01(1-lt/1.4):0;h.style.left=(200+i*130)+'px';h.style.top=(1150-lt*260)+'px';h.style.transform=`scale(${pop(lt/0.3)})`});
+    hearts.forEach((h,i)=>{const lt=t-CH-i*0.1;h.style.opacity=lt>0?clamp01(1-lt/1.1):0;h.style.left=(200+i*130)+'px';h.style.top=(1150-lt*300)+'px';h.style.transform=`scale(${pop(lt/0.3)})`});
     caption(0,t);renderer.render(scene,cam);
   };
 };
