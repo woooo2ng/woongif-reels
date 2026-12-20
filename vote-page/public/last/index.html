@@ -134,6 +134,7 @@ dl.mine dt{flex:none;color:var(--sub);font-weight:700}dl.mine dd{margin:0;font-w
 .chip.gg span{font-size:11px;margin-left:2px}.chip.gg.open:not(.on){background:#eef1fb}
 .ggbox{margin-top:8px;padding:10px;border-radius:14px;background:#f2f4fb;display:flex;flex-direction:column;gap:6px}.ggbox small{font-size:12px;font-weight:800;color:var(--sub);padding:0 4px 2px}
 .ggrow{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:1.5px solid #dde1ec;border-radius:12px;background:#fff;text-align:left}.ggrow b{flex:none;width:34px;font-size:14px;font-weight:900}.ggrow span{flex:1;font-size:12px;font-weight:700;color:var(--sub)}.ggrow i{font-style:normal;font-weight:900}.ggrow.on{background:var(--g);border-color:var(--g);color:#fff}.ggrow.on span{color:var(--lt)}
+.nearbox{margin-top:6px;padding:14px;border-radius:14px;border:1.5px dashed #b8bfd8;background:#fbfcff}
 .igrule{margin-top:8px;padding:10px 12px;border-radius:12px;background:#ffecee;color:#8a1422;font-size:12px;font-weight:700;line-height:1.5}.igrule b{font-weight:900}
 .notify{padding:14px;border-radius:14px;background:#fff7d6}.notify>b{font-size:14px;font-weight:900}.notify p{margin:4px 0 0;font-size:12px;line-height:1.55;font-weight:700;color:var(--sub2)}.notify .inp{background:#fff}
 /* 신청서: 두꺼운 검은 테두리·그림자 없앰 (지웅 요청, 2026-12-20) */
@@ -350,7 +351,9 @@ function vApply() {
     <div><div class="row2"><div class="lbl">원하는 상 <small>선택 · 여러 개 OK</small></div>${F.wantFaces.length ? `<button class="link" id="clrF">다 지우기</button>` : ""}</div>
       <div class="grid g4">${FACES.map((t) => `<button class="chip ${F.wantFaces.includes(t) ? "on" : ""}" style="height:40px;font-size:13px" data-wf="${t}" aria-pressed="${F.wantFaces.includes(t)}">${t}</button>`).join("")}</div>
       <p class="hint" style="background:#f2f4fb;padding:10px 12px;border-radius:12px;color:var(--sub2);font-weight:700">🙏 원하는 상은 웅이프가 <b>최대한 맞춰 드리지만</b>, MBTI·나이·지역 조건이 먼저라 <b>안 맞을 수도 있어요.</b> 이 때문에 환불되지는 않아요.</p></div>
-    <label class="chk opt" style="margin-top:0"><input type="checkbox" id="near" ${F.near ? "checked" : ""}><span><b style="color:var(--ink)">딱 맞는 상대가 없으면 환불 대신, 최대한 비슷한 상대로 매칭해 주세요</b><br>이렇게 매칭되면 환불되지 않아요.</span></label>`)}
+    <div class="nearbox"><div class="lbl">🔎 조건에 딱 맞는 상대가 없을 때</div>
+      <p class="hint" style="margin-top:4px">위에서 고른 <b>MBTI·나이·지역</b>에 딱 맞는 사람이 없을 때 어떻게 할지 골라요. (원하는 상과는 상관없어요)</p>
+      <label class="chk" style="margin-top:8px"><input type="checkbox" id="near" ${F.near ? "checked" : ""}><span><b style="color:var(--ink)">최대한 비슷한 상대라도 매칭해 주세요</b><br>MBTI는 달라질 수 있고, 나이는 1살·지역은 가까운 곳까지 넓혀서 찾아요. 이렇게 매칭되면 환불되지 않아요. 체크 안 하면 ${noRefundNow() ? "짝 없이 끝나요." : "전액 환불돼요."}</span></label></div>`)}
     ${sec(3, "환불 받을 계좌", "상대가 없으면 12월 26일까지 이 계좌로 돌려드려요", `
     <div><select class="inp" id="rbank" aria-label="환불 받을 은행" style="margin-top:0"><option value="">은행 선택</option>${C.banks.map((k) => `<option ${F.refundBank === k ? "selected" : ""}>${k}</option>`).join("")}</select>
       <input class="inp" id="rnum" inputmode="numeric" value="${esc(F.refundNumber)}" placeholder="계좌번호 (- 없이)" aria-label="환불 받을 계좌번호">
