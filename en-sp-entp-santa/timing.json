@@ -1,0 +1,222 @@
+{
+ "durs": [
+  15.066666666666666,
+  12.466666666666667,
+  7.066666666666666,
+  14.766666666666667,
+  10.266666666666667,
+  15.8
+ ],
+ "lines": [
+  {
+   "s": 0,
+   "k": "n1",
+   "t0": 0.6,
+   "t1": 4.163,
+   "who": "n",
+   "parts": [
+    "What if everyone was ENTP…",
+    "and Santa came?"
+   ]
+  },
+  {
+   "s": 0,
+   "k": "k1",
+   "t0": 4.513,
+   "t1": 10.308,
+   "who": "k",
+   "parts": [
+    "\"Delivering to eight billion homes",
+    "in one night? That makes no sense.",
+    "I'll prove it today.\""
+   ]
+  },
+  {
+   "s": 0,
+   "k": "n2",
+   "t0": 10.558,
+   "t1": 14.463,
+   "who": "n",
+   "parts": [
+    "The kids in this world",
+    "weren't waiting for presents.",
+    "They were waiting to catch Santa."
+   ]
+  },
+  {
+   "s": 1,
+   "k": "s1",
+   "t0": 1.2,
+   "t1": 3.365,
+   "who": "s",
+   "parts": [
+    "\"Oh? You want me to dodge this?\""
+   ]
+  },
+  {
+   "s": 1,
+   "k": "n3",
+   "t0": 5.015,
+   "t1": 10.477,
+   "who": "n",
+   "parts": [
+    "Santa was an ENTP too.",
+    "Beating a trap built just for him",
+    "mattered more than delivering gifts."
+   ]
+  },
+  {
+   "s": 2,
+   "k": "s2",
+   "t0": 0.55,
+   "t1": 1.755,
+   "who": "s",
+   "parts": [
+    "\"Heh… easy.\""
+   ]
+  },
+  {
+   "s": 2,
+   "k": "k2",
+   "t0": 3.855,
+   "t1": 4.5,
+   "who": "k",
+   "parts": [
+    "\"Gotcha.\""
+   ]
+  },
+  {
+   "s": 3,
+   "k": "k3",
+   "t0": 2.2,
+   "t1": 5.965,
+   "who": "k",
+   "parts": [
+    "\"Proof complete.",
+    "Santa is scientifically impossible.\""
+   ]
+  },
+  {
+   "s": 3,
+   "k": "k4",
+   "t0": 7.065,
+   "t1": 8.86,
+   "who": "k",
+   "parts": [
+    "\"…So you're fake, mister.\""
+   ]
+  },
+  {
+   "s": 3,
+   "k": "s3",
+   "t0": 10.01,
+   "t1": 12.305,
+   "who": "s",
+   "parts": [
+    "\"…I have no way to prove",
+    "I'm really me.\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "s4",
+   "t0": 0.8,
+   "t1": 1.93,
+   "who": "s",
+   "parts": [
+    "\"…See you next year.\""
+   ]
+  },
+  {
+   "s": 4,
+   "k": "n4",
+   "t0": 2.68,
+   "t1": 9.252,
+   "who": "n",
+   "parts": [
+    "That night, Santa never finished",
+    "delivering the gifts.",
+    "Instead, for one whole year,",
+    "he prepared something else."
+   ]
+  },
+  {
+   "s": 5,
+   "k": "k5",
+   "t0": 3.0,
+   "t1": 4.955,
+   "who": "k",
+   "parts": [
+    "\"Oh? You want me to dodge this?\""
+   ]
+  },
+  {
+   "s": 5,
+   "k": "n5",
+   "t0": 9.405,
+   "t1": 12.558,
+   "who": "n",
+   "parts": [
+    "The gift those kids got that year…",
+    "wasn't inside a box."
+   ]
+  }
+ ],
+ "m": {
+  "scr": 4.263,
+  "n2": 10.558,
+  "t_chip": 10.958,
+  "land": 0.55,
+  "see": 0.95,
+  "g1full": 3.385,
+  "drop": 3.465,
+  "str": 3.915,
+  "n3": 5.015,
+  "cuts": [
+   5.015,
+   6.665,
+   8.315,
+   9.965
+  ],
+  "c_chip": 5.215,
+  "win": 0.25,
+  "back": 1.905,
+  "sq": 2.455,
+  "lit": 3.455,
+  "kids": 3.575,
+  "d_chip": 4.75,
+  "tl1": 2.0,
+  "b2": 0.7,
+  "b3": 1.3,
+  "under": 2.95,
+  "tap": 6.065,
+  "look": 6.315,
+  "dots": 9.11,
+  "e_chip": 12.555,
+  "ws": 2.38,
+  "stamps": [
+   2.98,
+   3.88,
+   4.78,
+   5.68,
+   6.58,
+   7.48,
+   8.38,
+   9.28
+  ],
+  "cal": 4.98,
+  "cale": 9.052,
+  "f_chip": 8.352,
+  "door": 0.35,
+  "gasp": 1.35,
+  "note": 1.9,
+  "k5": 3.0,
+  "g_chip": 5.005,
+  "pov": 6.105,
+  "no": 7.505,
+  "low": 8.055,
+  "sfill": 8.255,
+  "sfull": 9.055,
+  "card": 13.008
+ }
+}
