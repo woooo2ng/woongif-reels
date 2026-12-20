@@ -69,6 +69,7 @@ summary{cursor:pointer;font-weight:800}
 
   <section class="pane" data-p="dep">
     <p class="muted sm" style="margin:14px 0 0">은행 입금 내역의 이름·금액과 '입금자명'을 맞춰 보고 '입금 확인'을 눌러요. '입금했어요'를 누른 사람이 위에 와요.</p>
+    <div id="claude"></div>
     <div id="waiting"></div>
     <details class="box"><summary>지워진 신청 (최근 3일) <span class="muted" id="dropN"></span></summary><div class="muted sm" style="margin:6px 0">입금은 들어왔는데 목록에 없으면 여기서 찾아 '되살리기'</div><div id="dropped"></div></details>
     <details class="box"><summary>자동 입금 확인 (폰 알림 연동)</summary>
@@ -156,7 +157,14 @@ async function load() {
   $("#dropN").textContent = `${DR.length}건`;
   $("#dropped").innerHTML = DR.length ? `<div class="tw"><table><tr><th>입금자명</th><th>신청</th><th>신청 시각</th><th>지운 사람</th><th></th></tr>${DR.map((e) => `<tr><td><b>${esc(e.depositor || "")}</b></td><td>${e.gender} ${e.mbti} · ${e.birth} · ${esc(e.region)}</td><td>${fmt(e.created_at)}</td><td>${(e.note || "").includes("관리자") ? "관리자" : "본인"}</td><td><button class="btn" data-rs="${e.id}">되살리기 (입금 확인)</button></td></tr>`).join("")}</table></div>` : `<div class="muted">없음</div>`;
   document.querySelectorAll("[data-rs]").forEach((b) => b.onclick = async () => { if (!confirm(`${b.closest("tr").querySelector("b").textContent} 입금이 들어온 게 맞나요? 입금 확인 상태로 되살려요.`)) return; try { await api("admin/last/restore", { id: b.dataset.rs }); load(); } catch (e) { alert(e.message); } });
-  $("#tDep").textContent = W.filter((e) => e.claimedAt).length || W.length; $("#tDep").hidden = !W.length;
+  // 클로드가 토스 내역 보고 입금 확인한 사람 → 인스타 본계정인지 지웅이 확인 (2026-12-20)
+  const CL = D.entries.filter((e) => e.status === "paid" && /클로드/.test(e.method || "") && !e.igOk);
+  $("#claude").innerHTML = CL.length ? `<div class="box" style="border:2px solid #6b5bd6;background:#f3f0ff;margin-top:12px"><b style="font-size:16px">🤖 클로드가 입금 확인함 · 인스타 확인해 주세요 (${CL.length}명)</b><div class="muted sm" style="margin:4px 0 8px">인스타를 눌러 본계정인지 보고 'OK' 또는 '비계 제외'를 눌러요.</div>${CL.map((e) => `<div class="card" style="margin-top:8px"><div class="h"><big style="font-size:18px">${esc(e.depositor || "")}</big><b>${e.amount.toLocaleString()}원</b>${e.plan === "priority" ? `<span class="pill pri">우선</span>` : ""}</div>
+    <div class="meta"><a class="ig" href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" data-ig="${esc(e.insta)}" target="_blank" rel="noopener" style="font-size:17px;font-weight:900">@${esc(e.insta)} ↗</a> <span class="muted sm">· ${e.gender} ${e.mbti} · ${e.birth} · 확인 ${fmt(e.paidAt)}</span></div>
+    <div class="ct"><button class="btn g" data-igok="${e.id}" style="flex:1">본계정 OK</button><button class="btn r" data-igfake="${e.id}">비계 제외</button></div></div>`).join("")}</div>` : "";
+  document.querySelectorAll("[data-igok]").forEach((b) => b.onclick = async () => { b.closest(".card").remove(); try { await api("admin/last/igok", { id: b.dataset.igok }); } catch (er) { alert(er.message); } load(); });
+  document.querySelectorAll("[data-igfake]").forEach((b) => b.onclick = async () => { const e = D.entries.find((x) => x.id === b.dataset.igfake); if (!confirm(`@${e.insta}를 비계로 보고 매칭에서 뺄까요? 환불 목록(${e.amount.toLocaleString()}원)으로 가요.`)) return; try { await api("admin/last/cancel", { id: e.id, note: "비계 제외" }); } catch (er) { alert(er.message); } load(); });
+  $("#tDep").textContent = (W.filter((e) => e.claimedAt).length || W.length) + CL.length; $("#tDep").hidden = !(W.length + CL.length);
   $("#waiting").innerHTML = W.length ? W.map((e) => `<div class="card"><div class="h"><big style="font-size:20px">${esc(e.depositor)}</big><b style="font-size:17px">${e.amount.toLocaleString()}원</b>${e.plan === "priority" ? `<span class="pill pri">우선</span>` : ""}${e.claimedAt ? `<span class="pill paid">입금했어요 ${fmt(e.claimedAt)}</span>` : ""}${nameCnt[base(e.depositor)] > 1 ? `<span class="pill wait">같은 이름 ${nameCnt[base(e.depositor)]}명</span>` : ""}${e.status === "expired" ? `<span class="pill">기한 지남</span>` : ""}</div>
     <div class="meta muted sm">${e.gender} ${e.mbti} · ${e.birth} · <a class="ig" href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" data-ig="${esc(e.insta)}" target="_blank" rel="noopener">@${esc(e.insta)} ↗</a> · 신청 ${fmt(e.at)}</div>
     <div class="ct"><button class="btn g" data-dep="${e.id}" style="flex:1">입금 확인</button><button class="btn" data-rm="${e.id}">지우기</button></div></div>`).join("") : `<div class="box muted">입금 기다리는 신청 없음</div>`;
