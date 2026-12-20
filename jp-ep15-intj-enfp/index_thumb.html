@@ -1,7 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Inter',sans-serif;}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:'Noto Sans CJK JP',sans-serif;}
 #bg{position:absolute;inset:0}
 #c{position:absolute;inset:0;width:1080px;height:1920px}
 #ui{position:absolute;inset:0;overflow:hidden}
@@ -10,7 +10,7 @@ html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#000;fo
    5px 0 0 #111,-5px 0 0 #111,0 5px 0 #111,0 -5px 0 #111,
    4px 4px 0 #111,-4px 4px 0 #111,4px -4px 0 #111,-4px -4px 0 #111,
    0 10px 14px rgba(0,0,0,.35);}
-.cap{position:absolute;left:70px;right:70px;top:1250px;text-align:center;font-size:54px;line-height:1.32;letter-spacing:-0.5px;word-break:normal;white-space:pre-line}
+.cap{position:absolute;left:70px;right:70px;top:1250px;text-align:center;font-size:62px;line-height:1.32;letter-spacing:-0.5px;word-break:normal;white-space:pre-line}
 .tag{position:absolute;left:50%;transform:translateX(-50%);top:250px;background:#ffd84d;color:#3a2a00;font-weight:900;font-size:50px;padding:6px 26px;border-radius:16px}
 .title1{position:absolute;left:0;right:0;top:340px;text-align:center;font-size:130px;letter-spacing:-3px}
 .title2{position:absolute;left:0;right:0;top:500px;text-align:center;font-size:190px;letter-spacing:-6px;color:#9df2c8}
@@ -45,7 +45,7 @@ const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),anti
 renderer.setPixelRatio(1);renderer.setSize(W,H,false);
 renderer.outputColorSpace=THREE.SRGBColorSpace;
 const bgEl=document.getElementById('bg'),ui=document.getElementById('ui');
-const FONT='"Inter"';
+const FONT='"Noto Sans CJK JP"';
 const clamp01=x=>Math.max(0,Math.min(1,x));
 const ease=x=>{x=clamp01(x);return x*x*(3-2*x)};
 const pop=x=>{x=clamp01(x);if(x>=1)return 1;const c=1.70158*1.3;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
@@ -132,14 +132,14 @@ function addLights(scene,o={}){
   scene.add(new THREE.HemisphereLight(o.sky??0xffffff,o.ground??0x8a8070,o.hemi??1.6));
   const d=new THREE.DirectionalLight(o.sun??0xffffff,o.dir??1.6);d.position.set(...(o.dpos||[6,12,8]));scene.add(d);
 }
-// ===== [EN] #015 couples edition: INTJ boyfriend × ENFP girlfriend (한 커플 시점, 영어판) =====
+// ===== [JP] #015 相性編: INTJ彼氏 × ENFP彼女 (한 커플 시점, 일본어판) =====
 const C_J='#7a8cff', C_E='#ff8fc8';
 const JB={bg:'#e2e7ff',fg:'#26307a'}, EB={bg:'#ffe0f0',fg:'#8a1f5a'};
-const CAPS={"0": ["What if an INTJ boyfriend\nand an ENFP girlfriend\nwere a couple?", "The INTJ spent three months\nplanning his confession.", "He calculated the success rate,\nthe location, everything.", "Then, over coffee, the ENFP\nasked him out first.", "Three days after\nthey met."], "1": ["The INTJ plans\nevery date in advance.", "But for his girlfriend,\nhe adds one thing.", "Four free hours,\njust for spontaneity."], "2": ["The ENFP is having\na rough day.", "The INTJ brings\nthree solutions.", "She says, \"I need empathy,\nnot solutions!\"", "So that night, he studies\nhow to empathize.", "The next day, everything she says\ngets the same answer:\n\"That sounds rough.\""], "3": ["The ENFP takes him\nto her friends' party.", "His social battery\nlasts about an hour.", "She notices, and pretends\nto have a stomachache.", "And they escape together,\nhand in hand.", "She is a terrible actress."], "4": ["After a fight, the INTJ\nwrites an apology letter.", "Complete with a root cause\nanalysis and prevention plan.", "The ENFP is still furious...", "but it's so ridiculous,\nshe forgives him in ten seconds."], "5": ["The ENFP sends him\nforty-seven texts.", "The INTJ replies, \"Ok.\"", "Hurt, she secretly\nchecks his phone...", "and she's the only person\nwith notifications turned on."], "6": ["At 1 AM, the ENFP asks\na silly question.", "The INTJ already has\na ten-year plan.", "Down to the dog's name."]};
+const CAPS={"0": ["INTJの彼氏と\nENFPの彼女が\n付き合ったら？", "INTJは3か月前から\n告白の計画を練っていた。", "成功率も、場所も、\nぜんぶ計算ずみ。", "ところがカフェで、\nENFPのほうから\n先に告白した。", "出会って\n3か月目のことだった。"], "1": ["INTJは、デートの予定を\nぜんぶ事前に組む。", "そんな彼が、彼女のために\nひとつだけ足した。", "ノープランの自由時間、\n4時間。"], "2": ["ある日、ENFPが\nつらい一日を過ごした。", "INTJは、解決策を\n3つ持ってきた。", "彼女は言った。\n「解決じゃなくて、\n共感してほしいの！」", "その夜、INTJは\n共感のしかたを勉強した。", "次の日、何を言われても\n答えは同じ。\n「そっか、つらいね。」"], "3": ["ENFPが、友だちの飲み会に\n彼を連れていった。", "INTJの社交バッテリーは、\n1時間でほぼゼロ。", "INTJの限界に気づいた彼女は、\nおなかが痛いふりをした。", "そして二人は、\n手をつないで逃げ出した。", "彼女の演技は、\nぜんぜんダメだった。"], "4": ["ケンカのあと、INTJは\n謝罪文を書いてきた。", "原因分析と\n再発防止策つきで。", "ENFPは、\nまだ怒っている……。", "でも、おかしすぎて\n10秒で許してしまった。"], "5": ["ENFPが、LINEを\n47件送った。", "INTJの返事は、\n「りょ」。", "傷ついた彼女は、\nこっそり彼のスマホを見た……。", "すると、通知がオンなのは\n彼女のLINEだけだった。"], "6": ["夜中の1時、\nENFPが何気なく聞いた。", "INTJには、もう\n10年分の計画があった。", "犬の名前の候補まで、\nそろっていた。"]};
 // 음성의 실제 쉼 위치(silencedetect)로 맞춘 자막 시작 시각(음성 기준 초)
-const CAPT={"0": [0.0, 4.51, 7.81, 11.24, 14.72], "1": [0.0, 2.83, 5.27], "2": [0.0, 2.53, 4.86, 7.93, 10.33], "3": [0.0, 2.37, 4.8, 7.46, 9.87], "4": [0.0, 3.11, 6.32, 8.72], "5": [0.0, 2.89, 5.19, 7.62], "6": [0.0, 3.22, 6.11]};
+const CAPT={"0": [0, 4.04, 7.94, 10.7, 14.64], "1": [0, 3.45, 6.54], "2": [0, 3.17, 6.18, 10.09, 13.56], "3": [0, 3.27, 6.72, 10.59, 12.97], "4": [0, 3.11, 5.78, 7.89], "5": [0, 3.13, 5.17, 8.16], "6": [0, 3.4, 6.59]};
 const CAPW={};
-let LEAD=0.25,VOICE=[];
+let LEAD=0.1,VOICE=[];
 window.setTiming=(lead,voice)=>{LEAD=lead;VOICE=voice};
 function caption(si,t){
   const parts=CAPS[si];if(!parts)return;
@@ -198,7 +198,7 @@ const capAt=(si,i)=>LEAD+CAPT[si][i];
 .sheet td.y{width:150px;text-align:center;color:#1f7a4a;font-weight:900;background:#f2f8f4}
 .sheet tr.hd td{background:#e9f2ec;color:#557;font-weight:900;font-size:30px;text-align:center}
 .sheet tr.hi td{background:#fff4c2}
-.sheet .nm{display:inline-block;margin:0 10px;background:#ffd84d;border-radius:12px;padding:0 10px;color:#5a3a00;font-weight:900}
+.sheet .nm{display:inline-block;background:#ffd84d;border-radius:12px;padding:0 10px;color:#5a3a00;font-weight:900}
 .note{position:absolute;left:170px;right:170px;top:330px;height:620px;background:#fffef2;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.35);background-image:repeating-linear-gradient(#fffef2 0 68px,#c9d8f0 68px 71px);padding:40px 50px;box-sizing:border-box}
 .note .nt{font-size:46px;font-weight:900;color:#26307a;margin-bottom:30px}
 .note .big{font-size:76px;font-weight:900;color:#222;position:relative;display:inline-block;margin-top:10px}
@@ -293,7 +293,7 @@ function sofa(scene,x,z,col=0xa8c8e8,w=2.6){const g=new THREE.Group();const seat
 function plant(scene,x,z,s=1){const g=new THREE.Group();const pot=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.2,0.5,8),lamb(0xd98c6a));pot.position.y=0.25;g.add(pot);
   const lf=new THREE.Mesh(new THREE.IcosahedronGeometry(0.42,0),lamb(0x7cbf74));lf.position.y=0.85;g.add(lf);g.position.set(x,0,z);g.scale.setScalar(s);scene.add(g);return g}
 function titleUI(tagTxt){
-  ui.innerHTML=`<div class="tag">${tagTxt}</div><div class="title1 out" style="font-size:132px;top:330px;letter-spacing:-4px"><span style="color:${C_J}">INTJ</span><span style="font-size:90px">♂</span>×<span style="color:${C_E}">ENFP</span><span style="font-size:90px">♀</span></div><div class="title2 out" style="font-size:104px;top:520px;color:#fff">were a couple?</div>`;
+  ui.innerHTML=`<div class="tag">${tagTxt}</div><div class="title1 out" style="font-size:106px;top:330px;letter-spacing:-2px"><span style="color:${C_J}">INTJ</span><span style="font-size:68px">彼氏</span>×<span style="color:${C_E}">ENFP</span><span style="font-size:68px">彼女</span></div><div class="title2 out" style="font-size:130px;top:490px;color:#fff">カップルなら？</div>`;
   return [ui.querySelector('.tag'),ui.querySelector('.title1'),ui.querySelector('.title2')]}
 const bJ=(txt,o={})=>makeBubble(txt,{...JB,fs:o.fs||64,size:o.size||0.0042});
 const bE=(txt,o={})=>makeBubble(txt,{...EB,fs:o.fs||64,size:o.size||0.0042});
@@ -323,15 +323,15 @@ S[0]=()=>{
   const J=mkJ();J.position.set(-0.75,0,-0.05);J.rotation.y=Math.PI+0.25;sitPose(J);sA.add(J);stool(sA,-0.75,-0.05,0x5a5f88,0.5);
   const camA=new THREE.PerspectiveCamera(50,W/H,0.1,200);
   function slide(k,k2){const x=SL.x,w=800,h=480;x.fillStyle='#f7f8ff';x.fillRect(0,0,w,h);
-    x.fillStyle='#3a46a8';x.fillRect(0,0,w,74);x.fillStyle='#fff';x.font=`900 40px ${FONT}`;x.textBaseline='middle';x.textAlign='left';x.fillText('Confession Plan v12.pptx',26,38);
-    x.fillStyle='#26307a';x.font=`900 34px ${FONT}`;x.fillText('Success rate',36,116);
+    x.fillStyle='#3a46a8';x.fillRect(0,0,w,74);x.fillStyle='#fff';x.font=`900 40px ${FONT}`;x.textBaseline='middle';x.textAlign='left';x.fillText('告白プラン_v12.pptx',26,38);
+    x.fillStyle='#26307a';x.font=`900 34px ${FONT}`;x.fillText('成功率',36,116);
     const pct=Math.round(61+17*k);x.fillStyle='#e2335a';x.font=`900 92px ${FONT}`;x.fillText(pct+'%',36,210);
     x.strokeStyle='#c8cdf0';x.lineWidth=3;x.beginPath();x.moveTo(40,440);x.lineTo(400,440);x.moveTo(40,440);x.lineTo(40,270);x.stroke();
     const pts=[[50,420],[110,400],[170,405],[230,370],[290,350],[350,320],[395,285]];const n=Math.max(1,Math.round(k*(pts.length-1)));
     x.strokeStyle='#7a8cff';x.lineWidth=9;x.lineJoin='round';x.beginPath();x.moveTo(...pts[0]);for(let i=1;i<=n;i++)x.lineTo(...pts[i]);x.stroke();
     x.fillStyle='#e2335a';x.beginPath();x.arc(...pts[n],11,0,7);x.fill();
-    x.fillStyle='#26307a';x.font=`900 34px ${FONT}`;x.fillText('Location',450,116);
-    ['① Riverside Park','② Art museum','③ Fav café'].forEach((s,i)=>{if(k2>i/3+0.05){x.fillStyle=i===0?'#fff4c2':'#eef0ff';rr(x,440,150+i*92,320,72,18);x.fill();x.fillStyle='#333';x.font=`900 36px ${FONT}`;x.fillText(s,462,187+i*92)}});
+    x.fillStyle='#26307a';x.font=`900 34px ${FONT}`;x.fillText('場所候補',450,116);
+    ['① 河川敷','② 展覧会','③ 駅前のカフェ'].forEach((s,i)=>{if(k2>i/3+0.05){x.fillStyle=i===0?'#fff4c2':'#eef0ff';rr(x,440,150+i*92,320,72,18);x.fill();x.fillStyle='#333';x.font=`900 36px ${FONT}`;x.fillText(s,462,187+i*92)}});
     SL.t.needsUpdate=true}
   // B: 카페 (낮)
   const sB=new THREE.Scene();addLights(sB,{hemi:1.7,dir:1.2,dpos:[4,9,9]});
@@ -348,22 +348,22 @@ S[0]=()=>{
   for(const s of[-1,1]){const ch=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.08,0.5),lamb(0x8a6a4a));ch.position.set(s*0.95,0.48,0.1);sB.add(ch)}
   const E=mkE();E.position.set(-0.9,0,0.1);E.rotation.y=Math.PI/2-0.45;sitPose(E);sB.add(E);
   const J2=mkJ();J2.position.set(0.9,0,0.1);J2.rotation.y=-Math.PI/2+0.45;sitPose(J2);sB.add(J2);
-  const eq=bE('Wanna just date?',{fs:62,size:0.0028});eq.position.set(-0.45,1.85,0.4);sB.add(eq);
-  const ja=bJ('…Yes.',{fs:72,size:0.0034});ja.position.set(0.7,2.0,0.4);sB.add(ja);
+  const eq=bE('もう付き合っちゃう？',{fs:62,size:0.0028});eq.position.set(-0.45,1.85,0.4);sB.add(eq);
+  const ja=bJ('…うん。',{fs:72,size:0.0034});ja.position.set(0.7,2.0,0.4);sB.add(ja);
   // 머릿속 PPT (생각 구름)
   const th=new THREE.Group();th.position.set(0.75,2.75,0.1);sB.add(th);
   const thm=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true});
   for(const[px,py,s]of[[-0.42,-0.5,0.06],[-0.3,-0.36,0.09]]){const pf=new THREE.Mesh(new THREE.SphereGeometry(s,12,8),thm);pf.position.set(px,py,0);th.add(pf)}
   const pptT=canvasTex(640,400,(x,w,h)=>{x.fillStyle='#fff';rr(x,0,0,w,h,30);x.fill();x.fillStyle='#3a46a8';rr(x,0,0,w,70,30);x.fill();x.fillRect(0,40,w,30);
-    x.fillStyle='#fff';x.font=`900 36px ${FONT}`;x.textBaseline='middle';x.fillText('Confession Plan v12',24,36);
+    x.fillStyle='#fff';x.font=`900 36px ${FONT}`;x.textBaseline='middle';x.fillText('告白プラン v12',24,36);
     x.fillStyle='#e2335a';x.font=`900 70px ${FONT}`;x.fillText('78%',30,160);x.strokeStyle='#7a8cff';x.lineWidth=10;x.beginPath();x.moveTo(40,340);x.lineTo(120,320);x.lineTo(200,300);x.lineTo(280,250);x.stroke();
-    x.fillStyle='#333';x.font=`900 34px ${FONT}`;['D-day: Day 90','Spot: Riverside Park','47 lines prepared'].forEach((s,i)=>x.fillText(s,330,150+i*70))});
+    x.fillStyle='#333';x.font=`900 34px ${FONT}`;['Dデー: 90日目','場所: 河川敷','セリフ47個 準備ずみ'].forEach((s,i)=>x.fillText(s,330,150+i*70))});
   const halves=[];for(const side of[0,1]){const g=new THREE.PlaneGeometry(0.6,0.75);const uv=g.attributes.uv;for(let i=0;i<uv.count;i++)uv.setX(i,uv.getX(i)*0.5+side*0.5);
     const m=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:pptT,transparent:true,side:THREE.DoubleSide}));m.position.set(side?0.3:-0.3,0,0);const hg=new THREE.Group();hg.add(m);th.add(hg);halves.push(hg)}
-  const crash=labelSprite('CRASH',{bg:'#ffd84d',fg:'#6a4300',fs:60,size:0.0034});crash.position.set(0.8,2.3,0.5);sB.add(crash);
+  const crash=labelSprite('ガラガラ',{bg:'#ffd84d',fg:'#6a4300',fs:60,size:0.0034});crash.position.set(0.8,2.3,0.5);sB.add(crash);
   const hs=sprinkleHearts(sB,7,r,{x:0,w:1.6,z:0.4,size:0.003});
   const camB=new THREE.PerspectiveCamera(50,W/H,0.1,200);
-  const [tag,t1,t2]=titleUI('What if');
+  const [tag,t1,t2]=titleUI('相性編');
   const ch=chip('',230);ch.style.fontSize='52px';
   const CUT=capAt(0,3)-0.15,ASK=capAt(0,3)+0.75,CR=ASK+0.7,YES=capAt(0,4)+1.2;
   return t=>{
@@ -374,13 +374,13 @@ S[0]=()=>{
     if(t<CUT){
       bgEl.style.background='linear-gradient(#141a3e,#262d66 60%,#38397a)';
       slide(ease((t-capAt(0,1))/2.8),ease((t-capAt(0,2)+0.1)/1.6));
-      const tc=capAt(0,1);if(t<tc-0.05){ch.style.opacity=0}else{const d=Math.max(1,Math.min(87,Math.round(1+86*ease((t-tc)/2.4))));ch.textContent=`Confession prep · Day ${d}`;chipPop(ch,t,tc)}
+      const tc=capAt(0,1);if(t<tc-0.05){ch.style.opacity=0}else{const d=Math.max(1,Math.min(87,Math.round(1+86*ease((t-tc)/2.4))));ch.textContent=`告白準備 ${d}日目`;chipPop(ch,t,tc)}
       const u=J.userData;u.arms.forEach((a,i)=>{a.rotation.x=-1.25+Math.sin(t*14+i*2)*0.12});u.head.rotation.x=-0.05;
       const k=ease((t-capAt(0,1)+0.3)/3.5);camA.position.set(1.45-k*0.3,2.25-k*0.05,3.6-k*0.8);camA.lookAt(-0.35,2.05-k*0.1,-1.0);
       caption(0,t);renderer.render(sA,camA);
     }else{const lt=t-CUT;
       bgEl.style.background='linear-gradient(#bfe3ff,#e8f6ff 55%,#f6fbff)';
-      ch.textContent=t<YES+0.2?'Known her 3 days':'Known her 3 days · Plan used: 0 times';chipPop(ch,t<YES+0.2?lt:t-YES-0.2,0.02);
+      ch.textContent=t<YES+0.2?'出会って3か月':'出会って3か月・プラン使用 0回';chipPop(ch,t<YES+0.2?lt:t-YES-0.2,0.02);
       const eu=E.userData;eu.arms[0].rotation.x=-1.0;eu.arms[1].rotation.x=t<ASK?-1.2+Math.sin(t*3)*0.05:-1.0;eu.head.rotation.z=t>ASK?0.15:0;eu.head.rotation.x=t<ASK?0.12:-0.05;
       scaleBubble(eq,pop((t-ASK)/0.25));
       // 생각 구름 PPT: 처음엔 둥둥 → 고백 듣고 흔들리다 두 동강 나며 떨어짐
@@ -410,24 +410,24 @@ S[1]=()=>{
   // 바다 광고판
   const bill=canvasTex(900,560,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#8fd8ff');g.addColorStop(0.55,'#d6f3ff');g.addColorStop(0.56,'#3aa0e0');g.addColorStop(1,'#2a7fc0');c.fillStyle=g;rr(c,0,0,w,h,30);c.fill();
     c.fillStyle='#fff2a8';c.beginPath();c.arc(720,130,70,0,7);c.fill();c.strokeStyle='#fff';c.lineWidth=10;for(let i=0;i<3;i++){c.beginPath();for(let xx=40;xx<w-40;xx+=10)c.lineTo(xx,360+i*60+Math.sin(xx/40)*10);c.stroke()}
-    c.fillStyle='#ffffff';c.strokeStyle='#1d4a80';c.lineWidth=14;c.font=`900 120px ${FONT}`;c.textAlign='center';c.strokeText('Beach Day',w/2,250);c.fillText('Beach Day',w/2,250);
-    c.font=`900 44px ${FONT}`;c.lineWidth=10;c.strokeText('2 hrs by train',w/2,500);c.fillText('2 hrs by train',w/2,500)});
+    c.fillStyle='#ffffff';c.strokeStyle='#1d4a80';c.lineWidth=14;c.font=`900 120px ${FONT}`;c.textAlign='center';c.strokeText('夏の海',w/2,250);c.fillText('夏の海',w/2,250);
+    c.font=`900 50px ${FONT}`;c.lineWidth=10;c.strokeText('電車で2時間！',w/2,500);c.fillText('電車で2時間！',w/2,500)});
   const bd=new THREE.Mesh(new THREE.PlaneGeometry(3.6,2.24),new THREE.MeshBasicMaterial({map:bill}));bd.position.set(0.4,3.6,-2.15);scene.add(bd);
   const bf=new THREE.Mesh(new THREE.BoxGeometry(3.8,2.44,0.1),lamb(0xffffff));bf.position.set(0.4,3.6,-2.22);scene.add(bf);
   for(const s of[-1,1]){const tr=new THREE.Group();const tt=new THREE.Mesh(new THREE.CylinderGeometry(0.1,0.14,1.4,6),lamb(0x7a5a3c));tt.position.y=0.7;tr.add(tt);const cr=new THREE.Mesh(new THREE.IcosahedronGeometry(0.8,0),lamb(0x6fae6a));cr.position.y=1.9;tr.add(cr);tr.position.set(s*3.4+0.4,0,-1.2);scene.add(tr)}
   const E=mkE();scene.add(E);const J=mkJ();scene.add(J);
   const watch=new THREE.Mesh(new THREE.BoxGeometry(0.14,0.06,0.15),lamb(0xd8d8e0));holdObj(J,0,watch,-0.5,0.0);
-  const eb=bE('Whoa!! Beach time!!',{fs:62,size:0.003});scene.add(eb);
-  const jb=bJ('…Free time. Let\'s go.',{fs:58,size:0.0026});scene.add(jb);
+  const eb=bE('あっ!! 海行こう!!',{fs:62,size:0.003});scene.add(eb);
+  const jb=bJ('…今、自由時間だな。行こう。',{fs:58,size:0.0026});scene.add(jb);
   const hs=sprinkleHearts(scene,8,r,{x:0.2,w:1.6,z:0.6,size:0.003});
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200);
-  const card=el(`<div class="card" style="top:300px"><div class="ct">Today's date plan<small>by INTJ</small></div>
-    <div class="crow"><span class="tm">11:00 AM</span>Art museum<span class="ok">Booked ✔</span></div>
-    <div class="crow"><span class="tm">1:00 PM</span>Pasta place<span class="ok">Booked ✔</span></div>
-    <div class="crow free"><span class="tm">2-6 PM</span>Free time (spontaneity)</div>
-    <div class="crow"><span class="tm">7:00 PM</span>Dinner + walk<span class="ok">Booked ✔</span></div></div>`);
+  const card=el(`<div class="card" style="top:300px"><div class="ct">今日のデートコース<small>by INTJ</small></div>
+    <div class="crow"><span class="tm">11:00</span>展覧会<span class="ok">予約 ✔</span></div>
+    <div class="crow"><span class="tm">13:00</span>パスタの名店<span class="ok">予約 ✔</span></div>
+    <div class="crow free"><span class="tm">14-18時</span>自由時間（即興用）</div>
+    <div class="crow"><span class="tm">19:00</span>夕食＋散歩<span class="ok">予約 ✔</span></div></div>`);
   const rows=[...card.querySelectorAll('.crow')];
-  const card2=el(`<div class="card" style="top:330px;padding:18px 26px"><div class="crow free" style="font-size:46px"><span class="tm" style="font-size:44px">2-6 PM</span>Free time<span class="ok" style="color:#c2307a">Now ✔</span></div></div>`);
+  const card2=el(`<div class="card" style="top:330px;padding:18px 26px"><div class="crow free" style="font-size:46px"><span class="tm" style="font-size:44px">14-18時</span>自由時間<span class="ok" style="color:#c2307a">今 ✔</span></div></div>`);
   const ch=chip('',230);ch.style.fontSize='52px';
   const ASK=capAt(1,1)+0.1,WT=ASK+0.7,FREE=capAt(1,2)+0.05,GO=FREE+0.55,JMP=GO+0.9;
   return t=>{
@@ -436,7 +436,7 @@ S[1]=()=>{
     rows.forEach((rw,i)=>{const k=pop((t-0.45-i*0.32)/0.25);rw.style.transform=`scale(${k})`;rw.style.opacity=clamp01((t-0.45-i*0.32)/0.08)});
     rows[2].style.boxShadow=t>1.6&&t<ASK?`0 0 0 ${4+3*Math.sin(t*10)}px #ff8fc8`:'none';
     popEl(card2,t,FREE);card2.style.display=t<FREE?'none':'block';card2.style.transform+=` rotate(${Math.sin(t*6)*1.2}deg)`;
-    if(t<WT-0.05)ch.style.opacity=0;else{ch.textContent=t<JMP?'PM 2:00':'Spontaneous date: going to plan';chipPop(ch,t<JMP?t-WT:t-JMP,0)}
+    if(t<WT-0.05)ch.style.opacity=0;else{ch.textContent=t<JMP?'PM 2:00':'即興デート：計画どおり進行中';chipPop(ch,t<JMP?t-WT:t-JMP,0)}
     // 걷기 → 멈춤
     const wk=Math.min(t,ASK-0.2);const cx=-2.2+wk*0.62;
     const walking=t<ASK-0.2;
@@ -478,13 +478,13 @@ S[2]=()=>{
     const wh=new THREE.Mesh(new THREE.SphereGeometry(0.06,8,6),lamb(0x333));wh.position.set(s*0.6,0.06,-0.05);board.add(wh)}
   board.rotation.y=-0.35;sA.add(board);
   function drawWB(k){const x=WB.x,w=700,h=520;x.fillStyle='#ffffff';x.fillRect(0,0,w,h);x.textBaseline='middle';
-    x.fillStyle='#e2335a';x.font=`900 62px ${FONT}`;x.fillText('Solutions',40,70);x.fillRect(40,110,200*clamp01(k*3),8);
-    const L=['① Quit','② Record calls','③ Report to HR'];x.font=`900 64px ${FONT}`;x.fillStyle='#26307a';
+    x.fillStyle='#e2335a';x.font=`900 62px ${FONT}`;x.fillText('解決策',40,70);x.fillRect(40,110,200*clamp01(k*3),8);
+    const L=['① 転職する','② 会話を録音','③ 人事に報告'];x.font=`900 64px ${FONT}`;x.fillStyle='#26307a';
     L.forEach((s,i)=>{const kk=clamp01(k*3-i);if(kk<=0)return;x.save();x.beginPath();x.rect(0,150+i*115,40+620*kk,115);x.clip();x.fillText(s,50,210+i*115);x.restore()});
     WB.t.needsUpdate=true}
   const tears=[0,1,2,3].map(()=>{const d=drop();sA.add(d);return d});
-  const e1=bE('My manager just…',{fs:60,size:0.0028});e1.position.set(-0.2,1.95,-0.3);sA.add(e1);
-  const e2=bE('Empathy, not solutions!!',{fs:66,size:0.003});e2.position.set(0.05,2.0,-0.2);sA.add(e2);
+  const e1=bE('課長がまた私に…',{fs:60,size:0.0028});e1.position.set(-0.2,1.95,-0.3);sA.add(e1);
+  const e2=bE('共感してほしいの!!',{fs:66,size:0.0033});e2.position.set(0.05,2.0,-0.2);sA.add(e2);
   const j1=bJ('…!',{fs:80,size:0.0044});j1.position.set(1.25,2.45,0);sA.add(j1);
   const camA=new THREE.PerspectiveCamera(50,W/H,0.1,200);
   // B: 새벽 책상 공부
@@ -493,10 +493,10 @@ S[2]=()=>{
   const dl=glowSprite('rgba(255,220,160,1)',3.4);dl.position.set(0.7,1.5,-0.9);sB.add(dl);
   const dlamp=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.25,10,1,true),lamb(0xffe2b0));dlamp.position.set(0.7,1.5,-0.95);dlamp.rotation.z=0.5;sB.add(dlamp);
   for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.09,0.3),lamb([0xff9fcf,0x7a8cff,0xffd84d,0x9df2c8,0xffffff][i]));b.position.set(-0.75,1.04+i*0.09,-0.9);b.rotation.y=(r()-0.5)*0.4;sB.add(b)}
-  const bkT=signPlane('Empathy 101',0.5,0.14,{bg:'#ff9fcf',fg:'#fff',r:6,fs:40});bkT.rotation.x=-Math.PI/2;bkT.position.set(-0.75,1.5,-0.9);sB.add(bkT);
+  const bkT=signPlane('共感トーク術',0.5,0.14,{bg:'#ff9fcf',fg:'#fff',r:6,fs:40});bkT.rotation.x=-Math.PI/2;bkT.position.set(-0.75,1.5,-0.9);sB.add(bkT);
   const J2=mkJ();J2.position.set(0,0,-0.1);J2.rotation.y=Math.PI;sitPose(J2);sB.add(J2);stool(sB,0,-0.1,0x5a5f88,0.5);
   const camB=new THREE.PerspectiveCamera(50,W/H,0.1,200);
-  const note=el(`<div class="note"><div class="nt">Empathy Study Notes · INTJ</div><div class="big">Empathy = "That sounds rough"<div class="ul"></div></div><div class="sm">* No solutions allowed</div><div class="sm" style="margin-top:14px">* Facial expression: serious</div></div>`);
+  const note=el(`<div class="note"><div class="nt">共感の勉強ノート・INTJ</div><div class="big">共感 =「そっか」<div class="ul"></div></div><div class="sm">※ 解決策は言わない</div><div class="sm" style="margin-top:14px">※ 表情：まじめに</div></div>`);
   const ul=note.querySelector('.ul'),sms=[...note.querySelectorAll('.sm')];
   // C: 다음 날 (낮) — "그랬구나." x5
   const sC=new THREE.Scene();addLights(sC,{hemi:1.7,dir:1.2,dpos:[4,9,9]});room(sC,{floor:0xdcc0a0,wall:0xfff0e0});
@@ -505,10 +505,10 @@ S[2]=()=>{
   plant(sC,2.0,-1.0,0.9);
   const E3=mkE();E3.position.set(-0.6,0,0.1);E3.rotation.y=0.6;sC.add(E3);
   const J3=mkJ();J3.position.set(0.65,0,0.1);J3.rotation.y=-0.6;sC.add(J3);
-  const EL=['Spilled my coffee','Missed the bus','Package never came','I\'m hungry','Do I look cute?'];
-  const ce=bE(EL[0],{fs:54,size:0.0021});ce.position.set(-0.3,1.85,0.4);sC.add(ce);
-  const cj=bJ('That sounds rough.',{fs:54,size:0.0019});cj.position.set(0.2,2.3,0.4);sC.add(cj);
-  const lol=bE('LOL STOP',{fs:74,size:0.0034});lol.position.set(-0.25,1.95,0.4);sC.add(lol);
+  const EL=['コーヒーこぼした','バス乗り遅れた','荷物が届かない','おなかすいた','私、今日かわいい？'];
+  const ce=bE(EL[0],{fs:60,size:0.0024});ce.position.set(-0.25,1.85,0.4);sC.add(ce);
+  const cj=bJ('そっか、つらいね。',{fs:64,size:0.0025});cj.position.set(0.4,2.3,0.4);sC.add(cj);
+  const lol=bE('ちょっとｗｗ',{fs:70,size:0.0027});lol.position.set(-0.2,1.95,0.4);sC.add(lol);
   const camC=new THREE.PerspectiveCamera(50,W/H,0.1,200);
   const ch=chip('',230);ch.style.fontSize='52px';
   const WIN=capAt(2,1)+0.05,ANG=capAt(2,2)+0.05,CB=capAt(2,3)-0.15,CC=capAt(2,4)-0.1;
@@ -525,12 +525,12 @@ S[2]=()=>{
         tears.forEach((d,i)=>{const s=i%2?1:-1;const lt=((t*1.4+i*0.37)%1);d.visible=true;d.position.set(-0.6+0.17*s*0.8+s*0.04,1.52-lt*0.45,-0.42);d.scale.setScalar(0.8)});}
       else{eFace(E,'puff');eyesClose(E,0);eu.head.rotation.x=-0.05;tears.forEach(d=>d.visible=false);eu.arms.forEach((a,i)=>{a.rotation.x=-2.4+Math.sin(t*14+i)*0.25;a.rotation.z=i?0.4:-0.4});eu.hip.position.y=0.56+Math.abs(Math.sin(t*10))*0.03}
       scaleBubble(e1,pop((t-0.25)/0.25)*(1-ease((t-ANG+0.2)/0.2)));scaleBubble(e2,pop((t-ANG)/0.25));scaleBubble(j1,pop((t-ANG-0.55)/0.22));
-      if(t<WIN+1.1)ch.style.opacity=0;else{ch.textContent='3 solutions · 0 empathy';chipPop(ch,t,WIN+1.1)}
+      if(t<WIN+1.1)ch.style.opacity=0;else{ch.textContent='解決策 3つ・共感 0';chipPop(ch,t,WIN+1.1)}
       camA.position.set(0.3,2.0,6.3-t*0.08);camA.lookAt(0.3,1.75,-0.5);
       caption(2,t);renderer.render(sA,camA);
     }else if(t<CC){const lt=t-CB;
       bgEl.style.background='linear-gradient(#0e1230,#1f2558 60%,#2c2c66)';
-      ch.textContent='2:00 AM · studying empathy';chipPop(ch,lt,0.02);
+      ch.textContent='AM 2:00・共感を勉強中';chipPop(ch,lt,0.02);
       popEl(note,t,CB+0.1);ul.style.width=(clamp01((lt-0.5)/0.5)*100)+'%';sms.forEach((s,i)=>s.style.opacity=clamp01((lt-0.9-i*0.35)/0.15));
       J2.userData.arms.forEach((a,i)=>a.rotation.x=-1.2+Math.sin(t*12+i*3)*0.1);J2.userData.head.rotation.x=0.25;
       camB.position.set(0.9,2.1,2.7);camB.lookAt(0,1.4,-0.8);
@@ -539,9 +539,9 @@ S[2]=()=>{
       bgEl.style.background='linear-gradient(#ffd6c8,#ffeede 55%,#fff6ee)';
       const i=Math.min(4,Math.floor((t-P0)/STEP));const ph=t-P0-i*STEP;
       const n=t<P0+0.3?0:Math.min(5,Math.floor((t-P0-0.3)/STEP)+1);
-      ch.textContent=`"That sounds rough" x${n}`;chipPop(ch,lt,0.02);
+      ch.textContent=`「そっか」 ${n}回`;chipPop(ch,lt,0.02);
       const end=P0+5*STEP+0.05;
-      if(t<end){if(i!==lastE&&i>=0){lastE=i;setBubble(ce,EL[i],{...EB,fs:54,size:0.0021})}
+      if(t<end){if(i!==lastE&&i>=0){lastE=i;setBubble(ce,EL[i],{...EB,fs:60,size:0.0024})}
         scaleBubble(ce,t<P0?0:pop(ph/0.18));scaleBubble(cj,t<P0+0.3?0:pop((ph-0.3)/0.15));scaleBubble(lol,0);
         J3.userData.head.rotation.z=0;J3.userData.hip.position.y=0.8;
         eFace(E3,'smile');E3.userData.hip.position.y=0.8;
@@ -578,12 +578,12 @@ S[3]=()=>{
     const col=charging?'#3ccf6e':lv>0.5?'#3ccf6e':lv>0.2?'#ffc23d':'#ff4a5a';
     if(!(blink&&Math.floor(blink*4)%2)){x.fillStyle=col;rr(x,22,34,Math.max(16,288*lv),108,20);x.fill()}
     x.fillStyle='#222';x.font=`900 64px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText((charging?'⚡':'')+Math.round(lv*100)+'%',166,90);BT.t.needsUpdate=true}
-  const fbs=['LOLOLOL','No way!!','Cheers~!','Next bar?','Shots!!','Selfie!!'].map((s,i)=>{const b=makeBubble(s,{bg:['#fff4c2','#d9fbe9','#ece2ff','#d6ecff','#ffe0f0','#fff4c2'][i],fg:'#3a3a4a',fs:58,size:0.003});scene.add(b);return b});
+  const fbs=['ｗｗｗｗｗ','マジで!!','かんぱ〜い！','二次会行く？','カラオケ行こ!!','写真撮ろ!!'].map((s,i)=>{const b=makeBubble(s,{bg:['#fff4c2','#d9fbe9','#ece2ff','#d6ecff','#ffe0f0','#fff4c2'][i],fg:'#3a3a4a',fs:58,size:0.003});scene.add(b);return b});
   const FBP=[[-1.15,1.95],[-0.75,2.3],[0.05,2.2],[0.45,1.9],[-0.35,2.62],[-1.05,2.7]];
   const q1=makeBubble('…?',{bg:'#fff',fg:'#3a3a4a',fs:62,size:0.0034});q1.position.set(-0.95,2.0,-0.9);scene.add(q1);
-  const q2=makeBubble('Are you even sick?',{bg:'#fff',fg:'#3a3a4a',fs:56,size:0.003});q2.position.set(-0.2,2.4,-1.3);scene.add(q2);
+  const q2=makeBubble('本当におなか痛い人？',{bg:'#fff',fg:'#3a3a4a',fs:56,size:0.003});q2.position.set(-0.2,2.4,-1.3);scene.add(q2);
   const look=bE('…!',{fs:70,size:0.0038});scene.add(look);
-  const sick=bE('Ow… stomachache, gotta go~',{fs:58,size:0.0032});scene.add(sick);
+  const sick=bE('いたた…おなか痛いから先帰るね〜',{fs:58,size:0.0032});scene.add(sick);
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200);
   const ch=chip('',230);ch.style.fontSize='52px';
   const B0=0.5,B1=capAt(3,1)+2.3,LK=capAt(3,2)+0.0,ACT=LK+0.45,LEAVE=capAt(3,3)+0.05,BAD=capAt(3,4)+0.0;
@@ -617,7 +617,7 @@ S[3]=()=>{
       eu.hip.position.y=0.8+Math.abs(Math.sin(t*7))*0.18;eu.arms[1].rotation.x=-0.5;ju.arms[0].rotation.x=-0.5;
     }else{E.position.set(-0.5+(t>ACT?ease((t-ACT)/0.4)*1.65:0),0,0.25)}
     bat.position.set(J.position.x,J.position.y+(t<LEAVE?2.35:2.6),J.position.z);
-    if(t<capAt(3,1)-0.05)ch.style.opacity=0;else{ch.textContent=t<BAD?'Friends hangout · 1 hour in':'Acting skills: 0/10 · Recharging';chipPop(ch,t<BAD?t-capAt(3,1)+0.05:t-BAD,0)}
+    if(t<capAt(3,1)-0.05)ch.style.opacity=0;else{ch.textContent=t<BAD?'友だちの集まり 1時間目':'演技力 0点・充電中';chipPop(ch,t<BAD?t-capAt(3,1)+0.05:t-BAD,0)}
     cam.position.set(0.4,3.0,7.6-t*0.06);cam.lookAt(0.4,1.55,-0.5);
     caption(3,t);renderer.render(scene,cam);
   };
@@ -635,19 +635,19 @@ S[4]=()=>{
   const E=mkE();E.position.set(-0.4,0,-0.1);sitPose(E);E.userData.hip.position.y=0.42;E.userData.legs.forEach(l=>l.rotation.x=-1.4);scene.add(E);
   const J=mkJ();scene.add(J);
   const stack=new THREE.Group();for(let i=0;i<3;i++){const pg=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.56,0.01),lamb(0xffffff));pg.position.set(i*0.02,-i*0.02,-i*0.012);stack.add(pg)}
-  const tx=signPlane('Apology',0.36,0.12,{bg:'#fff',fg:'#222',r:2,fs:40,line:'#fff'});tx.position.set(0,0.18,0.008);stack.add(tx);
+  const tx=signPlane('謝罪文',0.36,0.12,{bg:'#fff',fg:'#222',r:2,fs:40,line:'#fff'});tx.position.set(0,0.18,0.008);stack.add(tx);
   scene.add(stack);
-  const hmph=bE('Hmph!',{fs:80,size:0.0034});hmph.position.set(-0.35,1.75,0.1);scene.add(hmph);
+  const hmph=bE('ふん！',{fs:80,size:0.0034});hmph.position.set(-0.35,1.75,0.1);scene.add(hmph);
   const dots=bE('…',{fs:80,size:0.0034});dots.position.set(-0.3,1.75,0.1);scene.add(dots);
-  const lol=bE('LOL what is this??',{fs:66,size:0.003});lol.position.set(-0.1,1.85,0.2);scene.add(lol);
-  const sorry=bJ('…I wrote an apology.',{fs:60,size:0.0029});sorry.position.set(0.45,2.4,0.2);scene.add(sorry);
+  const lol=bE('ｗｗｗ何これ',{fs:66,size:0.003});lol.position.set(-0.1,1.85,0.2);scene.add(lol);
+  const sorry=bJ('…謝罪文です。',{fs:60,size:0.0029});sorry.position.set(0.45,2.4,0.2);scene.add(sorry);
   const hs=sprinkleHearts(scene,8,r,{x:0.0,w:1.6,z:0.3,size:0.003});
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200);
   const paper=el(`<div style="position:absolute;inset:0;pointer-events:none"><div class="paper back" style="transform:translate(34px,-24px) rotate(4deg)"></div><div class="paper back" style="transform:translate(18px,-12px) rotate(2deg)"></div>
-   <div class="paper" id="pp"><h1>APOLOGY</h1><div class="sub">By: INTJ · 3 pages</div>
-   <div class="ln" id="l1">1. Root Cause Analysis</div><div class="bars" id="bb"><div style="height:40%"></div><div style="height:65%"></div><div style="height:100%;background:#ff5a7a"></div></div>
-   <div class="ln" id="l2">2. My 3 Mistakes</div><div class="tx" id="t2">· Slow replies · Stiff tone · Forgot anniversary</div>
-   <div class="ln" id="l3">3. Prevention Plan</div><div class="tx" id="t3">· Anniversary added to calendar ✔<br>· Reply within 30 min</div><div class="pg">1 / 3</div></div></div>`);
+   <div class="paper" id="pp"><h1>謝罪文</h1><div class="sub">作成者：INTJ・全3枚</div>
+   <div class="ln" id="l1">1. 原因分析</div><div class="bars" id="bb"><div style="height:40%"></div><div style="height:65%"></div><div style="height:100%;background:#ff5a7a"></div></div>
+   <div class="ln" id="l2">2. 私のミス3つ</div><div class="tx" id="t2">・返信が遅い ・口調が固い ・記念日を勘違い</div>
+   <div class="ln" id="l3">3. 再発防止策</div><div class="tx" id="t3">・記念日をカレンダー登録ずみ ✔<br>・返信は30分以内の原則<br>・口調をやわらかく（検討中）</div><div class="pg">1 / 3</div></div></div>`);
   const pp=paper.querySelector('#pp');const parts=['#l1','#bb','#l2','#t2','#l3','#t3'].map(s=>paper.querySelector(s));
   const bars=[...paper.querySelectorAll('#bb div')];
   const ch=chip('',230);ch.style.fontSize='52px';
@@ -678,7 +678,7 @@ S[4]=()=>{
     if(t>PA){const k=pop((t-PA)/0.3),o=ease((t-PB)/0.35);paper.style.transform=`translateY(${o*900}px) scale(${0.6+0.4*k})`;paper.style.opacity=clamp01((t-PA)/0.1)*(1-o)}
     const lt=t-PA;parts.forEach((p,i)=>{const s=0.25+i*0.3;p.style.opacity=clamp01((lt-s)/0.1);p.style.transform=`scale(${0.9+0.1*pop((lt-s)/0.2)})`});
     bars.forEach((b,i)=>b.style.transform=`scaleY(${ease((lt-0.6-i*0.12)/0.3)})`),bars.forEach(b=>b.style.transformOrigin='50% 100%');
-    if(t<PB+0.2)ch.style.opacity=0;else{ch.textContent=t<LOL+0.3?'3-page apology · reading':'3-page apology · forgiven in 10 sec';chipPop(ch,t<LOL+0.3?t-PB-0.2:t-LOL-0.3,0)}
+    if(t<PB+0.2)ch.style.opacity=0;else{ch.textContent=t<LOL+0.3?'謝罪文3枚・熟読中':'謝罪文3枚・許すまで10秒';chipPop(ch,t<LOL+0.3?t-PB-0.2:t-LOL-0.3,0)}
     updHearts(hs,t,LOL+0.4,1.7,1.5);
     cam.position.set(0.25,2.0,6.1-t*0.08);cam.lookAt(0.25,1.55,-0.1);
     caption(4,t);renderer.render(scene,cam);
@@ -698,14 +698,14 @@ S[5]=()=>{
   const wow=bE('…!!',{fs:84,size:0.0032});scene.add(wow);
   const hs=sprinkleHearts(scene,8,r,{x:-0.2,w:1.4,z:0.2,size:0.003});
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200);
-  const MS=[['lolololol'],['what did you eat for lunch?'],['pic','#ffd9a8'],['look at this cat!!'],['pic','#d8d0c8'],['he is SO cute'],['what are you doing??'],['busy?'],['I\'m on the bus!'],['guy next to me is snoring lol'],['miss you~'],['reply!!!']];
+  const MS=[['ｗｗｗｗｗｗ'],['お昼なに食べた？'],['pic','#ffd9a8'],['見て！ねこ!!'],['pic','#d8d0c8'],['かわいすぎる〜'],['なにしてるの？？'],['忙しい？'],['今バス！'],['隣の人いびきｗｗｗ'],['会いたいなぁ〜'],['返信してー！！！']];
   const kp=el(`<div class="kphone" style="top:300px;height:900px"><div class="kscr"><div class="khd">INTJ</div><div class="kms"></div></div></div>`);
   const kms=kp.querySelector('.kms');
   const rowsK=MS.map(m=>{const d=document.createElement('div');d.className='krw me';d.innerHTML=m[0]==='pic'?`<div class="kpic" style="background:${m[1]}"></div>`:`<div class="kb">${m[0]}</div>`;kms.appendChild(d);return d});
-  const rep=document.createElement('div');rep.className='krw';rep.innerHTML=`<div class="kav" style="background:${C_J}"></div><div class="kb kbig">ok.</div>`;kms.appendChild(rep);
-  const thought=el(`<div class="clock" style="top:200px;background:#ffe0f0;color:#8a1f5a;font-size:50px">(…does he even love me?)</div>`);
-  const sp=el(`<div class="kphone" style="top:300px;height:900px"><div class="kscr white"><div class="khd" style="background:#fff;border-bottom:2px solid #e6e6ee">Notifications</div><div id="sl"></div></div></div>`);
-  const SR=[['Family','#ffd9a8',0],['Work Team','#c9d4e8',0],['College Group','#d9fbe9',0],['Hobby Club','#ece2ff',0],['Friends','#fff4c2',0],['Neighbors','#d6ecff',0],['ENFP ♥',C_E,1]];
+  const rep=document.createElement('div');rep.className='krw';rep.innerHTML=`<div class="kav" style="background:${C_J}"></div><div class="kb kbig">りょ</div>`;kms.appendChild(rep);
+  const thought=el(`<div class="clock" style="top:200px;background:#ffe0f0;color:#8a1f5a;font-size:50px">(…私のこと好きなのかな)</div>`);
+  const sp=el(`<div class="kphone" style="top:300px;height:900px"><div class="kscr white"><div class="khd" style="background:#fff;border-bottom:2px solid #e6e6ee">通知設定</div><div id="sl"></div></div></div>`);
+  const SR=[['家族','#ffd9a8',0],['職場グループ','#c9d4e8',0],['同期グループ','#d9fbe9',0],['サークル','#ece2ff',0],['友だち','#fff4c2',0],['町内会','#d6ecff',0],['ENFP ♥',C_E,1]];
   const sl=sp.querySelector('#sl');const rowsS=SR.map(([n,c,on])=>{const d=document.createElement('div');d.className='setrow'+(on?' hi':'');d.style.height='104px';d.innerHTML=`<span class="nm"><span class="ic" style="background:${c}"></span>${n}</span><span class="tg${on?' on':''}"></span>`;sl.appendChild(d);return d});
   const ch=chip('',200);ch.style.fontSize='52px';
   const REP=capAt(5,1)+0.1,TH=REP+1.1,C3=capAt(5,2)-0.1,SET=C3+1.5,ON=capAt(5,3)+0.05,BACK=ON+1.75;
@@ -718,13 +718,13 @@ S[5]=()=>{
       rowsK.forEach((rw,i)=>{const s=0.25+i*0.2;rw.style.display=t>s?'flex':'none';rw.style.transform=`scale(${pop((t-s)/0.18)})`});
       rep.style.display=t>REP?'flex':'none';rep.style.transform=`scale(${pop((t-REP)/0.25)})`;
       popEl(thought,t,TH,'translateX(-50%) ');
-      const n=Math.min(47,Math.max(1,Math.round(47*ease((t-0.25)/2.5))));ch.textContent=`Texts sent today: ${n}`;chipPop(ch,t,0.1);if(t>TH-0.1)ch.style.opacity=0;
+      const n=Math.min(47,Math.max(1,Math.round(47*ease((t-0.25)/2.5))));ch.textContent=`今日のLINE ${n}件`;chipPop(ch,t,0.1);if(t>TH-0.1)ch.style.opacity=0;
       caption(5,t);return;}
     if(setv){bgEl.style.background='linear-gradient(#ffd0e4,#ffe6f0 55%,#fff4f8)';
       popEl(sp,t,SET);
       rowsS.forEach((rw,i)=>{const s=i<6?SET+0.25+i*0.22:ON;rw.style.opacity=clamp01((t-s)/0.1);rw.style.transform=`translateX(${(1-ease((t-s)/0.25))*-120}px)`});
       const hi=rowsS[6];hi.style.boxShadow=t>ON?`inset 0 0 0 ${6+4*Math.sin(t*10)}px #ff8fc8`:'none';
-      if(t<ON+0.3)ch.style.opacity=0;else{ch.textContent='Notifications on: 1 person';chipPop(ch,t,ON+0.3)}
+      if(t<ON+0.3)ch.style.opacity=0;else{ch.textContent='通知オンの人：1人';chipPop(ch,t,ON+0.3)}
       caption(5,t);return;}
     // 3D: 소파 위 폰 → 몰래 집어 봄 / 마지막 반응
     bgEl.style.background='linear-gradient(#cfe9ff,#e6f4ff 55%,#f4faff)';
@@ -744,7 +744,7 @@ S[5]=()=>{
       ph.visible=false;glow.visible=false;
       if(!eu.ph){eu.ph=holdObj(E,1,phoneMesh(),-0.62,0.1)}
       wow.position.set(-0.2,1.75,0.6);scaleBubble(wow,pop(lt/0.22));
-      ch.textContent='Notifications on: 1 person';ch.style.opacity=1;ch.style.transform='translateX(-50%) scale(1)';
+      ch.textContent='通知オンの人：1人';ch.style.opacity=1;ch.style.transform='translateX(-50%) scale(1)';
       updHearts(hs,t,BACK+0.2,1.6,1.6);
       cam.position.set(0.0,1.75,3.6-lt*0.15);cam.lookAt(-0.15,1.45,0);
     }
@@ -766,7 +766,7 @@ S[6]=()=>{
   const E=mkE();E.rotation.x=Math.PI/2;E.position.set(-0.3,0.62,-0.75);sT.add(E);E.userData.head.rotation.x=-1.05;
   holdObj(E,0,phoneMesh(),-0.6,0.05);
   const blanket=new THREE.Mesh(new THREE.SphereGeometry(0.5,20,14),lamb(0xffb8d8));blanket.scale.set(1.25,0.55,1.3);blanket.position.set(-0.3,0.72,-0.35);blanket.visible=false;sT.add(blanket);
-  const eq=bE('What should we name our dog someday~?',{fs:56,size:0.0019});eq.position.set(-0.15,1.35,-0.2);sT.add(eq);
+  const eq=bE('将来飼う犬の名前、何にする〜？',{fs:56,size:0.0019});eq.position.set(-0.15,1.35,-0.2);sT.add(eq);
   const hs=sprinkleHearts(sT,8,r,{x:-0.3,w:1.4,z:-0.2,size:0.0026});
   const camT=new THREE.PerspectiveCamera(46,W/(H/2),0.1,100);
   const sBt=new THREE.Scene();addLights(sBt,{sky:0xa8b0ff,ground:0x202040,hemi:1.1,dir:0.6,sun:0xe0e4ff});
@@ -778,16 +778,16 @@ S[6]=()=>{
   const lg=glowSprite('rgba(160,240,190,1)',1.6);lg.position.set(0,1.3,-0.95);sBt.add(lg);
   const J=mkJ();J.position.set(0,0,0.05);J.rotation.y=Math.PI;sitPose(J);sBt.add(J);stool(sBt,0,0.05,0x5a5f88,0.5);
   holdObj(J,0,phoneMesh(),-0.62,0.1);
-  const jw=bJ('Hold on.',{fs:60,size:0.003});jw.position.set(0.55,2.05,0.1);sBt.add(jw);
+  const jw=bJ('ちょっと待って。',{fs:60,size:0.003});jw.position.set(0.55,2.05,0.1);sBt.add(jw);
   const camB=new THREE.PerspectiveCamera(46,W/(H/2),0.1,100);
   const div=el(`<div style="position:absolute;left:0;right:0;top:956px;height:8px;background:#fff;box-shadow:0 0 12px rgba(0,0,0,.4)"></div>`);
-  const sheet=el(`<div class="sheet"><div class="sh">▦ Our 10-Year Plan.xlsx</div><table>
-    <tr class="hd"><td>Year</td><td>Plan</td></tr>
-    <tr><td class="y">2027</td><td>1st anniversary trip (booked ✔)</td></tr>
-    <tr><td class="y">2028</td><td>Pick a neighborhood</td></tr>
-    <tr><td class="y">2029</td><td>Move in together</td></tr>
-    <tr id="dog"><td class="y">2030</td><td>Adopt a dog<br><span style="font-size:30px;color:#777">Name ideas:</span> <span class="nm">Biscuit</span> <span class="nm">Potato</span></td></tr>
-    <tr><td class="y">2032</td><td>Budget for ENFP spontaneous trip</td></tr>
+  const sheet=el(`<div class="sheet"><div class="sh">▦ 二人の10年計画.xlsx</div><table>
+    <tr class="hd"><td>年</td><td>計画</td></tr>
+    <tr><td class="y">2027</td><td>1周年旅行（予約ずみ ✔）</td></tr>
+    <tr><td class="y">2028</td><td>一緒に住む町を決める</td></tr>
+    <tr><td class="y">2029</td><td>同居開始</td></tr>
+    <tr id="dog"><td class="y">2030</td><td>犬を迎える<br><span style="font-size:30px;color:#777">名前候補：</span> <span class="nm">もち</span> <span class="nm">だいふく</span> <span class="nm">ポテト</span></td></tr>
+    <tr><td class="y">2032</td><td>ENFPの即興旅行 予算</td></tr>
     <tr><td class="y">2035</td><td>…</td></tr></table></div>`);
   const trs=[...sheet.querySelectorAll('tr')];const dog=sheet.querySelector('#dog');const nms=[...sheet.querySelectorAll('.nm')];
   const ch=chip('',200);ch.style.fontSize='50px';
@@ -814,7 +814,7 @@ S[6]=()=>{
     if(sv){const k=pop((t-SH)/0.3),o=ease((t-KICK+0.3)/0.3);sheet.style.transform=`scale(${k}) translateY(${o*-1200}px)`;
       trs.forEach((tr,i)=>{const s=SH+0.15+i*0.2;tr.style.opacity=clamp01((t-s)/0.1)});
       dog.className=t>DG?'hi':'';nms.forEach((n,i)=>n.style.transform=`scale(${t>DG?1+0.25*Math.max(0,1-pop((t-DG-i*0.12)/0.25)*0+Math.sin(clamp01((t-DG-i*0.12)/0.3)*Math.PI)):1})`);}
-    ch.textContent=t<KICK?'1:00 AM · on the phone':'1 spontaneous question · 10 years of plans';chipPop(ch,t<KICK?t:t-KICK,0.05);
+    ch.textContent=t<KICK?'AM 1:00・通話中':'思いつきの質問 1つ・計画 10年分';chipPop(ch,t<KICK?t:t-KICK,0.05);
     div.style.opacity=1;
     caption(6,t);
   };
@@ -835,7 +835,7 @@ S[7]=()=>{
   const J=mkJ();J.position.set(0.55,0,0.4);J.rotation.y=-0.15;scene.add(J);
   const hb=makeBubble('♥',{bg:'#ffe0f0',fg:'#e2557a',fs:80,size:0.0036});hb.position.set(0,1.62,0.4);scene.add(hb);
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200);
-  ui.innerHTML=`<div class="end1 out" style="font-size:96px">What about the<br><span style="color:${C_J}">INTJ</span>×<span style="color:${C_E}">ENFP</span> couples<br>around you?</div><div class="end2 out" style="top:850px">Tag them in the comments!</div>`;
+  ui.innerHTML=`<div class="end1 out" style="font-size:96px">みなさんのまわりの<br><span style="color:${C_J}">INTJ</span>×<span style="color:${C_E}">ENFP</span><br>カップルは？</div><div class="end2 out" style="top:850px">コメントでタグ付けしてね！</div>`;
   const e1=ui.querySelector('.end1'),e2=ui.querySelector('.end2');
   const T2=LEAD+3.78;
   return t=>{
@@ -850,11 +850,7 @@ S[7]=()=>{
   };
 };
 
-let curUpd=null,cur=-1;
-window.renderFrame=(si,t)=>{if(si!==cur){ui.innerHTML='';bgEl.style.background='';curUpd=S[si]();cur=si}curUpd(t)};
-document.fonts.load(`900 60px ${FONT}`).then(()=>document.fonts.load(`500 40px ${FONT}`)).then(()=>{window.ready=true});
-
-// ---------- 썸네일(커버): PLAN 100% vs VIBES 100% 투샷 ----------
+// ---------- 썸네일(커버): 計画 100% vs ノリ 100% 투샷 ----------
 S[9]=()=>{
   bgEl.style.background='linear-gradient(115deg,#5f73f5 0%,#8fa0ff 46%,#ff9fd0 54%,#ff6fb5 100%)';
   const scene=new THREE.Scene();addLights(scene,{hemi:1.8,dir:1.3,dpos:[2,6,9]});
@@ -862,18 +858,21 @@ S[9]=()=>{
   const J=mkJ();J.position.set(-0.62,0,0);J.rotation.y=0.45;scene.add(J);
   const E=mkE();E.position.set(0.62,0,0.15);E.rotation.y=-0.5;scene.add(E);
   // INTJ: 사과문 / 계획서 들고 진지, ENFP: 만세
-  const pl=signPlane('Plan v12',0.62,0.3,{bg:'#fff',fg:'#26307a',r:20,fs:46,line:'#7a8cff'});holdObj(J,1,pl,-0.72,0.18);pl.rotation.set(1.25,-0.45,0);
+  const pl=signPlane('告白プラン',0.62,0.3,{bg:'#fff',fg:'#26307a',r:20,fs:46,line:'#7a8cff'});holdObj(J,1,pl,-0.72,0.18);pl.rotation.set(1.25,-0.45,0);
   J.userData.arms[1].rotation.x=-1.25;J.userData.arms[1].rotation.z=-0.2;J.userData.arms[0].rotation.x=-0.3;blush(J,true);
   armUp(E,0,1);armUp(E,1,1);E.userData.arms[0].rotation.z=-0.55;E.userData.arms[1].rotation.z=0.55;E.userData.hip.position.y=0.92;
   const hs=[];for(let i=0;i<9;i++){const h=textSprite('♥',90,i%2?'#ffffff':'#ff5aa0',0.0055);h.position.set((r()-0.5)*3.2,0.9+r()*1.3,-0.8-r()*0.6);const k=0.4+r()*0.4;h.scale.set(h.userData.base[0]*k,h.userData.base[1]*k,1);scene.add(h);hs.push(h)}
   const cam=new THREE.PerspectiveCamera(42,W/H,0.1,100);cam.position.set(0,1.5,5.0);cam.lookAt(0,2.05,0);
   ui.innerHTML=`
-  <div class="out" style="position:absolute;left:0;right:0;top:290px;text-align:center;font-size:150px;font-weight:900;letter-spacing:-5px;line-height:1"><span style="color:${C_J}">INTJ</span><span style="font-size:100px">♂</span><span style="font-size:120px">×</span><span style="color:${C_E}">ENFP</span><span style="font-size:100px">♀</span></div>
-  <div class="out" style="position:absolute;left:0;right:0;top:490px;text-align:center;font-size:112px;letter-spacing:-5px">were a couple?</div>
-  <div style="position:absolute;left:70px;top:690px;background:#26307a;color:#fff;font-weight:900;font-size:54px;padding:10px 28px;border-radius:24px;transform:rotate(-5deg);box-shadow:0 10px 24px rgba(0,0,0,.3)">PLAN 100%</div>
-  <div style="position:absolute;right:70px;top:690px;background:#ff5aa0;color:#fff;font-weight:900;font-size:54px;padding:10px 28px;border-radius:24px;transform:rotate(5deg);box-shadow:0 10px 24px rgba(0,0,0,.3)">VIBES 100%</div>
-  <div class="out" style="position:absolute;left:0;right:0;top:1420px;text-align:center;font-size:76px;letter-spacing:-2px;line-height:1.25">3 months of planning…<br><span style="color:#ffe14d">She asked him out first</span></div>`;
+  <div class="out" style="position:absolute;left:0;right:0;top:290px;text-align:center;font-size:128px;font-weight:900;letter-spacing:-3px;line-height:1"><span style="color:${C_J}">INTJ</span><span style="font-size:80px">彼氏</span><span style="font-size:110px">×</span><span style="color:${C_E}">ENFP</span><span style="font-size:80px">彼女</span></div>
+  <div class="out" style="position:absolute;left:0;right:0;top:490px;text-align:center;font-size:128px;letter-spacing:-3px">カップルなら？</div>
+  <div style="position:absolute;left:70px;top:690px;background:#26307a;color:#fff;font-weight:900;font-size:54px;padding:10px 28px;border-radius:24px;transform:rotate(-5deg);box-shadow:0 10px 24px rgba(0,0,0,.3)">計画 100%</div>
+  <div style="position:absolute;right:70px;top:690px;background:#ff5aa0;color:#fff;font-weight:900;font-size:54px;padding:10px 28px;border-radius:24px;transform:rotate(5deg);box-shadow:0 10px 24px rgba(0,0,0,.3)">ノリ 100%</div>
+  <div class="out" style="position:absolute;left:0;right:0;top:1420px;text-align:center;font-size:76px;letter-spacing:-2px;line-height:1.25">3か月かけた告白計画…<br><span style="color:#ffe14d">でも、先に言ったのは？</span></div>`;
   return t=>{renderer.render(scene,cam)};
 };
 
+let curUpd=null,cur=-1;
+window.renderFrame=(si,t)=>{if(si!==cur){ui.innerHTML='';bgEl.style.background='';curUpd=S[si]();cur=si}curUpd(t)};
+document.fonts.load(`900 60px ${FONT}`).then(()=>document.fonts.load(`500 40px ${FONT}`)).then(()=>{window.ready=true});
 </script></body></html>

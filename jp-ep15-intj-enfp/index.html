@@ -579,11 +579,11 @@ S[3]=()=>{
     if(!(blink&&Math.floor(blink*4)%2)){x.fillStyle=col;rr(x,22,34,Math.max(16,288*lv),108,20);x.fill()}
     x.fillStyle='#222';x.font=`900 64px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText((charging?'⚡':'')+Math.round(lv*100)+'%',166,90);BT.t.needsUpdate=true}
   const fbs=['ｗｗｗｗｗ','マジで!!','かんぱ〜い！','二次会行く？','カラオケ行こ!!','写真撮ろ!!'].map((s,i)=>{const b=makeBubble(s,{bg:['#fff4c2','#d9fbe9','#ece2ff','#d6ecff','#ffe0f0','#fff4c2'][i],fg:'#3a3a4a',fs:58,size:0.003});scene.add(b);return b});
-  const FBP=[[-1.15,1.95],[-0.75,2.3],[0.05,2.2],[0.45,1.9],[-0.35,2.62],[-1.05,2.7]];
+  const FBP=[[-1.2,1.85],[-0.55,2.2],[0.25,1.85],[0.85,2.2],[0.2,2.58],[-1.2,2.7]];
   const q1=makeBubble('…?',{bg:'#fff',fg:'#3a3a4a',fs:62,size:0.0034});q1.position.set(-0.95,2.0,-0.9);scene.add(q1);
   const q2=makeBubble('本当におなか痛い人？',{bg:'#fff',fg:'#3a3a4a',fs:56,size:0.003});q2.position.set(-0.2,2.4,-1.3);scene.add(q2);
   const look=bE('…!',{fs:70,size:0.0038});scene.add(look);
-  const sick=bE('いたた…おなか痛いから先帰るね〜',{fs:58,size:0.0032});scene.add(sick);
+  const sick=bE('いたた…おなか痛い、先帰る〜',{fs:58,size:0.003});scene.add(sick);
   const cam=new THREE.PerspectiveCamera(50,W/H,0.1,200);
   const ch=chip('',230);ch.style.fontSize='52px';
   const B0=0.5,B1=capAt(3,1)+2.3,LK=capAt(3,2)+0.0,ACT=LK+0.45,LEAVE=capAt(3,3)+0.05,BAD=capAt(3,4)+0.0;
