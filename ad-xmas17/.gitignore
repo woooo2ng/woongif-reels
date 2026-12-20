@@ -1,0 +1,7 @@
+node_modules/
+out/
+prev2/
+cs/
+raw/
+*.part
+rlog*.txt
