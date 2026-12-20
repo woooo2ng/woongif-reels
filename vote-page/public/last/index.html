@@ -247,7 +247,7 @@ const REVEAL = () => C && C.phase === "reveal" ? `<div class="reveal" role="aler
 // 신청자 수는 500명 단위로 "1,500+"처럼 보여 줌 (2026-12-11)
 // 신청이 적을 땐 탑승 인원을 숨김 (지웅 요청, 2026-12-20)
 const SHOW_N = 1;   // 지웅 요청(18:11): 바로 보이게
-const apText = () => C.applied >= 500 ? C.applied.toLocaleString() + "+" : String(C.applied);
+const apText = () => C.applied.toLocaleString();
 const legal = `<nav class="legal" aria-label="약관"><a href="/terms.html#xmas">이용약관</a><a href="/refund.html#xmas">환불정책</a><a href="/privacy.html#xmas">개인정보처리방침</a></nav>`;
 
 // ---------- 1. 첫 화면 ----------
