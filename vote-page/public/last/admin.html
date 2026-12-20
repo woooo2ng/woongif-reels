@@ -158,7 +158,7 @@ async function load() {
   document.querySelectorAll("[data-rs]").forEach((b) => b.onclick = async () => { if (!confirm(`${b.closest("tr").querySelector("b").textContent} 입금이 들어온 게 맞나요? 입금 확인 상태로 되살려요.`)) return; try { await api("admin/last/restore", { id: b.dataset.rs }); load(); } catch (e) { alert(e.message); } });
   $("#tDep").textContent = W.filter((e) => e.claimedAt).length || W.length; $("#tDep").hidden = !W.length;
   $("#waiting").innerHTML = W.length ? W.map((e) => `<div class="card"><div class="h"><big style="font-size:20px">${esc(e.depositor)}</big><b style="font-size:17px">${e.amount.toLocaleString()}원</b>${e.plan === "priority" ? `<span class="pill pri">우선</span>` : ""}${e.claimedAt ? `<span class="pill paid">입금했어요 ${fmt(e.claimedAt)}</span>` : ""}${nameCnt[base(e.depositor)] > 1 ? `<span class="pill wait">같은 이름 ${nameCnt[base(e.depositor)]}명</span>` : ""}${e.status === "expired" ? `<span class="pill">기한 지남</span>` : ""}</div>
-    <div class="meta muted sm">${e.gender} ${e.mbti} · ${e.birth} · @${esc(e.insta)} · 신청 ${fmt(e.at)}</div>
+    <div class="meta muted sm">${e.gender} ${e.mbti} · ${e.birth} · <a class="ig" href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" data-ig="${esc(e.insta)}" target="_blank" rel="noopener">@${esc(e.insta)} ↗</a> · 신청 ${fmt(e.at)}</div>
     <div class="ct"><button class="btn g" data-dep="${e.id}" style="flex:1">입금 확인</button><button class="btn" data-rm="${e.id}">지우기</button></div></div>`).join("") : `<div class="box muted">입금 기다리는 신청 없음</div>`;
   // 누르면 그 줄을 바로 숨기고, 전체 새로고침(매칭 미리보기 다시 계산이라 무거움)은 마지막 클릭 2초 뒤 한 번만 (2026-12-11)
   const quick = (b, path, body) => { const tr = b.closest("tr") || b.closest(".card"); tr.style.display = "none";
@@ -181,7 +181,7 @@ async function load() {
     P.sort((x, y) => (y.m.liked && y.f.liked) - (x.m.liked && x.f.liked) || at(y) - at(x));
     const pairs = D.entries.filter((e) => e.gender === "남" && e.match).length, both = P.filter((p) => p.m.liked && p.f.liked).length;
     const lm = D.entries.filter((e) => e.liked && e.gender === "남").length, lf = D.entries.filter((e) => e.liked && e.gender === "여").length;
-    const who = (e) => `<a href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" target="_blank" rel="noopener">@${esc(e.insta)}</a> <span class="muted">${e.mbti} · ${e.birth}</span><br>${e.liked ? `<b style="color:#c0264a">♥ 눌렀어요</b> <span class="muted">${fmt(e.likedAt)}</span>` : `<span class="muted">아직 안 눌렀어요</span>`}`;
+    const who = (e) => `<a href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" data-ig="${esc(e.insta)}" target="_blank" rel="noopener">@${esc(e.insta)}</a> <span class="muted">${e.mbti} · ${e.birth}</span><br>${e.liked ? `<b style="color:#c0264a">♥ 눌렀어요</b> <span class="muted">${fmt(e.likedAt)}</span>` : `<span class="muted">아직 안 눌렀어요</span>`}`;
     {   // 결과 확인 현황
       const R = D.entries.filter((e) => ["paid", "refund_due", "unmatched", "refunded"].includes(e.status)), pc = (a, b) => b ? Math.round(a / b * 100) : 0;
       const g = (name, f) => { const a = R.filter(f), n = a.filter((e) => e.seenAt).length; return `<tr><td>${name}</td><td><b>${n.toLocaleString()}</b> / ${a.length.toLocaleString()}명</td><td>${pc(n, a.length)}%</td><td>${(a.length - n).toLocaleString()}명</td></tr>`; };
@@ -229,7 +229,7 @@ function renderList() {
     <div class="meta">${e.birth}년생 · ${esc(e.region)} · ${e.height || "-"}cm · ${esc(e.face || "-")}</div>
     <div class="intro">${esc(e.intro)}<div class="muted sm" style="margin-top:4px">이상형: ${esc(e.ideal || "")}</div></div>
     <div class="want">원하는 MBTI: <b>${e.wants.length === 16 ? "상관없음" : e.wants.join(" ")}</b>${e.flex && e.wants.length < 16 ? " (+궁합 좋은 다른 MBTI)" : ""}<br>나이: ${ages(e)} · 지역: ${e.regions.length === 21 ? "상관없음" : e.regions.join(" ")}${e.wantFaces && e.wantFaces.length ? `<br>원하는 상: ${e.wantFaces.map(esc).join(" ")}` : ""}${e.noSoldier ? "<br>군인 사양" : ""}${e.near ? "<br>비슷한 상대도 OK" : ""}</div>
-    <div class="ct"><a class="ig" href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" target="_blank" rel="noopener">@${esc(e.insta)} ↗</a><span class="muted">카톡 <b>${esc(e.kakaoId || "-")}</b> · ${esc(e.phone || "-")}</span></div>
+    <div class="ct"><a class="ig" href="https://www.instagram.com/${encodeURIComponent(e.insta)}/" data-ig="${esc(e.insta)}" target="_blank" rel="noopener">@${esc(e.insta)} ↗</a><span class="muted">카톡 <b>${esc(e.kakaoId || "-")}</b> · ${esc(e.phone || "-")}</span></div>
     <div class="ct"><span class="muted sm">입금자 ${esc(e.depositor || "")} · ${e.amount.toLocaleString()}원${e.paidAt ? " · " + fmt(e.paidAt) : ""}</span></div>
     <div class="ct">${["paid", "waiting"].includes(e.status) && !e.match ? `<button class="btn r s" data-fake="${e.id}">비계 제외</button>` : ""}${["paid", "waiting", "expired"].includes(e.status) && !e.match ? `<button class="btn s" data-cx="${e.id}">취소·환불</button>` : ""}${e.status === "paid" && !D.state.matched ? `<button class="btn s" data-undo="${e.id}">입금 되돌리기</button>` : ""}</div>
   </div>`).join("") || `<div class="box muted">없음</div>`;
@@ -242,6 +242,14 @@ function tab(t) { TAB = t; try { sessionStorage.setItem("wf_last_tab", t); } cat
 document.querySelectorAll("[data-t]").forEach((b) => b.onclick = () => tab(b.dataset.t));
 $("#q").oninput = () => renderList();
 $("#reload").onclick = () => load();
+// 인스타 아이디 누르면 폰에선 인스타 앱 프로필로 바로, 앱이 없거나 PC면 웹으로 (지웅 요청, 2026-12-20)
+document.addEventListener("click", (ev) => {
+  const a = ev.target.closest("a[data-ig]"); if (!a || !/iPhone|iPad|Android/i.test(navigator.userAgent)) return;
+  ev.preventDefault(); const id = a.dataset.ig, web = a.href; let left = false;
+  const on = () => { left = true; }; document.addEventListener("visibilitychange", on, { once: true });
+  location.href = "instagram://user?username=" + encodeURIComponent(id);
+  setTimeout(() => { if (!left && !document.hidden) window.open(web, "_blank"); }, 900);
+});
 async function start() { $("#login").hidden = true; $("#app").hidden = false; tab(TAB); await load(); }
 $("#openBtn").onclick = async () => { if (!confirm(D.state.open ? "신청을 닫을까요?" : "신청을 열까요? 열면 바로 결제를 받을 수 있어요")) return; await api("admin/last/open", { open: !D.state.open }); load(); };
 $("#hookCopy").onclick = async () => { try { await navigator.clipboard.writeText($("#hookUrl").value); $("#hookCopy").textContent = "복사됨"; } catch (e) { $("#hookUrl").select(); } };
