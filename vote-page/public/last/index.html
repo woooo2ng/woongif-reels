@@ -215,7 +215,9 @@ const BACK = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke
 let C = null, VIEW = "main", RES = null, ERR = "";
 const F = { gender: "", birth: "", adult: false, mbti: "", wants: [], flex: true, near: false, ageUp: 3, ageDown: 3, anyAge: false, region: "", regions: [], intro: "", ideal: "", kakaoId: "", phone: "", height: "", face: "", noSame: false, soldier: "", noSoldier: false, wantFaces: [], insta: "", email: "", refundBank: "", refundNumber: "", refundHolder: "", terms: false, noRefundAgree: false, plan: "basic" };
 const app = $("#app");
-const dday = () => Math.max(0, Math.ceil((C.deadline - Date.now()) / 86400e3));
+// D-day는 한국 날짜로 셈 (마감 22일 밤 12시 → 22일이 D-day)
+const kday = (t) => Math.floor((t + 9 * 3600e3) / 86400e3);
+const dday = () => Math.max(0, kday(C.deadline - 1) - kday(Date.now()));
 const ageText = (m) => m.ageUp === ANY && m.ageDown === ANY ? "상관없어요" : `${m.ageUp === ANY ? "~" : m.birth - m.ageUp}~${m.ageDown === ANY ? "" : Math.min(C.maxBirth, m.birth + m.ageDown)}년생`;
 
 function render() {
@@ -293,7 +295,23 @@ function cdText() {
 }
 setInterval(() => { const el = document.getElementById("cd"); if (el && C) el.textContent = cdText(); }, 1000);
 function loginUrl() { return "/api/auth/kakao?voter=" + encodeURIComponent(voter) + "&next=/last/"; }
+// 신청하기 → 먼저 @woong.if 팔로우 안내 (소개팅 공지가 인스타에 올라감, 지웅 요청 2026-12-20)
 function startApply() {
+  let seen = false; try { seen = sessionStorage.getItem("wf_last_follow") === "1"; } catch (e) {}
+  if (seen) return goApply();
+  const m = document.createElement("div"); m.className = "modal"; m.setAttribute("role", "dialog"); m.setAttribute("aria-label", "웅이프 팔로우 안내");
+  m.innerHTML = `<div class="sheet center"><div style="font-size:44px">📢</div>
+    <b style="display:block;margin-top:6px;font-size:21px;font-weight:900;line-height:1.35">신청 전에 <span style="color:var(--red)">@woong.if</span><br>팔로우해 주세요!</b>
+    <p style="margin:10px 0 0;font-size:14px;line-height:1.6;font-weight:600;color:var(--sub2)">결과 공개, 일정 변경 같은<br><b style="color:var(--ink)">소개팅 공지가 인스타에 올라갈 예정</b>이에요.<br>팔로우해 두면 놓치지 않아요.</p>
+    <a class="cta" id="fgo" href="https://www.instagram.com/woong.if/" target="_blank" rel="noopener" style="margin-top:18px;background:linear-gradient(90deg,#f9a03f,#e8424f,#b23ad1);border:none;box-shadow:none">인스타에서 팔로우하기</a>
+    <button class="btn" id="fok" style="margin-top:10px">팔로우했어요, 신청할게요</button></div>`;
+  document.body.appendChild(m);
+  const done = () => { try { sessionStorage.setItem("wf_last_follow", "1"); } catch (e) {} m.remove(); goApply(); };
+  $("#fgo", m).onclick = (ev) => { if (/iPhone|iPad|Android/i.test(navigator.userAgent)) { ev.preventDefault(); location.href = "instagram://user?username=woong.if"; setTimeout(() => { if (!document.hidden) window.open("https://www.instagram.com/woong.if/", "_blank"); }, 900); } $("#fok", m).textContent = "팔로우했어요, 신청하기 →"; };
+  $("#fok", m).onclick = done;
+  m.onclick = (ev) => { if (ev.target === m) m.remove(); };
+}
+function goApply() {
   if (C.kakao && !C.loggedIn) { location.href = loginUrl(); return; }
   VIEW = "apply"; ERR = ""; render();
 }
