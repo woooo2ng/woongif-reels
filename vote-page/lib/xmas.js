@@ -307,7 +307,7 @@ export async function xmasApi({ path, method, body, url, request, env, db, salt,
   }
   // 다른 카카오 계정으로 신청해서 결과가 안 보이는 사람용: 지웅이 인스타 DM으로 보낸 1회용 주소(?claim=코드)를 로그인한 채로 열면
   // 그 신청서가 지금 카카오 계정으로 옮겨짐. 코드는 xm_state의 claim:<코드> = 신청번호 (2026-12-18)
-  if (path === "xmas/claim" && method === "POST") {
+  if (path === "xmas/claim" && method === "POST" && body.code) {
     const code = String(body.code || "").slice(0, 40);
     const row = code ? await db.prepare("SELECT v FROM xm_state WHERE k=?").bind("claim:" + code).first() : null;
     if (!row) return err("이미 사용했거나 없는 주소예요. 웅이프에게 DM 주세요", 404);
