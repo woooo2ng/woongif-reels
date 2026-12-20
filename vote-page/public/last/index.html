@@ -535,8 +535,8 @@ function vDone() {
   app.innerHTML = `<div class="hero center" style="padding-top:24px">
     <span class="tag" style="background:var(--mint)">신청 완료</span>
     <h1 class="ol" style="margin-top:14px;font-size:32px;line-height:1.2;letter-spacing:-1px">12월 23일 저녁 6시에<br>만나요!</h1>
-    <p class="lead">12월 22일 밤 12시 마감 후 서로 조건이 맞는 상대를 찾아요.<br>상대가 없으면 적어 준 계좌로 12월 26일까지 전액 돌려드려요</p>
-    <div class="count"><div><b>${d}</b><small>일</small></div><div><b>${hh}</b><small>시간</small></div><div><b>${mm}</b><small>분</small></div><div style="background:var(--yel)"><b style="font-size:17px;line-height:1.2">12/18<br>6PM</b><small>공개</small></div></div>
+    <p class="lead">12월 22일 밤 12시 마감 후 서로 조건이 맞는 상대를 찾아요.<br>${m && m.noRefund ? "남성 일반 승차권은 짝이 없어도 환불되지 않아요" : "상대가 없으면 적어 준 계좌로 12월 26일까지 전액 돌려드려요"}</p>
+    <div class="count"><div><b>${d}</b><small>일</small></div><div><b>${hh}</b><small>시간</small></div><div><b>${mm}</b><small>분</small></div><div style="background:var(--yel)"><b style="font-size:17px;line-height:1.2">12/23<br>6PM</b><small>공개</small></div></div>
   </div>
   <section class="sec"><h2>내 신청서</h2>
     <dl class="mine">
