@@ -117,10 +117,22 @@ const nearRank = (a, b) => compat(a.mbti, b.mbti) - 8 * (gaps(a, b).length + gap
 // 1단계: 서로 원하는 MBTI끼리. 2단계: 남은 사람 중 둘 다 '다른 MBTI도 괜찮아요'면 지역·나이만 맞춰 궁합 높은 순 (1단계 짝은 안 건드림)
 // 원하는 상(선택): 조건이 아니라 '최대한 맞춰 주기' — 같은 조건 안에서 서로 원하는 상이면 먼저 짝지음 (지웅 결정, 2026-12-20)
 const faceBonus = (m, f) => ((m.want_faces || []).includes(f.face) ? 15 : 0) + ((f.want_faces || []).includes(m.face) ? 15 : 0);
-export function runMatch(entries) {
+// 1차(크리스마스 소개팅) 때 이미 짝이었던 두 사람은 막차에서 다시 안 붙임 — 카카오 계정(uid)이나 인스타가 같으면 같은 사람으로 봄 (지웅 결정, 2026-12-20)
+async function pastPairs(db) {
+  try {
+    const r = (await db.prepare("SELECT a.uid au, lower(a.insta) ai, b.uid bu, lower(b.insta) bi FROM xm_entries a JOIN xm_entries b ON b.id=a.match_id WHERE a.gender='남'").all()).results;
+    const S = new Set();
+    for (const x of r) for (const m of [x.au && "u:" + x.au, x.ai && "i:" + x.ai].filter(Boolean)) for (const f of [x.bu && "u:" + x.bu, x.bi && "i:" + x.bi].filter(Boolean)) S.add(m + "|" + f);
+    return S;
+  } catch (e) { return new Set(); }   // 1차 표가 없으면(로컬 테스트 등) 건너뜀
+}
+const metBefore = (S, m, f) => S.size > 0 && [m.uid && "u:" + m.uid, m.insta && "i:" + String(m.insta).toLowerCase()].filter(Boolean)
+  .some((a) => [f.uid && "u:" + f.uid, f.insta && "i:" + String(f.insta).toLowerCase()].filter(Boolean).some((b) => S.has(a + "|" + b)));
+export function runMatch(entries, past = new Set()) {
   const men = entries.filter((e) => e.gender === "남"), women = entries.filter((e) => e.gender === "여");
   const wOf = new Map();   // 여자 id → 남자
-  function stage(ok, rank = (m, f) => compat(m.mbti, f.mbti), mOk = () => true, fOk = () => true) {
+  function stage(ok0, rank = (m, f) => compat(m.mbti, f.mbti), mOk = () => true, fOk = () => true) {
+    const ok = (m, f) => !metBefore(past, m, f) && ok0(m, f);
     const taken = new Set([...wOf.values()].map((m) => m.id)), done = new Set(wOf.keys());
     const ms = men.filter((m) => !taken.has(m.id) && mOk(m)), ws = women.filter((f) => !done.has(f.id) && fOk(f)), local = new Map();
     const adj = new Map(ms.map((m) => [m.id, ws.filter((f) => ok(m, f)).sort((x, y) => rank(m, y) - rank(m, x))]));
@@ -515,7 +527,7 @@ export async function lastApi({ path, method, body, url, request, env, db, salt,
     if (!(fitCache.key === fitKey && now - fitCache.at < 60e3)) {
       const pairOf = new Map();
       if (st.matched) rows.forEach((r) => r.match_id && pairOf.set(r.id, r.match_id));
-      else for (const p of runMatch(pool.filter((r) => r.status === "paid").sort((x, y) => x.created_at - y.created_at || (x.id < y.id ? -1 : 1)))) { pairOf.set(p.m.id, p.f.id); pairOf.set(p.f.id, p.m.id); }
+      else for (const p of runMatch(pool.filter((r) => r.status === "paid").sort((x, y) => x.created_at - y.created_at || (x.id < y.id ? -1 : 1)), await pastPairs(db))) { pairOf.set(p.m.id, p.f.id); pairOf.set(p.f.id, p.m.id); }
       const opp = { 남: pool.filter((o) => o.gender === "여"), 여: pool.filter((o) => o.gender === "남") };   // 반대 성별끼리만 비교 (같은 성별은 어차피 짝 안 됨)
     const why = (e, pool) => {
       if (pool.some((o) => nearFits(e, o))) return "근사 매칭 후보가 다른 사람과 짝이 됨";
@@ -638,7 +650,7 @@ export async function lastApi({ path, method, body, url, request, env, db, salt,
   }
   if ((path === "admin/last/preview" && method === "GET") || (path === "admin/last/confirm" && method === "POST")) {
     const all = (await db.prepare("SELECT * FROM xl_entries WHERE status='paid' ORDER BY created_at, id").all()).results.map(parse);   // 순서 고정: 미리보기와 확정 결과가 똑같이 나오게
-    const pairs = runMatch(all);
+    const pairs = runMatch(all, await pastPairs(db));
     const used = new Set(pairs.flatMap((p) => [p.m.id, p.f.id]));
     const alone = all.filter((e) => !used.has(e.id));
     const row = (e) => ({ id: e.id, gender: e.gender, mbti: e.mbti, birth: e.birth, region: e.region, intro: e.intro, noRefund: !!e.no_refund, priority: e.plan === "priority" });
