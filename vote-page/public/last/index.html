@@ -581,12 +581,15 @@ function vResult() {
       <div class="chips" style="flex-wrap:wrap"><span>${esc(p.age)}</span><span>${esc(p.region)}</span>${p.height ? `<span>${p.height}cm</span>` : ""}${p.face ? `<span>${esc(p.face)}</span>` : ""}${p.soldier ? `<span>🪖 현역 군인</span>` : ""}</div>
       <div style="margin-top:16px;background:var(--cream);border-radius:16px;padding:14px 16px"><small style="font-size:12px;font-weight:800;color:var(--sub)">자기소개</small><p style="margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.6;white-space:pre-line">${esc(p.intro)}</p>${p.ideal ? `<small style="display:block;margin-top:10px;font-size:12px;font-weight:800;color:var(--sub)">이상형</small><p style="margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.5">${esc(p.ideal)}</p>` : ""}</div>
       <div style="margin-top:14px;display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px dashed #b8bec4;border-radius:14px;font-size:13px;font-weight:700;color:var(--sub)">인스타 아이디는 서로 좋아요를 누르면 열려요</div></div>
-    <div style="margin-top:18px">${RES.likeClosed ? `<div class="box2"><b>좋아요 기한이 지났어요</b><p>12월 24일까지 서로 좋아요가 되지 않아 매칭이 끝났어요.</p></div>` :
+    <div style="margin-top:18px">${RES.rejected ? `<div class="box2"><b>이번 매칭은 넘겼어요</b><p>좋아요는 보낼 수 없어요. 매칭은 이미 된 것이라 참가비는 환불되지 않아요.</p></div>` :
+      RES.partnerRejected && !RES.liked ? `<div class="box2"><b>아쉽게도 상대가 이번 매칭을 넘겼어요</b><p>이번엔 인연이 아니었나 봐요. 매칭은 이미 된 것이라 참가비는 환불되지 않아요. 궁합 카드는 그대로 볼 수 있어요.</p></div>` : RES.likeClosed ? `<div class="box2"><b>좋아요 기한이 지났어요</b><p>12월 24일까지 서로 좋아요가 되지 않아 매칭이 끝났어요.</p></div>` :
       RES.liked ? `<div class="box2"><b>${HEART} 좋아요는 이미 보냈어요</b><p>상대도 좋아요를 누르면 인스타 아이디가 열려요.</p></div><button class="btn y" id="backw" style="margin-top:12px">돌아가기</button>` :
       `<button class="cta" id="like" style="height:60px;font-size:18px">${HEART} 좋아요 보내기</button>
-      <p class="center" style="margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--lt2)">상대가 좋아요를 눌렀는지는 서로 누르기 전까진 안 보여요.<br>12월 24일까지 서로 좋아요가 안 되면 매칭이 끝나요.</p>`}</div>
+      <p class="center" style="margin:10px 0 0;font-size:12px;line-height:1.5;color:var(--lt2)">상대가 좋아요를 눌렀는지는 서로 누르기 전까진 안 보여요.<br>12월 24일까지 서로 좋아요가 안 되면 매칭이 끝나요.</p>
+      <button id="pass" style="display:block;margin:14px auto 0;border:none;background:none;color:var(--lt2);font-size:14px;font-weight:800;text-decoration:underline;padding:8px">이번엔 넘길게요</button>`}</div>
     <div style="margin-top:22px">${cardHtml(RES.card, false, tag)}</div></div>`;
   if ($("#like")) $("#like").onclick = confirmLike;
+  if ($("#pass")) $("#pass").onclick = confirmPass;
   if ($("#backw")) $("#backw").onclick = () => { VIEW = "waiting"; render(); };
 }
 // 좋아요 전 동의 창 — 만남은 본인 판단·책임, 결과 공개 뒤 환불 없음 (지웅 결정, 2026-12-11)
@@ -607,12 +610,34 @@ function confirmLike() {
   $("#la", m).onchange = (e) => { go.disabled = !e.target.checked; go.style.opacity = e.target.checked ? "1" : ".45"; };
   go.onclick = () => { if (!$("#la", m).checked) return; m.remove(); sendLike(); };
 }
+// 거절 확인 창 (2026-12-20)
+function confirmPass() {
+  const m = document.createElement("div"); m.className = "modal";
+  m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="매칭 넘기기 확인"><b style="font-size:18px;font-weight:900">이번 매칭을 넘길까요?</b>
+    <ul style="margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.6">
+      <li>넘기면 <b>좋아요를 보낼 수 없고, 되돌릴 수 없어요.</b></li>
+      <li style="margin-top:6px">상대 화면에는 <b>"상대가 이번 매칭을 넘겼어요"</b>라고 보여요. 상대가 기다리지 않게 알려 주는 거예요.</li>
+      <li style="margin-top:6px">매칭은 이미 된 것이라 <b>참가비는 환불되지 않아요.</b></li></ul>
+    <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="pc">취소</button><button class="btn" id="pg" style="background:var(--ink);color:#fff">넘길게요</button></div></div>`;
+  document.body.appendChild(m);
+  m.onclick = (e) => { if (e.target === m) m.remove(); };
+  $("#pc", m).onclick = () => m.remove();
+  $("#pg", m).onclick = async () => { m.remove(); try { await api("last/reject", {}); RES.rejected = true; render(); toast("이번 매칭은 넘겼어요"); } catch (e) { toast(e.message); } };
+}
 async function sendLike() {
   const b = $("#like"); if (b) b.disabled = true;
   try { const d = await api("last/like", {}); RES.liked = true; if (d.mutual) { RES.mutual = true; RES.partner.insta = d.insta; VIEW = "mutual"; } else VIEW = "waiting"; render(); }
   catch (e) { toast(e.message); if (b) b.disabled = false; }
 }
 function vWaiting() {
+  if (RES.partnerRejected) {
+    app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:#fff">막차 매칭 결과</span>
+      <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">아쉽게도 이번 매칭은<br>이어지지 않았어요</h1><p class="lead">상대가 이번 매칭을 넘겼어요.<br>보내 준 좋아요는 상대에게 보이지 않아요.</p></div>
+      <div class="box2"><b>이번엔 인연이 아니었나 봐요</b><p>매칭은 이미 된 것이라 참가비는 환불되지 않아요. 궁합 카드는 그대로 볼 수 있어요.</p></div>
+      <button class="btn y" id="again" style="margin-top:20px">궁합 카드 다시 보기</button></div>`;
+    $("#again").onclick = () => { VIEW = "result"; render(); };
+    return;
+  }
   if (RES.likeClosed) {
     app.innerHTML = `<div class="dk"><div class="center"><span class="tag" style="background:#fff">좋아요 기한 12월 24일 마감</span>
       <h1 class="ol" style="margin-top:14px;font-size:30px;line-height:1.25">이번 매칭은<br>여기서 끝났어요</h1><p class="lead">12월 24일까지 상대의 좋아요가 오지 않아<br>인스타 아이디는 열리지 않았어요</p></div>
@@ -743,7 +768,7 @@ let _wl = 0;
 async function watchLike() {
   if (VIEW !== "waiting" || DEMO || !RES || RES.likeClosed || document.hidden || Date.now() - _wl < 20000) return;
   _wl = Date.now();
-  try { const r = await api("last/result"); if (r.mutual && VIEW === "waiting") { RES = r; VIEW = "mutual"; render(); toast("상대도 좋아요를 눌렀어요!"); } } catch (e) {}
+  try { const r = await api("last/result"); if (r.mutual && VIEW === "waiting") { RES = r; VIEW = "mutual"; render(); toast("상대도 좋아요를 눌렀어요!"); } else if (r.partnerRejected && !RES.partnerRejected && VIEW === "waiting") { RES = r; render(); } } catch (e) {}
 }
 setInterval(watchLike, 60000);
 document.addEventListener("visibilitychange", watchLike);

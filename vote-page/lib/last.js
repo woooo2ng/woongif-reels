@@ -181,7 +181,7 @@ export async function xmSetup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS xl_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
-  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0", "plan TEXT NOT NULL DEFAULT 'basic'", "seen_at INTEGER", "ideal TEXT", "kakao_id TEXT", "phone TEXT", "height INTEGER", "face TEXT", "no_same INTEGER NOT NULL DEFAULT 0", "soldier INTEGER NOT NULL DEFAULT 0", "no_soldier INTEGER NOT NULL DEFAULT 0", "want_faces TEXT"]) {
+  for (const col of ["refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0", "plan TEXT NOT NULL DEFAULT 'basic'", "seen_at INTEGER", "ideal TEXT", "kakao_id TEXT", "phone TEXT", "height INTEGER", "face TEXT", "no_same INTEGER NOT NULL DEFAULT 0", "soldier INTEGER NOT NULL DEFAULT 0", "no_soldier INTEGER NOT NULL DEFAULT 0", "want_faces TEXT", "rejected INTEGER NOT NULL DEFAULT 0", "rejected_at INTEGER"]) {
     try { await db.prepare(`ALTER TABLE xl_entries ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
   }
 }
@@ -480,17 +480,30 @@ export async function lastApi({ path, method, body, url, request, env, db, salt,
     const mutual = !!(e.liked && p.liked);
     return json({
       me: mine(e), liked: !!e.liked, mutual, likeClosed: now >= XM.likeUntil && !mutual,
-      partnerSeen: !!(p.seen_at || p.liked),   // 상대가 결과를 열어 봤는지 (지웅 요청, 2026-12-19)
+      partnerSeen: !!(p.seen_at || p.liked || p.rejected), rejected: !!e.rejected, partnerRejected: !!p.rejected,   // 상대가 결과를 열어 봤는지 (지웅 요청, 2026-12-19)
       partner: { mbti: p.mbti, age: ageBand(p.birth), region: p.region, intro: p.intro, ideal: p.ideal || "", height: p.height || null, face: p.face || "", soldier: !!p.soldier, insta: mutual ? p.insta : null }, loose: !fits(e, p), level: fits(e, p) ? 1 : looseFits(e, p) ? 2 : 3, gaps: fits(e, p) || looseFits(e, p) ? [] : gaps(e, p),
       card: compatCard(e.mbti, p.mbti),
     });
   }
 
+  // 거절('이번엔 넘길게요', 지웅 요청 2026-12-20): 좋아요 보내기 전에만, 되돌릴 수 없음. 상대 화면엔 '상대가 넘겼어요'로 보임
+  if (path === "last/reject" && method === "POST") {
+    if (ph !== "reveal") return err("결과는 12월 23일 저녁 6시에 공개돼요!", 403);
+    if (now >= XM.likeUntil) return err("좋아요 기한(12월 24일)이 지나서 매칭이 이미 끝났어요");
+    const e = await myEntry();
+    if (!e || !e.match_id) return err("매칭 상대가 없어요", 404);
+    if (e.liked) return err("이미 좋아요를 보내서 넘길 수 없어요");
+    if (!e.rejected) await db.prepare("UPDATE xl_entries SET rejected=1, rejected_at=? WHERE id=?").bind(now, e.id).run();
+    return json({ ok: true });
+  }
   if (path === "last/like" && method === "POST") {
     if (ph !== "reveal") return err("결과는 12월 23일 저녁 6시에 공개돼요!", 403);
     if (now >= XM.likeUntil) return err("좋아요 기한(12월 24일)이 지났어요");
     const e = await myEntry();
     if (!e || !e.match_id) return err("매칭 상대가 없어요", 404);
+    if (e.rejected) return err("이미 넘긴 매칭이라 좋아요를 보낼 수 없어요");
+    const pr = await db.prepare("SELECT rejected FROM xl_entries WHERE id=?").bind(e.match_id).first();
+    if (pr?.rejected) return err("아쉽게도 상대가 이번 매칭을 넘겼어요");
     if (!e.liked) await db.prepare("UPDATE xl_entries SET liked=1, liked_at=? WHERE id=?").bind(now, e.id).run();
     const p = await db.prepare("SELECT liked, insta, email FROM xl_entries WHERE id=?").bind(e.match_id).first();
     if (p?.liked && !e.liked) {
@@ -566,7 +579,7 @@ export async function lastApi({ path, method, body, url, request, env, db, salt,
         emails: c((r) => real(r) && r.email), toNotify: c((r) => real(r) && r.email && !r.notified),
       },
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
-        region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, ideal: r.ideal || "", insta: r.insta, kakaoId: r.kakao_id || "", phone: r.phone || "", height: r.height || null, face: r.face || "", noSame: !!r.no_same, soldier: !!r.soldier, noSoldier: !!r.no_soldier, wantFaces: r.want_faces || [], email: !!r.email, match: r.match_id, liked: !!r.liked, likedAt: r.liked_at || null, seenAt: r.seen_at || null,
+        region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, ideal: r.ideal || "", insta: r.insta, kakaoId: r.kakao_id || "", phone: r.phone || "", height: r.height || null, face: r.face || "", noSame: !!r.no_same, soldier: !!r.soldier, noSoldier: !!r.no_soldier, wantFaces: r.want_faces || [], email: !!r.email, match: r.match_id, liked: !!r.liked, likedAt: r.liked_at || null, rejected: !!r.rejected, seenAt: r.seen_at || null,
         fit: fit.get(r.id) || null,
         amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null, noRefund: !!r.no_refund, plan: r.plan || "basic",
         refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
