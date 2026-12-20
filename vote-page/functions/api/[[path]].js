@@ -1,5 +1,6 @@
 // 웅이프 만약에 신청소 — API (Cloudflare Pages Functions + D1)
 import { xmasApi } from "../../lib/xmas.js";
+import { lastApi } from "../../lib/last.js";
 // 바인딩: DB (D1), 환경변수: ADMIN_PASSWORD
 
 const MBTI = [
@@ -1089,6 +1090,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
     const r = await xmasApi({ path, method, body, url, request, env, db, salt, h: xmH(), waitUntil });
     if (r) return r;
   }
+  if (path.startsWith("last/")) {
+    const r = await lastApi({ path, method, body, url, request, env, db, salt, h: xmH(), waitUntil });
+    if (r) return r;
+  }
 
   // ---------- 내 정보: 내가 하트 누른 것 + 내가 쓴 글 ----------
   // ---------- 만약에 소개팅 (주민만 플레이) ----------
@@ -1546,6 +1551,10 @@ export async function onRequest({ request, env, params, waitUntil }) {
     }
     if (path.startsWith("admin/xmas")) {
       const r = await xmasApi({ path, method, body, url, request, env, db, salt, h: xmH(), waitUntil });
+      if (r) return r;
+    }
+    if (path.startsWith("admin/last")) {
+      const r = await lastApi({ path, method, body, url, request, env, db, salt, h: xmH(), waitUntil });
       if (r) return r;
     }
     if (path === "admin/check") return json({ ok: true });
