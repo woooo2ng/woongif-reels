@@ -477,3 +477,6 @@ jp-sp-isfp-zombie(한국판 sp-isfp-zombie 브랜치 기반) 코드를 영어로
 
 ## 영어판 #39 궁합편 ENFJ♂ × ISFP♀ (what if ... were a couple?, 폴더 en-cp-enfj-isfp, 한국판 cp-enfj-isfp 코드를 영어로 바꿈) — 2026-12-19
 ※ 장면·연출은 한국판과 동일, 새로 쓴 연출 없음. 현지화: 붕어빵 → taiyaki(라벨 'Hot taiyaki'), 카톡 '웅' → 'yup', 차가운 '응.' → 'k.', 소품샵 → 'Garden Gifts', 맞팔 → 'Followed ✔'. 내레이터 Liam 1테이크(524크레딧), 약 74.4초 6장면, BGM 없음.
+
+## [JP] 궁합편 INTJ彼氏×ENFP彼女 일본어판 (woong_if #39, jp-ep15-intj-enfp/) — 2026-12-21
+한국판 ep15-intj-enfp 장면 연출 그대로(새 연출 없음), 대본·글씨·음성을 일본어로 새로 씀. 97.1초, 8장면, BGM·효과음 없음, Sun-taro 1테이크. 현지화: 河川敷 / 課長 / LINE 「りょ」 / 「そっか、つらいね」 카운터 / 알림 설정 家族·職場グループ·同期グループ·サークル·友だち·町内会 / 犬の名前 もち·だいふく·ポテト / 謝罪文(原因分析·再発防止策).
