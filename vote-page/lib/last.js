@@ -1,5 +1,5 @@
 // 크리스마스 막차 소개팅 (2026-12-20) — lib/xmas.js를 복사해 테이블(xl_*)·주소(/last/, api last/)·일정·가격만 바꿈. 1차와 완전히 따로 돌아감
-// 일정: 12/22 낮 12시 마감 → 12/23 저녁 6시 공개 → 12/24 밤 12시까지 좋아요. 가격 일반 4,900 / 우선 9,900 (지웅 결정)
+// 일정: 12/22 밤 12시 마감 → 12/23 저녁 6시 공개 → 12/24 밤 12시까지 좋아요. 가격 일반 4,900 / 우선 9,900 (지웅 결정)
 // 웅이프 크리스마스 MBTI 소개팅 매칭 (2026-12)
 // 규칙 (지웅 결정, 2026-12-07)
 // - 참가비 2,900원(장난 신청 막는 용도, 2026-12-07 4,900원에서 내림) 계좌이체(토스페이먼츠가 만남주선 업종을 받지 않아서, 2026-12-07), 정원 없음. 카카오 계정 하나당 신청 1번
@@ -13,7 +13,7 @@
 export const XM = {
   price: 4900,                                           // 신청 때 금액이 amount에 저장됨 → 환불은 각자 낸 금액으로
   priorityPrice: 9900,                                   // 우선 매칭권 (2026-12-10): 먼저 매칭, 상대 없으면 전액 환불 (남성 환불 없음 공지와 상관없이)
-  deadline: Date.parse("2026-12-22T12:00:00+09:00"),     // 12/17 밤 12시 마감
+  deadline: Date.parse("2026-12-23T00:00:00+09:00"),     // 12/22 밤 12시 마감 (낮 12시 → 밤 12시, 지웅 2026-12-20)
   reveal: Date.parse("2026-12-23T18:00:00+09:00"),       // 12/18 저녁 6시 공개 — 더 일찍 열려면 xl_state의 revealAt(밀리초)을 넣으면 됨 (2026-12-18)
   likeUntil: Date.parse("2026-12-25T00:00:00+09:00"),    // 12/23까지 좋아요
   minBirth: 1970, maxBirth: 2007,                        // 2026년 기준 성인(연 나이 19세 이상)
@@ -643,7 +643,7 @@ export async function lastApi({ path, method, body, url, request, env, db, salt,
     const alone = all.filter((e) => !used.has(e.id));
     const row = (e) => ({ id: e.id, gender: e.gender, mbti: e.mbti, birth: e.birth, region: e.region, intro: e.intro, noRefund: !!e.no_refund, priority: e.plan === "priority" });
     if (method === "GET") return json({ pairs: pairs.map((p) => ({ m: row(p.m), f: row(p.f), score: p.score, loose: p.loose, level: p.level })), alone: alone.map(row), revenue: pairs.reduce((a, p) => a + (p.m.amount || XM.price) + (p.f.amount || XM.price), 0) });
-    if (now < XM.deadline && !body.force) return err("12월 22일 낮 12시 마감 뒤에 확정할 수 있어요");
+    if (now < XM.deadline && !body.force) return err("12월 22일 밤 12시 마감 뒤에 확정할 수 있어요");
     if (st.matched) return err("이미 확정했어요");
     // 신청자가 몇 명이든 쿼리 4개로 끝냄 (무료 플랜은 요청당 쿼리 50개 제한) + 한 트랜잭션이라 중간에 실패하면 전부 취소됨 (2026-12-08)
     const links = JSON.stringify(pairs.flatMap((p) => [{ id: p.m.id, to: p.f.id }, { id: p.f.id, to: p.m.id }]));
