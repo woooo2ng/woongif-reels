@@ -250,7 +250,7 @@ document.addEventListener("click", (ev) => {
   location.href = "instagram://user?username=" + encodeURIComponent(id);
   setTimeout(() => { if (!left && !document.hidden) window.open(web, "_blank"); }, 900);
 });
-async function start() { $("#login").hidden = true; $("#app").hidden = false; tab(TAB); await load(); }
+async function start() { try { localStorage.setItem("wf_last_pv", "1"); } catch (e) {} $("#login").hidden = true; $("#app").hidden = false; tab(TAB); await load(); }
 $("#openBtn").onclick = async () => { if (!confirm(D.state.open ? "신청을 닫을까요?" : "신청을 열까요? 열면 바로 결제를 받을 수 있어요")) return; await api("admin/last/open", { open: !D.state.open }); load(); };
 $("#hookCopy").onclick = async () => { try { await navigator.clipboard.writeText($("#hookUrl").value); $("#hookCopy").textContent = "복사됨"; } catch (e) { $("#hookUrl").select(); } };
 $("#hookTest").onclick = async () => { const r = await fetch($("#hookUrl").value, { method: "POST", headers: { "content-type": "text/plain" }, body: "[시험] 입금 1원 웅이프테스트" }); const d = await r.json().catch(() => ({})); alert(r.ok ? `연결 OK (결과: ${d.result === "manual" ? "맞는 신청 없음 → 직접 확인 칸에 남음" : d.result})` : (d.error || "실패")); load(); };
