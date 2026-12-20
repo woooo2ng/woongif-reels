@@ -244,9 +244,9 @@ function readForm(body, h) {
   if (face.length < 2) return { error: "닮은꼴(○○상)을 골라 주세요" };
   if (/https?:|@|\d{3,}|카톡|kakao|인스타|insta/i.test(face)) return { error: "닮은꼴엔 연락처·아이디를 넣을 수 없어요" };
   // 남성: 현역 군인 여부 필수 / 여성: 군인 사양 선택 (지웅 결정, 2026-12-20)
-  if (gender === "남" && body.soldier !== 0 && body.soldier !== 1) return { error: "현역 군인인지 골라 주세요" };
-  const soldier = gender === "남" && body.soldier === 1 ? 1 : 0;
-  const noSoldier = gender === "여" && body.noSoldier ? 1 : 0;
+  // 군인 여부 질문은 뺌 (지웅 결정, 2026-12-20 16:51) — 칸은 남겨 두고 늘 0
+  const soldier = 0;
+  const noSoldier = 0;
   const wantFaces = [...new Set((Array.isArray(body.wantFaces) ? body.wantFaces : []).map((t) => h.clean(t, 10)).filter((t) => t.length >= 2))].slice(0, 8);
   const kakaoId = String(body.kakaoId ?? "").trim().replace(/\s/g, "").slice(0, 30);
   if (!/^[A-Za-z0-9._-]{2,30}$/.test(kakaoId)) return { error: "카카오톡 아이디를 확인해 주세요 (영문·숫자·. _ -)" };

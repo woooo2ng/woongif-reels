@@ -217,7 +217,7 @@ let FL = "paid";
 const STN = { waiting: "입금 대기", expired: "기한 지남", paid: "입금 확인", refund_due: "환불할 차례", refunded: "환불 완료", unmatched: "짝 없음 (환불 없음)", dropped: "지워짐" };
 function renderList() {
   const E = D.entries, q = ($("#q").value || "").trim().toLowerCase();
-  const F = [["paid", "입금 확인", (e) => e.status === "paid"], ["wait", "입금 대기", (e) => e.status === "waiting" || e.status === "expired"], ["m", "남자", (e) => e.gender === "남" && e.status === "paid"], ["f", "여자", (e) => e.gender === "여" && e.status === "paid"], ["pri", "우선", (e) => e.plan === "priority" && e.status === "paid"], ["sol", "군인", (e) => e.soldier && e.status === "paid"], ["ref", "환불", (e) => ["refund_due", "refunded"].includes(e.status)], ["all", "전체", () => true]];
+  const F = [["paid", "입금 확인", (e) => e.status === "paid"], ["wait", "입금 대기", (e) => e.status === "waiting" || e.status === "expired"], ["m", "남자", (e) => e.gender === "남" && e.status === "paid"], ["f", "여자", (e) => e.gender === "여" && e.status === "paid"], ["pri", "우선", (e) => e.plan === "priority" && e.status === "paid"], ["ref", "환불", (e) => ["refund_due", "refunded"].includes(e.status)], ["all", "전체", () => true]];
   $("#fl").innerHTML = F.map(([k, l, f]) => `<button class="chipf ${FL === k ? "on" : ""}" data-fl="${k}">${l} ${E.filter(f).length}</button>`).join("");
   document.querySelectorAll("[data-fl]").forEach((b) => b.onclick = () => { FL = b.dataset.fl; renderList(); });
   let L = E.filter(F.find((x) => x[0] === FL)[2]);

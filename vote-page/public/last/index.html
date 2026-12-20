@@ -324,7 +324,7 @@ function vApply() {
   const range = F.anyAge ? "나이 상관없이 매칭해요" : `${F.ageUp >= 10 ? "~" + (b - 10) : b - F.ageUp}년생부터 ${F.ageDown >= 10 ? C.maxBirth : Math.min(C.maxBirth, b + F.ageDown)}년생까지 만나요`;
   const av = (v) => v === 0 ? "안 돼요" : v >= 10 ? "10살+" : "~" + v + "살";
   // 진행 표시: 채운 칸 수 (막차 디자인, 2026-12-20)
-  const done = [F.gender && (F.gender !== "남" || F.soldier !== "") && F.birth && F.mbti && F.region && F.height && F.face.trim() && F.insta.trim() && F.kakaoId.trim() && F.phone.trim(), F.ideal.trim() && F.wants.length && F.regions.length, F.refundBank && F.refundNumber && F.refundHolder, edit || (F.terms && (!noRefundNow() || F.noRefundAgree))];
+  const done = [F.gender && F.birth && F.mbti && F.region && F.height && F.face.trim() && F.insta.trim() && F.kakaoId.trim() && F.phone.trim(), F.ideal.trim() && F.wants.length && F.regions.length, F.refundBank && F.refundNumber && F.refundHolder, edit || (F.terms && (!noRefundNow() || F.noRefundAgree))];
   const sec = (n, t, sub, body) => `<section class="fs"><div class="fsh"><span class="fsn ${done[n - 1] ? "ok" : ""}">${done[n - 1] ? "✓" : n}</span><div><b>${t}</b><small>${sub}</small></div></div><div class="fsb">${body}</div></section>`;
   app.innerHTML = `<div class="ahead"><div class="head" style="border:none"><button id="back" aria-label="뒤로">${BACK}</button><b style="font-size:17px;font-weight:900">${edit ? "조건 수정" : "막차 승차권 발권"}</b></div>
     <div class="prog" aria-label="진행 상황">${done.map((d, i) => `<i class="${d ? "on" : ""}"></i>`).join("")}</div>
@@ -336,8 +336,7 @@ function vApply() {
   <div class="form">
     ${sec(1, "나는요", "상대에게 보여 줄 내 정보", `
     <div><div class="lbl">성별</div><div class="grid g2">${["남", "여"].map((g) => `<button class="chip big ${F.gender === g ? "on" : ""}" data-g="${g}">${g === "남" ? "남자" : "여자"}</button>`).join("")}</div>
-      ${F.gender === "남" ? `<div class="soldier"><div class="lbl" style="font-size:14px">지금 현역 군인인가요? <small>필수 · 상대에게 보여요</small></div><div class="grid g2">${[["0", "아니에요"], ["1", "현역 군인이에요 🪖"]].map(([v, l]) => `<button class="chip ${F.soldier === v ? "on" : ""}" style="height:42px;font-size:14px" data-sol="${v}">${l}</button>`).join("")}</div></div>` : ""}
-      ${F.gender === "여" ? `<label class="chk opt" style="margin-top:10px"><input type="checkbox" id="nosol" ${F.noSoldier ? "checked" : ""}><span><b style="color:var(--ink)">군인은 죄송하지만 사양할게요</b><br>현역 군인과는 매칭하지 않아요.</span></label>` : ""}</div>
+</div>
     <div><label class="lbl" for="birth">출생연도</label>
       <select class="inp" id="birth"><option value="">골라 주세요</option>${years.map((y) => `<option value="${y}" ${String(F.birth) === String(y) ? "selected" : ""}>${y}년생</option>`).join("")}</select>
       ${edit ? "" : `<label class="chk"><input type="checkbox" id="adult" ${F.adult ? "checked" : ""}>만 19세 이상 성인이에요</label>`}</div>
@@ -578,7 +577,7 @@ function vResult() {
     <h1 class="ol" style="margin-top:12px;font-size:32px;line-height:1.2;letter-spacing:-1px">당신의 크리스마스<br>매칭 상대</h1></div>
     <div class="white" style="margin-top:20px"><div style="display:flex;justify-content:center"><span class="tag" style="background:var(--yel)">${tag}</span></div>${RES.level === 3 ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">조건에 딱 맞는 상대가 없어서, 가장 비슷한 상대로 이어 드렸어요${RES.gaps && RES.gaps.length ? `<br>원하던 조건과 다른 점: ${RES.gaps.map(esc).join(" · ")}` : ""}</p>` : RES.loose ? `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">원하던 MBTI는 아니지만, 궁합 ${RES.card.score}점이라 이어 드렸어요</p>` : `<p class="center" style="margin:8px 0 0;font-size:13px;font-weight:700;color:var(--sub)">✅ MBTI · 나이 · 지역 조건이 서로 딱 맞는 상대예요</p>`}
       <div class="center" style="margin-top:14px"><b style="font-size:54px;font-weight:900;letter-spacing:-1px;color:var(--g)">${p.mbti}</b></div>
-      <div class="chips" style="flex-wrap:wrap"><span>${esc(p.age)}</span><span>${esc(p.region)}</span>${p.height ? `<span>${p.height}cm</span>` : ""}${p.face ? `<span>${esc(p.face)}</span>` : ""}${p.soldier ? `<span>🪖 현역 군인</span>` : ""}</div>
+      <div class="chips" style="flex-wrap:wrap"><span>${esc(p.age)}</span><span>${esc(p.region)}</span>${p.height ? `<span>${p.height}cm</span>` : ""}${p.face ? `<span>${esc(p.face)}</span>` : ""}</div>
       <div style="margin-top:16px;background:var(--cream);border-radius:16px;padding:14px 16px"><small style="font-size:12px;font-weight:800;color:var(--sub)">자기소개</small><p style="margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.6;white-space:pre-line">${esc(p.intro)}</p>${p.ideal ? `<small style="display:block;margin-top:10px;font-size:12px;font-weight:800;color:var(--sub)">이상형</small><p style="margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.5">${esc(p.ideal)}</p>` : ""}</div>
       <div style="margin-top:14px;display:flex;align-items:center;gap:8px;padding:10px 12px;border:2px dashed #b8bec4;border-radius:14px;font-size:13px;font-weight:700;color:var(--sub)">인스타 아이디는 서로 좋아요를 누르면 열려요</div></div>
     <div style="margin-top:18px">${RES.rejected ? `<div class="box2"><b>이번 매칭은 넘겼어요</b><p>좋아요는 보낼 수 없어요. 매칭은 이미 된 것이라 참가비는 환불되지 않아요.</p></div>` :
