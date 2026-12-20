@@ -1,0 +1,3568 @@
+{
+  "words": [
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 0,
+      "end": 0.16
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 0.16,
+      "end": 0.24
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 0.24,
+      "end": 0.32
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 0.32,
+      "end": 0.4
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 0.4,
+      "end": 0.72
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 0.72,
+      "end": 0.88
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 0.88,
+      "end": 0.96
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 0.96,
+      "end": 1.12
+    },
+    {
+      "text": "氏",
+      "type": "word",
+      "start": 1.12,
+      "end": 1.36
+    },
+    {
+      "text": "と、",
+      "type": "word",
+      "start": 1.36,
+      "end": 1.92
+    },
+    {
+      "text": "イー",
+      "type": "word",
+      "start": 1.92,
+      "end": 2.16
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 2.16,
+      "end": 2.24
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 2.24,
+      "end": 2.32
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 2.32,
+      "end": 2.4
+    },
+    {
+      "text": "フ",
+      "type": "word",
+      "start": 2.4,
+      "end": 2.48
+    },
+    {
+      "text": "ピー",
+      "type": "word",
+      "start": 2.48,
+      "end": 2.72
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 2.72,
+      "end": 2.8
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 2.8,
+      "end": 2.96
+    },
+    {
+      "text": "女",
+      "type": "word",
+      "start": 2.96,
+      "end": 3.2
+    },
+    {
+      "text": "が、",
+      "type": "word",
+      "start": 3.2,
+      "end": 3.92
+    },
+    {
+      "text": "付",
+      "type": "word",
+      "start": 3.92,
+      "end": 3.973
+    },
+    {
+      "text": "き",
+      "type": "word",
+      "start": 3.973,
+      "end": 4.027
+    },
+    {
+      "text": "合っ",
+      "type": "word",
+      "start": 4.027,
+      "end": 4.213
+    },
+    {
+      "text": "た",
+      "type": "word",
+      "start": 4.213,
+      "end": 4.347
+    },
+    {
+      "text": "ら？",
+      "type": "word",
+      "start": 4.347,
+      "end": 5.44
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 5.44,
+      "end": 5.56
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 5.56,
+      "end": 5.68
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 5.68,
+      "end": 5.76
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 5.76,
+      "end": 5.92
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 5.92,
+      "end": 6.12
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 6.12,
+      "end": 6.4
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 6.4,
+      "end": 6.84
+    },
+    {
+      "text": "さ",
+      "type": "word",
+      "start": 6.84,
+      "end": 6.9
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 6.9,
+      "end": 6.96
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 6.96,
+      "end": 7.04
+    },
+    {
+      "text": "げ",
+      "type": "word",
+      "start": 7.04,
+      "end": 7.2
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 7.2,
+      "end": 7.36
+    },
+    {
+      "text": "前",
+      "type": "word",
+      "start": 7.36,
+      "end": 7.52
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 7.52,
+      "end": 7.72
+    },
+    {
+      "text": "ら、",
+      "type": "word",
+      "start": 7.72,
+      "end": 8
+    },
+    {
+      "text": "告",
+      "type": "word",
+      "start": 8,
+      "end": 8.24
+    },
+    {
+      "text": "白",
+      "type": "word",
+      "start": 8.24,
+      "end": 8.56
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 8.56,
+      "end": 8.64
+    },
+    {
+      "text": "計",
+      "type": "word",
+      "start": 8.64,
+      "end": 8.8
+    },
+    {
+      "text": "画",
+      "type": "word",
+      "start": 8.8,
+      "end": 9.04
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 9.04,
+      "end": 9.2
+    },
+    {
+      "text": "練っ",
+      "type": "word",
+      "start": 9.2,
+      "end": 9.4
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 9.4,
+      "end": 9.52
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 9.52,
+      "end": 9.64
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 9.64,
+      "end": 10.64
+    },
+    {
+      "text": "成",
+      "type": "word",
+      "start": 10.64,
+      "end": 10.853
+    },
+    {
+      "text": "功",
+      "type": "word",
+      "start": 10.853,
+      "end": 11.067
+    },
+    {
+      "text": "率",
+      "type": "word",
+      "start": 11.067,
+      "end": 11.28
+    },
+    {
+      "text": "も、",
+      "type": "word",
+      "start": 11.28,
+      "end": 11.68
+    },
+    {
+      "text": "場",
+      "type": "word",
+      "start": 11.68,
+      "end": 11.76
+    },
+    {
+      "text": "所",
+      "type": "word",
+      "start": 11.76,
+      "end": 12
+    },
+    {
+      "text": "も、",
+      "type": "word",
+      "start": 12,
+      "end": 12.44
+    },
+    {
+      "text": "ぜ",
+      "type": "word",
+      "start": 12.44,
+      "end": 12.56
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 12.56,
+      "end": 12.8
+    },
+    {
+      "text": "ぶ",
+      "type": "word",
+      "start": 12.8,
+      "end": 12.88
+    },
+    {
+      "text": "計",
+      "type": "word",
+      "start": 12.88,
+      "end": 13.08
+    },
+    {
+      "text": "算",
+      "type": "word",
+      "start": 13.08,
+      "end": 13.28
+    },
+    {
+      "text": "ず",
+      "type": "word",
+      "start": 13.28,
+      "end": 13.36
+    },
+    {
+      "text": "み。",
+      "type": "word",
+      "start": 13.36,
+      "end": 14.24
+    },
+    {
+      "text": "と",
+      "type": "word",
+      "start": 14.24,
+      "end": 14.373
+    },
+    {
+      "text": "こ",
+      "type": "word",
+      "start": 14.373,
+      "end": 14.507
+    },
+    {
+      "text": "ろ",
+      "type": "word",
+      "start": 14.507,
+      "end": 14.64
+    },
+    {
+      "text": "が、",
+      "type": "word",
+      "start": 14.64,
+      "end": 15.12
+    },
+    {
+      "text": "カ",
+      "type": "word",
+      "start": 15.12,
+      "end": 15.227
+    },
+    {
+      "text": "フェ",
+      "type": "word",
+      "start": 15.227,
+      "end": 15.44
+    },
+    {
+      "text": "で、",
+      "type": "word",
+      "start": 15.44,
+      "end": 15.84
+    },
+    {
+      "text": "イー",
+      "type": "word",
+      "start": 15.84,
+      "end": 16.08
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 16.08,
+      "end": 16.16
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 16.16,
+      "end": 16.24
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 16.24,
+      "end": 16.36
+    },
+    {
+      "text": "フ",
+      "type": "word",
+      "start": 16.36,
+      "end": 16.48
+    },
+    {
+      "text": "ピー",
+      "type": "word",
+      "start": 16.48,
+      "end": 16.56
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 16.56,
+      "end": 16.72
+    },
+    {
+      "text": "ほ",
+      "type": "word",
+      "start": 16.72,
+      "end": 16.8
+    },
+    {
+      "text": "う",
+      "type": "word",
+      "start": 16.8,
+      "end": 16.88
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 16.88,
+      "end": 17.12
+    },
+    {
+      "text": "ら、",
+      "type": "word",
+      "start": 17.12,
+      "end": 17.52
+    },
+    {
+      "text": "先",
+      "type": "word",
+      "start": 17.52,
+      "end": 17.68
+    },
+    {
+      "text": "に",
+      "type": "word",
+      "start": 17.68,
+      "end": 17.84
+    },
+    {
+      "text": "告",
+      "type": "word",
+      "start": 17.84,
+      "end": 18.08
+    },
+    {
+      "text": "白",
+      "type": "word",
+      "start": 18.08,
+      "end": 18.32
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 18.32,
+      "end": 18.44
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 18.44,
+      "end": 19.44
+    },
+    {
+      "text": "出",
+      "type": "word",
+      "start": 19.44,
+      "end": 19.56
+    },
+    {
+      "text": "会っ",
+      "type": "word",
+      "start": 19.56,
+      "end": 19.92
+    },
+    {
+      "text": "て、",
+      "type": "word",
+      "start": 19.92,
+      "end": 20.28
+    },
+    {
+      "text": "さ",
+      "type": "word",
+      "start": 20.28,
+      "end": 20.34
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 20.34,
+      "end": 20.4
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 20.4,
+      "end": 20.48
+    },
+    {
+      "text": "げ",
+      "type": "word",
+      "start": 20.48,
+      "end": 20.64
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 20.64,
+      "end": 20.72
+    },
+    {
+      "text": "め",
+      "type": "word",
+      "start": 20.72,
+      "end": 20.88
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 20.88,
+      "end": 20.987
+    },
+    {
+      "text": "こ",
+      "type": "word",
+      "start": 20.987,
+      "end": 21.093
+    },
+    {
+      "text": "と",
+      "type": "word",
+      "start": 21.093,
+      "end": 21.2
+    },
+    {
+      "text": "だっ",
+      "type": "word",
+      "start": 21.2,
+      "end": 21.467
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 21.467,
+      "end": 22.64
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 22.64,
+      "end": 22.72
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 22.72,
+      "end": 22.8
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 22.8,
+      "end": 22.88
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 22.88,
+      "end": 23.04
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 23.04,
+      "end": 23.24
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 23.24,
+      "end": 23.52
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 23.52,
+      "end": 24
+    },
+    {
+      "text": "デー",
+      "type": "word",
+      "start": 24,
+      "end": 24.107
+    },
+    {
+      "text": "ト",
+      "type": "word",
+      "start": 24.107,
+      "end": 24.16
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 24.16,
+      "end": 24.24
+    },
+    {
+      "text": "予",
+      "type": "word",
+      "start": 24.24,
+      "end": 24.48
+    },
+    {
+      "text": "定",
+      "type": "word",
+      "start": 24.48,
+      "end": 24.72
+    },
+    {
+      "text": "を、",
+      "type": "word",
+      "start": 24.72,
+      "end": 25.12
+    },
+    {
+      "text": "ぜ",
+      "type": "word",
+      "start": 25.12,
+      "end": 25.2
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 25.2,
+      "end": 25.36
+    },
+    {
+      "text": "ぶ",
+      "type": "word",
+      "start": 25.36,
+      "end": 25.6
+    },
+    {
+      "text": "事",
+      "type": "word",
+      "start": 25.6,
+      "end": 25.76
+    },
+    {
+      "text": "前",
+      "type": "word",
+      "start": 25.76,
+      "end": 25.96
+    },
+    {
+      "text": "に",
+      "type": "word",
+      "start": 25.96,
+      "end": 26.16
+    },
+    {
+      "text": "組",
+      "type": "word",
+      "start": 26.16,
+      "end": 26.32
+    },
+    {
+      "text": "む。",
+      "type": "word",
+      "start": 26.32,
+      "end": 27.04
+    },
+    {
+      "text": "そ",
+      "type": "word",
+      "start": 27.04,
+      "end": 27.173
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 27.173,
+      "end": 27.307
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 27.307,
+      "end": 27.44
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 27.44,
+      "end": 27.68
+    },
+    {
+      "text": "が、",
+      "type": "word",
+      "start": 27.68,
+      "end": 28.2
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 28.2,
+      "end": 28.32
+    },
+    {
+      "text": "女",
+      "type": "word",
+      "start": 28.32,
+      "end": 28.48
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 28.48,
+      "end": 28.64
+    },
+    {
+      "text": "た",
+      "type": "word",
+      "start": 28.64,
+      "end": 28.8
+    },
+    {
+      "text": "め",
+      "type": "word",
+      "start": 28.8,
+      "end": 28.96
+    },
+    {
+      "text": "に、",
+      "type": "word",
+      "start": 28.96,
+      "end": 29.36
+    },
+    {
+      "text": "ひ",
+      "type": "word",
+      "start": 29.36,
+      "end": 29.44
+    },
+    {
+      "text": "と",
+      "type": "word",
+      "start": 29.44,
+      "end": 29.52
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 29.52,
+      "end": 29.6
+    },
+    {
+      "text": "だ",
+      "type": "word",
+      "start": 29.6,
+      "end": 29.76
+    },
+    {
+      "text": "け",
+      "type": "word",
+      "start": 29.76,
+      "end": 29.92
+    },
+    {
+      "text": "足",
+      "type": "word",
+      "start": 29.92,
+      "end": 30
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 30,
+      "end": 30.16
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 30.16,
+      "end": 31.04
+    },
+    {
+      "text": "ノー",
+      "type": "word",
+      "start": 31.12,
+      "end": 31.32
+    },
+    {
+      "text": "プ",
+      "type": "word",
+      "start": 31.32,
+      "end": 31.44
+    },
+    {
+      "text": "ラ",
+      "type": "word",
+      "start": 31.44,
+      "end": 31.56
+    },
+    {
+      "text": "ン",
+      "type": "word",
+      "start": 31.56,
+      "end": 31.68
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 31.68,
+      "end": 31.92
+    },
+    {
+      "text": "自",
+      "type": "word",
+      "start": 31.92,
+      "end": 32.08
+    },
+    {
+      "text": "由",
+      "type": "word",
+      "start": 32.08,
+      "end": 32.24
+    },
+    {
+      "text": "時",
+      "type": "word",
+      "start": 32.24,
+      "end": 32.6
+    },
+    {
+      "text": "間、",
+      "type": "word",
+      "start": 32.6,
+      "end": 33.04
+    },
+    {
+      "text": "よ",
+      "type": "word",
+      "start": 33.04,
+      "end": 33.12
+    },
+    {
+      "text": "じ",
+      "type": "word",
+      "start": 33.12,
+      "end": 33.28
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 33.28,
+      "end": 33.36
+    },
+    {
+      "text": "ん。",
+      "type": "word",
+      "start": 33.36,
+      "end": 34.56
+    },
+    {
+      "text": "あ",
+      "type": "word",
+      "start": 34.56,
+      "end": 34.68
+    },
+    {
+      "text": "る",
+      "type": "word",
+      "start": 34.68,
+      "end": 34.8
+    },
+    {
+      "text": "日、",
+      "type": "word",
+      "start": 34.8,
+      "end": 35.28
+    },
+    {
+      "text": "イー",
+      "type": "word",
+      "start": 35.28,
+      "end": 35.52
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 35.52,
+      "end": 35.6
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 35.6,
+      "end": 35.68
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 35.68,
+      "end": 35.76
+    },
+    {
+      "text": "フ",
+      "type": "word",
+      "start": 35.76,
+      "end": 35.92
+    },
+    {
+      "text": "ピー",
+      "type": "word",
+      "start": 35.92,
+      "end": 36.08
+    },
+    {
+      "text": "が、",
+      "type": "word",
+      "start": 36.08,
+      "end": 36.48
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 36.48,
+      "end": 36.56
+    },
+    {
+      "text": "ら",
+      "type": "word",
+      "start": 36.56,
+      "end": 36.72
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 36.72,
+      "end": 36.84
+    },
+    {
+      "text": "一",
+      "type": "word",
+      "start": 36.84,
+      "end": 37.04
+    },
+    {
+      "text": "日",
+      "type": "word",
+      "start": 37.04,
+      "end": 37.28
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 37.28,
+      "end": 37.44
+    },
+    {
+      "text": "過",
+      "type": "word",
+      "start": 37.44,
+      "end": 37.56
+    },
+    {
+      "text": "ご",
+      "type": "word",
+      "start": 37.56,
+      "end": 37.68
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 37.68,
+      "end": 37.8
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 37.8,
+      "end": 38.8
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 38.8,
+      "end": 38.88
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 38.88,
+      "end": 38.96
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 38.96,
+      "end": 39.12
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 39.12,
+      "end": 39.2
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 39.2,
+      "end": 39.4
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 39.4,
+      "end": 39.68
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 39.68,
+      "end": 40
+    },
+    {
+      "text": "解",
+      "type": "word",
+      "start": 40,
+      "end": 40.2
+    },
+    {
+      "text": "決",
+      "type": "word",
+      "start": 40.2,
+      "end": 40.4
+    },
+    {
+      "text": "策",
+      "type": "word",
+      "start": 40.4,
+      "end": 40.72
+    },
+    {
+      "text": "を、",
+      "type": "word",
+      "start": 40.72,
+      "end": 41.04
+    },
+    {
+      "text": "みっ",
+      "type": "word",
+      "start": 41.04,
+      "end": 41.28
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 41.28,
+      "end": 41.44
+    },
+    {
+      "text": "持っ",
+      "type": "word",
+      "start": 41.44,
+      "end": 41.62
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 41.62,
+      "end": 41.72
+    },
+    {
+      "text": "き",
+      "type": "word",
+      "start": 41.72,
+      "end": 41.82
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 41.82,
+      "end": 42.8
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 42.8,
+      "end": 42.96
+    },
+    {
+      "text": "女",
+      "type": "word",
+      "start": 42.96,
+      "end": 43.12
+    },
+    {
+      "text": "は",
+      "type": "word",
+      "start": 43.12,
+      "end": 43.2
+    },
+    {
+      "text": "言っ",
+      "type": "word",
+      "start": 43.2,
+      "end": 43.467
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 43.467,
+      "end": 44
+    },
+    {
+      "text": "「",
+      "type": "word",
+      "start": 44,
+      "end": 44.4
+    },
+    {
+      "text": "解",
+      "type": "word",
+      "start": 44.4,
+      "end": 44.64
+    },
+    {
+      "text": "決",
+      "type": "word",
+      "start": 44.64,
+      "end": 44.88
+    },
+    {
+      "text": "じゃ",
+      "type": "word",
+      "start": 44.88,
+      "end": 44.96
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 44.96,
+      "end": 45.173
+    },
+    {
+      "text": "く",
+      "type": "word",
+      "start": 45.173,
+      "end": 45.387
+    },
+    {
+      "text": "て、",
+      "type": "word",
+      "start": 45.387,
+      "end": 45.76
+    },
+    {
+      "text": "共",
+      "type": "word",
+      "start": 45.76,
+      "end": 45.92
+    },
+    {
+      "text": "感",
+      "type": "word",
+      "start": 45.92,
+      "end": 46.08
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 46.08,
+      "end": 46.2
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 46.2,
+      "end": 46.32
+    },
+    {
+      "text": "ほ",
+      "type": "word",
+      "start": 46.32,
+      "end": 46.427
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 46.427,
+      "end": 46.533
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 46.533,
+      "end": 46.64
+    },
+    {
+      "text": "の！」",
+      "type": "word",
+      "start": 46.64,
+      "end": 47.84
+    },
+    {
+      "text": "そ",
+      "type": "word",
+      "start": 47.84,
+      "end": 47.96
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 47.96,
+      "end": 48.08
+    },
+    {
+      "text": "夜、",
+      "type": "word",
+      "start": 48.08,
+      "end": 48.68
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 48.68,
+      "end": 48.74
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 48.74,
+      "end": 48.8
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 48.8,
+      "end": 48.88
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 48.88,
+      "end": 49.04
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 49.04,
+      "end": 49.24
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 49.24,
+      "end": 49.52
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 49.52,
+      "end": 49.84
+    },
+    {
+      "text": "共",
+      "type": "word",
+      "start": 49.84,
+      "end": 50.08
+    },
+    {
+      "text": "感",
+      "type": "word",
+      "start": 50.08,
+      "end": 50.24
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 50.24,
+      "end": 50.4
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 50.4,
+      "end": 50.52
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 50.52,
+      "end": 50.64
+    },
+    {
+      "text": "た",
+      "type": "word",
+      "start": 50.64,
+      "end": 50.8
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 50.8,
+      "end": 50.96
+    },
+    {
+      "text": "勉",
+      "type": "word",
+      "start": 50.96,
+      "end": 51.2
+    },
+    {
+      "text": "強",
+      "type": "word",
+      "start": 51.2,
+      "end": 51.36
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 51.36,
+      "end": 51.44
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 51.44,
+      "end": 52.48
+    },
+    {
+      "text": "次",
+      "type": "word",
+      "start": 52.48,
+      "end": 52.68
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 52.68,
+      "end": 52.88
+    },
+    {
+      "text": "日、",
+      "type": "word",
+      "start": 52.88,
+      "end": 53.32
+    },
+    {
+      "text": "何",
+      "type": "word",
+      "start": 53.32,
+      "end": 53.52
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 53.52,
+      "end": 53.68
+    },
+    {
+      "text": "言",
+      "type": "word",
+      "start": 53.68,
+      "end": 53.787
+    },
+    {
+      "text": "わ",
+      "type": "word",
+      "start": 53.787,
+      "end": 53.893
+    },
+    {
+      "text": "れ",
+      "type": "word",
+      "start": 53.893,
+      "end": 54
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 54,
+      "end": 54.2
+    },
+    {
+      "text": "も、",
+      "type": "word",
+      "start": 54.2,
+      "end": 54.56
+    },
+    {
+      "text": "答",
+      "type": "word",
+      "start": 54.56,
+      "end": 54.72
+    },
+    {
+      "text": "え",
+      "type": "word",
+      "start": 54.72,
+      "end": 54.88
+    },
+    {
+      "text": "は",
+      "type": "word",
+      "start": 54.88,
+      "end": 55.12
+    },
+    {
+      "text": "同",
+      "type": "word",
+      "start": 55.12,
+      "end": 55.32
+    },
+    {
+      "text": "じ。",
+      "type": "word",
+      "start": 55.32,
+      "end": 55.96
+    },
+    {
+      "text": "「",
+      "type": "word",
+      "start": 55.96,
+      "end": 56.4
+    },
+    {
+      "text": "そっ",
+      "type": "word",
+      "start": 56.4,
+      "end": 56.64
+    },
+    {
+      "text": "か、",
+      "type": "word",
+      "start": 56.64,
+      "end": 57.44
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 57.44,
+      "end": 57.52
+    },
+    {
+      "text": "ら",
+      "type": "word",
+      "start": 57.52,
+      "end": 57.64
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 57.64,
+      "end": 57.76
+    },
+    {
+      "text": "ね。」",
+      "type": "word",
+      "start": 57.76,
+      "end": 59.04
+    },
+    {
+      "text": "イー",
+      "type": "word",
+      "start": 59.04,
+      "end": 59.2
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 59.2,
+      "end": 59.36
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 59.36,
+      "end": 59.44
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 59.44,
+      "end": 59.52
+    },
+    {
+      "text": "フ",
+      "type": "word",
+      "start": 59.52,
+      "end": 59.6
+    },
+    {
+      "text": "ピー",
+      "type": "word",
+      "start": 59.6,
+      "end": 59.84
+    },
+    {
+      "text": "が、",
+      "type": "word",
+      "start": 59.84,
+      "end": 60.16
+    },
+    {
+      "text": "友",
+      "type": "word",
+      "start": 60.16,
+      "end": 60.4
+    },
+    {
+      "text": "だ",
+      "type": "word",
+      "start": 60.4,
+      "end": 60.48
+    },
+    {
+      "text": "ち",
+      "type": "word",
+      "start": 60.48,
+      "end": 60.64
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 60.64,
+      "end": 60.8
+    },
+    {
+      "text": "飲",
+      "type": "word",
+      "start": 60.8,
+      "end": 60.92
+    },
+    {
+      "text": "み",
+      "type": "word",
+      "start": 60.92,
+      "end": 61.04
+    },
+    {
+      "text": "会",
+      "type": "word",
+      "start": 61.04,
+      "end": 61.2
+    },
+    {
+      "text": "に、",
+      "type": "word",
+      "start": 61.2,
+      "end": 61.64
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 61.64,
+      "end": 61.84
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 61.84,
+      "end": 61.96
+    },
+    {
+      "text": "連",
+      "type": "word",
+      "start": 61.96,
+      "end": 62.02
+    },
+    {
+      "text": "れ",
+      "type": "word",
+      "start": 62.02,
+      "end": 62.08
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 62.08,
+      "end": 62.16
+    },
+    {
+      "text": "いっ",
+      "type": "word",
+      "start": 62.16,
+      "end": 62.36
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 62.36,
+      "end": 63.28
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 63.4,
+      "end": 63.46
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 63.46,
+      "end": 63.52
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 63.52,
+      "end": 63.6
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 63.6,
+      "end": 63.76
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 63.76,
+      "end": 63.96
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 63.96,
+      "end": 64.16
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 64.16,
+      "end": 64.32
+    },
+    {
+      "text": "社",
+      "type": "word",
+      "start": 64.32,
+      "end": 64.48
+    },
+    {
+      "text": "交",
+      "type": "word",
+      "start": 64.48,
+      "end": 64.64
+    },
+    {
+      "text": "バッ",
+      "type": "word",
+      "start": 64.64,
+      "end": 64.88
+    },
+    {
+      "text": "テ",
+      "type": "word",
+      "start": 64.88,
+      "end": 64.96
+    },
+    {
+      "text": "リー",
+      "type": "word",
+      "start": 64.96,
+      "end": 65.12
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 65.12,
+      "end": 65.56
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 65.56,
+      "end": 65.62
+    },
+    {
+      "text": "ち",
+      "type": "word",
+      "start": 65.62,
+      "end": 65.68
+    },
+    {
+      "text": "じ",
+      "type": "word",
+      "start": 65.68,
+      "end": 65.92
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 65.92,
+      "end": 66
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 66,
+      "end": 66.2
+    },
+    {
+      "text": "で",
+      "type": "word",
+      "start": 66.2,
+      "end": 66.4
+    },
+    {
+      "text": "ほ",
+      "type": "word",
+      "start": 66.4,
+      "end": 66.6
+    },
+    {
+      "text": "ぼ",
+      "type": "word",
+      "start": 66.6,
+      "end": 66.8
+    },
+    {
+      "text": "ゼ",
+      "type": "word",
+      "start": 66.8,
+      "end": 66.88
+    },
+    {
+      "text": "ロ。",
+      "type": "word",
+      "start": 66.88,
+      "end": 67.84
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 67.84,
+      "end": 67.96
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 67.96,
+      "end": 68.08
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 68.08,
+      "end": 68.16
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 68.16,
+      "end": 68.32
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 68.32,
+      "end": 68.44
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 68.44,
+      "end": 68.64
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 68.64,
+      "end": 68.8
+    },
+    {
+      "text": "限",
+      "type": "word",
+      "start": 68.8,
+      "end": 69.04
+    },
+    {
+      "text": "界",
+      "type": "word",
+      "start": 69.04,
+      "end": 69.36
+    },
+    {
+      "text": "に",
+      "type": "word",
+      "start": 69.36,
+      "end": 69.48
+    },
+    {
+      "text": "気",
+      "type": "word",
+      "start": 69.48,
+      "end": 69.54
+    },
+    {
+      "text": "づ",
+      "type": "word",
+      "start": 69.54,
+      "end": 69.6
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 69.6,
+      "end": 69.72
+    },
+    {
+      "text": "た",
+      "type": "word",
+      "start": 69.72,
+      "end": 69.84
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 69.84,
+      "end": 70
+    },
+    {
+      "text": "女",
+      "type": "word",
+      "start": 70,
+      "end": 70.16
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 70.16,
+      "end": 70.56
+    },
+    {
+      "text": "お",
+      "type": "word",
+      "start": 70.56,
+      "end": 70.64
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 70.64,
+      "end": 70.84
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 70.84,
+      "end": 71.04
+    },
+    {
+      "text": "が",
+      "type": "word",
+      "start": 71.04,
+      "end": 71.2
+    },
+    {
+      "text": "痛",
+      "type": "word",
+      "start": 71.2,
+      "end": 71.36
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 71.36,
+      "end": 71.52
+    },
+    {
+      "text": "ふ",
+      "type": "word",
+      "start": 71.52,
+      "end": 71.6
+    },
+    {
+      "text": "り",
+      "type": "word",
+      "start": 71.6,
+      "end": 71.76
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 71.76,
+      "end": 71.84
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 71.84,
+      "end": 71.96
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 71.96,
+      "end": 72.8
+    },
+    {
+      "text": "そ",
+      "type": "word",
+      "start": 72.8,
+      "end": 72.907
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 72.907,
+      "end": 73.013
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 73.013,
+      "end": 73.12
+    },
+    {
+      "text": "二",
+      "type": "word",
+      "start": 73.12,
+      "end": 73.32
+    },
+    {
+      "text": "人",
+      "type": "word",
+      "start": 73.32,
+      "end": 73.44
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 73.44,
+      "end": 73.88
+    },
+    {
+      "text": "手",
+      "type": "word",
+      "start": 73.88,
+      "end": 74
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 74,
+      "end": 74.08
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 74.08,
+      "end": 74.16
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 74.16,
+      "end": 74.28
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 74.28,
+      "end": 74.4
+    },
+    {
+      "text": "で",
+      "type": "word",
+      "start": 74.4,
+      "end": 74.64
+    },
+    {
+      "text": "逃",
+      "type": "word",
+      "start": 74.64,
+      "end": 74.72
+    },
+    {
+      "text": "げ",
+      "type": "word",
+      "start": 74.72,
+      "end": 74.8
+    },
+    {
+      "text": "出",
+      "type": "word",
+      "start": 74.8,
+      "end": 74.907
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 74.907,
+      "end": 75.013
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 75.013,
+      "end": 76
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 76,
+      "end": 76.24
+    },
+    {
+      "text": "女",
+      "type": "word",
+      "start": 76.24,
+      "end": 76.36
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 76.36,
+      "end": 76.48
+    },
+    {
+      "text": "演",
+      "type": "word",
+      "start": 76.48,
+      "end": 76.64
+    },
+    {
+      "text": "技",
+      "type": "word",
+      "start": 76.64,
+      "end": 76.8
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 76.8,
+      "end": 77.28
+    },
+    {
+      "text": "ぜ",
+      "type": "word",
+      "start": 77.28,
+      "end": 77.36
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 77.36,
+      "end": 77.52
+    },
+    {
+      "text": "ぜ",
+      "type": "word",
+      "start": 77.52,
+      "end": 77.68
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 77.68,
+      "end": 77.76
+    },
+    {
+      "text": "ダ",
+      "type": "word",
+      "start": 77.76,
+      "end": 77.88
+    },
+    {
+      "text": "メ",
+      "type": "word",
+      "start": 77.88,
+      "end": 78
+    },
+    {
+      "text": "だっ",
+      "type": "word",
+      "start": 78,
+      "end": 78.267
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 78.267,
+      "end": 79.44
+    },
+    {
+      "text": "ケ",
+      "type": "word",
+      "start": 79.44,
+      "end": 79.52
+    },
+    {
+      "text": "ン",
+      "type": "word",
+      "start": 79.52,
+      "end": 79.68
+    },
+    {
+      "text": "カ",
+      "type": "word",
+      "start": 79.68,
+      "end": 79.84
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 79.84,
+      "end": 79.92
+    },
+    {
+      "text": "あ",
+      "type": "word",
+      "start": 79.92,
+      "end": 80.16
+    },
+    {
+      "text": "と、",
+      "type": "word",
+      "start": 80.16,
+      "end": 80.52
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 80.52,
+      "end": 80.58
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 80.58,
+      "end": 80.64
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 80.64,
+      "end": 80.72
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 80.72,
+      "end": 80.88
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 80.88,
+      "end": 81.08
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 81.08,
+      "end": 81.36
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 81.36,
+      "end": 81.6
+    },
+    {
+      "text": "謝",
+      "type": "word",
+      "start": 81.6,
+      "end": 81.68
+    },
+    {
+      "text": "罪",
+      "type": "word",
+      "start": 81.68,
+      "end": 81.92
+    },
+    {
+      "text": "文",
+      "type": "word",
+      "start": 81.92,
+      "end": 82.08
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 82.08,
+      "end": 82.24
+    },
+    {
+      "text": "書",
+      "type": "word",
+      "start": 82.24,
+      "end": 82.347
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 82.347,
+      "end": 82.453
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 82.453,
+      "end": 82.56
+    },
+    {
+      "text": "き",
+      "type": "word",
+      "start": 82.56,
+      "end": 82.68
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 82.68,
+      "end": 83.52
+    },
+    {
+      "text": "原",
+      "type": "word",
+      "start": 83.52,
+      "end": 83.72
+    },
+    {
+      "text": "因",
+      "type": "word",
+      "start": 83.72,
+      "end": 83.92
+    },
+    {
+      "text": "分",
+      "type": "word",
+      "start": 83.92,
+      "end": 84.16
+    },
+    {
+      "text": "析",
+      "type": "word",
+      "start": 84.16,
+      "end": 84.4
+    },
+    {
+      "text": "と、",
+      "type": "word",
+      "start": 84.4,
+      "end": 84.8
+    },
+    {
+      "text": "再",
+      "type": "word",
+      "start": 84.8,
+      "end": 85.04
+    },
+    {
+      "text": "発",
+      "type": "word",
+      "start": 85.04,
+      "end": 85.36
+    },
+    {
+      "text": "防",
+      "type": "word",
+      "start": 85.36,
+      "end": 85.52
+    },
+    {
+      "text": "止",
+      "type": "word",
+      "start": 85.52,
+      "end": 85.68
+    },
+    {
+      "text": "策",
+      "type": "word",
+      "start": 85.68,
+      "end": 85.92
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 85.92,
+      "end": 86.04
+    },
+    {
+      "text": "き",
+      "type": "word",
+      "start": 86.04,
+      "end": 86.16
+    },
+    {
+      "text": "で。",
+      "type": "word",
+      "start": 86.16,
+      "end": 87.2
+    },
+    {
+      "text": "イー",
+      "type": "word",
+      "start": 87.2,
+      "end": 87.4
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 87.4,
+      "end": 87.44
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 87.44,
+      "end": 87.6
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 87.6,
+      "end": 87.68
+    },
+    {
+      "text": "フ",
+      "type": "word",
+      "start": 87.68,
+      "end": 87.84
+    },
+    {
+      "text": "ピー",
+      "type": "word",
+      "start": 87.84,
+      "end": 88
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 88,
+      "end": 88.4
+    },
+    {
+      "text": "ま",
+      "type": "word",
+      "start": 88.4,
+      "end": 88.56
+    },
+    {
+      "text": "だ",
+      "type": "word",
+      "start": 88.56,
+      "end": 88.72
+    },
+    {
+      "text": "怒っ",
+      "type": "word",
+      "start": 88.72,
+      "end": 89
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 89,
+      "end": 89.12
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 89.12,
+      "end": 89.24
+    },
+    {
+      "text": "る。",
+      "type": "word",
+      "start": 89.24,
+      "end": 89.92
+    },
+    {
+      "text": "で",
+      "type": "word",
+      "start": 89.92,
+      "end": 90.16
+    },
+    {
+      "text": "も、",
+      "type": "word",
+      "start": 90.16,
+      "end": 90.56
+    },
+    {
+      "text": "お",
+      "type": "word",
+      "start": 90.56,
+      "end": 90.64
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 90.64,
+      "end": 90.72
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 90.72,
+      "end": 90.8
+    },
+    {
+      "text": "す",
+      "type": "word",
+      "start": 90.8,
+      "end": 90.987
+    },
+    {
+      "text": "ぎ",
+      "type": "word",
+      "start": 90.987,
+      "end": 91.173
+    },
+    {
+      "text": "て、",
+      "type": "word",
+      "start": 91.173,
+      "end": 91.44
+    },
+    {
+      "text": "じゅ",
+      "type": "word",
+      "start": 91.44,
+      "end": 91.6
+    },
+    {
+      "text": "う",
+      "type": "word",
+      "start": 91.6,
+      "end": 91.68
+    },
+    {
+      "text": "びょ",
+      "type": "word",
+      "start": 91.68,
+      "end": 91.88
+    },
+    {
+      "text": "う",
+      "type": "word",
+      "start": 91.88,
+      "end": 92
+    },
+    {
+      "text": "で",
+      "type": "word",
+      "start": 92,
+      "end": 92.08
+    },
+    {
+      "text": "許",
+      "type": "word",
+      "start": 92.08,
+      "end": 92.24
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 92.24,
+      "end": 92.36
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 92.36,
+      "end": 92.48
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 92.48,
+      "end": 92.56
+    },
+    {
+      "text": "まっ",
+      "type": "word",
+      "start": 92.56,
+      "end": 92.76
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 92.76,
+      "end": 93.84
+    },
+    {
+      "text": "イー",
+      "type": "word",
+      "start": 93.92,
+      "end": 94.08
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 94.08,
+      "end": 94.16
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 94.16,
+      "end": 94.24
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 94.24,
+      "end": 94.32
+    },
+    {
+      "text": "フ",
+      "type": "word",
+      "start": 94.32,
+      "end": 94.48
+    },
+    {
+      "text": "ピー",
+      "type": "word",
+      "start": 94.48,
+      "end": 94.64
+    },
+    {
+      "text": "が、",
+      "type": "word",
+      "start": 94.64,
+      "end": 95.2
+    },
+    {
+      "text": "ラ",
+      "type": "word",
+      "start": 95.2,
+      "end": 95.28
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 95.28,
+      "end": 95.36
+    },
+    {
+      "text": "ン",
+      "type": "word",
+      "start": 95.36,
+      "end": 95.44
+    },
+    {
+      "text": "を、",
+      "type": "word",
+      "start": 95.44,
+      "end": 95.76
+    },
+    {
+      "text": "よ",
+      "type": "word",
+      "start": 95.76,
+      "end": 95.84
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 95.84,
+      "end": 96
+    },
+    {
+      "text": "じゅ",
+      "type": "word",
+      "start": 96,
+      "end": 96.24
+    },
+    {
+      "text": "う",
+      "type": "word",
+      "start": 96.24,
+      "end": 96.347
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 96.347,
+      "end": 96.453
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 96.453,
+      "end": 96.56
+    },
+    {
+      "text": "け",
+      "type": "word",
+      "start": 96.56,
+      "end": 96.64
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 96.64,
+      "end": 96.72
+    },
+    {
+      "text": "送っ",
+      "type": "word",
+      "start": 96.72,
+      "end": 97.08
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 97.08,
+      "end": 98
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 98,
+      "end": 98.08
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 98.08,
+      "end": 98.16
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 98.16,
+      "end": 98.32
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 98.32,
+      "end": 98.4
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 98.4,
+      "end": 98.6
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 98.6,
+      "end": 98.88
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 98.88,
+      "end": 98.96
+    },
+    {
+      "text": "返",
+      "type": "word",
+      "start": 98.96,
+      "end": 99.12
+    },
+    {
+      "text": "事",
+      "type": "word",
+      "start": 99.12,
+      "end": 99.28
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 99.28,
+      "end": 99.86
+    },
+    {
+      "text": "「",
+      "type": "word",
+      "start": 99.86,
+      "end": 99.88
+    },
+    {
+      "text": "りょ」。",
+      "type": "word",
+      "start": 99.88,
+      "end": 101.12
+    },
+    {
+      "text": "傷",
+      "type": "word",
+      "start": 101.12,
+      "end": 101.28
+    },
+    {
+      "text": "つ",
+      "type": "word",
+      "start": 101.28,
+      "end": 101.36
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 101.36,
+      "end": 101.48
+    },
+    {
+      "text": "た",
+      "type": "word",
+      "start": 101.48,
+      "end": 101.6
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 101.6,
+      "end": 101.84
+    },
+    {
+      "text": "女",
+      "type": "word",
+      "start": 101.84,
+      "end": 102
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 102,
+      "end": 102.4
+    },
+    {
+      "text": "こっ",
+      "type": "word",
+      "start": 102.4,
+      "end": 102.64
+    },
+    {
+      "text": "そ",
+      "type": "word",
+      "start": 102.64,
+      "end": 102.72
+    },
+    {
+      "text": "り、",
+      "type": "word",
+      "start": 102.72,
+      "end": 103.16
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 103.16,
+      "end": 103.28
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 103.28,
+      "end": 103.44
+    },
+    {
+      "text": "ス",
+      "type": "word",
+      "start": 103.44,
+      "end": 103.6
+    },
+    {
+      "text": "マ",
+      "type": "word",
+      "start": 103.6,
+      "end": 103.76
+    },
+    {
+      "text": "ホ",
+      "type": "word",
+      "start": 103.76,
+      "end": 103.92
+    },
+    {
+      "text": "を",
+      "type": "word",
+      "start": 103.92,
+      "end": 104
+    },
+    {
+      "text": "見",
+      "type": "word",
+      "start": 104,
+      "end": 104.08
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 104.08,
+      "end": 104.96
+    },
+    {
+      "text": "す",
+      "type": "word",
+      "start": 104.96,
+      "end": 105.173
+    },
+    {
+      "text": "る",
+      "type": "word",
+      "start": 105.173,
+      "end": 105.387
+    },
+    {
+      "text": "と、",
+      "type": "word",
+      "start": 105.387,
+      "end": 105.68
+    },
+    {
+      "text": "通",
+      "type": "word",
+      "start": 105.68,
+      "end": 105.84
+    },
+    {
+      "text": "知",
+      "type": "word",
+      "start": 105.84,
+      "end": 106
+    },
+    {
+      "text": "が",
+      "type": "word",
+      "start": 106,
+      "end": 106.16
+    },
+    {
+      "text": "オ",
+      "type": "word",
+      "start": 106.16,
+      "end": 106.24
+    },
+    {
+      "text": "ン",
+      "type": "word",
+      "start": 106.24,
+      "end": 106.32
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 106.32,
+      "end": 106.4
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 106.4,
+      "end": 106.64
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 106.64,
+      "end": 106.96
+    },
+    {
+      "text": "彼",
+      "type": "word",
+      "start": 106.96,
+      "end": 107.12
+    },
+    {
+      "text": "女",
+      "type": "word",
+      "start": 107.12,
+      "end": 107.28
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 107.28,
+      "end": 107.44
+    },
+    {
+      "text": "ラ",
+      "type": "word",
+      "start": 107.44,
+      "end": 107.547
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 107.547,
+      "end": 107.653
+    },
+    {
+      "text": "ン",
+      "type": "word",
+      "start": 107.653,
+      "end": 107.76
+    },
+    {
+      "text": "だ",
+      "type": "word",
+      "start": 107.76,
+      "end": 107.88
+    },
+    {
+      "text": "け",
+      "type": "word",
+      "start": 107.88,
+      "end": 108
+    },
+    {
+      "text": "だっ",
+      "type": "word",
+      "start": 108,
+      "end": 108.213
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 108.213,
+      "end": 109.12
+    },
+    {
+      "text": "よ",
+      "type": "word",
+      "start": 109.12,
+      "end": 109.28
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 109.28,
+      "end": 109.44
+    },
+    {
+      "text": "か",
+      "type": "word",
+      "start": 109.44,
+      "end": 109.6
+    },
+    {
+      "text": "の、",
+      "type": "word",
+      "start": 109.6,
+      "end": 109.84
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 109.84,
+      "end": 109.92
+    },
+    {
+      "text": "ち",
+      "type": "word",
+      "start": 109.92,
+      "end": 110
+    },
+    {
+      "text": "じ、",
+      "type": "word",
+      "start": 110,
+      "end": 110.56
+    },
+    {
+      "text": "イー",
+      "type": "word",
+      "start": 110.56,
+      "end": 110.72
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 110.72,
+      "end": 110.88
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 110.88,
+      "end": 110.96
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 110.96,
+      "end": 111.04
+    },
+    {
+      "text": "フ",
+      "type": "word",
+      "start": 111.04,
+      "end": 111.2
+    },
+    {
+      "text": "ピー",
+      "type": "word",
+      "start": 111.2,
+      "end": 111.36
+    },
+    {
+      "text": "が、",
+      "type": "word",
+      "start": 111.36,
+      "end": 111.76
+    },
+    {
+      "text": "何",
+      "type": "word",
+      "start": 111.76,
+      "end": 112
+    },
+    {
+      "text": "気",
+      "type": "word",
+      "start": 112,
+      "end": 112.16
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 112.16,
+      "end": 112.32
+    },
+    {
+      "text": "く",
+      "type": "word",
+      "start": 112.32,
+      "end": 112.48
+    },
+    {
+      "text": "聞",
+      "type": "word",
+      "start": 112.48,
+      "end": 112.587
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 112.587,
+      "end": 112.693
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 112.693,
+      "end": 113.76
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 113.76,
+      "end": 113.84
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 113.84,
+      "end": 113.92
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 113.92,
+      "end": 114
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 114,
+      "end": 114.16
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 114.16,
+      "end": 114.36
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 114.36,
+      "end": 114.56
+    },
+    {
+      "text": "に",
+      "type": "word",
+      "start": 114.56,
+      "end": 114.8
+    },
+    {
+      "text": "は、",
+      "type": "word",
+      "start": 114.8,
+      "end": 115.24
+    },
+    {
+      "text": "も",
+      "type": "word",
+      "start": 115.24,
+      "end": 115.34
+    },
+    {
+      "text": "う、",
+      "type": "word",
+      "start": 115.34,
+      "end": 115.48
+    },
+    {
+      "text": "じゅ",
+      "type": "word",
+      "start": 115.48,
+      "end": 115.6
+    },
+    {
+      "text": "う",
+      "type": "word",
+      "start": 115.6,
+      "end": 115.76
+    },
+    {
+      "text": "ね",
+      "type": "word",
+      "start": 115.76,
+      "end": 115.92
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 115.92,
+      "end": 115.96
+    },
+    {
+      "text": "ぶ",
+      "type": "word",
+      "start": 115.96,
+      "end": 116
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 116,
+      "end": 116.16
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 116.16,
+      "end": 116.32
+    },
+    {
+      "text": "計",
+      "type": "word",
+      "start": 116.32,
+      "end": 116.48
+    },
+    {
+      "text": "画",
+      "type": "word",
+      "start": 116.48,
+      "end": 116.72
+    },
+    {
+      "text": "が",
+      "type": "word",
+      "start": 116.72,
+      "end": 116.82
+    },
+    {
+      "text": "あっ",
+      "type": "word",
+      "start": 116.82,
+      "end": 117.02
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 117.02,
+      "end": 117.84
+    },
+    {
+      "text": "犬",
+      "type": "word",
+      "start": 117.84,
+      "end": 118.08
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 118.08,
+      "end": 118.24
+    },
+    {
+      "text": "名",
+      "type": "word",
+      "start": 118.24,
+      "end": 118.4
+    },
+    {
+      "text": "前",
+      "type": "word",
+      "start": 118.4,
+      "end": 118.56
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 118.56,
+      "end": 118.72
+    },
+    {
+      "text": "候",
+      "type": "word",
+      "start": 118.72,
+      "end": 118.96
+    },
+    {
+      "text": "補",
+      "type": "word",
+      "start": 118.96,
+      "end": 119.04
+    },
+    {
+      "text": "ま",
+      "type": "word",
+      "start": 119.04,
+      "end": 119.28
+    },
+    {
+      "text": "で、",
+      "type": "word",
+      "start": 119.28,
+      "end": 119.56
+    },
+    {
+      "text": "そ",
+      "type": "word",
+      "start": 119.56,
+      "end": 119.6
+    },
+    {
+      "text": "ろっ",
+      "type": "word",
+      "start": 119.6,
+      "end": 119.86
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 119.86,
+      "end": 119.96
+    },
+    {
+      "text": "い",
+      "type": "word",
+      "start": 119.96,
+      "end": 120.06
+    },
+    {
+      "text": "た。",
+      "type": "word",
+      "start": 120.06,
+      "end": 121.12
+    },
+    {
+      "text": "み",
+      "type": "word",
+      "start": 121.12,
+      "end": 121.2
+    },
+    {
+      "text": "な",
+      "type": "word",
+      "start": 121.2,
+      "end": 121.28
+    },
+    {
+      "text": "さ",
+      "type": "word",
+      "start": 121.28,
+      "end": 121.387
+    },
+    {
+      "text": "ん",
+      "type": "word",
+      "start": 121.387,
+      "end": 121.493
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 121.493,
+      "end": 121.6
+    },
+    {
+      "text": "ま",
+      "type": "word",
+      "start": 121.6,
+      "end": 121.68
+    },
+    {
+      "text": "わ",
+      "type": "word",
+      "start": 121.68,
+      "end": 121.8
+    },
+    {
+      "text": "り",
+      "type": "word",
+      "start": 121.8,
+      "end": 121.92
+    },
+    {
+      "text": "の、",
+      "type": "word",
+      "start": 121.92,
+      "end": 122.36
+    },
+    {
+      "text": "ア",
+      "type": "word",
+      "start": 122.36,
+      "end": 122.42
+    },
+    {
+      "text": "イ",
+      "type": "word",
+      "start": 122.42,
+      "end": 122.48
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 122.48,
+      "end": 122.64
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 122.64,
+      "end": 122.72
+    },
+    {
+      "text": "ティー",
+      "type": "word",
+      "start": 122.72,
+      "end": 122.92
+    },
+    {
+      "text": "ジェー",
+      "type": "word",
+      "start": 122.92,
+      "end": 123.2
+    },
+    {
+      "text": "と",
+      "type": "word",
+      "start": 123.2,
+      "end": 123.44
+    },
+    {
+      "text": "イー",
+      "type": "word",
+      "start": 123.44,
+      "end": 123.68
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 123.68,
+      "end": 123.76
+    },
+    {
+      "text": "ヌ",
+      "type": "word",
+      "start": 123.76,
+      "end": 123.84
+    },
+    {
+      "text": "エ",
+      "type": "word",
+      "start": 123.84,
+      "end": 123.92
+    },
+    {
+      "text": "フ",
+      "type": "word",
+      "start": 123.92,
+      "end": 124.08
+    },
+    {
+      "text": "ピー",
+      "type": "word",
+      "start": 124.08,
+      "end": 124.24
+    },
+    {
+      "text": "の",
+      "type": "word",
+      "start": 124.24,
+      "end": 124.4
+    },
+    {
+      "text": "カッ",
+      "type": "word",
+      "start": 124.4,
+      "end": 124.56
+    },
+    {
+      "text": "プ",
+      "type": "word",
+      "start": 124.56,
+      "end": 124.64
+    },
+    {
+      "text": "ル",
+      "type": "word",
+      "start": 124.64,
+      "end": 124.8
+    },
+    {
+      "text": "は？",
+      "type": "word",
+      "start": 124.8,
+      "end": 125.44
+    },
+    {
+      "text": "コ",
+      "type": "word",
+      "start": 125.44,
+      "end": 125.56
+    },
+    {
+      "text": "メ",
+      "type": "word",
+      "start": 125.56,
+      "end": 125.68
+    },
+    {
+      "text": "ン",
+      "type": "word",
+      "start": 125.68,
+      "end": 125.8
+    },
+    {
+      "text": "ト",
+      "type": "word",
+      "start": 125.8,
+      "end": 125.92
+    },
+    {
+      "text": "で、",
+      "type": "word",
+      "start": 125.92,
+      "end": 126.16
+    },
+    {
+      "text": "タ",
+      "type": "word",
+      "start": 126.16,
+      "end": 126.24
+    },
+    {
+      "text": "グ",
+      "type": "word",
+      "start": 126.24,
+      "end": 126.32
+    },
+    {
+      "text": "付",
+      "type": "word",
+      "start": 126.32,
+      "end": 126.44
+    },
+    {
+      "text": "け",
+      "type": "word",
+      "start": 126.44,
+      "end": 126.56
+    },
+    {
+      "text": "し",
+      "type": "word",
+      "start": 126.56,
+      "end": 126.68
+    },
+    {
+      "text": "て",
+      "type": "word",
+      "start": 126.68,
+      "end": 126.8
+    },
+    {
+      "text": "ね。",
+      "type": "word",
+      "start": 126.8,
+      "end": 127.2
+    }
+  ]
+}
