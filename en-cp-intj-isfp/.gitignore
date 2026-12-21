@@ -1,0 +1,11 @@
+raw/
+parts/
+fr/
+shots/
+list.txt
+video.mp4
+mix_raw.wav
+words.json
+*.log
+out/
+node_modules/
