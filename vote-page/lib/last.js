@@ -181,7 +181,7 @@ export async function xmSetup(db) {
     db.prepare(`CREATE TABLE IF NOT EXISTS xl_reports (id INTEGER PRIMARY KEY AUTOINCREMENT, from_id TEXT NOT NULL, target_id TEXT NOT NULL, reason TEXT, created_at INTEGER, done INTEGER NOT NULL DEFAULT 0)`),
   ]);
   // 계좌이체용 칸 (2026-12-07 추가)
-  for (const col of ["ig_ok INTEGER NOT NULL DEFAULT 0", "refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0", "plan TEXT NOT NULL DEFAULT 'basic'", "seen_at INTEGER", "ideal TEXT", "kakao_id TEXT", "phone TEXT", "height INTEGER", "face TEXT", "no_same INTEGER NOT NULL DEFAULT 0", "soldier INTEGER NOT NULL DEFAULT 0", "no_soldier INTEGER NOT NULL DEFAULT 0", "want_faces TEXT", "rejected INTEGER NOT NULL DEFAULT 0", "rejected_at INTEGER"]) {
+  for (const col of ["ig_ok INTEGER NOT NULL DEFAULT 0", "contact INTEGER NOT NULL DEFAULT 0", "contact_memo TEXT", "refund_bank TEXT", "refund_number TEXT", "refund_holder TEXT", "depositor TEXT", "expires_at INTEGER", "flex INTEGER NOT NULL DEFAULT 0", "near INTEGER NOT NULL DEFAULT 0", "claimed_at INTEGER", "no_refund INTEGER NOT NULL DEFAULT 0", "plan TEXT NOT NULL DEFAULT 'basic'", "seen_at INTEGER", "ideal TEXT", "kakao_id TEXT", "phone TEXT", "height INTEGER", "face TEXT", "no_same INTEGER NOT NULL DEFAULT 0", "soldier INTEGER NOT NULL DEFAULT 0", "no_soldier INTEGER NOT NULL DEFAULT 0", "want_faces TEXT", "rejected INTEGER NOT NULL DEFAULT 0", "rejected_at INTEGER"]) {
     try { await db.prepare(`ALTER TABLE xl_entries ADD COLUMN ${col}`).run(); } catch (e) { /* 이미 있음 */ }
   }
 }
@@ -581,7 +581,7 @@ export async function lastApi({ path, method, body, url, request, env, db, salt,
       entries: rows.map((r) => ({ id: r.id, status: r.status, gender: r.gender, birth: r.birth, mbti: r.mbti, wants: r.wants, ageUp: r.age_up, ageDown: r.age_down,
         region: r.region, regions: r.regions, flex: !!r.flex, near: !!r.near, intro: r.intro, ideal: r.ideal || "", insta: r.insta, kakaoId: r.kakao_id || "", phone: r.phone || "", height: r.height || null, face: r.face || "", noSame: !!r.no_same, soldier: !!r.soldier, noSoldier: !!r.no_soldier, wantFaces: r.want_faces || [], email: !!r.email, match: r.match_id, liked: !!r.liked, likedAt: r.liked_at || null, rejected: !!r.rejected, seenAt: r.seen_at || null,
         fit: fit.get(r.id) || null,
-        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null, igOk: !!r.ig_ok, noRefund: !!r.no_refund, plan: r.plan || "basic",
+        amount: r.amount || XM.price, at: r.created_at, paidAt: r.paid_at, expiresAt: r.expires_at, depositor: r.depositor, claimedAt: r.claimed_at || null, method: r.method || null, igOk: !!r.ig_ok, contact: !!r.contact, contactMemo: r.contact_memo || "", noRefund: !!r.no_refund, plan: r.plan || "basic",
         refund: r.refund_bank || r.refund_number ? { bank: r.refund_bank, number: r.refund_number, holder: r.refund_holder } : null, note: r.note })),
       reports,
     });
@@ -640,6 +640,10 @@ export async function lastApi({ path, method, body, url, request, env, db, salt,
   }
   // 입금한 사람 취소·환불 (본인 요청, 늦은 입금 등) → 환불 목록으로 보냄
   // 클로드가 입금 확인한 사람 → 지웅이 인스타(본계정) 확인 후 'OK' (2026-12-20)
+  if (path === "admin/last/contact" && method === "POST") {   // 지웅이 나중에 연락할 사람 표시 (2026-12-21)
+    await db.prepare("UPDATE xl_entries SET contact=?, contact_memo=? WHERE id=?").bind(body.undo ? 0 : 1, body.undo ? null : String(body.memo || "").slice(0, 200), String(body.id || "")).run();
+    return json({ ok: true });
+  }
   if (path === "admin/last/igok" && method === "POST") {
     await db.prepare("UPDATE xl_entries SET ig_ok=? WHERE id=?").bind(body.undo ? 0 : 1, String(body.id || "")).run();
     return json({ ok: true });
