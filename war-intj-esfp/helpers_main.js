@@ -41,7 +41,8 @@ function handW(p,side){p.updateMatrixWorld(true);return p.userData.el[side].loca
 function faceCam(obj,camPos){const p=new THREE.Vector3();obj.getWorldPosition(p);const par=obj.parent;par.updateMatrixWorld(true);
   const lc=par.worldToLocal(camPos.clone());const lp=par.worldToLocal(p.clone());obj.rotation.set(0,Math.atan2(lc.x-lp.x,lc.z-lp.z),0)}
 // 사진에서 오려 낸 북채(손에 든 치킨): 끝은 손, 살은 목표 쪽, 면은 카메라 쪽
-function photoDrum(){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.33,0.33*402/900),new THREE.MeshBasicMaterial({map:imgTex(DRUM_IMG),transparent:true,alphaTest:0.4,side:THREE.DoubleSide}));m.material.color.setRGB(0.97,0.95,0.92);return m}
+function photoDrum(){const m=new THREE.Mesh(new THREE.PlaneGeometry(0.33,0.33*402/900),new THREE.MeshBasicMaterial({map:imgTex(DRUM_IMG),transparent:true,alphaTest:0.4,side:THREE.DoubleSide}));m.material.color.setRGB(0.97,0.95,0.92);
+  {const sm=new THREE.MeshLambertMaterial({color:0xfffbf2});const sc=new THREE.Group();for(const [x,y,r] of [[0.125,0.0,0.04],[0.1,0.02,0.03],[0.14,-0.02,0.028],[0.085,-0.015,0.022]]){const b=new THREE.Mesh(new THREE.SphereGeometry(r,16,10),sm);b.scale.z=0.35;b.position.set(x,y,0.012);sc.add(b)}sc.visible=false;m.add(sc);m.userData.sauce=sc}return m}
 function placePhoto(c,tipW,toW,camPos){const x=toW.clone().sub(tipW).normalize();const ctr=tipW.clone().add(x.clone().multiplyScalar(0.14));
   let z=camPos.clone().sub(ctr).normalize();z.sub(x.clone().multiplyScalar(z.dot(x))).normalize();const y=new THREE.Vector3().crossVectors(z,x);
   c.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x,y,z));c.position.copy(ctr)}
@@ -136,8 +137,17 @@ function chickenBox(r){const g=new THREE.Group();const W=0.62,Hh=0.232,D=0.46;
   const lidP=new THREE.Group();lidP.position.set(0,Hh,-D/2);g.add(lidP);
   const lid=new THREE.Mesh(new THREE.BoxGeometry(W,0.03,D),[side,side,new THREE.MeshLambertMaterial({map:boxFrontTex()}),side,side,side]);lid.position.set(0,0.015,D/2);lidP.add(lid);
   g.userData={lidP,pcs,front:b,heap};return g}
-function sauceCup(){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.055,0.07,16),lamb(0xc3c9d2));c.position.y=0.035;g.add(c);
-  const s=new THREE.Mesh(new THREE.CircleGeometry(0.066,20),basic(0xfbf8ef));s.rotation.x=-Math.PI/2;s.position.y=0.072;g.add(s);return g}
+function sauceCup(){const g=new THREE.Group();
+  // 낮고 넓은 종지 + 테두리 위로 볼록 올라온 흰 골드 소스(명암 있게)
+  const c=new THREE.Mesh(new THREE.CylinderGeometry(0.088,0.068,0.05,24,1,true),new THREE.MeshLambertMaterial({color:0xc3c9d2,side:THREE.DoubleSide}));c.position.y=0.025;g.add(c);
+  const bot=new THREE.Mesh(new THREE.CircleGeometry(0.068,24),lamb(0xb7bec8));bot.rotation.x=-Math.PI/2;bot.position.y=0.002;g.add(bot);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(0.088,0.006,6,28),lamb(0xd5dae1));rim.rotation.x=Math.PI/2;rim.position.y=0.05;g.add(rim);
+  const sm=new THREE.MeshLambertMaterial({color:0xfffbf2});
+  const fill=new THREE.Mesh(new THREE.CylinderGeometry(0.084,0.07,0.04,24),sm);fill.position.y=0.024;g.add(fill);
+  const mound=new THREE.Mesh(new THREE.SphereGeometry(0.084,28,14,0,Math.PI*2,0,Math.PI/2),sm);mound.scale.y=0.38;mound.position.y=0.044;g.add(mound);
+  const swirl=new THREE.Mesh(new THREE.SphereGeometry(0.03,16,10),sm);swirl.scale.set(1,0.6,1);swirl.position.set(0.01,0.07,-0.005);g.add(swirl);
+  const hi=new THREE.Mesh(new THREE.CircleGeometry(0.012,10),basic(0xffffff));hi.rotation.x=-Math.PI/2;hi.position.set(-0.03,0.0765,0.02);g.add(hi);
+  return g}
 function ringLight(){const g=new THREE.Group();const st=new THREE.Mesh(new THREE.CylinderGeometry(0.02,0.02,1.5,6),lamb(0x333333));st.position.y=0.75;g.add(st);
   const r=new THREE.Mesh(new THREE.TorusGeometry(0.32,0.04,8,30),basic(0xfffbe8));r.position.y=1.6;g.add(r);
   const ph=new THREE.Mesh(new THREE.BoxGeometry(0.1,0.18,0.02),lamb(0x222222));ph.position.y=1.6;g.add(ph);

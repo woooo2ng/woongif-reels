@@ -171,7 +171,7 @@ S[2]=()=>{
     const mouthW=head.localToWorld(new THREE.Vector3(0,0.15,0.27));
     const restW=hip.localToWorld(new THREE.Vector3(-0.2,0.32,0.38)),restTo=hip.localToWorld(new THREE.Vector3(-0.12,0.52,0.5));
     const eatW=head.localToWorld(new THREE.Vector3(-0.08,-0.06,0.48));
-    const cupTop=new THREE.Vector3(-0.42,0.975,-0.08);const dipW=cupTop.clone().add(new THREE.Vector3(0.06,0.2,0.04));
+    const cupTop=new THREE.Vector3(-0.42,0.96,-0.08);const dipW=cupTop.clone().add(new THREE.Vector3(0.06,0.2,0.04));
     const pickW=box.localToWorld(new THREE.Vector3(-0.12,0.34,0.06));const lift=k=>new THREE.Vector3(0,0.16*Math.sin(Math.PI*clamp01(k)),0);
     const W=(a,b,k)=>a.clone().lerp(b,ease(k));
     let hand=restW,to=restTo,useL=t>OP+0.15&&t<TU+0.9;
@@ -185,7 +185,7 @@ S[2]=()=>{
     else if(t<TU){const k=(t-B2-0.8)/0.4;hand=W(eatW,restW,k);to=W(mouthW,restTo,k)}
     else{hand=eatW;to=mouthW}
     if(t>DP-0.7&&t<B2)hip.rotation.x=0.18*Math.sin(clamp01((t-DP+0.7)/(B2-DP+0.7))*Math.PI);
-    if(useL){ikArm(EG,0,hand);piece.visible=t>B1-0.9;piece.userData.tip=handW(EG,0);piece.userData.to=to}else{piece.visible=false;const a=EG.userData.arms[0];a.quaternion.identity();EG.userData.el[0].quaternion.identity()}
+    if(useL){ikArm(EG,0,hand);piece.visible=t>B1-0.9;piece.userData.sauce.visible=t>DP+0.05&&t<B2+0.25;piece.userData.tip=handW(EG,0);piece.userData.to=to}else{piece.visible=false;const a=EG.userData.arms[0];a.quaternion.identity();EG.userData.el[0].quaternion.identity()}
     if(t>B1&&t<e1+1.9){eyeClose(EG,1);head.rotation.z=Math.sin((t-B1)*9)*0.12}else head.rotation.z=0;
     if(t>B2&&t<B2+0.8)eyeClose(EG,1);
     if(t>TH&&t<TU)thumbUp(EG,ease((t-TH)/0.2),1);
