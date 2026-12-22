@@ -29,7 +29,7 @@ def squeeze(g): # 문장 안 쉼표 무음을 GAP초로 줄임
             k=e
         else: out.append(g[k*h:(k+1)*h]);k+=1
     return np.concatenate(out+[g[n*h:]])
-A=src('audio/narr.mp3','words.json');X=src('audio/fix.mp3','words_fix.json');A[5]=X[0];A[13]=X[1];A[8]=src('audio/isfp.mp3','words_isfp.json')[0]
+A=src('audio/narr.mp3','words.json');X=src('audio/fix.mp3','words_fix.json');A[5]=X[0];A[13]=X[1];A[0]=src('audio/intro.mp3','words_intro.json')[0];A[8]=src('audio/isfp.mp3','words_isfp.json')[0]
 T=['','ISTP','ENFP','ISTJ','INFP','ESTP','INTJ','ESFJ','ISFP','ENTP','ISFJ','ESTJ','INFJ','ESFP','INTP','ENFJ','ENTJ','']
 V=[]
 for i,(g,f,txt) in enumerate(A):

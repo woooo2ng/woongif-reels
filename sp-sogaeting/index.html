@@ -409,7 +409,7 @@ function snow(scene,n,o){const g=new THREE.BufferGeometry();const r=rng(5),P=[];
 const NB={ground:0xe8eef8,tree:0x4f8a72,hemi:1.5,dir:1.3};
 S[0]=()=>{bgEl.style.background=NSKY;const {scene,rooms}=world(-1,{sign:false,...NB});const sn=snow(scene,260,{w:60,h:34,z0:3,dz:26,s:0.3});
   const C=new THREE.PerspectiveCamera(55,W/H,0.1,400);
-  ui.innerHTML='<div class="tag" style="white-space:nowrap">인스타에서 봤을 때</div><div class="title1 out" style="font-size:138px">MBTI 소개팅</div><div class="title2 out" style="color:#ff8fa6;font-size:168px">현실 반응</div>';
+  ui.innerHTML='<div class="tag" style="white-space:nowrap">웅이프가 연 크리스마스</div><div class="title1 out" style="font-size:138px">MBTI 소개팅</div><div class="title2 out" style="color:#ff8fa6;font-size:168px">현실 반응</div>';
   const tag=ui.querySelector('.tag'),t1=ui.querySelector('.title1'),t2=ui.querySelector('.title2');
   const P0=new THREE.Vector3(0,10,46),L0=new THREE.Vector3(0,16.2,0);const E=camPose(0);
   return t=>{const D=DURS[0];rooms.forEach(q=>q.upd(0.6+t*0.8));sn(t);const z=ease((t-(D-0.7))/0.7);C.position.lerpVectors(P0,E.p,z);C.position.z-=(1-z)*t*1.1;C.lookAt(new THREE.Vector3().lerpVectors(L0,E.l,z));

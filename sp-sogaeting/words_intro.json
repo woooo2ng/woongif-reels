@@ -1,0 +1,50 @@
+[
+  {
+    "text": "웅이프가",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.88
+  },
+  {
+    "text": "연",
+    "type": "word",
+    "start": 1.04,
+    "end": 1.2
+  },
+  {
+    "text": "크리스마스",
+    "type": "word",
+    "start": 1.24,
+    "end": 1.84
+  },
+  {
+    "text": "엠비티아이",
+    "type": "word",
+    "start": 2.0,
+    "end": 2.56
+  },
+  {
+    "text": "소개팅,",
+    "type": "word",
+    "start": 2.64,
+    "end": 3.36
+  },
+  {
+    "text": "유형별",
+    "type": "word",
+    "start": 3.44,
+    "end": 4.0
+  },
+  {
+    "text": "현실",
+    "type": "word",
+    "start": 4.16,
+    "end": 4.4
+  },
+  {
+    "text": "반응!",
+    "type": "word",
+    "start": 4.56,
+    "end": 5.2
+  }
+]
