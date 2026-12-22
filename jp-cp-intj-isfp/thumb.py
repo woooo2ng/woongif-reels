@@ -12,5 +12,5 @@ with sync_playwright() as p:
     pg.goto('http://localhost:8234/index.html');pg.wait_for_function('window.ready===true',timeout=60000)
     pg.evaluate(f"setTiming(0.1,{json.dumps(json.load(open('voice.json')))})")
     pg.evaluate('renderFrame(0,1.8)');pg.add_style_tag(content=CSS);pg.evaluate('renderFrame(0,1.8)')
-    pg.screenshot(path='cover_INTJ_ISFP_EN.jpg',type='jpeg',quality=92)
+    pg.screenshot(path='thumb_INTJ_ISFP_JP.jpg',type='jpeg',quality=92)
     b.close()
