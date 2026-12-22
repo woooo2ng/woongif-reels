@@ -483,3 +483,6 @@ jp-sp-isfp-zombie(한국판 sp-isfp-zombie 브랜치 기반) 코드를 영어로
 
 ## 영어판 #41 궁합편 INTJ♂ × ISFP♀ (what if ... were a couple?, 폴더 en-cp-intj-isfp, 한국판 cp-intj-isfp 코드를 영어로 바꿈) — 2026-12-21
 ※ 장면·연출은 한국판 최종본(냉전 장면 제외 6장면)과 동일, 새로 쓴 연출 없음. 현지화: 5년 질문 → 'Your 5-year plan?', 꽃집 → SPRING FLORIST, 검색 기록 → 영어 검색어, 월 이름 영어. 내레이터 Liam 1테이크(420크레딧), 약 61.5초, 효과음만.
+
+## 영어판 #42 궁합편 ENFP♂ × INTJ♀ (what if ... were a couple?, 폴더 en-cp-enfp-intj, 한국판 cp-enfp-intj 7장면 코드를 영어로 바꿈) — 2026-12-22
+※ 장면·연출은 한국판 최종본과 동일, 새로 쓴 연출 없음. 현지화: 카페 CAFE COZY·메뉴·채점표 영어, 고깃집 → 바&그릴(RIBS·WINGS·FRIES·BEER·COLA·PIE, 포스터 ONE MORE?), 편의점 24H STORE, 엑셀 'Boyfriend hobby survival.xlsx'. 내레이터 Liam 1테이크(551크레딧), 배속 없음, 약 76.3초, 효과음만.
