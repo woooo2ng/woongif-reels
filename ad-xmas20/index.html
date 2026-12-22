@@ -328,6 +328,8 @@ function treeHearts(tr,n,seed){const r=rng(seed);const hs=[];for(let i=0;i<n;i++
   hs.sort((p,q)=>p.userData.at-q.userData.at);return hs}
 function showHearts(hs,frac,t){hs.forEach((h,i)=>{const th=i/hs.length;const k=(frac-th)*hs.length/6;h.visible=k>0;const s=h.userData.b*pop(Math.min(1,k));h.scale.set(s,s,1);h.material.rotation=Math.sin(t*3+i)*0.15})}
 function phoneIn12(P,t){const k=ease((t-0.05)/0.3);P.w.style.transform=`translateY(${(1-k)*1100}px)`}
+const FORM_META=await (await fetch('form/meta.json')).json();
+const EXF=document.createElement('style');EXF.textContent=`.fimgs{position:absolute;left:0;right:0;top:64px;height:980px;overflow:hidden}.fi{position:absolute;left:0;top:0;width:100%;height:980px;object-fit:fill;object-position:top;opacity:0}`;document.head.appendChild(EXF);
 const S=[];
 S[0]=()=>{
   bgEl.style.background='linear-gradient(#1e2250 0%,#3d3a80 40%,#9c78ac 74%,#ffc2a8 100%)';
@@ -357,22 +359,26 @@ S[0]=()=>{
   };
 };
 S[1]=()=>{
+  // 실제 막차 신청 페이지(woongif.pages.dev/last/)를 폰 크기로 찍은 화면을 그대로 넘겨 보여 줌 (form/*.jpg, formcap.py)
   const bgU=bg3d(2021);
-  const P=phoneUI([`<div class="ph16"><div class="h">크리스마스 MBTI 소개팅</div>
-    <div class="lbl2">만나고 싶은 MBTI</div>${chips('w')}
-    <div class="lbl2">나이</div><div class="agr"><div class="bx"><span class="pm">−</span></div><span class="v age">20~24세</span><div class="bx"><span class="pm pp">+</span></div></div>
-    <div class="lbl2">지역</div><div class="rg">${['서울','부산','대구','인천'].map(x=>`<div class="ch rg_${x}">${x}</div>`).join('')}</div>
-    <div class="cta2 go">신청하기</div></div>`]);
+  const IM=['a0','a1','a2pre','a2','a3'];
+  const P=phoneUI([`<div class="fimgs">${IM.map(n=>`<img class="fi" data-n="${n}" src="form/${n}.jpg">`).join('')}</div>`]);
+  P.sc.style.background='#f7f3ea';P.sc.querySelector('.sb').style.background='#f7f3ea';
   P.w.insertAdjacentHTML('beforeend','<div class="stamp2">신청 완료 ✔</div>');
-  const sp=P.w.querySelector('.stamp2'),age=P.w.querySelector('.age');
-  const tM=LEAD+MK[1].mb,tA=LEAD+MK[1].age,tR=LEAD+MK[1].reg,tD=LEAD+MK[1].done,tG=tD-0.3;
-  const at=s=>P.at(s);let pos=null;
+  const sp=P.w.querySelector('.stamp2');const imgs={};P.w.querySelectorAll('.fi').forEach(e=>imgs[e.dataset.n]=e);
+  const M=MK[1],tM=LEAD+M.mb,tA=LEAD+M.age,tR=LEAD+M.reg,tD=LEAD+M.done,tG=tD-0.3;
+  const FM=FORM_META,X=(k)=>[FM[k][0]*P.sc.clientWidth,64+FM[k][1]*980];
+  const tS1=(tM+tA)/2-0.12; // 아래로 스크롤 / 위로 스크롤(키·닮은꼴)
   return t=>{
-    bgU(t);if(!pos)pos={m:at('.cwENFP'),a:at('.pp'),r:at('.rg_부산'),g:at('.go')};
-    showPage(P,t,[0]);P.w.style.transform=`translateY(${(1-ease(t/0.3))*700}px)`;
-    P.w.querySelector('.cwENFP').classList.toggle('on',t>=tM);P.w.querySelector('.rg_부산').classList.toggle('on',t>=tR);
-    age.textContent=t>=tA?'25~29세':'20~24세';
-    taps(P,t,[[tM,pos.m],[tA,pos.a],[tR,pos.r],[tG,pos.g]]);
+    bgU(t);showPage(P,t,[0]);P.w.style.transform=`translateY(${(1-ease(t/0.3))*700}px)`;
+    // 화면 순서: a0 → (ENFP) a1 → 스크롤 a2pre → (나이 +) a2 → (부산) a3 → 스크롤 b0 → (키) b1 → (강아지상) b2
+    const seq=[[0,'a0'],[tM,'a1'],[tS1,'a2pre'],[tA,'a2'],[tR,'a3']];
+    let cur='a0',cs=0,prev=null;seq.forEach(([s,n],i)=>{if(t>=s){prev=cur;cur=n;cs=s}});
+    const scrollIn=(cur==='a2pre'||cur==='b0');const k=ease((t-cs)/0.28);
+    for(const n of IM){const e=imgs[n];if(n===cur){e.style.opacity=1;e.style.transform=scrollIn?`translateY(${(1-k)*(cur==='b0'?-260:260)}px)`:'none';e.style.zIndex=2}
+      else if(scrollIn&&n===prev&&k<1){e.style.opacity=1;e.style.transform=`translateY(${-k*(cur==='b0'?-260:260)}px)`;e.style.zIndex=1}
+      else{e.style.opacity=0;e.style.zIndex=0}}
+    taps(P,t,[[tM,X('a_mb')],[tA,X('a_age')],[tR,X('a_reg')],[tG,[302,64+0.92*980]]]);
     const ks=t-tD;sp.style.opacity=clamp01(ks/0.05);sp.style.transform=`translate(-50%,0) rotate(-10deg) scale(${ks<0?2:1+1*Math.max(0,1-ks/0.14)})`;
     caption(1,t);
   };
