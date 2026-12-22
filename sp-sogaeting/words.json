@@ -1,0 +1,806 @@
+[
+  {
+    "text": "엠비티아이",
+    "type": "word",
+    "start": 0.0,
+    "end": 0.4
+  },
+  {
+    "text": "소개팅을",
+    "type": "word",
+    "start": 0.48,
+    "end": 1.04
+  },
+  {
+    "text": "봤을",
+    "type": "word",
+    "start": 1.12,
+    "end": 1.44
+  },
+  {
+    "text": "때,",
+    "type": "word",
+    "start": 1.56,
+    "end": 1.92
+  },
+  {
+    "text": "엠비티아이별",
+    "type": "word",
+    "start": 2.0,
+    "end": 2.88
+  },
+  {
+    "text": "현실",
+    "type": "word",
+    "start": 2.96,
+    "end": 3.28
+  },
+  {
+    "text": "반응!",
+    "type": "word",
+    "start": 3.36,
+    "end": 3.68
+  },
+  {
+    "text": "아이에스티피는,",
+    "type": "word",
+    "start": 4.16,
+    "end": 5.52
+  },
+  {
+    "text": "굳이?",
+    "type": "word",
+    "start": 5.68,
+    "end": 6.24
+  },
+  {
+    "text": "하고",
+    "type": "word",
+    "start": 6.32,
+    "end": 6.48
+  },
+  {
+    "text": "넘겼는데,",
+    "type": "word",
+    "start": 6.64,
+    "end": 7.6
+  },
+  {
+    "text": "자기",
+    "type": "word",
+    "start": 7.68,
+    "end": 7.92
+  },
+  {
+    "text": "전에",
+    "type": "word",
+    "start": 8.0,
+    "end": 8.24
+  },
+  {
+    "text": "다시",
+    "type": "word",
+    "start": 8.32,
+    "end": 8.48
+  },
+  {
+    "text": "들어가",
+    "type": "word",
+    "start": 8.56,
+    "end": 8.8
+  },
+  {
+    "text": "봐요.",
+    "type": "word",
+    "start": 8.88,
+    "end": 9.52
+  },
+  {
+    "text": "이엔에프피는,",
+    "type": "word",
+    "start": 9.6,
+    "end": 10.48
+  },
+  {
+    "text": "이상한",
+    "type": "word",
+    "start": 10.72,
+    "end": 11.04
+  },
+  {
+    "text": "사람",
+    "type": "word",
+    "start": 11.12,
+    "end": 11.28
+  },
+  {
+    "text": "나오면",
+    "type": "word",
+    "start": 11.36,
+    "end": 11.6
+  },
+  {
+    "text": "어떡하냐고,",
+    "type": "word",
+    "start": 11.76,
+    "end": 12.64
+  },
+  {
+    "text": "친구한테",
+    "type": "word",
+    "start": 12.72,
+    "end": 13.04
+  },
+  {
+    "text": "전화해요.",
+    "type": "word",
+    "start": 13.12,
+    "end": 14.0
+  },
+  {
+    "text": "아이에스티제이는,",
+    "type": "word",
+    "start": 14.08,
+    "end": 15.28
+  },
+  {
+    "text": "사기인지",
+    "type": "word",
+    "start": 15.36,
+    "end": 15.92
+  },
+  {
+    "text": "아닌지,",
+    "type": "word",
+    "start": 16.0,
+    "end": 16.72
+  },
+  {
+    "text": "후기부터",
+    "type": "word",
+    "start": 16.8,
+    "end": 17.2
+  },
+  {
+    "text": "찾아봐요.",
+    "type": "word",
+    "start": 17.28,
+    "end": 18.08
+  },
+  {
+    "text": "아이엔에프피는,",
+    "type": "word",
+    "start": 18.16,
+    "end": 19.36
+  },
+  {
+    "text": "설레긴",
+    "type": "word",
+    "start": 19.44,
+    "end": 19.76
+  },
+  {
+    "text": "하는데,",
+    "type": "word",
+    "start": 19.84,
+    "end": 20.56
+  },
+  {
+    "text": "나를",
+    "type": "word",
+    "start": 20.64,
+    "end": 20.88
+  },
+  {
+    "text": "누가",
+    "type": "word",
+    "start": 20.96,
+    "end": 21.12
+  },
+  {
+    "text": "좋아하겠어,",
+    "type": "word",
+    "start": 21.2,
+    "end": 22.16
+  },
+  {
+    "text": "하고",
+    "type": "word",
+    "start": 22.36,
+    "end": 22.56
+  },
+  {
+    "text": "창을",
+    "type": "word",
+    "start": 22.64,
+    "end": 22.88
+  },
+  {
+    "text": "닫아요.",
+    "type": "word",
+    "start": 22.96,
+    "end": 23.68
+  },
+  {
+    "text": "이에스티피는,",
+    "type": "word",
+    "start": 23.76,
+    "end": 24.88
+  },
+  {
+    "text": "진",
+    "type": "word",
+    "start": 24.96,
+    "end": 25.12
+  },
+  {
+    "text": "사람이",
+    "type": "word",
+    "start": 25.16,
+    "end": 25.44
+  },
+  {
+    "text": "신청하기로",
+    "type": "word",
+    "start": 25.52,
+    "end": 26.0
+  },
+  {
+    "text": "했는데,",
+    "type": "word",
+    "start": 26.24,
+    "end": 26.72
+  },
+  {
+    "text": "본인이",
+    "type": "word",
+    "start": 26.8,
+    "end": 27.12
+  },
+  {
+    "text": "졌어요.",
+    "type": "word",
+    "start": 27.24,
+    "end": 28.0
+  },
+  {
+    "text": "아이엔티제이는,",
+    "type": "word",
+    "start": 28.08,
+    "end": 29.28
+  },
+  {
+    "text": "이런",
+    "type": "word",
+    "start": 29.36,
+    "end": 29.6
+  },
+  {
+    "text": "걸로",
+    "type": "word",
+    "start": 29.68,
+    "end": 29.84
+  },
+  {
+    "text": "만나질",
+    "type": "word",
+    "start": 29.92,
+    "end": 30.32
+  },
+  {
+    "text": "리가,",
+    "type": "word",
+    "start": 30.4,
+    "end": 31.04
+  },
+  {
+    "text": "하면서",
+    "type": "word",
+    "start": 31.32,
+    "end": 31.6
+  },
+  {
+    "text": "조건은",
+    "type": "word",
+    "start": 31.68,
+    "end": 32.08
+  },
+  {
+    "text": "다",
+    "type": "word",
+    "start": 32.16,
+    "end": 32.24
+  },
+  {
+    "text": "읽었어요.",
+    "type": "word",
+    "start": 32.32,
+    "end": 33.12
+  },
+  {
+    "text": "이에스에프제이는,",
+    "type": "word",
+    "start": 33.2,
+    "end": 34.32
+  },
+  {
+    "text": "혼자",
+    "type": "word",
+    "start": 34.44,
+    "end": 34.64
+  },
+  {
+    "text": "하긴",
+    "type": "word",
+    "start": 34.68,
+    "end": 34.88
+  },
+  {
+    "text": "민망해서,",
+    "type": "word",
+    "start": 34.96,
+    "end": 35.68
+  },
+  {
+    "text": "같이",
+    "type": "word",
+    "start": 35.76,
+    "end": 36.0
+  },
+  {
+    "text": "할",
+    "type": "word",
+    "start": 36.08,
+    "end": 36.16
+  },
+  {
+    "text": "친구부터",
+    "type": "word",
+    "start": 36.24,
+    "end": 36.64
+  },
+  {
+    "text": "구해요.",
+    "type": "word",
+    "start": 36.72,
+    "end": 37.44
+  },
+  {
+    "text": "아이에스에프피는,",
+    "type": "word",
+    "start": 37.52,
+    "end": 38.64
+  },
+  {
+    "text": "다",
+    "type": "word",
+    "start": 38.76,
+    "end": 38.88
+  },
+  {
+    "text": "써",
+    "type": "word",
+    "start": 38.96,
+    "end": 39.04
+  },
+  {
+    "text": "놓고,",
+    "type": "word",
+    "start": 39.16,
+    "end": 39.52
+  },
+  {
+    "text": "마지막",
+    "type": "word",
+    "start": 39.6,
+    "end": 39.92
+  },
+  {
+    "text": "버튼을",
+    "type": "word",
+    "start": 40.0,
+    "end": 40.32
+  },
+  {
+    "text": "못",
+    "type": "word",
+    "start": 40.4,
+    "end": 40.56
+  },
+  {
+    "text": "눌러요.",
+    "type": "word",
+    "start": 40.64,
+    "end": 41.36
+  },
+  {
+    "text": "이엔티피는,",
+    "type": "word",
+    "start": 41.44,
+    "end": 42.4
+  },
+  {
+    "text": "엠비티아이로",
+    "type": "word",
+    "start": 42.48,
+    "end": 43.12
+  },
+  {
+    "text": "사람을",
+    "type": "word",
+    "start": 43.2,
+    "end": 43.48
+  },
+  {
+    "text": "어떻게",
+    "type": "word",
+    "start": 43.52,
+    "end": 43.92
+  },
+  {
+    "text": "아냐면서,",
+    "type": "word",
+    "start": 43.96,
+    "end": 44.72
+  },
+  {
+    "text": "궁합표는",
+    "type": "word",
+    "start": 44.8,
+    "end": 45.28
+  },
+  {
+    "text": "보고",
+    "type": "word",
+    "start": 45.36,
+    "end": 45.44
+  },
+  {
+    "text": "있어요.",
+    "type": "word",
+    "start": 45.52,
+    "end": 46.24
+  },
+  {
+    "text": "아이에스에프제이는,",
+    "type": "word",
+    "start": 46.32,
+    "end": 47.84
+  },
+  {
+    "text": "아는",
+    "type": "word",
+    "start": 47.92,
+    "end": 48.08
+  },
+  {
+    "text": "사람이",
+    "type": "word",
+    "start": 48.16,
+    "end": 48.48
+  },
+  {
+    "text": "볼까",
+    "type": "word",
+    "start": 48.6,
+    "end": 48.8
+  },
+  {
+    "text": "봐,",
+    "type": "word",
+    "start": 48.88,
+    "end": 49.2
+  },
+  {
+    "text": "그게",
+    "type": "word",
+    "start": 49.24,
+    "end": 49.44
+  },
+  {
+    "text": "제일",
+    "type": "word",
+    "start": 49.52,
+    "end": 49.76
+  },
+  {
+    "text": "걱정이에요.",
+    "type": "word",
+    "start": 49.92,
+    "end": 50.8
+  },
+  {
+    "text": "이에스티제이는,",
+    "type": "word",
+    "start": 50.84,
+    "end": 51.92
+  },
+  {
+    "text": "그래서",
+    "type": "word",
+    "start": 52.0,
+    "end": 52.24
+  },
+  {
+    "text": "언제",
+    "type": "word",
+    "start": 52.32,
+    "end": 52.56
+  },
+  {
+    "text": "만나는지,",
+    "type": "word",
+    "start": 52.64,
+    "end": 53.36
+  },
+  {
+    "text": "일정부터",
+    "type": "word",
+    "start": 53.44,
+    "end": 53.92
+  },
+  {
+    "text": "확인해요.",
+    "type": "word",
+    "start": 54.0,
+    "end": 54.72
+  },
+  {
+    "text": "아이엔에프제이는,",
+    "type": "word",
+    "start": 54.8,
+    "end": 55.92
+  },
+  {
+    "text": "관심",
+    "type": "word",
+    "start": 56.08,
+    "end": 56.24
+  },
+  {
+    "text": "없는",
+    "type": "word",
+    "start": 56.32,
+    "end": 56.56
+  },
+  {
+    "text": "척하는데,",
+    "type": "word",
+    "start": 56.68,
+    "end": 57.36
+  },
+  {
+    "text": "캡처는",
+    "type": "word",
+    "start": 57.44,
+    "end": 57.84
+  },
+  {
+    "text": "해",
+    "type": "word",
+    "start": 57.88,
+    "end": 57.92
+  },
+  {
+    "text": "놨어요.",
+    "type": "word",
+    "start": 58.04,
+    "end": 58.72
+  },
+  {
+    "text": "이에스에프피는,",
+    "type": "word",
+    "start": 58.8,
+    "end": 59.84
+  },
+  {
+    "text": "한다고",
+    "type": "word",
+    "start": 59.92,
+    "end": 60.24
+  },
+  {
+    "text": "다",
+    "type": "word",
+    "start": 60.4,
+    "end": 60.56
+  },
+  {
+    "text": "말해",
+    "type": "word",
+    "start": 60.64,
+    "end": 60.8
+  },
+  {
+    "text": "놓고,",
+    "type": "word",
+    "start": 60.92,
+    "end": 61.44
+  },
+  {
+    "text": "막상",
+    "type": "word",
+    "start": 61.52,
+    "end": 61.76
+  },
+  {
+    "text": "신청은",
+    "type": "word",
+    "start": 61.92,
+    "end": 62.16
+  },
+  {
+    "text": "안",
+    "type": "word",
+    "start": 62.24,
+    "end": 62.32
+  },
+  {
+    "text": "했어요.",
+    "type": "word",
+    "start": 62.44,
+    "end": 63.12
+  },
+  {
+    "text": "아이엔티피는,",
+    "type": "word",
+    "start": 63.2,
+    "end": 64.16
+  },
+  {
+    "text": "어떻게",
+    "type": "word",
+    "start": 64.24,
+    "end": 64.64
+  },
+  {
+    "text": "매칭되는지",
+    "type": "word",
+    "start": 64.72,
+    "end": 65.36
+  },
+  {
+    "text": "궁금해서,",
+    "type": "word",
+    "start": 65.44,
+    "end": 66.08
+  },
+  {
+    "text": "댓글만",
+    "type": "word",
+    "start": 66.24,
+    "end": 66.56
+  },
+  {
+    "text": "사십",
+    "type": "word",
+    "start": 66.64,
+    "end": 66.96
+  },
+  {
+    "text": "개",
+    "type": "word",
+    "start": 67.0,
+    "end": 67.04
+  },
+  {
+    "text": "읽어요.",
+    "type": "word",
+    "start": 67.12,
+    "end": 67.76
+  },
+  {
+    "text": "이엔에프제이는,",
+    "type": "word",
+    "start": 67.84,
+    "end": 68.8
+  },
+  {
+    "text": "본인은",
+    "type": "word",
+    "start": 68.88,
+    "end": 69.2
+  },
+  {
+    "text": "괜찮다면서,",
+    "type": "word",
+    "start": 69.32,
+    "end": 70.24
+  },
+  {
+    "text": "솔로",
+    "type": "word",
+    "start": 70.32,
+    "end": 70.56
+  },
+  {
+    "text": "친구한테",
+    "type": "word",
+    "start": 70.64,
+    "end": 71.04
+  },
+  {
+    "text": "링크를",
+    "type": "word",
+    "start": 71.12,
+    "end": 71.44
+  },
+  {
+    "text": "보내요.",
+    "type": "word",
+    "start": 71.52,
+    "end": 72.16
+  },
+  {
+    "text": "이엔티제이는,",
+    "type": "word",
+    "start": 72.24,
+    "end": 73.28
+  },
+  {
+    "text": "안",
+    "type": "word",
+    "start": 73.36,
+    "end": 73.44
+  },
+  {
+    "text": "되면",
+    "type": "word",
+    "start": 73.56,
+    "end": 73.68
+  },
+  {
+    "text": "말고,",
+    "type": "word",
+    "start": 73.76,
+    "end": 74.32
+  },
+  {
+    "text": "삼",
+    "type": "word",
+    "start": 74.4,
+    "end": 74.48
+  },
+  {
+    "text": "분",
+    "type": "word",
+    "start": 74.56,
+    "end": 74.64
+  },
+  {
+    "text": "만에",
+    "type": "word",
+    "start": 74.72,
+    "end": 74.88
+  },
+  {
+    "text": "끝내고",
+    "type": "word",
+    "start": 74.96,
+    "end": 75.36
+  },
+  {
+    "text": "잊어버려요.",
+    "type": "word",
+    "start": 75.44,
+    "end": 76.4
+  },
+  {
+    "text": "여러분은",
+    "type": "word",
+    "start": 76.48,
+    "end": 77.12
+  },
+  {
+    "text": "어떤",
+    "type": "word",
+    "start": 77.2,
+    "end": 77.44
+  },
+  {
+    "text": "유형인가요?",
+    "type": "word",
+    "start": 77.52,
+    "end": 78.4
+  }
+]

@@ -486,3 +486,6 @@ jp-sp-isfp-zombie(한국판 sp-isfp-zombie 브랜치 기반) 코드를 영어로
 
 ## 영어판 #42 궁합편 ENFP♂ × INTJ♀ (what if ... were a couple?, 폴더 en-cp-enfp-intj, 한국판 cp-enfp-intj 7장면 코드를 영어로 바꿈) — 2026-12-22
 ※ 장면·연출은 한국판 최종본과 동일, 새로 쓴 연출 없음. 현지화: 카페 CAFE COZY·메뉴·채점표 영어, 고깃집 → 바&그릴(RIBS·WINGS·FRIES·BEER·COLA·PIE, 포스터 ONE MORE?), 편의점 24H STORE, 엑셀 'Boyfriend hobby survival.xlsx'. 내레이터 Liam 1테이크(551크레딧), 배속 없음, 약 76.3초, 효과음만.
+## 막차 소개팅 특별편 'MBTI 소개팅 봤을 때 현실 반응' (2026-12-22, 번호 없음, 태형 1.2배속, 70초, 폴더 sp-sogaeting)
+※ 빼빼로 편 아파트 단면 구성을 크리스마스 밤으로(전구 줄·눈 오는 창문·트리). 홍보 느낌을 빼고 망설이는 심리로, 마감 안내는 마지막 2초만.
+ISTP 굳이? → AM 1:12 이불 속 재방문 / ENFP 47분째 통화 / ISTJ 후기 87개 / INFP 설렘 → 창 닫기 / ESTP 가위바위보 내기 본인이 짐 / INTJ 안 믿는데 조건 100% 읽음 / ESFJ 같이 할 친구 구함 / ISFP D-3부터 미루다 마감 / ENTP 궁합표 정독 / ISFJ 두리번 / ESTJ 달력 24일 비움 / INFJ 관심 없는 척 캡처 7장 / ESFP 말만 하고 신청 0건 / INTP 댓글 40개 / ENFJ 친구한테 링크 5번 / ENTJ 3분 컷 '다음.'
