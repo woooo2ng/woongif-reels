@@ -278,6 +278,10 @@ $("#prev").onclick = async () => {
   const d = await api("admin/last/preview");
   $("#prev").textContent = "미리보기 닫기 ✕";
   const r = (x) => `${x.mbti} · ${x.birth} · ${esc(x.region)}`;
+  // 화면에 찍힐 때를 위해: 소개 글에 본인 이름이 들어간 사람 등 개인정보가 많은 짝은 표 맨 아래로 (보이는 순서만 바뀜, 지웅 요청 2026-12-23)
+  const EN = new Map(D.entries.map((e) => [e.id, e.depositor || ""])), HIDE = ["XL-261220-MSQN", "XL-261220-E9VD"];
+  const priv = (x) => { const n = EN.get(x.id) || "", t = x.intro || ""; return HIDE.includes(x.id) || (n.length >= 2 && (t.includes(n) || (n.length === 3 && t.includes(n.slice(1))))); };
+  d.pairs = [...d.pairs.filter((p) => !priv(p.m) && !priv(p.f)), ...d.pairs.filter((p) => priv(p.m) || priv(p.f))];
   $("#pv").innerHTML = `<div class="log">짝 ${d.pairs.length}쌍 (${d.pairs.length * 2}명: 조건 딱 맞음 ${d.pairs.filter((p) => p.level === 1).length}쌍 · 다른 MBTI ${d.pairs.filter((p) => p.level === 2).length}쌍 · 근사 매칭 ${d.pairs.filter((p) => p.level === 3).length}쌍) · 혼자 ${d.alone.length}명 (환불 대상 ${d.alone.filter((x) => !x.noRefund).length}명 · 환불 없음 ${d.alone.filter((x) => x.noRefund).length}명)</div>
     <div class="tw"><table><tr><th>남자</th><th>여자</th><th>궁합</th></tr>${d.pairs.map((p) => `<tr><td>${r(p.m)}<br><span class="muted">${esc(p.m.intro)}</span></td><td>${r(p.f)}<br><span class="muted">${esc(p.f.intro)}</span></td><td>${p.score}점${p.level === 3 ? `<br><span class="pill refunded">근사 매칭</span>` : p.loose ? `<br><span class="pill">다른 MBTI 매칭</span>` : ""}</td></tr>`).join("")}</table></div>
     ${d.alone.length ? `<div class="log">혼자: ${d.alone.map((x) => `${x.gender} ${r(x)}${x.noRefund ? " (환불 없음)" : ""}${x.priority ? " (우선권·환불)" : ""}`).join(" / ")}</div>` : ""}`;
