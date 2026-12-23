@@ -618,13 +618,16 @@ function confirmPass() {
   m.innerHTML = `<div class="sheet" role="dialog" aria-modal="true" aria-label="매칭 넘기기 확인"><b style="font-size:18px;font-weight:900">이번 매칭을 넘길까요?</b>
     <ul style="margin:12px 0 0;padding-left:18px;font-size:14px;line-height:1.6">
       <li>넘기면 <b>좋아요를 보낼 수 없고, 되돌릴 수 없어요.</b></li>
+      <li style="margin-top:6px"><b style="color:var(--red)">넘겨도 다른 사람으로 재매칭되지 않아요.</b> 매칭은 한 사람당 한 번이에요.</li>
       <li style="margin-top:6px">상대 화면에는 <b>"상대가 이번 매칭을 넘겼어요"</b>라고 보여요. 상대가 기다리지 않게 알려 주는 거예요.</li>
       <li style="margin-top:6px">매칭은 이미 된 것이라 <b>참가비는 환불되지 않아요.</b></li></ul>
-    <div style="display:flex;gap:8px;margin-top:16px"><button class="btn" id="pc">취소</button><button class="btn" id="pg" style="background:var(--ink);color:#fff">넘길게요</button></div></div>`;
+    <label class="chk" style="margin-top:14px;padding:12px;border-radius:12px;border:2px solid var(--ink);color:var(--ink);font-size:14px"><input type="checkbox" id="pa"><span>재매칭이 안 되는 걸 확인했고, 정말 넘길게요</span></label>
+    <div style="display:flex;gap:8px;margin-top:12px"><button class="btn" id="pc">취소</button><button class="btn" id="pg" disabled style="background:var(--ink);color:#fff;opacity:.45">넘길게요</button></div></div>`;
   document.body.appendChild(m);
   m.onclick = (e) => { if (e.target === m) m.remove(); };
   $("#pc", m).onclick = () => m.remove();
-  $("#pg", m).onclick = async () => { m.remove(); try { await api("last/reject", {}); RES.rejected = true; render(); toast("이번 매칭은 넘겼어요"); } catch (e) { toast(e.message); } };
+  $("#pa", m).onchange = (e) => { const g = $("#pg", m); g.disabled = !e.target.checked; g.style.opacity = e.target.checked ? "1" : ".45"; };
+  $("#pg", m).onclick = async () => { if (!$("#pa", m).checked) return; m.remove(); try { await api("last/reject", {}); RES.rejected = true; render(); toast("이번 매칭은 넘겼어요"); } catch (e) { toast(e.message); } };
 }
 async function sendLike() {
   const b = $("#like"); if (b) b.disabled = true;
@@ -670,6 +673,9 @@ function vMutual() {
       <div style="margin-top:8px;font-size:26px;font-weight:900;word-break:break-all">@${esc(ig)}</div>
       <a class="btn y" href="https://www.instagram.com/${encodeURIComponent(ig)}/" target="_blank" rel="noopener" style="margin-top:16px;height:52px">인스타에서 프로필 보기</a>
       <button class="btn" id="copy" style="margin-top:8px;height:44px">아이디 복사</button></div>
+    <div class="white" style="margin-top:14px;padding:18px"><b style="font-size:15px">상대 소개</b>
+      <div class="chips" style="flex-wrap:wrap;justify-content:flex-start;margin-top:10px"><span>${p.mbti}</span><span>${esc(p.age)}</span><span>${esc(p.region)}</span>${p.height ? `<span>${p.height}cm</span>` : ""}${p.face ? `<span>${esc(p.face)}</span>` : ""}</div>
+      <small style="display:block;margin-top:14px;font-size:12px;font-weight:800;color:var(--sub)">자기소개</small><p style="margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.6;white-space:pre-line">${esc(p.intro)}</p>${p.ideal ? `<small style="display:block;margin-top:10px;font-size:12px;font-weight:800;color:var(--sub)">이상형</small><p style="margin:4px 0 0;font-size:15px;font-weight:700;line-height:1.5">${esc(p.ideal)}</p>` : ""}</div>
     <div class="box2"><b>첫 메시지가 고민이라면</b><p>"웅이프 크리스마스 매칭으로 왔어요! 궁합 ${RES.card.score}점이래요"처럼 궁합 카드 얘기로 시작해 보세요.</p></div>
     <div class="box2"><b>안전하게 만나요</b><ul style="margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.6;color:var(--lt)"><li>첫 만남은 사람 많은 곳에서, 낮 시간에</li><li>돈이나 개인정보를 요구하면 응하지 마세요</li><li>연락과 만남은 본인 판단과 책임이에요</li></ul></div></div>`;
   $("#copy").onclick = async () => { try { await navigator.clipboard.writeText(ig); toast("아이디를 복사했어요"); } catch (e) { prompt("아이디를 복사해 주세요", ig); } };
