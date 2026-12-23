@@ -48,6 +48,20 @@ table{border-collapse:collapse;width:100%;background:#fff;font-size:13px}th,td{b
 .card .ct{margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
 .card a.ig{font-weight:900;color:#c0264a;text-decoration:none}
 summary{cursor:pointer;font-weight:800}
+/* 스토리용 확정 화면 (2026-12-23): 개인정보·매출 없이 쌍 수만 */
+#show{position:fixed;inset:0;z-index:50;overflow:hidden;background:linear-gradient(#0d1640,#26377f 58%,#5a4a9c);color:#fff;text-align:center;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#show[hidden]{display:none}
+#show canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#show .in{position:absolute;left:0;right:0;top:15%;bottom:17%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:0 24px}
+#show .tt{font-size:20px;font-weight:800;color:#ffd84d}#show .tt b{display:block;color:#fff;font-size:30px;font-weight:900;margin-top:4px;line-height:1.25}
+#show .num{font-size:min(31vw,132px);line-height:1;font-weight:900;letter-spacing:-2px;font-variant-numeric:tabular-nums}#show .num small{font-size:.38em;letter-spacing:0;margin-left:6px}
+#show .sub{margin-top:12px;font-size:19px;font-weight:800;color:#d5dcff;min-height:28px}
+#show .pr{height:44px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:22px;font-weight:900}
+#show .pr span{padding:6px 16px;border-radius:99px;background:#cfe3ff;color:#22306b}#show .pr span:last-child{background:#ffd6e0;color:#8f1f43}#show .pr i{font-style:normal;color:#ff6b81;font-size:26px}
+#hold{position:relative;overflow:hidden;width:min(100%,330px);height:74px;border:none;border-radius:99px;background:#fff;color:#e8424f;font-size:22px;font-weight:900;-webkit-user-select:none;user-select:none;touch-action:none}
+#hold i{position:absolute;inset:0;width:0;background:#ffd84d}#hold span{position:relative}
+#show .end{font-size:21px;font-weight:900;line-height:1.5}#show .end b{color:#ffd84d}
+#showX{position:absolute;right:10px;top:calc(8px + env(safe-area-inset-top));width:40px;height:40px;border:none;background:transparent;color:#fff;opacity:.28;font-size:20px}
 </style>
 </head>
 <body>
@@ -87,6 +101,8 @@ summary{cursor:pointer;font-weight:800}
   <section class="pane" data-p="mat">
     <div class="box"><b>매칭 (12월 23일 낮 12시 마감 뒤)</b>
       <div class="row" style="margin-top:8px"><button class="btn" id="prev">미리보기</button><button class="btn r" id="conf">이 결과로 확정</button></div>
+      <div class="row" style="margin-top:8px"><button class="btn y" id="showTry">📱 스토리 화면 연습</button><button class="btn g" id="showReal">📱 스토리 화면에서 진짜 확정</button></div>
+      <div class="muted sm" style="margin-top:6px">스토리 화면에는 쌍 수와 MBTI만 나와요. 연습은 몇 번을 눌러도 저장되지 않아요.</div>
       <div class="muted sm" style="margin-top:6px">확정은 되돌릴 수 없어요. 미리보기로 먼저 확인하세요.</div><div id="pv"></div></div>
     <h2>지금 매칭하면 <span class="muted sm" id="optN"></span></h2>
     <div class="fitg"><details class="box"><summary>매칭 가능 <span id="canN"></span></summary><div id="can" style="margin-top:8px"></div></details><details class="box" open><summary>매칭 불가 <span id="cannotN"></span></summary><div id="cannot" style="margin-top:8px"></div></details></div>
@@ -102,6 +118,12 @@ summary{cursor:pointer;font-weight:800}
     <h2>신고</h2><div id="reports"></div>
   </section>
 </div>
+<div id="show" hidden><canvas id="snow"></canvas><div class="in">
+  <div class="tt">웅이프<b>크리스마스 막차 소개팅</b></div>
+  <div><div class="num"><span id="shN"></span><small>쌍</small></div><div class="sub" id="shSub"></div></div>
+  <div class="pr" id="shP"></div>
+  <div id="shEnd" style="width:100%;min-height:96px;display:flex;align-items:center;justify-content:center"></div>
+</div><button id="showX" aria-label="닫기">✕</button></div>
 <script>
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -278,7 +300,7 @@ $("#prev").onclick = async () => {
   const d = await api("admin/last/preview");
   $("#prev").textContent = "미리보기 닫기 ✕";
   const r = (x) => `${x.mbti} · ${x.birth} · ${esc(x.region)}`;
-  $("#pv").innerHTML = `<div class="log">짝 ${d.pairs.length}쌍 (${d.pairs.length * 2}명: 조건 딱 맞음 ${d.pairs.filter((p) => p.level === 1).length}쌍 · 다른 MBTI ${d.pairs.filter((p) => p.level === 2).length}쌍 · 근사 매칭 ${d.pairs.filter((p) => p.level === 3).length}쌍) · 혼자 ${d.alone.length}명 (환불 대상 ${d.alone.filter((x) => !x.noRefund).length}명 · 환불 없음 ${d.alone.filter((x) => x.noRefund).length}명) · 입금 대기 ${D.stats.waiting}건은 확정하면 취소돼요 · 남는 매출 ${d.revenue.toLocaleString()}원</div>
+  $("#pv").innerHTML = `<div class="log">짝 ${d.pairs.length}쌍 (${d.pairs.length * 2}명: 조건 딱 맞음 ${d.pairs.filter((p) => p.level === 1).length}쌍 · 다른 MBTI ${d.pairs.filter((p) => p.level === 2).length}쌍 · 근사 매칭 ${d.pairs.filter((p) => p.level === 3).length}쌍) · 혼자 ${d.alone.length}명 (환불 대상 ${d.alone.filter((x) => !x.noRefund).length}명 · 환불 없음 ${d.alone.filter((x) => x.noRefund).length}명) · 입금 대기 ${D.stats.waiting}건은 확정하면 취소돼요</div>
     <div class="tw"><table><tr><th>남자</th><th>여자</th><th>궁합</th></tr>${d.pairs.map((p) => `<tr><td>${r(p.m)}<br><span class="muted">${esc(p.m.intro)}</span></td><td>${r(p.f)}<br><span class="muted">${esc(p.f.intro)}</span></td><td>${p.score}점${p.level === 3 ? `<br><span class="pill refunded">근사 매칭</span>` : p.loose ? `<br><span class="pill">다른 MBTI 매칭</span>` : ""}</td></tr>`).join("")}</table></div>
     ${d.alone.length ? `<div class="log">혼자: ${d.alone.map((x) => `${x.gender} ${r(x)}${x.noRefund ? " (환불 없음)" : ""}${x.priority ? " (우선권·환불)" : ""}`).join(" / ")}</div>` : ""}`;
 };
@@ -286,6 +308,59 @@ $("#conf").onclick = async () => {
   if (!confirm("이 결과로 매칭을 확정할까요? 되돌릴 수 없어요.")) return;
   try { const d = await api("admin/last/confirm", {}); alert(`확정: ${d.pairs}쌍, 혼자 ${d.alone}명.\n검산: ${d.check && d.check.ok ? `✅ 짝 ${d.check.linked}명, 환불 ${d.check.refundDue}명 — 미리보기와 같아요` : `⚠️ 짝 ${d.check ? d.check.linked : '?'}명으로 미리보기(${d.pairs * 2}명)와 달라요. 바로 알려 주세요`}\n아래 환불 목록에서 송금해 주세요.`); load(); } catch (e) { alert(e.message); }
 };
+// ---------- 스토리용 확정 화면 (2026-12-23) ----------
+let SH = null;
+function snow() {
+  const c = $("#snow"), x = c.getContext("2d"), w = c.width = innerWidth * 2, h = c.height = innerHeight * 2;
+  const f = Array.from({ length: 90 }, () => ({ x: Math.random() * w, y: Math.random() * h, r: 2 + Math.random() * 5, v: .8 + Math.random() * 2, p: Math.random() * 7 })), hs = [];
+  const me = { burst() { for (let i = 0; i < 46; i++) hs.push({ x: w / 2 + (Math.random() - .5) * w * .5, y: h * .5, vx: (Math.random() - .5) * 15, vy: -8 - Math.random() * 20, s: 30 + Math.random() * 46, c: ["#ff6b81", "#ffd84d", "#ffb3c1", "#ffffff"][i % 4], t: 0 }); } };
+  requestAnimationFrame(function draw() {
+    if (!SH || SH.fx !== me) return;
+    x.clearRect(0, 0, w, h); x.globalAlpha = .8; x.fillStyle = "#fff";
+    for (const a of f) { a.y += a.v; a.p += .02; if (a.y > h + 9) { a.y = -9; a.x = Math.random() * w; } x.beginPath(); x.arc(a.x + Math.sin(a.p) * 14, a.y, a.r, 0, 7); x.fill(); }
+    x.textAlign = "center";
+    for (const a of hs) { a.t++; a.vy += .45; a.x += a.vx; a.y += a.vy; x.globalAlpha = Math.max(0, 1 - a.t / 130); x.fillStyle = a.c; x.font = `900 ${a.s}px sans-serif`; x.fillText("♥\uFE0E", a.x, a.y); }
+    x.globalAlpha = 1; requestAnimationFrame(draw);
+  });
+  return me;
+}
+async function openShow(real) {
+  if (real && !confirm("이 화면에서 버튼을 끝까지 누르면 매칭이 진짜로 확정돼요. 되돌릴 수 없어요. 열까요?")) return;
+  let d; try { d = await api("admin/last/preview"); } catch (e) { alert(e.message); return; }
+  if (!d.pairs.length) { alert("짝이 없어요 (이미 확정했을 수 있어요)"); return; }
+  SH = { real, d, busy: false, res: null }; $("#show").hidden = false; document.body.style.overflow = "hidden"; SH.fx = snow();
+  $("#shN").textContent = d.pairs.length; $("#shSub").textContent = "매칭 준비 완료"; $("#shP").innerHTML = "";
+  $("#shEnd").innerHTML = `<button id="hold"><i></i><span>꾹 눌러서 매칭 확정</span></button>`;
+  const b = $("#hold"), bar = b.querySelector("i"); let t0 = 0, raf = 0;
+  const stop = () => { cancelAnimationFrame(raf); t0 = 0; if (SH && !SH.busy) { bar.style.width = 0; b.classList.remove("on"); } };
+  const tick = () => { const k = Math.min(1, (performance.now() - t0) / 1600); bar.style.width = k * 100 + "%"; b.classList.toggle("on", k > .5); if (k < 1) raf = requestAnimationFrame(tick); else if (!SH.busy) { SH.busy = true; runShow(); } };
+  b.onpointerdown = (e) => { e.preventDefault(); if (SH.busy) return; t0 = performance.now(); raf = requestAnimationFrame(tick); };
+  b.onpointerup = b.onpointerleave = b.onpointercancel = stop; b.oncontextmenu = (e) => e.preventDefault();
+}
+async function runShow() {
+  const me = SH; let n = me.d.pairs.length;
+  $("#shEnd").innerHTML = `<div class="end">짝을 이어 주는 중…</div>`; $("#shSub").textContent = "";
+  if (me.real) {
+    try { const c = await api("admin/last/confirm", {}); me.res = c; n = c.pairs; }
+    catch (e) { $("#shEnd").innerHTML = `<div class="end">확정이 안 됐어요<br><small>${esc(e.message)}</small></div>`; $("#shN").textContent = n; return; }
+  }
+  const T = 5200, t0 = performance.now(); let last = -1;
+  (function step() {
+    if (SH !== me) return;
+    const k = Math.min(1, (performance.now() - t0) / T), e = 1 - Math.pow(1 - k, 2.2);
+    $("#shN").textContent = Math.round(n * e);
+    const i = Math.floor(k * 34); if (i !== last && k < 1) { last = i; const p = me.d.pairs[Math.floor(i * 37.7) % me.d.pairs.length]; $("#shP").innerHTML = `<span>${p.m.mbti}</span><i>♥\uFE0E</i><span>${p.f.mbti}</span>`; }
+    if (k < 1) return requestAnimationFrame(step);
+    $("#shSub").textContent = `${(n * 2).toLocaleString()}명 매칭 완료!`; $("#shP").innerHTML = "";
+    $("#shEnd").innerHTML = `<div class="end">결과는 <b>오늘 저녁 6시</b> 공개<br>woongif.pages.dev/last</div>`; me.fx.burst(); setTimeout(() => SH === me && me.fx.burst(), 700);
+  })();
+}
+$("#showX").onclick = () => {
+  const c = SH && SH.res; SH = null; $("#show").hidden = true; document.body.style.overflow = "";
+  if (c) { alert(`확정: ${c.pairs}쌍, 혼자 ${c.alone}명.\n검산: ${c.check && c.check.ok ? "✅ 이상 없어요" : "⚠️ 숫자가 달라요. 바로 알려 주세요"}`); load(); }
+};
+$("#showTry").onclick = () => openShow(false);
+$("#showReal").onclick = () => openShow(true);
 $("#notify").onclick = async () => {
   $("#notify").disabled = true; let total = 0;
   try { for (;;) { const d = await api("admin/last/notify", {}); total += d.sent; $("#nlog").textContent = `메일 ${total}통 보냄 · 남음 ${d.left}`; if (!d.left || !d.sent) break; } }
