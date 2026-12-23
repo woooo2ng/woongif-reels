@@ -155,5 +155,5 @@ function titleUI(){ui.insertAdjacentHTML('beforeend',`<div class="tag" style="ba
 .dish{position:absolute;left:50%;top:700px;transform:translateX(-50%);background:#fff;color:#3a2a22;font-weight:900;font-size:72px;padding:8px 44px;border-radius:26px;white-space:nowrap;box-shadow:0 10px 26px rgba(0,0,0,.28)}
 .nope{position:absolute;color:#ff3b3b;font-weight:900;font-size:300px;line-height:1;left:0;right:0;text-align:center;top:920px;-webkit-text-stroke:14px #fff;paint-order:stroke fill}
 .blk{position:absolute;inset:0;background:#000;pointer-events:none}
-.cover .tag{top:170px}.cover .title1{top:240px}.cover .title2{top:380px;font-size:200px}.cover .title3{top:610px;font-size:140px}
+.cover .tag{top:170px}.cover .title1{top:240px}.cover .title2{top:380px;font-size:200px}.cover .title3{top:600px;font-size:104px;letter-spacing:-2px;white-space:nowrap}
 `;document.head.appendChild(st)}
