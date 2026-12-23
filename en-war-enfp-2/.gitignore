@@ -1,0 +1,11 @@
+node_modules/
+out/
+shots/
+audio/*.wav
+lines/*.wav
+video.mp4
+list.txt
+chk.jpg
+tile*.jpg
+r*.log
+raw.mp3
