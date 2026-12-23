@@ -328,7 +328,7 @@ S[3]=()=>{
       if(q.b)show(q.b,t,conf+i*0.12,laugh);show(q.bl,t,laugh+(i%5)*0.08,1e9);
       if(t>=laugh){q.p.userData.hip.position.y=0.56+Math.abs(Math.sin((t+q.ph)*Math.PI*2.5))*0.06}});
     // 칩
-    vis(ch,t>=E.chip);if(t>=E.chip){const n=Math.min(1204,Math.round(1204*ease((t-E.chip)/2.2)));ch.textContent=t>=laugh+0.3?'Hurt feelings: 1,204 · resolved in 3 min':`A year of hurt feelings: ${fmt(n)}`;popX(ch,t,E.chip)}
+    vis(ch,t>=E.chip);if(t>=E.chip){const n=Math.min(1204,Math.round(1204*ease((t-E.chip)/2.2)));ch.textContent=t>=laugh+0.3?'All 1,204 sorted in 3 min':`A year of hurt feelings: ${fmt(n)}`;popX(ch,t,E.chip)}
     // 카메라
     if(t<E.sit+0.2)setCam(C,[0,2.6,7.2],[0,1.2,0.4],50);
     else if(t<hugT)setCam(C,[0,2.0,5.6],[0,1.25,0],50);
