@@ -253,3 +253,4 @@ S[6]=()=>{ui.classList.add('cover');const r=rng(4707);const scene=new THREE.Scen
 let curUpd=null,cur=-1;
 window.renderFrame=(si,t)=>{if(si!==cur){ui.innerHTML='';ui.classList.remove('cover');window.noCap=false;curUpd=S[si]();cur=si}curUpd(t)};
 document.fonts.load(`900 60px ${FONT}`).then(()=>document.fonts.load(`500 40px ${FONT}`)).then(()=>{window.ready=true});
+window.TXT_=n=>TXT[n];window.capOnly=(si,t)=>{if(cur!==-9-si){ui.innerHTML='';cur=-9-si}caption(si,t)};

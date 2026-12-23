@@ -27,7 +27,8 @@ TM.forEach((sc,si)=>{const L=[];for(const [nm,[st,d]] of Object.entries(sc.lines
   if(Array.isArray(parts[0])){parts.forEach(([p,o])=>L.push([st+o,p]))}
   else{const tot=parts.reduce((a,p)=>a+Math.max(1,p.length),0);let acc=st;parts.forEach(p=>{L.push([acc,p]);acc+=d*Math.max(1,p.length)/tot})}
   L.push([st+d+0.15,null])}
-  L.sort((a,b)=>a[0]-b[0]);CAPL[si]=L});
+  // 다음 대사가 바로 이어지면 '자막 끄기'가 다음 자막을 지우지 않게 뺀다
+  L.sort((a,b)=>a[0]-b[0]);{const on=L.filter(x=>x[1]!==null);const off=L.filter(x=>x[1]===null).filter(o=>!on.some(q=>q[0]<=o[0]&&q[0]>o[0]-0.16&&!Object.values(sc.lines).some(([st,d])=>Math.abs(st+d+0.15-o[0])<1e-6&&q[0]>=st&&q[0]<st+d)));L.length=0;L.push(...on,...off);L.sort((a,b)=>a[0]-b[0])}CAPL[si]=L});
 const LN=(si,nm)=>TM[si].lines[nm]; // [시작, 길이] (음성 기준)
 const EV=si=>TM[si].ev;
 let LEAD=0.1,VOICE=[];
@@ -41,7 +42,7 @@ function caption(si,t){if(window.noCap)return;
   if(idx<0||!L[idx][1]){el.style.opacity=0;return}
   if(el.dataset.i!=idx){el.dataset.i=idx;el.textContent=L[idx][1]}
   const st=LEAD+L[idx][0];
-  const k=pop((t-st+0.05)/0.18);el.style.transform=`scale(${0.85+0.15*k})`;el.style.opacity=clamp01((t-st+0.1)/0.1);
+  const k=pop((t-st+0.05)/0.18);el.style.transform=`scale(${0.85+0.15*k})`;el.style.opacity=1;
 }
 const vt=x=>LEAD+x; // 음성 기준 초 -> 장면 시간
 const at=(si,nm,k=0)=>LEAD+LN(si,nm)[0]+k; // 줄 시작(장면 시간)
