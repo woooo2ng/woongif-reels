@@ -159,7 +159,7 @@ S[2]=()=>{
   return t=>{
     const LV=E.live,OP=E.open,B1=E.bite,e1=at(2,'e1'),DP=E.dip,B2=E.bite2,TH=E.thumb,PK=E.peek,TU=E.turn,OF=E.offer,g5=at(2,'g5'),g6=at(2,'g6'),e4b=at(2,'e4b'),g5e=endOf(2,'g5'),n4=at(2,'n4');
     setSky('#141a3a','#2d3566 70%');
-    const live=t>=LV&&t<n4+0.3;
+    const live=t>=LV;
     // ESFP 장군
     standPose(EG);EG.rotation.y=0;eyeClose(EG,0);
     // 뚜껑: 오른손으로 휙 들어 옆으로 던짐(박스 뒤에 서 있는 판이 없어 팔이 통과할 일 없음)
