@@ -512,3 +512,6 @@ ISTP 굳이? → AM 1:12 이불 속 재방문 / ENFP 47분째 통화 / ISTJ 후�
 
 ## [EN] 조선시대 ISFP편 영어판 (woong.if.en #44, en-jo-isfp/) — 2026-12-24
 한국판 jo-isfp 장면 연출 그대로(새 연출 없음), 화면 글씨·자막·음성만 영어. 77.7초 6장면, BGM 없음. 현지화: 조선시대 → Joseon Korea, 조회 → 5 AM court, 성은이 망극하옵니다 → "We are honored, Your Majesty!!", 국밥 → stew(요리 이름표 12개 영어), 팻말 KING WANTED / WAKE UP / AT 5 AM. 음성 Liam·Jerry B.(왕)·Adam(반란군 대장)·Lip(신하) 역할별 1테이크.
+
+## [JP] ENFP彼氏×INTJ彼女 カップルなら？ 일본어판 (woong_if #43, jp-cp-enfp-intj/) — 2026-12-25
+한국판 cp-enfp-intj 장면 연출 그대로(새 연출 없음, 영어판 코드 기반), 화면 글씨·자막·음성만 일본어. 73.8초 7장면, BGM 없음. 현지화: 소개팅→初デートの日, 카톡 상태메시지→ステータス/友達へのLINE, 팩폭→「うちの彼氏に言っていいのは私だけです」, 붕어빵→たい焼き, 투명인간 모드 유지. 목소리: Sun-taro 1테이크 ×1.2배속(362크레딧).
