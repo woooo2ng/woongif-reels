@@ -1,0 +1,12 @@
+node_modules/
+out/
+shots/
+raw/
+lines/
+frames/
+cs/
+audio/
+rA.log
+rB.log
+r1.log
+r2.log
