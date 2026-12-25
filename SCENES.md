@@ -515,3 +515,6 @@ ISTP 굳이? → AM 1:12 이불 속 재방문 / ENFP 47분째 통화 / ISTJ 후�
 
 ## [JP] ENFP彼氏×INTJ彼女 カップルなら？ 일본어판 (woong_if #43, jp-cp-enfp-intj/) — 2026-12-25
 한국판 cp-enfp-intj 장면 연출 그대로(새 연출 없음, 영어판 코드 기반), 화면 글씨·자막·음성만 일본어. 73.8초 7장면, BGM 없음. 현지화: 소개팅→初デートの日, 카톡 상태메시지→ステータス/友達へのLINE, 팩폭→「うちの彼氏に言っていいのは私だけです」, 붕어빵→たい焼き, 투명인간 모드 유지. 목소리: Sun-taro 1테이크 ×1.2배속(362크레딧).
+
+## [EN] ESTJ 본편 2탄 영어판 (woong.if.en #45, en-ep20-estj2/) — 2026-12-25
+한국판 ep20-estj2 장면 연출 그대로(새 연출 없음), 화면 글씨·자막·음성만 영어. 54.5초 7장면, BGM 없음. 현지화: 가이드 31명 패키지 여행 → package tour 31 guides, 조기축구 → weekend soccer, 추석 → Holiday, 중국집 주문서·메뉴판 영어, 고백 제안서 발표자 Daniel·검토자 Grace, 회신 메일 'Paris → Hawaii', 승인 → APPROVED ✔. 음성 Liam(내레이터)·Lip(가이드)·Jerry B.(큰아버지)·Brooks(조카)·Sarah(고백받는 여자) 1테이크 342크레딧.

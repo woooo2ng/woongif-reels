@@ -1,0 +1,19 @@
+# pre-upload audio check: 1-sec windows over dialogue; FAIL if two consecutive <= -27 dB
+import json, subprocess, numpy as np, sys
+F = sys.argv[1]
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',F,'-vn','-ac','1','-ar','16000','-f','s16le','/tmp/claude-0/en_a.raw'],check=True)
+a = np.frombuffer(open('/tmp/claude-0/en_a.raw','rb').read(), np.int16).astype(float) / 32768
+TM = json.load(open('timing.json')); V = json.load(open('voice.json'))
+n = [round((v + 0.4 + (0.3 if i == len(V) - 1 else 0)) * 30) for i, v in enumerate(V)]
+st = []; acc = 0
+for k in n: st.append(acc / 30); acc += k
+fail = 0; allv = []
+for si, sc in enumerate(TM):
+    for nm, (s, d) in sc['lines'].items():
+        t0 = st[si] + 0.25 + s; seg = a[int(t0*16000):int((t0+d)*16000)]
+        W = 16000 if len(seg) >= 16000 else len(seg)
+        db = [20*np.log10(np.sqrt(np.mean(seg[j:j+W]**2))+1e-9) for j in range(0, max(1, len(seg)-W+1), W)]
+        bad = any(db[i] <= -27 and db[i+1] <= -27 for i in range(len(db)-1)) or (len(db) == 1 and db[0] <= -27)
+        fail += bad; allv += db
+        print(si, nm, [round(x) for x in db], 'FAIL' if bad else '')
+print('voice windows min/max', round(min(allv)), round(max(allv)), 'FAIL', fail)
