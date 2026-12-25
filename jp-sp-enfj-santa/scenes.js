@@ -181,7 +181,7 @@ S[1]=()=>{
    <div style="position:absolute;left:96px;top:-26px;width:170px;height:170px;border-radius:50%;background:#fff"></div><div style="position:absolute;left:470px;top:-36px;width:200px;height:200px;border-radius:50%;background:#fff"></div>
    <div style="position:absolute;left:-30px;top:200px;width:160px;height:160px;border-radius:50%;background:#fff"></div><div style="position:absolute;right:-30px;top:220px;width:160px;height:160px;border-radius:50%;background:#fff"></div>
    <div class="pn" style="position:absolute;left:130px;top:40px;width:520px;height:440px"></div>
-   <div class="lb" style="position:absolute;left:0;right:0;top:478px;text-align:center;font-weight:900;font-size:46px;color:#b8541a"></div>
+   <div class="lb" style="position:absolute;left:0;right:0;top:452px;text-align:center;font-weight:900;font-size:42px;color:#b8541a"></div>
    <div style="position:absolute;left:400px;top:600px;width:60px;height:60px;border-radius:50%;background:#fff"></div><div style="position:absolute;left:440px;top:690px;width:36px;height:36px;border-radius:50%;background:#fff"></div>`;
   ui.appendChild(cl);const pn=cl.querySelector('.pn'),lb=cl.querySelector('.lb');
   const LBS=['（開けてる…）','（クマさんだ！！）','（『最高のサンタさん！！』）'];
@@ -378,7 +378,7 @@ S[5]=()=>{
   const ph=document.createElement('div');ph.className='phone';ph.style.top='170px';ph.style.height='900px';ph.style.left='170px';ph.style.width='740px';
   ph.innerHTML=`<div class="screen" style="background:#b9d3e8"><div class="sbar"><span>7:42</span><span>▮▮▮ 81%</span></div><div class="head">ミカ ♡</div><div class="msgs"></div></div>`;ui.appendChild(ph);const msgs=ph.querySelector('.msgs');
   const M5=['サンタさん、\nちゃんと帰れてる？？','外、めっちゃ寒いよ！\nカイロ貼った？？','ひざ痛くなったら\nすぐ連絡してね！！','トナカイさん、\nごはん食べた？'];
-  const AV='<div class="av" style="background:#ffc49a;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:30px">L</div>';
+  const AV='<div class="av" style="background:#ffc49a;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:900;font-size:30px">ミ</div>';
   const rows=M5.map(s=>{const d=document.createElement('div');d.className='row';d.innerHTML=`${AV}<div class="b" style="white-space:pre-line">${s}</div>`;d.style.display='none';msgs.appendChild(d);return d});
   const prow=document.createElement('div');prow.className='row';prow.style.display='none';
   prow.innerHTML=`${AV}<div style="width:330px;height:250px;border-radius:26px;overflow:hidden;background:linear-gradient(#ffe6cc,#ffc2d6);position:relative;box-shadow:0 2px 8px rgba(0,0,0,.12)">
