@@ -118,7 +118,7 @@ def sfx(si,ev):
         E('talk',vt('n2',-0.06));p(whoosh(0.25,0.1),ev['talk']);E('chip',vt('n2',0.4));p(ping(0.1),ev['chip'])
         for q in range(7): p(whoosh(0.16,0.045),ev['talk']+0.3+q*0.32)
         E('dawn',end('n2',0.12));p(rooster(0.3),ev['dawn']+0.02);p(chirp(0.05),ev['dawn']+0.95)
-        E('oh',vt('a6',-0.04));p(rustlex(0.2,0.12),ev['oh']);E('up',vt('a6',0.6));p(thud(0.2),ev['up'])
+        E('oh',vt('a6',-0.04));p(rustlex(0.2,0.12),ev['oh']);E('up',vt('a6',0.62));p(thud(0.2),ev['up'])
         E('flop',vt('k7',-0.1));p(rustlex(0.4,0.2),ev['flop']+0.25);p(thud(0.32),ev['flop']+0.4)
     elif k=='door':
         p(slide(0.34),0.02);E('d0',0.02);E('king',vt('k8',-0.1));E('chip0',0.2);p(ping(0.09),ev['chip0'])

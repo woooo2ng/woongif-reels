@@ -19,3 +19,6 @@ for f,(N,G) in R.items():
         ac=np.where(np.abs(s)>0.006)[0]
         q=np.array([np.sqrt(np.mean(s[i*2400:(i+1)*2400]**2)) for i in range(len(s)//2400)])
         print(n,round(a,2),round(b,2),'voice',round((ac[-1]-ac[0])/SR,2),'@',round(ac[0]/SR,2),'edge',round(db(np.sqrt(np.mean(s[:1440]**2)))),round(db(np.sqrt(np.mean(s[-1440:]**2)))),'|',''.join(' .:-=+*#%@'[min(9,int(v/q.max()*9.99))] for v in q))
+# 자객 두 줄 교체(지웅 2026-12-26: '죽이러' → '암살')
+for n,a,b in [('a3',0,2.6),('a6',2.6,4.32)]:
+    subprocess.run(['ffmpeg','-y','-loglevel','error','-i','raw/jag2.mp3','-ss',str(a),'-to',str(b),'-ar',str(SR),'-ac','1',f'lines/{n}.wav'],check=True)
