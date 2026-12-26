@@ -526,3 +526,8 @@ ISTP 굳이? → AM 1:12 이불 속 재방문 / ENFP 47분째 통화 / ISTJ 후�
 한국판 war-enfj v5 코드를 영어로 바꿈, 새 연출 없음. 약 82초, 장면 8개, BGM 없음·효과음만. 글꼴 Inter(`en.py`가 한국어 문자열 치환).
 번역: 타이틀 "What if everyone was ENFJ… and war broke out?", 정찰 보고서(Recon Report/SECRET/Target/Weakness: Got dumped), "Letters written: 1,095 · Sent: 0", ALLIED/ENEMY WAR ROOM 분할, 인스타 카드 "Finally feel like I can breathe", 채팅 "I'm fine."(마침표 개그), DEFCON 2, "1,095 letters · 3 years", "PM 7:30 · Outside her house", "Year 3 / Casualties 0", "4,821 couples reunited", 엔딩 "Which type is next? / Tell us in the comments".
 음성: eleven_v4 역할별 1테이크 — Liam · Jerry B.(장군) · Adam(적장) · Lip(병사/참모) · Brooks(7번) · Kate(여자친구), 외침은 한국판 클립 재사용. 자르기는 TTS 단어 시각이 아니라 오디오 실제 무음 구간 중앙(단어 시각이 최대 0.26초 어긋남).
+
+## [JP] ESTJ 본편 2탄 일본어판 (woong_if #45, jp-ep20-estj2/) — 2026-12-27
+한국판 ep20-estj2 장면 연출 그대로(새 연출 없음), 영어판 코드 기반으로 화면 글씨·자막·음성만 일본어. 60.7초 7장면, BGM 없음. 글꼴 Noto Sans CJK JP(`ja.py`가 영어 문자열 치환).
+현지화: 설날(추석) → お正月, 조기축구 → 草サッカー(試合60分), 짜장면집 → 町中華(ラーメン·タンメン·天津飯 あん別·伝票), 고백 제안서 발표자 ハルキ·확인자 ミサキ, 회신 메일 パリ→沖縄 수정, 승인 → 承認 ✔, 호감도 ↑340%. 공항 전광판 ダナン·ソウル·バンコク·セブ.
+음성: Sun-taro(내레이터) · Sato(가이드) · ryo kazuma(삼촌) · Takeru(조카) · Nachu(여성), 역할별 1테이크.
