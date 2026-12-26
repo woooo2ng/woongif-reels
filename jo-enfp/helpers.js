@@ -147,7 +147,7 @@ const DISH={
 function meal(name,r){const g=soban();const d=new THREE.Group();DISH[name](d,r);d.position.y=0.36;d.scale.setScalar(1.12);g.add(d);g.userData.d=d;return g}
 function steam(scene,n=5){const a=[];for(let i=0;i<n;i++){const s=glowSprite('rgba(255,255,255,1)',0.4);s.material.blending=THREE.NormalBlending;scene.add(s);a.push(s)}return a}
 function updSteam(a,t,x,y,z,on){a.forEach((s,i)=>{const lt=(t*0.7+i/a.length)%1;s.visible=on;s.position.set(x+Math.sin(t*2+i*2)*0.08+(i%3-1)*0.1,y+lt*0.7,z-lt*0.1);s.material.opacity=0.45*Math.sin(lt*Math.PI);const k=0.25+lt*0.35;s.scale.set(k,k,1)})}
-function titleUI(){ui.insertAdjacentHTML('beforeend',`<div class="tag" style="background:#fff0b0;color:#5a3a00">ENFP × 조선시대편</div><div class="title1 out">온 세상이</div><div class="title2 out" style="color:${C_P}">ENFP인데</div><div class="title3 out">조선시대라면?</div>`);
+function titleUI(){ui.insertAdjacentHTML('beforeend',`<div class="tag" style="background:#ffd0e6;color:#6b1240">ENFP × 조선시대편</div><div class="title1 out">온 세상이</div><div class="title2 out" style="color:${C_P}">ENFP인데</div><div class="title3 out">조선시대라면?</div>`);
   return ['.tag','.title1','.title2','.title3'].map(s=>ui.querySelector(s))}
 {const st=document.createElement('style');st.textContent=`
 .clock.sm{font-size:50px}

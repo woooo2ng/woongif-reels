@@ -1,5 +1,5 @@
 // ===== 온 세상이 ENFP인데, 조선시대라면? (자객편) =====
-const C_P='#ffd84d';
+const C_P='#ff8fc8';
 const TM=await (await fetch('audio/timing.json')).json();
 const TXT={
  a1:[['네 목숨을,',0],['거두러 왔다.',1.27]],
