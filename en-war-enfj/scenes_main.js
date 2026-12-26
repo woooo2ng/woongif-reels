@@ -89,7 +89,7 @@ S[0]=()=>{
   const ss=[[-1.85,0.35,1.35],[-1.2,-2.2,0.4],[1.25,-2.2,-0.4],[-2.4,-1.0,1.0]].map(([x,z,ry])=>{const p=eS(r);p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);return p});
   const C=cam(50);
   const [tag,t1,t2,t3]=titleUI();
-  const rep=div('rep',`<div class="seal">SECRET</div><h2>Recon Report</h2><div class="ln"></div><p>Target: <b>Enemy Soldier #7</b></p><p>Weakness: <b>Dumped yesterday</b></p><p>Relationship: 3 years</p>`);vis(rep,false);
+  const rep=div('rep',`<div class="seal">SECRET</div><h2>Recon Report</h2><div class="ln"></div><p>Target: <b>Enemy Soldier #7</b></p><p>Weakness: <b>Got dumped</b></p><p>Relationship: 3 years</p>`);vis(rep,false);
   const tEnd=endOf(si,'n1',0.15);
   return t=>{
     setSky('#2a2420','#4a3a2a');
