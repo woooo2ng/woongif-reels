@@ -521,3 +521,8 @@ ISTP 굳이? → AM 1:12 이불 속 재방문 / ENFP 47분째 통화 / ISTJ 후�
 
 ## [JP] ENFJ 산타편 일본어판 (woong_if #44, jp-sp-enfj-santa/) — 2026-12-26
 한국판 sp-enfj-santa 장면 연출 그대로(새 연출 없음, 영어판 코드 기반), 화면 글씨·자막·음성만 일본어. 84.5초 6장면, 징글벨·오르골 BGM 유지(크리스마스 특별편). 현지화: 핫팩→貼るカイロ, 카톡→LINE(ミカ♡), 규칙 「サンタ規則 第1条」, 메모 「冷めないうちに食べてね！！」. 산타 「わし」, 「そり、引き返せ。」
+
+## [EN] ENFJ 전쟁편 영어판 (woong.if.en #46, en-war-enfj/) — 2026-12-26
+한국판 war-enfj v5 코드를 영어로 바꿈, 새 연출 없음. 약 82초, 장면 8개, BGM 없음·효과음만. 글꼴 Inter(`en.py`가 한국어 문자열 치환).
+번역: 타이틀 "What if everyone was ENFJ… and war broke out?", 정찰 보고서(Recon Report/SECRET/Target/Weakness: Got dumped), "Letters written: 1,095 · Sent: 0", ALLIED/ENEMY WAR ROOM 분할, 인스타 카드 "Finally feel like I can breathe", 채팅 "I'm fine."(마침표 개그), DEFCON 2, "1,095 letters · 3 years", "PM 7:30 · Outside her house", "Year 3 / Casualties 0", "4,821 couples reunited", 엔딩 "Which type is next? / Tell us in the comments".
+음성: eleven_v4 역할별 1테이크 — Liam · Jerry B.(장군) · Adam(적장) · Lip(병사/참모) · Brooks(7번) · Kate(여자친구), 외침은 한국판 클립 재사용. 자르기는 TTS 단어 시각이 아니라 오디오 실제 무음 구간 중앙(단어 시각이 최대 0.26초 어긋남).
