@@ -6,7 +6,7 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',8137),functools.partial(http.se
 V=json.load(open('voice.json'))
 CSS='''.clock,.cap{display:none!important}
 .title1{opacity:1!important;transform:none!important;top:250px!important;font-size:128px!important;letter-spacing:-2px!important;white-space:nowrap}
-.title2{opacity:1!important;transform:none!important;top:410px!important;font-size:146px!important;letter-spacing:-3px!important;white-space:nowrap}'''
+.title2{opacity:1!important;transform:none!important;top:410px!important;font-size:136px!important;letter-spacing:-3px!important;white-space:nowrap}'''
 with sync_playwright() as p:
     b=p.chromium.launch(args=['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']);pg=b.new_page(viewport={'width':1080,'height':1920})
     pg.goto('http://localhost:8137/index.html');pg.wait_for_function('window.ready===true',timeout=60000);pg.evaluate(f'setTiming(0.25,{json.dumps(V)})')
