@@ -11,6 +11,6 @@ with sync_playwright() as p:
     b=p.chromium.launch(args=ARGS);pg=b.new_page(viewport={'width':1080,'height':1920})
     pg.goto('http://localhost:8236/index.html');pg.wait_for_function('window.ready===true',timeout=60000)
     pg.evaluate(f"setTiming(0.1,{json.dumps(json.load(open('voice.json')))})")
-    pg.evaluate('renderFrame(0,1.0)');pg.add_style_tag(content=CSS);pg.evaluate('renderFrame(0,1.0)')
+    pg.evaluate('renderFrame(0,2.3)');pg.add_style_tag(content=CSS);pg.evaluate('renderFrame(0,2.3)')
     pg.screenshot(path='cover_love_INFJ.jpg',type='jpeg',quality=92)
     b.close()
