@@ -150,7 +150,7 @@ const TXT={
  c2:['返信が来ました！','「うん、元気。」'],
  g6:['……マルが、ついている。'],g7:['全軍、デフコン2！！'],e4:null,
  n3:['作戦名は、','「出せなかった手紙」。'],
- f1:['……毎晩、書いたんです。','でも、1通も、出せませんでした。'],
+ f1:['……毎晩、書いたんです。','でも、1通も、\n出せませんでした。'],
  w1:['……これ、全部、書いたの？','毎晩、3年間も？'],
  n4:['戦争3年目。死者、ゼロ。','復縁に成功した\nカップル、4,821組。'],
  s3:['司令官！','敵兵60番が……'],g8:['……詳しく聞かせろ。'],
@@ -736,7 +736,7 @@ S[4]=()=>{
   const ext=[[1.9,0.4,-1.1,1],[-2.3,-1.5,0.7,0],[2.3,-1.5,-0.7,1]].map(([x,z,ry,f])=>{const p=f?eF(r):eS(r);p.position.set(x,0,z);p.rotation.y=ry;scene.add(p);return p});
   const red=new THREE.PointLight(0xff2020,0,20,1.2);red.position.set(0,3,2);scene.add(red);
   const C=cam(50);
-  const P=kphone('7番の元カノ','',{top:170});const rows=[kmsg(P,'','……元気？（7番の代筆）',{me:true,tm:'午後11:58',un:''}),kmsg(P,'7番の元カノ','うん、元気。',{av:'#f6a5c0',ini:'',tm:'午前0:02'})];
+  const P=kphone('7番の元カノ','',{top:170});const rows=[kmsg(P,'','……元気？',{me:true,tm:'午後11:58',un:''}),kmsg(P,'7番の元カノ','うん、元気。',{av:'#f6a5c0',ini:'',tm:'午前0:02'})];
   vis(P.el,false);const mk=div('mark');vis(mk,false);
   const dc=div('defcon','デフコン2');vis(dc,false);const rf=div('redf');rf.style.opacity=0;
   return t=>{
@@ -862,7 +862,7 @@ S[7]=()=>{
     standPose(G);setFace(G,true);updTears(G,t,false);
     if(t>=E.turn){const k=ease((t-E.turn)/0.18);G.rotation.y=Math.PI*0.9*(1-k)+0.88*k;G.userData.hip.rotation.x=0.2*k;scaleBubble(spk,pop((t-E.turn-0.1)/0.25))}else scaleBubble(spk,0);
     mouth(G,si,['g8'],t);
-    const endOn=t>=E.end;vis(dim,endOn);vis(e1,endOn);vis(e2,endOn);if(endOn){dim.style.opacity=clamp01((t-E.end)/0.3)*0.7;popEl(e1,t,E.end+0.1);popEl(e2,t,E.end+0.3)}
+    const endOn=t>=E.end;ban.visible=!endOn;vis(dim,endOn);vis(e1,endOn);vis(e2,endOn);if(endOn){dim.style.opacity=clamp01((t-E.end)/0.3)*0.7;popEl(e1,t,E.end+0.1);popEl(e2,t,E.end+0.3)}
     if(t<E.run-0.1){const k=ease(t/(E.run-0.1));setCam(C,lerp3([0,9,20],[0,6,15],k),[0,1.2,0],50)}
     else{const k=ease((t-E.run)/1.5);setCam(C,lerp3([1.0,2.6,14.2],[1.0,2.4,13.0],k),[1.35,1.8,6.9],50)}
     caption(si,t);renderer.render(scene,C);
