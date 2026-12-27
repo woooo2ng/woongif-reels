@@ -534,3 +534,6 @@ ISTP 굳이? → AM 1:12 이불 속 재방문 / ENFP 47분째 통화 / ISTJ 후�
 
 ## [EN] ISTJ×ENFJ 궁합편 영어판 (woong.if.en #47, en-cp-istj-enfj/) — 2026-12-27
 한국판 cp-istj-enfj v2(주말 약속 장면 삭제본) 장면 그대로(새 연출 없음). 화면 글씨·자막·음성만 영어로: Shared calendar · ISTJ's Day(Wake up/Work/Lunch · Turkey sandwich/Gym/Reading/Call girlfriend, End date None), 기념일 체크리스트(Anniversaries saved), 가계부 Spent on others $650(870,000원 환산), 봉투 JUST FOR YOU (no gifts for others), 연습 Practice #n, 호텔 Local PM 9:59, 통화 기록 Day n, 엔딩 'Do you know any ISTJ×ENFJ couples?'. 약 62초, 장면 6개, BGM 없음. 목소리: 내레이터 Liam 1테이크(배속 없음) · ISTJ 대사 Adam.
+
+## [JP] ISFP 江戸時代편 (woong_if #46, jp-edo-isfp/) — 2026-12-27
+조선시대 ISFP편(jo-isfp)의 상황·연출 그대로, 배경만 에도시대 가상 성. 84.7초 6장면, BGM 없음. 새로 만든 것: 금색 소나무 襖絵 大広間과 上段の間, 裃 입은 가신들의 平伏, 잠자는 고양이 문양(가상) 이불, 다다미·장지문 寝所, 膳에 오른 음식 12종(お茶漬け~おはぎ), 兜 쓴 모반 대장과 陣笠 병사, 지붕 달린 高札 「殿様募集 朝5時 起床」, 문양 提灯. 47組은 아코 사건 연상이라 100組으로.

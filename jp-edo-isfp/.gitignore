@@ -1,0 +1,10 @@
+node_modules/
+out/
+shots/
+video.mp4
+list.txt
+audio/*.wav
+lines/
+__pycache__/
+tile_*.jpg
+r?.log
