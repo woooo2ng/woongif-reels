@@ -1,0 +1,1 @@
+python3 mk_top.py && cat head.html top.js common.js deco.js base.js chars.js props.js scenes.js tail.js > index.html
