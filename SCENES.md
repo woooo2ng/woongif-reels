@@ -531,3 +531,6 @@ ISTP 굳이? → AM 1:12 이불 속 재방문 / ENFP 47분째 통화 / ISTJ 후�
 한국판 ep20-estj2 장면 연출 그대로(새 연출 없음), 영어판 코드 기반으로 화면 글씨·자막·음성만 일본어. 60.7초 7장면, BGM 없음. 글꼴 Noto Sans CJK JP(`ja.py`가 영어 문자열 치환).
 현지화: 설날(추석) → お正月, 조기축구 → 草サッカー(試合60分), 짜장면집 → 町中華(ラーメン·タンメン·天津飯 あん別·伝票), 고백 제안서 발표자 ハルキ·확인자 ミサキ, 회신 메일 パリ→沖縄 수정, 승인 → 承認 ✔, 호감도 ↑340%. 공항 전광판 ダナン·ソウル·バンコク·セブ.
 음성: Sun-taro(내레이터) · Sato(가이드) · ryo kazuma(삼촌) · Takeru(조카) · Nachu(여성), 역할별 1테이크.
+
+## [EN] ISTJ×ENFJ 궁합편 영어판 (woong.if.en #47, en-cp-istj-enfj/) — 2026-12-27
+한국판 cp-istj-enfj v2(주말 약속 장면 삭제본) 장면 그대로(새 연출 없음). 화면 글씨·자막·음성만 영어로: Shared calendar · ISTJ's Day(Wake up/Work/Lunch · Turkey sandwich/Gym/Reading/Call girlfriend, End date None), 기념일 체크리스트(Anniversaries saved), 가계부 Spent on others $650(870,000원 환산), 봉투 JUST FOR YOU (no gifts for others), 연습 Practice #n, 호텔 Local PM 9:59, 통화 기록 Day n, 엔딩 'Do you know any ISTJ×ENFJ couples?'. 약 62초, 장면 6개, BGM 없음. 목소리: 내레이터 Liam 1테이크(배속 없음) · ISTJ 대사 Adam.

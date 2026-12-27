@@ -1,0 +1,6 @@
+# [EN] What if an ISTJ boyfriend and an ENFJ girlfriend were a couple? (woong.if.en #47)
+
+Korean original: couple ISTJ♂×ENFJ♀ v2 (`../cp-istj-enfj`, Korean views ~35.4k, last of the unposted ranked entries with code). Code copied (v2: scene index 2 deleted, ORDER [0,1,3,4,5,6]); on-screen text translated by `en.py`, Inter font. 62.2 s, 6 scenes, sfx only (no BGM).
+- Voice: eleven_v4 Liam (TX3LPaxmHKxFdv7VOQHJ) narration, one take (flow UVmB5CJo7oVMjW8ruuAy, 432 credits, generations_count 1), 19 paragraphs, no speed-up; ISTJ line = Adam (IRHApOXLvnW57QJPQH2P), one take, 19 credits. Scribe transcript (`words.json`) = script. Cut points = quietest 10 ms between Scribe word times; `-ss/-t` before `-i`.
+- Order: `python3 build_voice.py` -> `python3 en.py` (once, on Korean-derived files; CAPS/CAPT in top.js) -> `sh build.sh` -> `python3 shot.py ...` -> `PORT=8170 python3 render.py 0,3,5` & `PORT=8171 python3 render.py 1,4,6` -> `rm ev.json; python3 sfx.py` -> `python3 mix.py` -> `python3 check_audio.py <mp4>` -> `python3 thumb.py` (cover). `npm i` needed (three).
+- Text changes: 870,000원 -> $650, 김치찌개 -> Turkey sandwich, 너만 쓰는 돈 -> JUST FOR YOU, chat/calendar/ledger/call-log UI all English.
