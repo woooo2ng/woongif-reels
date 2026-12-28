@@ -129,7 +129,7 @@ def sfx(si,ev):
     b=np.zeros(int(T*SR));k=KEY[si];p=lambda x,t:place(b,x,max(0,t));E=lambda n,v:ev.__setitem__(n,round(max(0,v),3)) or ev[n]
     if k=='hook':
         p(bigdrum(0.62),0.0);p(whoosh(0.3,0.16),0.0);E('hit',vt('s1',0.9));p(bigdrum(0.5),ev['hit']);E('wide',vt('n1',-0.1));p(whoosh(0.3,0.14),ev['wide']-0.05)
-        E('pri',vt('n1',2.3));p(whoosh(0.25,0.1),ev['pri']);t0=vt('n1',0.25);i=0
+        E('pri',vt('n1',1.98));p(whoosh(0.25,0.1),ev['pri']);t0=vt('n1',0.25);i=0
         while t0<end('n1',0): p(bigdrum(0.16+0.02*i),t0);t0+=max(0.3,0.62-0.06*i);i+=1
         E('p1',vt('p1',-0.2));p(popk(0.15),ev['p1']);E('s2',end('p1',0.08));p(tok(0.12),ev['s2']);E('q',vt('s2',-0.05));p(popk(0.18),ev['q'])
     elif k=='belly':
