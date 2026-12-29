@@ -1,0 +1,7 @@
+node_modules/
+out/
+shots/
+parts/
+__pycache__/
+*.log
+mix_raw.wav
