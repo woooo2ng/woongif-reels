@@ -143,7 +143,7 @@ S[4]=()=>{
   const n2=new THREE.MeshBasicMaterial({map:signTex('按摩','#6a4fb0','#ffffff')});const old=Y.sg.material[4];
   const st=new THREE.Group();for(const x of[-0.42,0.42]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.08,2.1,0.08),lamb(0x9a6538));l.position.set(x,1.05,0);st.add(l)}for(let i=0;i<6;i++){const l=new THREE.Mesh(new THREE.BoxGeometry(0.86,0.07,0.09),lamb(0x7a4a28));l.position.set(0,0.25+i*0.34,0);st.add(l)}st.scale.y=0.78;st.position.set(1.42,0,Y.Z+2.15);scene.add(st);
   const spk=sparkles(scene,6,r);spk.forEach(q=>q.s.userData.base=q.s.userData.base.map(v=>v*0.6));const H1=sprinkleHearts(scene,7,r,{col:'#ff8fb3',size:0.0013,w:1.2,z:0.55});
-  const C=cam(50);const mo=chip('1か月後',230),ch=chip('順番待ち 3,000人・罪人 0人',230);vis(ch,false);const fl=div('flash'),dm=div('dim'),e1=div('end1 out','次の朝鮮王朝編は？'),e2=div('end2 out','コメントで教えてね');
+  const C=cam(50);const mo=chip('1か月後',230),ch=chip('順番待ち 3,000人・罪人 0人',230);vis(ch,false);const fl=div('flash'),dm=div('dim'),e1=div('end1 out','次の江戸時代編は？'),e2=div('end2 out','コメントで教えてね');
   return t=>{setSky('#8fcdf2','#fdf0d8');const wd=t>=E.wide;
     prone(G);G.userData.butt.visible=true;setFace(G,true);eyeSet(G,0.13);brow(G,-0.5);mouth(G,si,['g1','g2'],t);G.userData.head.rotation.set(-1.3+0.05*Math.sin(t*2),0.1*Math.sin(t*1.7),0.08*Math.sin(t*1.7));G.userData.arms[0].rotation.set(-2.5,0,-0.3);G.userData.arms[1].rotation.set(-2.5,0,0.3);
     // 톡톡톡
