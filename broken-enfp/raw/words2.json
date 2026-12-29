@@ -1,0 +1,44 @@
+[
+  {
+    "text": "이엔에프피가,",
+    "type": "word",
+    "start": 0.0,
+    "end": 1.04
+  },
+  {
+    "text": "나한테만",
+    "type": "word",
+    "start": 1.44,
+    "end": 2.08
+  },
+  {
+    "text": "조용하다면?",
+    "type": "word",
+    "start": 2.16,
+    "end": 3.36
+  },
+  {
+    "text": "여러분한테만",
+    "type": "word",
+    "start": 3.44,
+    "end": 4.24
+  },
+  {
+    "text": "조용한",
+    "type": "word",
+    "start": 4.32,
+    "end": 4.8
+  },
+  {
+    "text": "이엔에프피,",
+    "type": "word",
+    "start": 4.88,
+    "end": 6.0
+  },
+  {
+    "text": "있나요?",
+    "type": "word",
+    "start": 6.08,
+    "end": 6.72
+  }
+]
