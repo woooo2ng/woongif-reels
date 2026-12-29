@@ -1,0 +1,10 @@
+node_modules/
+out/
+shots/
+parts/
+__pycache__/
+*.log
+mix_raw.wav
+t[0-9].jpg
+*.log
+mix_raw.wav
