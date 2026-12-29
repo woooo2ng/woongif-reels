@@ -14,7 +14,7 @@ S[0]=()=>{
   const y1=at(si,'y1',-0.08);
   return t=>{setSky(...NIGHT);fullV();updBeams(B.bm,t);const n=E.count.filter(q=>q<=t).length;const left=Math.max(0,10-n);tm.textContent=left;const last=n?t-E.count[n-1]:t;tm.style.transform=`scale(${1+0.16*Math.max(0,1-last/0.2)})`;vis(tm,t<E.hush);vg.style.opacity=t<E.click?(0.35+0.03*n)*Math.max(0.35,1-last/0.6):0;
     T.forEach((el,k)=>{const t0=k*0.05;el.style.opacity=t<tEnd?1:clamp01(1-(t-tEnd)/0.15);el.style.transform=(k===0?'translateX(-50%) ':'')+`scale(${1+0.14*Math.max(0,1-Math.max(0,t-t0)/0.25)})`});
-    nb.visible=t<y1||(t>=E.hush&&t<E.sheep);idleCrew(B,t,t<E.click?1.3:0);standPose(co);face(co,{brow:1});const me=B.me;
+    nb.visible=co.visible=t<y1||(t>=E.hush&&t<E.sheep);idleCrew(B,t,t<E.click?1.3:0);standPose(co);face(co,{brow:1});const me=B.me;
     B.crew.forEach((p,i)=>{p.userData.head.rotation.y=0.12*Math.sin(t*2+i*2);if(t<E.look)face(p,{brow:0.6})});
     const talk=t>=E.coach&&t<y1;co.userData.arms[1].rotation.x=-1.75+0.18*Math.sin(t*12)*(talk?1:0);co.userData.arms[1].rotation.z=-0.3;co.userData.hip.rotation.x=0.12;co.rotation.y=-0.22;mouth(co,si,['c1','c2'],t);
     face(me,{brow:t<E.look?0.9:0});mouth(me,si,['y1','y3'],t);
@@ -195,6 +195,9 @@ S[4]=()=>{
 // ===== 커버 =====
 S[5]=()=>{ui.classList.add('cover');const r=rng(7606);const A=new THREE.Scene();const B=booth(A,r,{k:1.08});nameB(B.me);const co=coachP(r);co.position.set(0.72,0.04,-0.85);co.scale.setScalar(1.1);A.add(co);const C=cam(44);titleUI();const Z=sparkles(A,8,r);
   return t=>{setSky(...NIGHT);fullV();updBeams(B.bm,1);B.P.forEach((p,i)=>{sitP(p,1,0,i);if(i!==2){p.userData.head.rotation.y=(i<2?1:-1)*(i===1||i===3?1.0:0.8);face(p,{brow:-0.6,eye:1.25})}});face(B.me,{sweat:1,brow:-0.7,dx:0.04,smile:1});standPose(co);co.rotation.y=-0.5;co.userData.arms.forEach((a,i)=>{a.rotation.x=-2.75;a.rotation.z=(i?1:-1)*0.42});face(co,{brow:1.2,eye:1.2});co.userData.hip.rotation.x=0.3;const m=ball(0.06,0.07,0.03,0x6a1f2a);m.position.set(0,0.15,0.238);co.userData.head.add(m);co.userData.flat.visible=false;setCam(C,[0,1.95,3.8],[0,2.12,0],46);renderer.render(A,C)}};
+// ===== 머리 시안 =====
+S[6]=()=>{const r=rng(1);const L=['A','B','C','D'].map((k,i)=>{const s=new THREE.Scene();s.background=new THREE.Color([0xb7a4ee,0xa8c8f4,0xf6b7cf,0xf8d49a][i]);stageL(s,1.05);const p=isfpP(r,{hair:k});s.add(p);face(p,{});standPose(p);return p.parent});const N=['A 덮은 앞머리','B 가르마','C 부드러운 웨이브','D 옆으로 넘긴 머리'];L.forEach((s,i)=>{const d=div('camtag',N[i]);d.style.cssText+=`left:${(i%2)*540+24}px;top:${Math.floor(i/2)*960+24}px;background:#fff;color:#2a2140;font-size:46px`});const C=cam(34);
+  return ()=>{L.forEach((s,i)=>{const x=(i%2)*540,y=Math.floor(i/2)*960,p=s.children.find(o=>o.userData.head);p.userData.head.rotation.y=0;setCam(C,[0,1.75,2.3],[0,1.6,0],34);half(s,C,x,y,540,560);p.userData.head.rotation.y=0.75;half(s,C,x,y+560,270,400);p.userData.head.rotation.y=Math.PI*0.85;half(s,C,x+270,y+560,270,400)});fullV()}};
 let curUpd=null,cur=-1;
 window.renderFrame=(si,t)=>{if(si!==cur){ui.innerHTML='';ui.classList.remove('cover');window.noCap=false;fullV();curUpd=S[si]();cur=si}curUpd(t)};
 document.fonts.load(`900 60px ${FONT}`).then(()=>document.fonts.load(`500 40px ${FONT}`)).then(()=>{window.ready=true});

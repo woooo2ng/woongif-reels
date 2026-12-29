@@ -11,8 +11,18 @@ function rbox(w,h,d,rad,col){const s=new THREE.Shape(),a=w/2-rad,b=d/2-rad;s.mov
   const bv=Math.min(h*0.42,0.12);const g=new THREE.ExtrudeGeometry(s,{depth:h-bv*2,bevelEnabled:true,bevelThickness:bv,bevelSize:bv*0.9,bevelOffset:-bv*0.9,bevelSegments:4,curveSegments:6});g.rotateX(-Math.PI/2);g.translate(0,bv-h/2,0);return new THREE.Mesh(g,smooth(col))}
 function inst(scene,tpl,poses){tpl.updateMatrixWorld(true);const n=poses.length;const M=poses.map(([x,z,ry=0,s=1,y=0])=>new THREE.Matrix4().compose(new THREE.Vector3(x,y,z),new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),ry),new THREE.Vector3(s,s,s)));
   const T=new THREE.Matrix4(),out=[];const walk=o=>{if(!o.visible)return;if(o.isMesh){const im=new THREE.InstancedMesh(o.geometry,o.material,n);M.forEach((m,i)=>im.setMatrixAt(i,T.multiplyMatrices(m,o.matrixWorld)));im.frustumCulled=false;scene.add(im);out.push(im)}o.children.forEach(walk)};walk(tpl);return out}
+// 두피에 붙는 매끈한 머리: 방향(a, 0=정면)마다 머리카락이 내려오는 각도 T(a), 부피 V(a,k)
+function shellHair(h,col,T,V){const N=128,M=36,P=[],I=[],d=Math.PI/180;for(let i=0;i<=N;i++){const a=(i/N)*2*Math.PI-Math.PI,t1=T(a)*d;for(let j=0;j<=M;j++){const k=j/M,th=t1*k,e=k>0.86?(k-0.86)/0.14:0;const R=(0.268+(V?V(a,k,th):0))*(1-e*e)+0.249*e*e;P.push(Math.sin(a)*Math.sin(th)*R,Math.cos(th)*R,Math.cos(a)*Math.sin(th)*R)}}
+  for(let i=0;i<N;i++)for(let j=0;j<M;j++){const q=i*(M+1)+j;I.push(q,q+1,q+M+1,q+1,q+M+2,q+M+1)}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setIndex(I);g.computeVertexNormals();const n=g.attributes.normal;for(let j=0;j<=M;j++){const x=j,y=N*(M+1)+j;for(const f of['X','Y','Z']){const v=(n['get'+f](x)+n['get'+f](y))/2;n['set'+f](x,v);n['set'+f](y,v)}}for(let i=0;i<=N;i++)n.setXYZ(i*(M+1),0,1,0);
+  const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:col,side:THREE.DoubleSide}));m.position.y=0.24;h.add(m);return m}
+const _mix=(a,b,k)=>a+(b-a)*ease(k);const _sb=(a,f)=>{const q=Math.abs(a);return q<1.0?f:q<1.45?_mix(f,99,(q-1.0)/0.45):q<2.1?_mix(99,126,(q-1.45)/0.65):126};
+const ISFP_HAIR={
+ A:h=>shellHair(h,0x6b4630,a=>_sb(a,63+4.5*Math.abs(Math.sin(a*3.6+0.5))),(a,k,th)=>0.022*Math.sin(Math.min(1,k*1.1)*Math.PI*0.8)),
+ B:h=>shellHair(h,0x6b4630,a=>{const q=a-0.06,p=Math.abs(q);return _sb(a,p<0.85?_mix(36,75,p/0.75):75)},(a,k,th)=>0.03*Math.sin(Math.min(1,k*1.15)*Math.PI*0.8)*(Math.abs(a-0.06)<0.12?0.35+Math.abs(a-0.06)*5.4:1)),
+ C:h=>shellHair(h,0x7a5236,a=>_sb(a,62+6*Math.abs(Math.sin(a*2.9))),(a,k,th)=>0.032*Math.sin(Math.min(1,k*1.1)*Math.PI*0.8)+0.011*Math.sin(a*6+k*7)*Math.sin(k*Math.PI)),
+ D:h=>shellHair(h,0x5a3a2a,a=>_sb(a,_mix(44,74,(a+0.75)/1.5)),(a,k,th)=>0.03*Math.sin(Math.min(1,k*1.1)*Math.PI*0.8)+0.006*Math.sin(a*9)*k*(1-k)*4)};
 // 머리 모양
-function hairDo(h,kind,col){const base=h.children[1];base.material=smooth(col);const add=(x,y,z,a,b,c)=>{const m=ball(a,b,c,col);m.position.set(x,y,z);h.add(m);return m};
+function hairDo(h,kind,col){if(ISFP_HAIR[kind]){h.children[1].visible=false;ISFP_HAIR[kind](h);return}const base=h.children[1];base.material=smooth(col);const add=(x,y,z,a,b,c)=>{const m=ball(a,b,c,col);m.position.set(x,y,z);h.add(m);return m};
   const back=new THREE.Mesh(new THREE.SphereGeometry(0.262,40,24,Math.PI,Math.PI,0,Math.PI*0.68),smooth(col));back.position.set(0,0.245,0);h.add(back);
   if(kind==='curl'){[[-0.17,0.4,0.13],[-0.06,0.44,0.17],[0.06,0.44,0.17],[0.17,0.4,0.13],[-0.21,0.35,0.0],[0.21,0.35,0.0],[0,0.5,0.03],[-0.12,0.49,0.0],[0.12,0.49,0.0],[0,0.47,-0.13]].forEach(([x,y,z],i)=>add(x,y,z,0.085+(i%3)*0.008,0.075,0.08))}
   else if(kind==='part'){add(-0.09,0.42,0.15,0.15,0.06,0.09).rotation.z=0.35;add(0.12,0.42,0.14,0.12,0.055,0.09).rotation.z=-0.45}
@@ -28,7 +38,7 @@ function person(r,o={}){const p=addFace(makePerson(r,{shirt:o.shirt??NAVY,pants:
   h.children[0].material=smooth(u.skin);u.arms.forEach(a=>a.children[1].material=lamb(u.skin));hairDo(h,o.hair||'part',o.hc??0x2a2220);
   u.ears=[-1,1].map(s=>{const e=new THREE.Mesh(new THREE.SphereGeometry(1,18,14),new THREE.MeshLambertMaterial({color:u.skin}));e.scale.set(0.05,0.075,0.045);e.position.set(s*0.25,0.2,0.045);h.add(e);return e});
   u.blush=[-1,1].map(s=>{const e=new THREE.Mesh(new THREE.CircleGeometry(0.062,24),new THREE.MeshBasicMaterial({color:0xff6f7d,transparent:true,opacity:0}));e.scale.y=0.62;e.position.set(s*0.148,0.17,0.226);e.rotation.y=s*0.55;h.add(e);return e});
-  u.sweat=new THREE.Group();[[0.17,0.36,0.17,1],[-0.19,0.29,0.165,0.75],[0.2,0.24,0.16,0.6]].forEach(([x,y,z,s])=>{const d=ball(0.022*s,0.036*s,0.016*s,0x8fd4ff);d.position.set(x,y,z);u.sweat.add(d);const c=new THREE.Mesh(new THREE.ConeGeometry(0.019*s,0.04*s,12),smooth(0x8fd4ff));c.position.set(x,y+0.035*s,z);u.sweat.add(c)});h.add(u.sweat);u.sweat.visible=false;
+  u.sweat=new THREE.Group();[[0.2,0.315,0.15,1],[-0.19,0.29,0.165,0.75],[0.2,0.24,0.16,0.6]].forEach(([x,y,z,s])=>{const d=ball(0.022*s,0.036*s,0.016*s,0x8fd4ff);d.position.set(x,y,z);u.sweat.add(d);const c=new THREE.Mesh(new THREE.ConeGeometry(0.019*s,0.04*s,12),smooth(0x8fd4ff));c.position.set(x,y+0.035*s,z);u.sweat.add(c)});h.add(u.sweat);u.sweat.visible=false;
   u.br=[];for(const s of[-1,1]){const b=new THREE.Mesh(new THREE.BoxGeometry(0.09,0.02,0.015),basic(0x2a1f1a));b.position.set(s*0.095,0.335,0.23);h.add(b);u.br.push(b)}
   if(o.team){const st=new THREE.Mesh(new THREE.BoxGeometry(0.53,0.07,0.33),lamb(o.trim??0xffffff));st.position.y=0.16;u.hip.add(st);const l=new THREE.Mesh(new THREE.PlaneGeometry(0.17,0.17),new THREE.MeshBasicMaterial({map:STAR_L,transparent:true}));l.position.set(0,0.4,0.166);u.hip.add(l);
     u.arms.forEach(a=>{const c=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.07,0.18),lamb(o.trim??0xffffff));c.position.y=-0.2;a.add(c)});const co=new THREE.Mesh(new THREE.TorusGeometry(0.14,0.03,8,24),lamb(o.trim??0xffffff));co.rotation.x=Math.PI/2;co.position.y=0.645;u.hip.add(co)}
@@ -36,7 +46,7 @@ function person(r,o={}){const p=addFace(makePerson(r,{shirt:o.shirt??NAVY,pants:
   if(o.set!=null)u.set=headset(h,o.set);
   if(o.glass){for(const s of[-1,1]){const g=new THREE.Mesh(new THREE.TorusGeometry(0.068,0.011,8,26),smooth(0x2a2a36));g.position.set(s*0.092,0.25,0.246);h.add(g)}const b=new THREE.Mesh(new THREE.BoxGeometry(0.05,0.012,0.012),lamb(0x2a2a36));b.position.set(0,0.255,0.258);h.add(b)}
   face(p);return p}
-const isfpP=(r,o={})=>person(r,{shirt:0x7fdcb4,pants:0x3a4260,skin:0xf6d3b3,hair:'curl',hc:0x7a5236,team:1,trim:0xffffff,set:MINT,...o});
+const isfpP=(r,o={})=>person(r,{shirt:0x7fdcb4,pants:0x3a4260,skin:0xf6d3b3,hair:'B',hc:0x6b4630,team:1,trim:0xffffff,set:MINT,...o});
 const CREW=[{hair:'spike',hc:0x2a2a34,skin:0xe9b58f},{hair:'part',hc:0xd8a24a,skin:0xf3cfae,glass:1},{hair:'bowl',hc:0x2b1f1c,skin:0xf3cfae},{hair:'slick',hc:0x5a2f22,skin:0xdfa882}];
 const crewP=(r,i)=>person(r,{shirt:NAVY,team:1,trim:0xff9f7a,set:0x2b2f45,...CREW[i]});
 const coachP=r=>person(r,{shirt:0x2f3240,pants:0x22242e,suit:1,tie:0xffb84a,hair:'slick',hc:0x3a3438,skin:0xe6b08a});
