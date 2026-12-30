@@ -8,11 +8,11 @@ SC=[
  [('k13',1.75),('e4',0.5),('k14',0.35),('n3',1.0),('n4',0.2)],
 ]
 KEY=['hook','palace','exam','win','end']
-POST={0:1.5,1:0.85,2:0.45,3:0.7,4:2.2}
+POST={0:1.5,1:1.5,2:0.45,3:0.7,4:2.2}
 SPEED={'n1':1.1,'n2':1.1,'n3':1.12,'n4':1.12,'b1':1.05,'e1':1.05,'e2':1.08,'e3':1.05,'e4':1.0,'k1':1.0,'k2':1.0,'k3':1.0,'k4':1.08,'k5':1.0,'k6':1.0,'k7':1.05,'k8':1.05,'k9':1.05,'k10':1.08,'k11':1.0,'k12':1.0,'k13':1.05,'k14':1.0,'w1':1.0,'w2':1.05,'j1':1.1}
 LOUD=('b1','e1','k4','k9','k10');INNER=();ALIAS={};CH={}
 TARGET=0.115
-TRIM={'w1':0.27,'w2':0.62,'j1':0.2}
+TRIM={'w1':0.27,'w2':0.62,'j1':0.2,'k3':0.6}
 def loadv(name):
     sp=SPEED.get(name,1.1)
     raw=subprocess.check_output(['ffmpeg','-loglevel','error','-i',f'lines/{ALIAS.get(name,name)}.wav','-af',f'atempo={sp}','-f','f32le','-ac','1','-ar',str(SR),'-'])
@@ -128,7 +128,7 @@ def sfx(si,ev):
     elif k=='palace':
         p(crash(0.42),0.0);p(bigdrum(0.4),0.02);p(armyrun(0.7,0.08),0);E('hit',vt('e1',0.82));p(bigdrum(0.36),ev['hit']);p(ting(0.14),ev['hit'])
         E('king',end('e1',0.12));p(tok(0.22),ev['king']+0.12);p(rustlex(0.3,0.05),ev['king']+0.3);E('k1',vt('k1',-0.05));E('e2',vt('e2',-0.15));E('k2',vt('k2',-0.12));E('look',vt('e3',-0.42));p(wind(1.6,0.07),ev['look']);E('chip',ev['look']+0.1);p(ping(0.13),ev['chip']);p(ping(0.13,1500),ev['chip']+0.22)
-        E('k3',vt('k3',-0.18));E('up',end('k3',0.05));p(tok(0.2),ev['k3']+0.02);p(rustlex(0.35,0.12),ev['up'])
+        E('k3',vt('k3',-0.18));E('bite',end('k3',0.08));p(tok(0.2),ev['bite']+0.05);p(rustlex(0.25,0.06),ev['bite']+0.5)
     elif k=='exam':
         p(bigdrum(0.6),0.02);E('wide',vt('k4',0.75));p(whoosh(0.35,0.18),ev['wide']);E('roll',ev['wide']+0.08);p(rustlex(0.4,0.14),ev['roll']);p(thud(0.35),ev['roll']+0.42)
         E('ready',end('k4',0.05));p(bigdrum(0.5),ev['ready']);p(unsheathe(0.12,0.5),ev['ready']+0.05);E('wr',ev['ready']+0.5);p(scribble(0.3,0.16),ev['wr']);E('done',ev['wr']+0.34)

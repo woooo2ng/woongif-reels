@@ -69,12 +69,11 @@ S[1]=()=>{
   const K=mk(scene,r,KNG),J=mk(scene,r,JEK);const sw=holdSword(J);const ml=meal('국밥',r);ml.scale.setScalar(1.05);ml.position.set(0,0,-1.8);scene.add(ml);const st=steam(scene,5);const spn=spoon(K);
   const C=cam(50),fl=div('flash'),c1=chip('한양까지 400리',230),c2=chip('막은 사람 0명',350);[c1,c2].forEach(c=>c.style.fontSize='68px');c2.style.background='#7a4fd0';c2.style.color='#fff';
   return t=>{setSky(...NIGHT);[...Tc,...et].forEach(q=>flick(q,t));reset(K);reset(J);const u=K.userData,v=J.userData;
-    K.position.set(0,0.06,-2.75);const up=t>=E.up?ease((t-E.up)/0.55):0;const eat=t<E.k1||(t>=E.k1&&t<E.k1);
+    K.position.set(0,0.06,-2.75);const up=0,bite=t>=E.bite;const eat=t<E.k1||bite;
     if(up>0){const h=0.36+(0.8-0.36)*up;kneel(K,0);u.hip.position.y=h;u.hip.rotation.x=0.1*(1-up)+0.18*Math.sin(up*Math.PI);u.legs.forEach(l=>l.rotation.x=1.45*(1-up));u.skirt.scale.y=0.6+0.4*up;u.skirt.position.y=-0.16+(u.sy+0.16)*up;u.arms[0].rotation.set(-0.5*(1-up),0,0);u.arms[1].rotation.set(-0.5*(1-up),0,0)}
-    else{eatPose(K,eat?t:0,1.1);if(!eat){u.arms[1].rotation.set(-1.25,0,-0.5);u.head.rotation.set(-0.04,0,0)}}
-    lazy(K,t,0.3,eat?0.5:0.72);if(eat)eyeSet(K,0.55,0,-0.02);mouth(K,si,['k1','k2','k3'],t);if(t<E.k1)chew(K,t);else if(t>=E.e2&&t<E.k2-0.05)chew(K,t);
-    if(t>=E.k3&&t<E.up){u.arms[1].rotation.set(-1.15,0,-0.35);u.arms[0].rotation.set(-1.75,0,0.05);u.arms[0].children[1].scale.setScalar(1.15)}
-    spn.visible=t<E.k3;updSteam(st,t,0.05,0.8,-1.7,true);st.forEach(s=>{s.material.opacity*=0.45;s.scale.multiplyScalar(0.7)});
+    else{eatPose(K,bite?Math.min(t-E.bite,0.95):eat?t:0,1.1);if(!eat){u.arms[1].rotation.set(-1.25,0,-0.5);u.head.rotation.set(-0.04,0,0)}}
+    lazy(K,t,0.3,eat?0.5:0.72);if(eat&&!bite)eyeSet(K,0.55,0,-0.02);if(bite){eyeSet(K,0.72*blink(t,0.3));u.head.rotation.set(0.04,0,0);const kb=0.62*Math.sin(clamp01((t-E.bite)/0.95)*Math.PI);u.arms[1].rotation.set(-0.95-1.25*kb,0,-0.42-0.25*kb)}mouth(K,si,['k1','k2','k3'],t);if(t<E.k1||t>=E.bite+0.5)chew(K,t);else if(t>=E.e2&&t<E.k2-0.05)chew(K,t);
+    spn.visible=true;updSteam(st,t,0.05,0.8,-1.7,true);st.forEach(s=>{s.material.opacity*=0.45;s.scale.multiplyScalar(0.7)});
     J.position.set(0,0,2.1);J.rotation.y=Math.PI;const awk=t>=E.e2;setFace(J,false);mouth(J,si,['e1','e2','e3'],t);
     if(!awk){brow(J,1);eyeSet(J,1.05);wideLegs(J,1);v.arms[1].rotation.set(t<E.hit?-2.5+0.05*Math.sin(t*40):-1.55,0,-0.1);v.arms[0].rotation.set(0.2,0,-0.6);if(t<0.4){const k=ease(t/0.35);J.position.z=3.4-1.3*k}
       if(t>=E.king)v.arms[1].rotation.set(-1.45,0,-0.1)}
@@ -84,7 +83,7 @@ S[1]=()=>{
     else if(t<E.k2){const k=ease((t-E.e2)/1.7);setCam(C,lerp3([0.35,1.55,-0.45],[0.28,1.55,-0.15],k),[0,1.6,2.1],48)}
     else if(t<E.look){const k=ease((t-E.k2)/1);setCam(C,lerp3([0,1.3,-0.55],[0,1.28,-0.75],k),[0,1.3,-2.75],46)}
     else if(t<E.k3){const k=ease((t-E.look)/1.4);setCam(C,lerp3([1.9,2.4,-4.6],[2.1,2.6,-5.3],k),[-0.15,1.35,1.6],56)}
-    else{const k=ease((t-E.k3)/1.8);setCam(C,lerp3([0,1.4,0.35],[0,1.55,0.6],k),[0,1.32+0.32*up,-2.75],50)}
+    else{const k=ease((t-E.k3)/1.8);setCam(C,lerp3([0,1.4,0.35],[0,1.38,-0.15],k),[0,1.24,-2.75],48)}
     const co=t>=E.chip&&t<E.k3;vis(c1,co);vis(c2,co&&t>=E.chip+0.22);if(co){chipPop(c1,t,E.chip);chipPop(c2,t,E.chip+0.22)}
     flashCut(fl,t,t<0.2?0:E.hit,0.4);caption(si,Math.max(t,0.06));renderer.render(scene,C)};
 };
