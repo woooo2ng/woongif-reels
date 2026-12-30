@@ -6,7 +6,7 @@ PER=[6,4,4,5,5,4,5,5]; NW=[len(p.split()) for p in json.load(open('raw/scribe.js
 assert len(NW)==38
 assert sum(NW)==len(W),(sum(NW),len(W))
 def load(f): return np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-']),np.float32).copy()
-x=load('raw/nar.mp3');h=480;e=np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(0,len(x)-h,h)])
+x=load('raw/nar_fix.wav');h=480;e=np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(0,len(x)-h,h)])
 S=[];i=0
 for n in NW: S.append(W[i:i+n]); i+=n
 def quiet(a,b): i0,i1=max(0,int(a*100)),min(len(e)-1,int(b*100)); return (i0+int(np.argmin(np.convolve(np.pad(e[i0:i1],2,mode='edge'),np.ones(5)/5,'valid'))))/100+0.005
