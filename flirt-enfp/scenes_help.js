@@ -1,0 +1,21 @@
+// ---------- 공용 ----------
+const camStd=c=>{c.position.set(0,1.6,7.0);c.lookAt(0,1.92,0)};
+const thinkB=(R,s,fs=62,size=0.0024)=>{const b=top(makeBubble(s,{bg:'#eef1f6',fg:'#6a7388',fs,size}));R.add(b);return b};
+function holdPhone(T,ph,k=1){armsN(T,[-1.3*k,0,0.4*k],[-1.3*k,0,-0.4*k]);ph.position.set(T.position.x,0.72+0.3*k,T.position.z+0.5);ph.rotation.set(-0.45,Math.PI,0)}
+const phone12=R=>{const ph=phoneMesh();ph.scale.setScalar(1.2);R.add(ph);return ph};
+const place=(b,x,y,z=0.95)=>b.position.set(x,y,z);
+const noti=(s,m,c,tp)=>el(`<div class="card" style="top:${tp}px;height:190px"><i style="background:${c}"></i><div style="flex:1"><b style="font-size:42px">${s}</b><span style="font-size:66px">${m}</span></div></div>`);
+const look=(p,dx,dy=0)=>p.userData.eyes.forEach((e,i)=>{if(!e.userData.b)e.userData.b=e.position.clone();const hl=i%2;e.position.x=e.userData.b.x+dx*(hl?1.15:1);e.position.y=e.userData.b.y+dy});
+const pony=(p,t,k=0.12,f=9)=>{p.userData.pony.rotation.set(Math.sin(t*f)*k*0.6,0,Math.sin(t*f+0.8)*k)};
+const bow=(p,k)=>{const u=p.userData;u.hip.rotation.x=1.3*k;u.legs.forEach(l=>l.rotation.x=-1.3*k);u.hip.position.z=-0.12*k};
+const raise=(p,side,k=1)=>{p.userData.arms[side].rotation.set(-2.75*k,0,(side?0.12:-0.12)*k)};
+const jumpY=(p,h)=>{p.userData.hip.position.y+=h};
+function boss(){const p=friend(6);const h=p.userData.head;h.children[1].material=smooth(0xc9ccd4);p.userData.hip.children[0].material=lamb(0x4a4f63);p.userData.arms.forEach(a=>a.children[0].material=lamb(0x4a4f63));const t=new THREE.Mesh(new THREE.BoxGeometry(0.07,0.32,0.02),lamb(0xe0b04a));t.position.set(0,0.42,0.17);p.userData.hip.add(t);for(const s of[-1,1]){const r=new THREE.Mesh(new THREE.TorusGeometry(0.062,0.011,10,30),basic(0x3a3a44));r.position.set(s*0.09,0.25,0.258);h.add(r)}return p}
+function courier(){const p=friend(4);const h=p.userData.head,b=smooth(0x3f7fe0);const c=new THREE.Mesh(new THREE.SphereGeometry(0.285,40,24,0,Math.PI*2,0,Math.PI*0.48),b);c.position.y=0.285;c.rotation.x=-0.12;h.add(c);const v=new THREE.Mesh(new THREE.CylinderGeometry(0.19,0.19,0.025,36),b);v.scale.z=0.8;v.position.set(0,0.35,0.2);v.rotation.x=0.12;h.add(v);p.userData.hip.children[0].material=lamb(0x3f7fe0);p.userData.arms.forEach(a=>a.children[0].material=lamb(0x3f7fe0));const bx=new THREE.Group();const m=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.34,0.34),lamb(0xd3a26a));bx.add(m);const tp=new THREE.Mesh(new THREE.BoxGeometry(0.08,0.345,0.345),lamb(0xf1dcae));bx.add(tp);bx.position.set(0.1,0.24,0.36);p.userData.hip.add(bx);return p}
+// 복도: 하이파이브 무대
+function hall(){const R=new THREE.Scene();R.background=new THREE.Color(0xe3f1ee);addLights(R,{hemi:2.6,dir:1.5,dpos:[3,8,8]});niceRoom(R,{wall:'#e3f1ee',wacc:'rgba(255,255,255,0.55)',pat:'stripe',floor:'#d9b48c',wz:-1.8,wains:0x9fdcd2});
+  for(let i=0;i<5;i++){const x=-8.6+i*4;const d=new THREE.Mesh(new THREE.BoxGeometry(1.0,2.25,0.08),lamb(0xf4c56a));d.position.set(x,1.12,-1.74);R.add(d);const k=new THREE.Mesh(new THREE.SphereGeometry(0.045,16,12),smooth(0xffffff));k.position.set(x+0.36,1.05,-1.67);R.add(k);const g=new THREE.Mesh(new THREE.PlaneGeometry(0.5,0.6),basic(0xdff4ff));g.position.set(x,1.65,-1.69);R.add(g);pottedPlant(R,x+2.0,-1.25,1.15);wallFrame(R,x+1.35+0.65,2.45,-1.76,0.8,0.6,[artSun,artWave,artBlob][i%3])}return R}
+// '짝!' 불꽃
+function slapFx(R,n){const a=[...Array(n)].map((_,i)=>{const s=top(textSprite('짝!',110,'#fff35c',0.0026));R.add(s);const st=[0,1,2,3,4].map(()=>{const q=top(textSprite('✦',80,'#ffd23a',0.0013));R.add(q);return q});return{s,st}});
+  return(i,t,t0,x,y,z=0.9)=>{const l=t-t0,on=l>0&&l<0.45,{s,st}=a[i];s.visible=on;st.forEach(q=>q.visible=on);if(!on)return;const c=pop(l/0.12);s.position.set(x,y+0.12+l*0.2,z);s.scale.set(s.userData.base[0]*c,s.userData.base[1]*c,1);s.material.rotation=0.15;st.forEach((q,k)=>{const an=k/5*6.28+0.4,d=0.15+l*0.9;q.position.set(x+Math.cos(an)*d,y+Math.sin(an)*d,z-0.02);const e=1-l/0.45;q.scale.set(q.userData.base[0]*e,q.userData.base[1]*e,1)})}}
+function micMesh(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.CapsuleGeometry(0.028,0.16,8,16),smooth(0x2b2b36));g.add(b);const h=new THREE.Mesh(new THREE.SphereGeometry(0.055,22,16),smooth(0xc9d0dc));h.position.y=0.13;g.add(h);return g}
