@@ -2,15 +2,15 @@ import os;os.makedirs('audio',exist_ok=True)
 # [ENFP 꼬시는 법] 내레이션 1테이크 → 문장 경계의 가장 조용한 지점에서 자르기, 문장 간격 0.18초, 1.15배속. 단어 시각도 장면 기준으로 변환(marks.json)
 import json, subprocess, numpy as np, re
 SR=48000; W=[w for w in json.load(open('raw/scribe.json'))['words'] if (w.get('text') or '').strip()]
-PER=[6,4,4,5,5,4,5,5]; NW=[len(p.split()) for p in json.load(open('raw/scribe.json'))['text'].split('\n\n')]
-assert len(NW)==38
+PER=[6,5,4,5,5,4,5,5]; NW=[len(p.split()) for p in json.load(open('raw/scribe.json'))['text'].split('\n\n')]
+assert len(NW)==39
 assert sum(NW)==len(W),(sum(NW),len(W))
 def load(f): return np.frombuffer(subprocess.check_output(['ffmpeg','-loglevel','error','-i',f,'-ac','1','-ar',str(SR),'-f','f32le','-']),np.float32).copy()
 x=load('raw/nar_fix.wav');h=480;e=np.array([np.sqrt((x[i:i+h]**2).mean()) for i in range(0,len(x)-h,h)])
 S=[];i=0
 for n in NW: S.append(W[i:i+n]); i+=n
 def quiet(a,b): i0,i1=max(0,int(a*100)),min(len(e)-1,int(b*100)); return (i0+int(np.argmin(np.convolve(np.pad(e[i0:i1],2,mode='edge'),np.ones(5)/5,'valid'))))/100+0.005
-CUT=[0]+[quiet(max(S[k][-1]['end']-0.3,(S[k][-1]['start']+S[k][-1]['end'])/2),min(S[k+1][0]['start']+0.3,(S[k+1][0]['start']+S[k+1][0]['end'])/2)) for k in range(37)]+[len(x)/SR]
+CUT=[0]+[quiet(max(S[k][-1]['end']-0.3,(S[k][-1]['start']+S[k][-1]['end'])/2),min(S[k+1][0]['start']+0.3,(S[k+1][0]['start']+S[k+1][0]['end'])/2)) for k in range(38)]+[len(x)/SR]
 GAP=0.15;SP=1.15;V=[];CAPT=[];MK=[];sus=[];k=0
 for si,n in enumerate(PER):
     out=[];st=[];mk=[];t=0
@@ -40,7 +40,7 @@ for si,n in enumerate(PER):
         sc=1.0
         if False:  # 첫 줄 제목만 1.25배속
             sc=1.25/SP;y=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={sc}','-f','f32le','-'],input=y.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).copy()
-        if j: g=0.35 if k in(4,9,12) else 0.3 if k in(17,23,29,30) else 0.22 if k in(3,15,20,21,27,34,35,36) else GAP;out.append(np.zeros(int(g*SR),np.float32));t+=g
+        if j: g=0.35 if k in(4,10,13) else 0.3 if k in(18,24,30,31) else 0.22 if k in(3,9,16,21,22,28,35,36,37) else GAP;out.append(np.zeros(int(g*SR),np.float32));t+=g
         st.append(round(t/SP,2));mk+=[[w['text'],round((t+mp(max(0,w['start']-a))/sc)/SP,2)] for w in S[k]]
         out.append(y);t+=len(y)/SR;k+=1
     y=np.clip(np.concatenate(out),-0.95,0.95).astype(np.float32)
