@@ -77,3 +77,6 @@ function envl(){return new THREE.Mesh(new THREE.BoxGeometry(0.44,0.29,0.015),[la
 `;document.head.appendChild(st)}
 // 강아지 프로필 사진(렌더해서 이미지로)
 let PUPIMG=null;function pupImg(){if(PUPIMG)return PUPIMG;const s=new THREE.Scene();s.background=new THREE.Color(0xbfe3ff);addLights(s);const g=pup();s.add(g);pupA(g,0.3,0);const c=new THREE.PerspectiveCamera(30,W/H,0.1,50);c.position.set(0.1,0.62,3.3);c.lookAt(0,0.5,0);renderer.render(s,c);const k=document.createElement('canvas');k.width=k.height=240;k.getContext('2d').drawImage(renderer.domElement,190,560,700,700,0,0,240,240);return PUPIMG=k.toDataURL()}
+
+// 긴 속눈썹
+function lashes(p){const g=new THREE.Group();for(const s of[-1,1])for(let i=0;i<4;i++){const m=new THREE.Mesh(new THREE.BoxGeometry(0.011,0.062,0.011),basic(0x17141a));m.geometry.translate(0,0.031,0);m.position.set(s*(0.072+i*0.015),0.285,0.246);m.rotation.set(0.75,0,-s*(-0.1+i*0.22));g.add(m)}p.userData.head.add(g);g.visible=false;return g}
