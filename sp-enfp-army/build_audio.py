@@ -1,16 +1,16 @@
 # ENFP 훈련소편 — 장면별 음성 + 효과음(BGM 없음) + audio/timing.json
 from audiolib import *
 SC=[
- [('k1',0.1),('n1',0.12),('k14',0.22),('k15',1.3),('h6',0.5),('k16',0.4),('h7',0.05)],
+ [('k1',0.1),('n1',0.12),('q1',0.2),('yo',0.2),('h8',0.75),('q2',1.15),('q3',0.8),('t9',0.12)],
  [('k4',0.15),('h2',1.35),('t1',0.35),('k5',0.75),('k6',1.3)],
  [('k7',0.35),('h3',0.7),('k12',1.05),('k8',0.75),('n2',0.5)],
  [('k9',0.95),('k10',1.9),('h4',0.45),('n3',0.64)],
  [('k13',0.6),('h5',6.5),('k4b',1.6),('h2b',0.85),('t1b',0.45),('k6b',0.55),('n4',2.4)],
 ]
 KEY=['run','night','march','letter','end']
-POST={0:1.5,1:2.3,2:0.9,3:0.9,4:2.6}
-SPEED={'n1':1.15,'n2':1.15,'n3':1.15,'n4':1.1,'k8':1.0,'k10':1.0,'k3':1.05,'k2':1.08,'k9':1.05,'k13':1.08,'k14':1.08,'k15':1.05,'h6':1.0,'k16':1.0,'h7':1.0,'k12':1.05,'k6':1.0,'k6b':1.0,'h2':1.0,'h2b':1.0,'t1':1.0,'t1b':1.0,'h1':1.08}
-LOUD=('k1','k14','k4','k5','k7','k9','k10','k12','k13');INNER=();ALIAS={'k4b':'k4','h2b':'h2','t1b':'t1','k6b':'k6'};CH={}
+POST={0:1.35,1:2.3,2:0.9,3:0.9,4:2.6}
+SPEED={'n1':1.15,'n2':1.15,'n3':1.15,'n4':1.1,'k8':1.0,'k10':1.0,'k3':1.05,'k2':1.08,'k9':1.05,'k13':1.08,'q1':1.0,'yo':1.0,'h8':1.05,'q2':1.05,'q3':1.08,'h9':1.0,'t9':1.05,'k12':1.05,'k6':1.0,'k6b':1.0,'h2':1.0,'h2b':1.0,'t1':1.0,'t1b':1.0,'h1':1.08}
+LOUD=('k1','q1','yo','k4','k5','k7','k9','k10','k12','k13');INNER=();ALIAS={'t9':'wa','k4b':'k4','h2b':'h2','t1b':'t1','k6b':'k6'};CH={}
 TARGET=0.115
 TRIM={'k3':0.72}
 def loadv(name):
@@ -31,6 +31,15 @@ def loadv(name):
     if name in('h2','t1','h2b','t1b','k6','k6b'): x=x*0.85
     n=min(len(x),int(0.05*SR)); x[-n:]*=np.linspace(1,0,n)
     return x
+def crowdline():  # 전원 '저요!!' : 두 목소리 × 피치 변형 겹치기
+    out=np.zeros(int(1.15*SR))
+    for n,rt,g,t in[('y1',1,1,0),('y2',1,.9,.03),('y1',.9,.6,.07),('y2',1.1,.55,.05),('y1',1.14,.5,.11),('y2',.92,.5,.13)]: x=rd(n,rt);x=x[np.argmax(np.abs(x)>0.01):];place(out,x*g,t)
+    save(out/np.abs(out).max()*0.9,'lines/yo.wav')
+def gaspline():  # '헐!!' + '헐, 대박!!' 겹치기
+    out=np.zeros(int(1.5*SR));a=rd('h9');a=a[int(0.62*SR):];b=rd('t9',1.0)
+    place(out,b,0);place(out,a*1.1,0.0);place(out,rd('h9',0.9)[int(0.7*SR):]*0.6,0.06);place(out,rd('t9',1.1)*0.5,0.1)
+    save(out/np.abs(out).max()*0.9,'lines/wa.wav')
+crowdline();gaspline()
 info=[]
 for si,lines in enumerate(SC):
     t=0;starts={};xs=[];envs={}
@@ -157,8 +166,8 @@ def sfx(si,ev):
         E('walk',vt('n1',-0.05));
         t=ev['walk']+0.1
         while t<end('n1')-0.1: p(thud(0.2),t);p(tap(0.06),t);t+=0.48
-        E('k2',vt('k14',-0.12));p(stampx(0.18),vt('k14',-0.06));E('cl',vt('k14',0.93));E('face',end('k14',0.08));p(wind(1.4,0.03),ev['face']);p(heartbeat(1.3,110,0.3),ev['face'])
-        E('soft',vt('k15',-0.1));E('lash',vt('k15',1.0));p(sparkle(0.16),ev['lash']);p(sparkle(0.1),ev['lash']+0.6);E('h6',vt('h6',-0.25));p(popk(0.1),ev['h6']);E('gg',vt('k16',-0.12));E('chip',ev['gg']+0.12);p(ping(0.2),ev['chip']);p(stick(0.2),ev['chip']);p(sparkle(0.1),ev['gg']+0.3);p(giggle(1.6,0.07),end('h7',0.05))
+        E('k2',vt('q1',-0.1));p(stampx(0.18),vt('q1',-0.06));E('yo',vt('yo',-0.06));p(whoosh(0.3,0.2),ev['yo']-0.06);E('chip',ev['yo']+0.35);p(ping(0.15),ev['chip']);E('h8',vt('h8',-0.3));p(popk(0.1),ev['h8'])
+        E('jo',end('h8',0.1));p(wind(1.0,0.04),ev['jo']);E('soft',vt('q2',-0.45));E('cut',vt('q3',-0.55));p(whoosh(0.35,0.16),ev['cut']-0.05);p(scribble(0.45,0.12),ev['cut']+0.05);E('q3',vt('q3',0));p(tok(0.2),vt('q3',0.95));E('re',vt('t9',-0.06));E('bk',end('t9',0.1));E('c2',ev['bk']+0.1);p(ping(0.2),ev['c2']);p(stick(0.18),ev['c2']);p(giggle(1.0,0.06),ev['bk'])
     elif k=='night':
         E('off',end('k4',0.16));p(switch(0.45),ev['off']);p(cricket(vt('k5',-0.1)-ev['off']-0.1,0.02),ev['off']+0.15);E('eye',vt('h2',-0.42));p(popk(0.10),ev['eye']);E('t1',vt('t1',-0.1));p(popk(0.10),ev['t1']);p(rustlex(0.25,0.05),ev['eye']+0.1)
         E('bang',vt('k5',-0.14));p(crash(0.34),ev['bang']);E('fake',ev['bang']+0.02);p(rustlex(0.2,0.1),ev['bang']+0.05);E('sil',end('k5',0.12));p(snore(0.07),ev['sil']+0.1);p(cricket(1.0,0.015),ev['sil']+0.15)
