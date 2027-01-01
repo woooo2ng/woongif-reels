@@ -23,14 +23,14 @@ put(pop_(.18),0);put(sparkle(.06),.15);put(swoosh(.08,.5,300,2500),st[1]-.6)
 for i in range(1,17):
     if i>1: put(swoosh(.06,.3,500,3000),st[i])
     put(rip(),B(i));put(pop_(),T(i,0,.08) if i not in(12,) else T(i,.3,.1))
-W={1:.25,2:.2,3:.2,4:.15,5:.55,6:.2,7:.2,8:.25,9:.35,10:.1,11:.85,12:.15,13:.15,14:.1,15:.2,16:.75}
+W={1:.25,2:.2,3:.2,4:.15,5:.55,6:.2,7:.25,8:.25,9:.35,10:.1,11:.85,12:.15,13:.15,14:.1,15:.2,16:.75}
 for i,d in W.items(): put(pop_(),B(i,d))
-CH={3:.7,4:.05,5:.3,6:.6,7:.6,8:.05,9:.1,13:.6}
+CH={3:.7,4:.05,5:.3,6:.6,7:.02,8:.05,9:.1,13:.6}
 for i,d in CH.items(): put(ping(.09),B(i,d+.02))
 put(thud(.25),B(1,.05));put(down(.1),B(2,.75));put(thud(.35),T(4,.33));put(pop_(),T(4,.33))
 for k in range(5): put(thud(.22),B(5,.12+k*.08))
 for k in range(16): put(click(.07),B(6,.15)+k*.095)
-k=int(1.5*SR);t=np.linspace(0,1,k);put(bp(rs.standard_normal(k),3500,9000)*np.minimum(1,t*8)*np.minimum(1,(1-t)*4)*.03,B(7,.1))
+[put(pop_(.07),B(7,.15+k*.1)) for k in range(10)]
 put(down(.1),B(9,.7));put(thud(.25),B(9,.22));put(ping(.14),T(10,.66));put(pop_(.16),T(10,.66))
 for k in range(5): put(tone(1500+k*120,.1,.04,.1),B(11,.15+k*.1))
 for k in range(4): put(click(.1),T(12,0,.1)+k*.16)

@@ -25,7 +25,7 @@ def squeeze(g):
             k=e
         else: out.append(g[k*h:(k+1)*h]);k+=1
     return np.concatenate(out+[g[n*h:]])
-A=src('audio/narr.mp3',S);X=src('audio/fix.mp3',[(0,4.32),(4.4,9.04)]);A[6]=X[0];A[8]=X[1]
+A=src('audio/narr.mp3',S);X=src('audio/fix.mp3',[(0,4.32),(4.4,9.04)]);A[6]=X[0];A[8]=X[1];A[7]=src('audio/esfj.mp3',[(0,3.92)])[0]
 V=[]
 for i,(g,f) in enumerate(A):
     tail=20*np.log10(np.sqrt(np.mean(g[-int(.03*SR):]**2))+1e-9)

@@ -54,14 +54,14 @@ ROOM[5]=R=>{const f=0.44*R.D,c=cal(R,f);const[A,Z]=AB(R);const a=P(R,{shirt:0x5f
   const r=rng(3);for(const[x,z,n,y]of[[-0.55,0.7,7,0.76],[1.5,0.7,9,0.76],[2.45,0,12,0.02],[-1.4,0,9,0.02]])for(let i=0;i<n;i++){const q=bx(Z,0.5,0.1,0.36,pick(r,[0xe8858a,0x8ab4e8,0xf2c86a,0x9ad19a,0xc9a8ff]),x,y+0.05+i*0.1,z);q.rotation.y=(r()-0.5)*0.4}
   const b1=B(R,0.55,2.4,'근데 왜 1월 1일이 새해지?',{fs:60}),b2=B(R,0.5,2.4,'…로마까지 왔네.',{fs:68}),ch=C(R,0.85,3.2,'달력의 역사 · 3일째',{fs:50});
   return lt=>{const n=lt>=f;A.visible=!n;Z.visible=n;c(lt);armUp(a,1,0);arms(a,-2.2,-0.5,-0.25,-0.5);a.userData.head.rotation.z=-0.14*ease(lt/0.4);arms(m,-1.05+Math.sin(lt*26)*0.09,-1.05-Math.sin(lt*26)*0.09);m.userData.head.rotation.x=0.18;popB(b1,lt,0.08,f);popB(b2,lt,f+0.2);popC(ch,lt,f+0.6)}};
-// 7 ESFJ: 운동하자 → 고기
-ROOM[6]=R=>{const f=0.42*R.D,c=cal(R,f);const O=[{shirt:0xff9e8a,f:true},{shirt:0x6c8ebf},{shirt:0xe0c070,f:true,bob:true}],X=[0.45,-1.0,1.9];const ps=O.map((o,i)=>P(R,o,X[i],i?-0.25:0.1,i?(i===1?0.2:-0.2):0));
-  const hb=ps.map(p=>{const q=new THREE.Mesh(new THREE.TorusGeometry(0.275,0.03,8,36),smooth(0xff4f5e));q.rotation.x=Math.PI/2-0.2;q.position.y=0.36;p.userData.head.add(q);return q});
-  const Z=new THREE.Group();R.g.add(Z);tableG(Z,0.45,0.85,3.6,0.72);const gr=new THREE.Mesh(new THREE.CylinderGeometry(0.5,0.44,0.14,26),lamb(0x3a3a42));gr.position.set(0.45,0.83,0.85);Z.add(gr);for(let i=0;i<8;i++){const q=bx(Z,0.22,0.06,0.14,i%2?0xc86a52:0xe08a6a,0.45+Math.cos(i*1.3)*0.28,0.93,0.85+Math.sin(i*1.3)*0.22);q.rotation.y=i}for(const x of[-0.95,-0.5,1.4,1.85]){const b=new THREE.Mesh(new THREE.CylinderGeometry(0.18,0.11,0.16,18),lamb(0xffffff));b.position.set(x,0.84,0.95);Z.add(b);const q=new THREE.Mesh(new THREE.SphereGeometry(0.15,16,10),smooth(0xfffbf0));q.position.set(x,0.9,0.95);Z.add(q)}
-  const st=[0,1,2].map(i=>{const s=glowSprite('rgba(255,255,255,1)',0.5);Z.add(s);return s});
-  const b1=B(R,0.45,2.45,'우리 다 같이 운동하자!!',{fs:64}),b2=B(R,0.45,2.45,'여기 고기 추가요~!',{fs:66}),ch=C(R,0.85,3.25,'운동 0번 · 같이 밥 3번',{fs:50});
-  return lt=>{const n=lt>=f;c(lt);Z.visible=n;hb.forEach(q=>q.visible=!n);ps.forEach((p,i)=>{standPose(p);if(!n){p.userData.hip.position.y=0.8+Math.abs(Math.sin(lt*9+i))*0.14;armUp(p,1,1);if(i)armUp(p,0,1)}else if(i)arms(p,-1.2-Math.max(0,Math.sin(lt*9+i*2))*0.9,-0.9,0.3,0);else{armUp(p,1,1);arms(p,-0.9,-2.95,0,0.18)}});
-    st.forEach((s,i)=>{const k=(lt*0.8+i/3)%1;s.position.set(0.45+Math.sin(k*5+i)*0.12,1+k*0.7,0.9);s.material.opacity=0.45*(1-k)});popB(b1,lt,0.08,f);popB(b2,lt,f+0.2);popC(ch,lt,f+0.6)}};
+// 7 ESFJ: 새해 인사 300명 (지웅 피드백으로 운동→고기 장면에서 교체)
+ROOM[6]=R=>{const f=0.4*R.D,c=cal(R,f);cushion(R,0.15,0.2,0xffc4b4);const m=person(R.r,{shirt:0xff9e8a,f:true});m.position.set(0.15,0,0.35);sitPose(m);R.g.add(m);const ph=phone(R);
+  const b1=B(R,0.3,2.45,'새해 인사, 한 명도 안 빼먹을 거야!!',{fs:54}),b2=B(R,0.3,2.45,'어머~ 너도 새해 복 많이 받아!!',{fs:58}),ch=C(R,0.85,3.25,'새해 인사 1명째',{fs:50});
+  // 답장할 사람들이 양옆에 계속 쌓임
+  const N=['엄마','사촌 동생','회사 선배','중학교 친구','옆집 이모','카페 사장님','고모','전 직장 동료','헬스장 쌤','친구 어머니'];
+  const ms=N.map((s,i)=>{const q=card(s+' ♥',{fs:42,bg:i%2?'#ffe86b':'#ffffff',fg:'#3a3550',size:0.0056,r:26});const L=i%2?1:-1;q.position.set(0.15+L*(1.62+(i%3)*0.1),0.25+Math.floor(i/2)*0.37,0.55+i*0.01);R.g.add(q);return q});
+  return lt=>{const n=lt>=f;c(lt);m.userData.hip.position.y=0.62+(n?0:Math.abs(Math.sin(lt*8))*0.06);m.userData.arms.forEach((a,j)=>{a.rotation.x=-1.2+(n?Math.sin(lt*30+j*3)*0.07:0);a.rotation.z=j?-0.28:0.28});R.scene.updateMatrixWorld();handW(m,0,_a);handW(m,1,_b);ph.position.lerpVectors(_a,_b,0.5);ph.position.y+=0.14;ph.rotation.x=-0.7;m.userData.head.rotation.x=0.12;m.userData.head.rotation.z=Math.sin(lt*(n?6:3))*0.08;
+    setCard(ch,`새해 인사 ${lt<f?1:Math.min(300,Math.round(1+299*ease((lt-f)/1.1)))}명째`);popC(ch,lt,f+0.02);ms.forEach((q,i)=>popC(q,lt,f+0.15+i*0.1));popB(b1,lt,0.08,f);popB(b2,lt,f+0.25)}};
 // 8 INFJ: 새벽까지 신경 씀
 ROOM[7]=R=>{const f=0.4*R.D,c=cal(R,f);const[A,Z]=AB(R);const a=P(R,{shirt:0xc995e6,f:true},0.5,0.5,0,A);
   bedG(Z,0.6,0.2,0);const m=P(R,{shirt:0xc995e6,f:true,smile:false},0.0,0.25,0,Z);sitPose(m);m.position.y=0.28;m.userData.legs.forEach(l=>l.visible=false);bx(Z,2.3,0.45,1.5,0x9a86d8,1.0,0.88,0.22);
