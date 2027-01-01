@@ -1,1 +1,1 @@
-cat head.html top.js common.js deco.js base.js scenes.js > index.html
+cat head.html top.js common.js base.js rooms.js > index.html

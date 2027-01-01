@@ -1,112 +1,91 @@
-
-// ---------- 궁합편 공용 (한 커플: ENFJ 남 · ISFP 여) ----------
+// ---------- 공용 ----------
 const S=[];
-const skinMat=(c)=>new THREE.MeshLambertMaterial({color:c,emissive:0x2a1a10});
-const smoothM=(c)=>new THREE.MeshLambertMaterial({color:c});
-const SKIN_P=0xffe3cf;
-function hideDefaultFace(h){h.children.forEach(c=>{const g=c.geometry&&c.geometry.parameters;
-  if(g&&((g.width===0.05&&g.height===0.07)||(g.width===0.07&&g.height===0.035)))c.visible=false})}
-function hairBob(h,m){
-  const cap=new THREE.Mesh(new THREE.SphereGeometry(0.262,40,20,0,Math.PI*2,0,Math.PI*0.5),m);cap.position.y=0.25;cap.rotation.x=-0.22;h.add(cap);
-  const bang=new THREE.Mesh(new THREE.SphereGeometry(0.2,32,16),m);bang.scale.set(0.95,0.2,0.42);bang.position.set(0,0.385,0.145);h.add(bang);
-  const bob=new THREE.Mesh(new THREE.SphereGeometry(0.268,40,24,Math.PI*0.82,Math.PI*1.36,0,Math.PI*0.78),m);bob.position.y=0.25;bob.scale.set(1.06,1,1.02);h.add(bob);
-  for(const [i,c] of [0x7fe3b4,0xffffff].entries()){const b=new THREE.Mesh(new THREE.BoxGeometry(0.11,0.025,0.025),smoothM(c));b.position.set(0.13+i*0.02,0.43-i*0.045,0.18);b.rotation.z=-0.5;h.add(b)}}
-function cardigan(u,inner){const f=new THREE.Mesh(new THREE.BoxGeometry(0.16,0.6,0.02),lamb(inner));f.position.set(0,0.32,0.165);u.hip.add(f);
-  for(let i=0;i<3;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(0.018,8,6),lamb(0xffffff));b.position.set(0.1,0.5-i*0.15,0.168);u.hip.add(b)}}
-function addShadow(p){const s=new THREE.Mesh(new THREE.CircleGeometry(0.36,24),shMat);s.rotation.x=-Math.PI/2;s.position.y=0.012;p.add(s);p.userData.sh=s}
-function mkW(){ // ISFP 여자: 검정 턱선 단발 + 민트/흰 핀, 흰 티 + 민트 가디건 + 연청 치마 (ISFP×ISFP편 디자인)
-  const p=makePerson(rng(31),{shirt:0x9df2c8,pants:SKIN_P});const u=p.userData,h=u.head;
-  h.children[0].material=skinMat(SKIN_P);u.arms.forEach(a=>a.children[1].material=lamb(SKIN_P));
-  h.children[1].visible=false;hideDefaultFace(h);u.hip.children[0].scale.x=0.9;
-  u.ck=[];u.eyes=[];
-  for(const sx of[-1,1]){
-    const e=new THREE.Mesh(new THREE.SphereGeometry(0.045,20,16),basic(0x2a1a14));e.scale.set(0.9,1.2,0.5);e.position.set(sx*0.095,0.25,0.232);h.add(e);u.eyes.push(e);
-    const hl=new THREE.Mesh(new THREE.SphereGeometry(0.015,12,8),basic(0xffffff));hl.position.set(sx*0.095+0.015,0.27,0.252);h.add(hl);u.eyes.push(hl);
-    const la=new THREE.Mesh(new THREE.BoxGeometry(0.03,0.012,0.012),basic(0x2a1a14));la.position.set(sx*0.135,0.29,0.226);la.rotation.z=sx*0.6;h.add(la);
-    const ck=new THREE.Mesh(new THREE.CircleGeometry(0.045,20),new THREE.MeshBasicMaterial({color:0xff9fb8,transparent:true,opacity:0.75}));ck.position.set(sx*0.15,0.175,0.216);ck.rotation.y=sx*0.35;h.add(ck);u.ck.push(ck)}
-  const sm=new THREE.Mesh(new THREE.TorusGeometry(0.04,0.011,8,16,Math.PI),basic(0xd8506e));sm.rotation.z=Math.PI;sm.position.set(0,0.165,0.245);h.add(sm);u.smile=sm;
-  const fr=new THREE.Mesh(new THREE.TorusGeometry(0.035,0.011,8,16,Math.PI),basic(0xd8506e));fr.position.set(0,0.135,0.245);fr.visible=false;h.add(fr);u.frown=fr;
-  const om=new THREE.Mesh(new THREE.SphereGeometry(0.03,12,10),basic(0x9a3050));om.scale.set(1,1.2,0.4);om.position.set(0,0.155,0.24);om.visible=false;h.add(om);u.oh=om;
-  hairBob(h,smoothM(0x1e1a1c));
-  cardigan(u,0xffffff);
-  const skirt=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.36,0.36,16),lamb(0xa9c8ea));skirt.position.y=-0.14;u.hip.add(skirt);
-  p.scale.setScalar(0.8);h.scale.setScalar(1.4);h.position.y=0.62;addShadow(p);
+const _a=new THREE.Vector3(),_b=new THREE.Vector3();
+function addFace(p){const h=p.userData.head;
+  const sm=new THREE.Mesh(new THREE.TorusGeometry(0.05,0.013,4,10,Math.PI),basic(0x5a2a2a));sm.rotation.z=Math.PI;sm.position.set(0,0.165,0.245);h.add(sm);
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(0.085,0.016,0.01),basic(0x5a2a2a));fl.position.set(0,0.145,0.248);h.add(fl);
+  p.userData.smile=sm;p.userData.flat=fl;setFace(p,false);return p}
+function setFace(p,smile){p.userData.smile.visible=smile;p.userData.flat.visible=!smile}
+function fem(r,o){const p=makePerson(r,{shirt:o.shirt,pants:o.pants??0x55506a,hair:o.hair??0x5a3826});const u=p.userData,h=u.head;
+  const m=smooth(o.hair??0x5a3826);h.children[1].visible=false;
+  const cap=new THREE.Mesh(new THREE.SphereGeometry(0.272,32,18,0,Math.PI*2,0,Math.PI*0.5),m);cap.position.y=0.25;cap.rotation.x=-0.42;h.add(cap);
+  const bang=new THREE.Mesh(new THREE.SphereGeometry(0.2,28,18),m);bang.scale.set(1.15,0.36,0.62);bang.position.set(0.03,0.43,0.12);bang.rotation.z=0.22;h.add(bang);
+  const cg=(a,l)=>new THREE.CapsuleGeometry(a,l,8,20);
+  if(o.bob){const back=new THREE.Mesh(cg(0.25,0.1),m);back.scale.set(1.18,1,0.78);back.position.set(0,0.17,-0.06);h.add(back);
+    for(const sx of[-1,1]){const sd=new THREE.Mesh(cg(0.085,0.14),m);sd.position.set(sx*0.23,0.14,0.07);h.add(sd)}}
+  else{const back=new THREE.Mesh(cg(0.2,0.5),m);back.scale.set(1.3,1,0.55);back.position.set(0,0.0,-0.13);h.add(back);
+    for(const sx of[-1,1]){const sd=new THREE.Mesh(cg(0.07,0.42),m);sd.position.set(sx*0.225,0.06,0.05);sd.rotation.z=sx*0.06;h.add(sd)}}
+  for(const sx of[-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.065,0.018,0.02),lamb(0x1a1a1a));l.position.set(sx*0.09,0.29,0.236);h.add(l)}
+  const sk=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.36,0.36,12),lamb(o.skirt??new THREE.Color(o.shirt).lerp(new THREE.Color(0xffffff),0.3).getHex()));sk.position.y=-0.14;u.hip.add(sk);
   return p}
-function wFace(p,mode){const u=p.userData;u.smile.visible=mode==='smile';u.frown.visible=mode==='frown'||mode==='puff';u.oh.visible=mode==='oh';
-  u.ck.forEach(c=>{c.scale.setScalar(mode==='puff'?1.8:1);c.material.opacity=mode==='puff'?0.95:0.75})}
-function mkCat(col=0xf2a65a){ // 고양이(+x를 봄)
-  const g=new THREE.Group();const sm=smoothM(col),wh=smoothM(0xfff4e6);
-  const body=new THREE.Mesh(new THREE.SphereGeometry(0.2,24,16),sm);body.scale.set(1.55,0.95,0.95);body.position.y=0.3;g.add(body);
-  const belly=new THREE.Mesh(new THREE.SphereGeometry(0.15,16,12),wh);belly.scale.set(1.5,0.7,0.9);belly.position.set(0.05,0.22,0);g.add(belly);
-  const head=new THREE.Group();head.position.set(0.3,0.48,0);g.add(head);
-  const hm=new THREE.Mesh(new THREE.SphereGeometry(0.155,28,20),sm);head.add(hm);
-  const mz=new THREE.Mesh(new THREE.SphereGeometry(0.07,16,12),wh);mz.scale.set(0.6,0.7,1.2);mz.position.set(0.12,-0.05,0);head.add(mz);
-  for(const sz of[-1,1]){const e=new THREE.Mesh(new THREE.ConeGeometry(0.06,0.12,4),lamb(col));e.position.set(0,0.14,sz*0.08);e.rotation.x=sz*0.25;head.add(e);
-    const ey=new THREE.Mesh(new THREE.SphereGeometry(0.022,10,8),basic(0x1a1a1a));ey.scale.set(0.5,1.2,1);ey.position.set(0.135,0.03,sz*0.06);head.add(ey)}
-  const ns=new THREE.Mesh(new THREE.SphereGeometry(0.014,8,6),basic(0xe58aa0));ns.position.set(0.16,-0.02,0);head.add(ns);
-  const mo=new THREE.Mesh(new THREE.SphereGeometry(0.03,12,10),basic(0x7a2a3a));mo.scale.set(0.4,0.1,1);mo.position.set(0.15,-0.07,0);head.add(mo);
-  const legs=[];for(const [x,z] of [[0.18,0.09],[0.18,-0.09],[-0.18,0.09],[-0.18,-0.09]]){const l=new THREE.Group();l.position.set(x,0.22,z);const lm=new THREE.Mesh(new THREE.CylinderGeometry(0.04,0.04,0.22,8),sm);lm.position.y=-0.11;l.add(lm);g.add(l);legs.push(l)}
-  const tail=new THREE.Group();tail.position.set(-0.28,0.36,0);g.add(tail);const tm=new THREE.Mesh(new THREE.CylinderGeometry(0.03,0.025,0.4,8),sm);tm.position.y=0.18;tail.add(tm);tail.rotation.z=0.5;
-  g.userData={head,legs,tail,mouth:mo};return g}
-function catWalk(c,ph){c.userData.legs.forEach((l,i)=>l.rotation.z=Math.sin(ph+(i%2?Math.PI:0)+(i>1?Math.PI:0))*0.5);c.userData.tail.rotation.z=0.5+Math.sin(ph*0.5)*0.25}
-function catStill(c){c.userData.legs.forEach(l=>l.rotation.z=0)}
-function cloudSprite(text,tint,size,fg='#4a4a5a'){
-  const fs=60;const c=document.createElement('canvas'),ctx=c.getContext('2d');ctx.font=`900 ${fs}px ${FONT}`;
-  const tw=ctx.measureText(text).width;const w=Math.max(280,tw+130),h=210;c.width=w+20;c.height=h+20;ctx.translate(10,10);
-  const puffs=[[0.15,0.6,0.34],[0.32,0.38,0.4],[0.5,0.34,0.42],[0.68,0.36,0.42],[0.86,0.58,0.34],[0.5,0.66,0.38],[0.28,0.7,0.3],[0.72,0.72,0.3]];
-  ctx.fillStyle='rgba(0,0,0,0.18)';for(const[a,b,r2]of puffs){ctx.beginPath();ctx.arc(a*w,b*h+6,r2*h,0,7);ctx.fill()}
-  ctx.fillStyle=tint;for(const[a,b,r2]of puffs){ctx.beginPath();ctx.arc(a*w,b*h,r2*h,0,7);ctx.fill()}
-  ctx.fillStyle=fg;ctx.textAlign='center';ctx.textBaseline='middle';ctx.font=`900 ${fs}px ${FONT}`;ctx.fillText(text,w/2,h*0.55);
-  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
-  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,transparent:true,depthWrite:false}));s.center.set(0.5,0);s.scale.set(c.width*size,c.height*size,1);s.userData.base=[c.width*size,c.height*size];return s}
-const bW=(txt,o={})=>makeBubble(txt,{...WB,fs:o.fs||64,size:o.size||0.0026});
-function el(html){const d=document.createElement('div');d.innerHTML=html;const n=d.firstElementChild;ui.appendChild(n);return n}
-function popEl(e,t,t0,base=''){e.style.transform=`${base}scale(${pop((t-t0)/0.3)})`;e.style.opacity=clamp01((t-t0)/0.08)}
-function hop(t,a,b,h){const k=clamp01((t-a)/(b-a));return Math.sin(k*Math.PI)*h}
-function holdObj(p,side,obj,y=-0.62,z=0.12){obj.position.set(0,y,z);p.userData.arms[side].add(obj);return obj}
-function phoneMesh(){const g=new THREE.Group();g.add(new THREE.Mesh(new THREE.BoxGeometry(0.16,0.3,0.03),lamb(0x2a2a33)));const s=new THREE.Mesh(new THREE.PlaneGeometry(0.13,0.26),basic(0xbfe8ff));s.position.z=0.017;g.add(s);return g}
-function drop(){const d=new THREE.Mesh(new THREE.SphereGeometry(0.05,10,8),new THREE.MeshBasicMaterial({color:0x8fd3ff}));d.scale.set(0.8,1.3,0.8);return d}
-function stool(scene,x,z,col=0x8a6a4a,hh=0.5){const s=new THREE.Mesh(new THREE.BoxGeometry(0.5,0.08,0.5),lamb(col));s.position.set(x,hh,z);scene.add(s);
-  const l=new THREE.Mesh(new THREE.BoxGeometry(0.08,hh,0.08),lamb(0x55555f));l.position.set(x,hh/2,z);scene.add(l);return s}
-function sofa(scene,x,z,col=0xa8c8e8,w=2.6){const g=new THREE.Group();const seat=new THREE.Mesh(new THREE.BoxGeometry(w,0.45,0.85),lamb(col));seat.position.y=0.3;g.add(seat);
-  const sb=new THREE.Mesh(new THREE.BoxGeometry(w,0.7,0.2),lamb(new THREE.Color(col).multiplyScalar(0.9).getHex()));sb.position.set(0,0.85,-0.34);g.add(sb);
-  for(const s of[-1,1]){const a=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.6,0.85),lamb(new THREE.Color(col).multiplyScalar(0.9).getHex()));a.position.set(s*(w/2-0.1),0.5,0);g.add(a)}
-  g.position.set(x,0,z);scene.add(g);contact(scene,x,z,w*0.55,0.6);return g}
-function bed(scene,x,z,col=0x9df2c8,w=1.9){const g=new THREE.Group();const fr=new THREE.Mesh(new THREE.BoxGeometry(w,0.4,2.3),lamb(0xb08a62));fr.position.y=0.2;g.add(fr);
-  const mat=new THREE.Mesh(new THREE.BoxGeometry(w-0.06,0.18,2.2),lamb(0xfffaf2));mat.position.y=0.49;g.add(mat);
-  const bl=new THREE.Mesh(new THREE.BoxGeometry(w-0.02,0.1,1.2),lamb(col));bl.position.set(0,0.6,0.5);g.add(bl);
-  for(const sx of[-0.45,0.45]){const pil=new THREE.Mesh(new THREE.BoxGeometry(0.7,0.14,0.4),lamb(0xffffff));pil.position.set(sx*w/1.9,0.65,-0.85);g.add(pil)}
-  const hb=new THREE.Mesh(new THREE.BoxGeometry(w,1.0,0.12),lamb(0x9a7552));hb.position.set(0,0.7,-1.15);g.add(hb);
-  g.position.set(x,0,z);scene.add(g);contact(scene,x,z,1.2,1.4);return g}
-function table(scene,x,z,w=1.3,d=0.9,hh=0.78,col=0xffffff){const g=new THREE.Group();const top=new THREE.Mesh(new THREE.BoxGeometry(w,0.06,d),lamb(col));top.position.y=hh;g.add(top);
-  for(const sx of[-1,1])for(const sz of[-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.06,hh,0.06),lamb(0x8a6a4a));l.position.set(sx*(w/2-0.06),hh/2,sz*(d/2-0.06));g.add(l)}
-  g.position.set(x,0,z);scene.add(g);contact(scene,x,z,w*0.6,d*0.6);return g}
-function mug(col=0xffffff){const g=new THREE.Group();const c=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.06,0.13,14),lamb(col));c.position.y=0.065;g.add(c);
-  const cf=new THREE.Mesh(new THREE.CircleGeometry(0.062,14),lamb(0x7a4a2a));cf.rotation.x=-Math.PI/2;cf.position.y=0.125;g.add(cf);
-  const hd=new THREE.Mesh(new THREE.TorusGeometry(0.035,0.012,6,12),lamb(col));hd.position.set(0.08,0.07,0);g.add(hd);return g}
-function suitcase(col=0x4a5aa8,s=1){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(0.55,0.75,0.3),lamb(col));b.position.y=0.42;g.add(b);
-  for(const sx of[-1,1]){const r=new THREE.Mesh(new THREE.BoxGeometry(0.04,0.75,0.31),lamb(new THREE.Color(col).multiplyScalar(0.75).getHex()));r.position.set(sx*0.15,0.42,0);g.add(r)}
-  const hd=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.04,0.04),lamb(0x222222));hd.position.set(0,0.82,0);g.add(hd);
-  for(const sx of[-1,1]){const w=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.04,10),lamb(0x222222));w.rotation.x=Math.PI/2;w.position.set(sx*0.2,0.035,0);g.add(w)}
-  g.scale.setScalar(s);return g}
-function openCase(col=0x4a5aa8){ // 바닥에 펼친 캐리어(뚜껑 힌지 그룹)
-  const g=new THREE.Group();const dk=new THREE.Color(col).multiplyScalar(0.8).getHex();
-  const base=new THREE.Mesh(new THREE.BoxGeometry(0.75,0.18,0.55),lamb(col));base.position.y=0.09;g.add(base);
-  const inn=new THREE.Mesh(new THREE.BoxGeometry(0.68,0.02,0.48),lamb(0xdfe4f5));inn.position.y=0.175;g.add(inn);
-  const lid=new THREE.Group();lid.position.set(0,0.18,-0.275);g.add(lid);const lm=new THREE.Mesh(new THREE.BoxGeometry(0.75,0.06,0.55),lamb(dk));lm.position.set(0,0.03,0.275);lid.add(lm);
-  g.userData.lid=lid;return g}
-function ecoBag(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(0.42,0.46,0.12),lamb(0xf2ead8));b.position.y=0.23;g.add(b);
-  const pr=new THREE.Mesh(new THREE.CircleGeometry(0.08,16),basic(0x7fe3b4));pr.position.set(0,0.24,0.061);g.add(pr);
-  for(const sx of[-1,1]){const h=new THREE.Mesh(new THREE.TorusGeometry(0.09,0.012,6,14,Math.PI),lamb(0xd8ccb2));h.position.set(sx*0.1,0.46,0);g.add(h)}return g}
-function filmCam(){const g=new THREE.Group();const b=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.12,0.07),lamb(0xf4f0e6));g.add(b);const t=new THREE.Mesh(new THREE.BoxGeometry(0.2,0.04,0.075),lamb(0x3a3a40));t.position.y=0.04;g.add(t);
-  const l=new THREE.Mesh(new THREE.CylinderGeometry(0.035,0.035,0.05,14),lamb(0x22222a));l.rotation.x=Math.PI/2;l.position.set(0.02,-0.01,0.05);g.add(l);return g}
-function steamPuffs(scene,x,y,z,n=3){const a=[];for(let i=0;i<n;i++){const s=glowSprite('rgba(255,255,255,1)',0.25);s.material.opacity=0.5;scene.add(s);a.push({s,ph:i/n})}
-  return t=>a.forEach(q=>{const k=(t*0.5+q.ph)%1;q.s.position.set(x+Math.sin(k*6+q.ph*9)*0.05,y+k*0.5,z);q.s.material.opacity=0.55*(1-k);q.s.scale.setScalar(0.2+k*0.25)})}
-function renderSplit(sT,camT,sB,camB){const hd=H/2;renderer.setScissorTest(true);
-  renderer.setViewport(0,hd,W,hd);renderer.setScissor(0,hd,W,hd);renderer.render(sT,camT);
-  renderer.setViewport(0,0,W,hd);renderer.setScissor(0,0,W,hd);renderer.render(sB,camB);
-  renderer.setScissorTest(false);renderer.setViewport(0,0,W,H)}
-function titleUI(){
-  ui.innerHTML=`<div class="tag">궁합편</div><div class="title1 out" style="font-size:132px;top:330px;letter-spacing:-4px"><span style="color:${C_E}">ISTJ</span><span style="font-size:90px">♂</span>×<span style="color:${C_W}">ENFJ</span><span style="font-size:90px">♀</span></div><div class="title2 out" style="font-size:150px;top:500px;color:#fff">커플이라면?</div>`;
-  return [ui.querySelector('.tag'),ui.querySelector('.title1'),ui.querySelector('.title2')]}
-// ---- 사진 그림 (ISFP가 보낸 사진 · 여행 사진 · 앨범에서 다시 씀) ----
+const SH=[0x6c8ebf,0xd98c8c,0x8cc9a0,0xe0c070,0xa58cd0,0x7fb7c9,0xe39a6b,0xc7a3c9,0x90b86c,0xf28b8b,0x8bd1f2];
+function person(r,o={}){const shirt=o.shirt??pick(r,SH);const p=o.f?fem(r,{...o,shirt}):makePerson(r,{shirt,pants:o.pants});addFace(p);setFace(p,o.smile??true);return p}
+
+
+
+function handW(p,side,out){p.userData.arms[side].children[1].getWorldPosition(out);return out}
+function holdAt(scene,obj,p,side,dz=0.14,dy=0.08){scene.updateMatrixWorld();handW(p,side,obj.position);obj.position.z+=dz;obj.position.y+=dy}
+function face(p,deg){p.rotation.y=deg}
+// 카드형 텍스트 (여러 줄 가능, 캐시)
+const CARD={};
+function cardTex(text,o){const key=text+'|'+(o.bg||'')+(o.fg||'')+(o.fs||0);if(CARD[key])return CARD[key];
+  const fs=o.fs||60,lines=text.split('\n');const c=document.createElement('canvas'),x=c.getContext('2d');x.font=`900 ${fs}px ${FONT}`;
+  const tw=Math.max(...lines.map(l=>x.measureText(l).width),fs);const pad=fs*0.5,lh=fs*1.3;
+  c.width=Math.ceil(tw+pad*2)+8;c.height=Math.ceil(lines.length*lh+pad*1.2)+12;x.translate(4,4);
+  x.fillStyle='rgba(0,0,0,0.2)';rr(x,0,6,c.width-8,c.height-14,o.r??24);x.fill();
+  x.fillStyle=o.bg||'#fff';rr(x,0,0,c.width-8,c.height-14,o.r??24);x.fill();
+  if(o.border){x.lineWidth=6;x.strokeStyle=o.border;rr(x,3,3,c.width-14,c.height-20,o.r??24);x.stroke()}
+  x.fillStyle=o.fg||'#333';x.textAlign=o.align||'center';x.textBaseline='middle';x.font=`900 ${fs}px ${FONT}`;
+  lines.forEach((l,i)=>x.fillText(l,o.align==='left'?pad:(c.width-8)/2,pad*0.6+lh*(i+0.5)));
+  const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=8;return CARD[key]={t,w:c.width,h:c.height}}
+function card(text,o={}){const s=new THREE.Sprite(new THREE.SpriteMaterial({transparent:true,depthWrite:false}));s.renderOrder=10;s.center.set(0.5,0);s.userData.o=o;setCard(s,text);scaleBubble(s,0);return s}
+function setCard(s,text){if(s.userData.txt===text)return;const o=s.userData.o;const {t,w,h}=cardTex(text,o);s.material.map=t;s.material.needsUpdate=true;const k=o.size||0.0042;s.userData.base=[w*k,h*k];s.scale.set(w*k,h*k,1);s.userData.txt=text}
+// 말풍선 (방 로컬 좌표)
+function B(R,x,y,text,o={}){const b=makeBubble(text,{bg:o.bg||R.light,fg:o.fg||'#2b2b3a',fs:o.fs||64,size:o.size||0.005});b.renderOrder=11;b.position.set(x,y,o.z??0.9);R.g.add(b);scaleBubble(b,0);return b}
+function popB(b,lt,t0,t1=99){scaleBubble(b,lt<t0||lt>t1?0:pop((lt-t0)/0.25))}
+// 건네주기: 준 사람 오른팔(1) → 받는 사람 왼팔(0)
+
+// ---------- 아파트 단면 (4층 × 4칸, 지그재그 순서) ----------
+const RW=6,RH=4.5,RD=4,GX=6.3,GY=4.8;
+function roomPos(i){const row=Math.floor(i/4),w=i%4,col=row%2==0?w:3-w;return [(col-1.5)*GX,(3-row)*GY]}
+function camPose(i){const [x,y]=roomPos(i);return {p:new THREE.Vector3(x,y+2.35,11.4),l:new THREE.Vector3(x,y+1.95,0)}}
+const lighten=(hex,k)=>'#'+new THREE.Color(hex).lerp(new THREE.Color(0xffffff),k).getHexString();
+function plate(text,col){const t=canvasTex(512,128,(x,w,h)=>{x.fillStyle='#ffffff';rr(x,4,4,w-8,h-8,40);x.fill();x.fillStyle=col;x.font=`900 92px ${FONT}`;x.textAlign='center';x.textBaseline='middle';x.fillText(text,w/2,h/2+6)});
+  return new THREE.Mesh(new THREE.PlaneGeometry(1.6,0.4),new THREE.MeshBasicMaterial({map:t,transparent:true}))}
+function buildRoom(scene,i,act){
+  const [x,y]=roomPos(i);const [name,col]=TYPES[i];const g=new THREE.Group();g.position.set(x,y,0);scene.add(g);
+  const wood=lamb(0xd9b98f),fac=lamb(0xf4ece0);
+  const fl=new THREE.Mesh(new THREE.BoxGeometry(GX,0.3,RD+0.4),fac);fl.position.set(0,-0.15,0);g.add(fl);
+  const fl2=new THREE.Mesh(new THREE.BoxGeometry(RW,0.02,RD),wood);fl2.position.set(0,0.011,0);g.add(fl2);
+  for(const s of[-1,1]){const w=new THREE.Mesh(new THREE.BoxGeometry(GX-RW,RH,RD+0.4),fac);w.position.set(s*GX/2,RH/2,0);g.add(w)}
+  const wallCol=lighten(col,0.62);
+  const bw=new THREE.Mesh(new THREE.PlaneGeometry(RW,RH),lamb(new THREE.Color(wallCol).getHex()));bw.position.set(0,RH/2,-RD/2);g.add(bw);
+  const strip=new THREE.Mesh(new THREE.PlaneGeometry(RW,0.5),lamb(new THREE.Color(lighten(col,0.35)).getHex()));strip.position.set(0,0.25,-RD/2+0.01);g.add(strip);
+  
+  const R={scene,g,i,D:DURS[i+1]-0.35,col,light:lighten(col,0.75),act,r:rng(500+i*37),x,y,wall:bw};
+  const upd=ROOM[i](R);upd(0);return {R,upd};
+}
+function building(scene,o={}){const showSign=o.sign;
+  const top=new THREE.Mesh(new THREE.BoxGeometry(GX*4+0.4,0.6,RD+0.6),lamb(0xe8dccb));top.position.set(0,4*GY-0.15,0);scene.add(top);
+  const sign=card('새해 아파트',{fs:70,bg:'#d8344a',fg:'#fff',size:0.012});sign.material.depthTest=true;sign.position.set(0,4*GY+0.2,0);scene.add(sign);scaleBubble(sign,showSign?1:0);
+  const g=new THREE.Mesh(new THREE.PlaneGeometry(400,400),lamb(o.ground??0xb6cf8a));g.rotation.x=-Math.PI/2;g.position.y=-0.3;scene.add(g);
+  const walk=new THREE.Mesh(new THREE.PlaneGeometry(GX*4+4,4),lamb(0xd8d2c6));walk.rotation.x=-Math.PI/2;walk.position.set(0,-0.29,RD/2+2);scene.add(walk);
+  const r=rng(9);for(let k=0;k<12;k++){const t=new THREE.Group();const tr=new THREE.Mesh(new THREE.CylinderGeometry(0.12,0.16,1.6,6),lamb(0x7a5a3c));tr.position.y=0.8;t.add(tr);
+    const cr=new THREE.Mesh(new THREE.IcosahedronGeometry(1.1,0),lamb(o.tree??0x6fae6a));cr.position.y=2.2;t.add(cr);const side=k%2?1:-1;t.position.set(side*(GX*2+2+r()*8),-0.3,-3-r()*10);scene.add(t)}
+}
+function world(active,o={}){
+  const scene=new THREE.Scene();addLights(scene,{hemi:(o.hemi??1.55)*0.85,dir:(o.dir??1.5)*0.6,dpos:[3,10,14]});{const f=new THREE.DirectionalLight(0xfff4ea,1.35);f.position.set(1,3,20);scene.add(f)}
+  building(scene,o);const rooms=[];for(let i=0;i<16;i++){if(active>=0){const p=roomPos(i),q=roomPos(active),pv=roomPos(Math.max(0,active-1));const near=a=>Math.abs(p[0]-a[0])<GX*1.1&&Math.abs(p[1]-a[1])<GY*1.1;if(!near(q)&&!near(pv))continue}rooms[i]=buildRoom(scene,i,i===active)}return {scene,rooms};
+}
+const SKY='linear-gradient(#8fc4f5,#cfe6ff 50%,#fff3e6)';
+
+
+function phone(R){const p=new THREE.Group();p.add(new THREE.Mesh(new THREE.BoxGeometry(0.2,0.36,0.035),lamb(0x22222a)));const s=new THREE.Mesh(new THREE.PlaneGeometry(0.17,0.32),basic(0xd8ecff));s.position.z=-0.02;s.rotation.y=Math.PI;p.add(s);R.scene.add(p);return p}
+// 폰 보기 자세: k=0..1
+function look(R,m,ph,k=1,side=1){const u=m.userData;u.arms[side].rotation.x=-1.35*k;u.arms[side].rotation.z=(side?-0.32:0.32)*k;u.head.rotation.x=0.24*k;R.scene.updateMatrixWorld();handW(m,side,_a);ph.position.copy(_a);ph.position.y+=0.14;ph.position.z+=0.06;ph.rotation.set(-0.5*k,m.rotation.y,0)}
+function C(R,x,y,text,o={}){const c=card(text,{fs:o.fs||52,bg:o.bg||'#ffffff',fg:o.fg||'#3a3550',border:o.border??R.col,size:o.size||0.0062,r:o.r??22,align:o.align});c.position.set(x,y,o.z??0.9);R.g.add(c);return c}
+function popC(c,lt,t0,t1=99){scaleBubble(c,lt<t0||lt>t1?0:pop((lt-t0)/0.22))}
+function table(R,x,z,w=1.8,h=0.85){const tb=new THREE.Mesh(new THREE.BoxGeometry(w,0.08,0.9),lamb(0xc9a27a));tb.position.set(x,h,z);R.g.add(tb);for(const sx of[-1,1]){const l=new THREE.Mesh(new THREE.BoxGeometry(0.08,h,0.08),lamb(0xa98258));l.position.set(x+sx*(w/2-0.1),h/2,z);R.g.add(l)}}
+function chair(R,x,z,c=0x9b88d6){const s=new THREE.Mesh(new THREE.BoxGeometry(0.62,0.55,0.6),lamb(c));s.position.set(x,0.28,z);R.g.add(s)}
+const nodf=(t,f=6)=>Math.sin(t*f)*0.06;
+// ---------- 방별 장면 (lt = 방 안 시간, F(x) = 장면 길이의 x 지점) ----------

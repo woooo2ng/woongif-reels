@@ -1,6 +1,5 @@
 from web import *
 with sync_playwright() as p:
-    b,pg=page(p);pg.evaluate('renderFrame(0,1.2)')
-    pg.evaluate("""()=>{document.querySelector('.say').style.display='none';const a=document.querySelector('.title1'),c=document.querySelector('.title2'),g=document.querySelector('.tag');g.style.top='330px';g.style.fontSize='58px';a.style.top='420px';a.style.fontSize='170px';c.style.top='600px';c.style.fontSize='225px'}""")
-    pg.evaluate("""()=>{document.querySelector('#c').style.cssText+='transform:translateY(150px);-webkit-mask-image:linear-gradient(transparent,#000 30%)'}""")
-    pg.screenshot(path='cover_MBTI_newyear.jpg',type='jpeg',quality=95);b.close()
+    b,pg=page(p);pg.evaluate('renderFrame(0,0.5)')
+    pg.evaluate("""()=>{const s=document.createElement('style');s.textContent=`.tag{top:250px!important;font-size:58px!important}.title1{top:345px!important;font-size:136px!important;white-space:nowrap}.title2{top:490px!important;font-size:215px!important}`;document.head.appendChild(s)}""")
+    pg.evaluate('renderFrame(0,0.51)');pg.screenshot(path='cover_MBTI_newyear.jpg',type='jpeg',quality=95);b.close()
