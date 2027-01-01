@@ -15,6 +15,7 @@ GAP=0.15;SP=1.15;V=[];CAPT=[];MK=[];sus=[];k=0
 for si,n in enumerate(PER):
     out=[];st=[];mk=[];t=0
     for j in range(n):
+        if 36<=k<=39:k+=1;continue  # 3줄 요약은 지웅 요청으로 이번 편만 뺌
         c0,c1=CUT[k],CUT[k+1];i0,i1=int(c0*100),min(len(e)-1,int(c1*100));idx=np.where(e[i0:i1]>0.004)[0]
         a=max(c0,(i0+idx[0])/100-0.025);b=min(c1,(i0+idx[-1])/100+0.16)
         y=x[int(a*SR):int(b*SR)].copy()
@@ -40,7 +41,7 @@ for si,n in enumerate(PER):
         sc=1.0
         if False:  # 첫 줄 제목만 1.25배속
             sc=1.25/SP;y=np.frombuffer(subprocess.run(['ffmpeg','-loglevel','error','-f','f32le','-ar',str(SR),'-ac','1','-i','-','-af',f'atempo={sc}','-f','f32le','-'],input=y.astype(np.float32).tobytes(),capture_output=True,check=True).stdout,np.float32).copy()
-        if j: g={1: 0.3, 2: 0.3, 3: 0.4, 5: 0.25, 6: 0.35, 7: 0.3, 8: 0.3, 10: 0.3, 11: 0.3, 12: 0.35, 13: 0.5, 15: 0.3, 16: 0.15, 17: 0.45, 18: 0.3, 19: 0.25, 20: 0.4, 22: 1.0, 23: 0.5, 24: 0.95, 26: 0.3, 27: 0.45, 28: 0.55, 29: 1.1, 31: 0.35, 32: 0.13, 33: 0.45, 34: 0.5, 35: 0.3, 37: 0.24, 38: 0.24, 39: 0.24, 40: 0.35}.get(k,GAP);out.append(np.zeros(int(g*SR),np.float32));t+=g
+        if out: g={1: 0.3, 2: 0.3, 3: 0.4, 5: 0.25, 6: 0.35, 7: 0.3, 8: 0.3, 10: 0.3, 11: 0.3, 12: 0.35, 13: 0.5, 15: 0.3, 16: 0.15, 17: 0.45, 18: 0.3, 19: 0.25, 20: 0.4, 22: 1.0, 23: 0.5, 24: 0.95, 26: 0.3, 27: 0.45, 28: 0.55, 29: 1.1, 31: 0.35, 32: 0.13, 33: 0.45, 34: 0.5, 35: 0.3, 37: 0.24, 38: 0.24, 39: 0.24, 40: 0.35}.get(k,GAP);out.append(np.zeros(int(g*SR),np.float32));t+=g
         st.append(round(t/SP,2));mk+=[[w['text'],round((t+mp(max(0,w['start']-a))/sc)/SP,2)] for w in S[k]]
         out.append(y);t+=len(y)/SR;k+=1
     y=np.clip(np.concatenate(out),-0.95,0.95).astype(np.float32)
