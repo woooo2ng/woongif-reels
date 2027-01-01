@@ -3,14 +3,14 @@ from audiolib import *
 SC=[
  [('k1',0.1),('n1',0.12),('k2',0.22),('k3',1.45),('h1',0.35)],
  [('k4',0.15),('h2',1.35),('t1',0.35),('k5',0.75),('k6',1.3)],
- [('k7',0.35),('h3',0.7),('k8',2.0),('n2',0.5)],
+ [('k7',0.35),('h3',0.7),('k12',1.05),('k8',0.75),('n2',0.5)],
  [('k9',0.95),('k10',1.9),('h4',0.45),('n3',0.64)],
- [('k11',0.7),('h5',2.5),('k4b',1.35),('h2b',0.85),('t1b',0.45),('k6b',0.55),('n4',2.4)],
+ [('k13',0.6),('h5',6.5),('k4b',1.6),('h2b',0.85),('t1b',0.45),('k6b',0.55),('n4',2.4)],
 ]
 KEY=['run','night','march','letter','end']
 POST={0:0.5,1:2.3,2:0.9,3:0.9,4:2.6}
-SPEED={'n1':1.15,'n2':1.15,'n3':1.15,'n4':1.1,'k8':1.0,'k10':1.0,'k3':1.05,'k2':1.08,'k9':1.05,'k11':1.08,'k6':1.0,'k6b':1.0,'h2':1.0,'h2b':1.0,'t1':1.0,'t1b':1.0,'h1':1.08}
-LOUD=('k1','k2','k4','k5','k7','k9','k10','k11');INNER=();ALIAS={'k4b':'k4','h2b':'h2','t1b':'t1','k6b':'k6'};CH={}
+SPEED={'n1':1.15,'n2':1.15,'n3':1.15,'n4':1.1,'k8':1.0,'k10':1.0,'k3':1.05,'k2':1.08,'k9':1.05,'k13':1.08,'k12':1.05,'k6':1.0,'k6b':1.0,'h2':1.0,'h2b':1.0,'t1':1.0,'t1b':1.0,'h1':1.08}
+LOUD=('k1','k2','k4','k5','k7','k9','k10','k12','k13');INNER=();ALIAS={'k4b':'k4','h2b':'h2','t1b':'t1','k6b':'k6'};CH={}
 TARGET=0.115
 TRIM={'k3':0.72}
 def loadv(name):
@@ -165,16 +165,19 @@ def sfx(si,ev):
         E('sit',vt('k6',-0.62));p(creak(0.3,0.06),ev['sit']);p(rustlex(0.3,0.06),ev['sit']+0.1);E('am',end('k6',0.25));p(whoosh(0.35,0.16),ev['am']-0.06);p(ping(0.13),ev['am']+0.35);E('chip',ev['am']+0.35);p(giggle(T-ev['am'],0.10),ev['am']);p(bird(0.04),ev['am']+1.2)
     elif k=='march':
         p(boots(vt('h3',-0.12),0.36,0.26),0);p(wind(T,0.04),0);E('h3',vt('h3',-0.1));E('dog',end('h3',0.06));p(bark(0.26),ev['dog']+0.14);p(bark(0.22),ev['dog']+0.4)
-        E('mad',ev['dog']+0.72);p(rumble(0.95,0.16),ev['mad']);E('dash',vt('k8',-0.42));p(steps(0.4,0.05,0.2),ev['dash']);E('k8',vt('k8',-0.04));p(sparkle(0.14),ev['k8']);p(bark(0.12),end('k8',0.1))
+        E('mad',vt('k12',-0.16));p(stampx(0.2),vt('k12',-0.02));E('fz',end('k12',0.06));p(huff(0.05),ev['fz']+0.15);p(wind(0.8,0.05),ev['fz']);E('k8',vt('k8',-0.05));p(sparkle(0.14),ev['k8']);p(bark(0.12),end('k8',0.1))
         E('sun',vt('n2',-0.16));p(whoosh(0.35,0.14),ev['sun']-0.05);E('chip',ev['sun']+0.55);p(ping(0.13),ev['chip']);p(bird(0.05),ev['sun']+0.5);p(bark(0.12),ev['sun']+1.6);p(giggle(T-ev['sun'],0.04),ev['sun'])
     elif k=='letter':
         p(bird(0.04),0.2);p(sniff(0.12),0.2);p(sniff(0.12),0.55);E('grab',vt('k9',-0.16));p(whoosh(0.22,0.2),ev['grab']-0.04);p(rustlex(0.14,0.16),ev['grab']);E('read',end('k9',0.14));p(rustlex(0.2,0.08),ev['read']);p(wind(1.5,0.03),ev['read'])
         E('lip',vt('k10',-0.55));p(huff(0.06),ev['lip']+0.1);p(huff(0.07),ev['lip']+0.33);E('cry',vt('k10',0));E('pat',vt('h4',-0.25));p(tapw(0.12),ev['pat']+0.1);p(tapw(0.12),ev['pat']+0.5);p(tapw(0.12),ev['pat']+0.9)
         E('week',vt('n3',-0.2));p(whoosh(0.35,0.14),ev['week']-0.05);E('pour',ev['week']+0.15);p(rustlex(1.3,0.16),ev['pour']);E('env',vt('n3',1.25));p(stick(0.25),ev['env']);E('chip',ev['env']+0.5);p(ping(0.13),ev['chip'])
     elif k=='end':
-        p(wind(T,0.03),0);p(creak(0.7,0.14),0.0);E('sob',0.1);p(sniff(0.1),0.2);E('step',end('k11',0.18));p(steps(0.8,0.16,0.16),ev['step']);ev['D']=[round(ev['step']+0.85+i*0.07,3) for i in range(3)]
+        p(wind(T,0.03),0);p(creak(0.7,0.14),0.0);E('sob',0.1);p(sniff(0.1),0.2);E('step',end('k13',0.15));p(steps(1.0,0.16,0.16),ev['step']);E('sneak',ev['step']+1.05);p(rustlex(0.25,0.08),ev['sneak']+0.15);p(sniff(0.12),ev['sneak']+0.35);E('mk',ev['sneak']+0.6);p(popk(0.12),ev['mk'])
+        ev['C']=[round(ev['mk']+0.3+i*0.16,3) for i in range(4)]
+        for c in ev['C']: p(click(0.16),c)
+        E('tap',ev['mk']+1.35);p(stick(0.28),ev['tap']);p(whoosh(0.3,0.14),ev['tap']+0.08);E('out',ev['tap']+0.42);ev['D']=[round(ev['out']+0.3+i*0.07,3) for i in range(3)]
         for d in ev['D']: p(ding2(0.16),d)
-        E('ph',ev['D'][0]+0.1);p(ping(0.06),ev['ph']);E('turn',vt('h5',-0.25));E('back',end('h5',0.1));p(sniff(0.14),ev['back']+0.15);p(sniff(0.12),ev['back']+0.5)
+        E('ph',ev['D'][0]+0.1);E('m2',ev['ph']+1.15);p(ding2(0.16),ev['m2']);E('turn',vt('h5',-0.25));E('back',vt('h5',0.28));p(sniff(0.14),ev['back']+0.15);p(sniff(0.12),ev['back']+0.5)
         E('dark',vt('k4b',-0.3));p(cricket(vt('k6b')-ev['dark'],0.016),ev['dark'])
         for n in('k4b','h2b','t1b','k6b'): p(ding2(0.13),vt(n,-0.12))
         E('burst',end('k6b',0.3));ev['M']=[round(ev['burst']+x,3) for x in(0,0.3,0.56,0.8,1.0,1.18,1.34,1.58)]
