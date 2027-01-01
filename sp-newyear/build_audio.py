@@ -15,7 +15,7 @@ def tada(v=.07):
     for a,fs in((0,(523,659,784)),(.13,(784,1046,1318))):
         for f in fs: x=tone(f,.6,.2,v);i=int(a*SR);o[i:i+len(x)]+=x
     return o
-F=dict(zip(range(1,17),[.44,.42,.42,.68,.42,.44,.42,.40,.44,.40,.40,.56,.42,.50,.42,.44]))
+F=dict(zip(range(1,17),[.44,.42,.42,.68,.42,.44,.42,.40,.44,.36,.40,.56,.42,.50,.42,.44]))
 D=lambda i:V[i]+.25-.35
 def T(i,f=0,d=0): return st[i]+.2+f*D(i)+d
 B=lambda i,d=0:T(i,F[i],d)
@@ -25,13 +25,13 @@ for i in range(1,17):
     put(rip(),B(i));put(pop_(),T(i,0,.08) if i not in(12,) else T(i,.3,.1))
 W={1:.25,2:.2,3:.2,4:.15,5:.55,6:.2,7:.25,8:.25,9:.35,10:.1,11:.85,12:.15,13:.15,14:.1,15:.2,16:.75}
 for i,d in W.items(): put(pop_(),B(i,d))
-CH={3:.7,4:.05,5:.3,6:.6,7:.02,8:.05,9:.1,13:.6}
+CH={3:.7,4:.05,5:.3,6:.6,7:.8,8:.05,9:.1,13:.6}
 for i,d in CH.items(): put(ping(.09),B(i,d+.02))
 put(thud(.25),B(1,.05));put(down(.1),B(2,.75));put(thud(.35),T(4,.33));put(pop_(),T(4,.33))
 for k in range(5): put(thud(.22),B(5,.12+k*.08))
 for k in range(16): put(click(.07),B(6,.15)+k*.095)
-[put(pop_(.07),B(7,.15+k*.1)) for k in range(10)]
-put(down(.1),B(9,.7));put(thud(.25),B(9,.22));put(ping(.14),T(10,.66));put(pop_(.16),T(10,.66))
+[put(tone(1100+k*110,.1,.04,.1),B(7,.05+k*.14)) for k in range(5)]
+put(down(.1),B(9,.7));put(thud(.25),B(9,.22));put(ping(.14),T(10,.56));put(pop_(.16),T(10,.56));put(down(.12),T(10,.78))
 for k in range(5): put(tone(1500+k*120,.1,.04,.1),B(11,.15+k*.1))
 for k in range(4): put(click(.1),T(12,0,.1)+k*.16)
 put(thud(.3),T(12,.3));put(sparkle(.06),B(13,.1));put(gasp(.14),B(14,.1));put(pop_(),B(14,.55));put(steps(4,.2,.08),B(15,.3));put(tada(),B(16,.12));put(pop_(),T(16,.21))
