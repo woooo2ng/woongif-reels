@@ -35,7 +35,17 @@ for role,L in R.items():
         if seg!=t: print('MISMATCH',role,n,repr(seg),repr(t))
         spans.append((n,chars[pos][1],chars[min(pos+len(t),len(chars))-1][2]));pos+=len(t)
     cuts=[0.0]
-    for (n,s,e),(n2,s2,e2) in zip(spans,spans[1:]): cuts.append(quiet(x,e-0.05,s2+0.02))
+    def gap(x,lo,hi):  # 실제 무음 구간(20ms RMS < -50dB) 중 가장 긴 것의 한가운데. 단어 시각은 실제 발화보다 늦게 찍히는 일이 있어 넉넉히 찾는다.
+        lo=max(0,int(lo*SR));hi=min(len(x),int(hi*SR));fr=int(0.02*SR);best=(0,None);run=None
+        for i in range(lo,hi-fr,fr):
+            q=20*np.log10(np.sqrt(np.mean(x[i:i+fr]**2))+1e-9)
+            if q<-50:
+                run=(run[0] if run else i,i+fr)
+                if run[1]-run[0]>best[0]: best=(run[1]-run[0],run)
+            else: run=None
+        return ((best[1][0]+best[1][1])/2/SR) if best[1] else None
+    for (n,s,e),(n2,s2,e2) in zip(spans,spans[1:]):
+        g=gap(x,e-0.6,s2+0.15); cuts.append(g if g is not None else quiet(x,e-0.05,s2+0.02))
     cuts.append(quiet(x,spans[-1][2],min(dur,spans[-1][2]+0.5)) if spans[-1][2]<dur-0.05 else dur)
     for i,(n,s,e) in enumerate(spans):
         a,b=cuts[i],cuts[i+1];d=b-a
